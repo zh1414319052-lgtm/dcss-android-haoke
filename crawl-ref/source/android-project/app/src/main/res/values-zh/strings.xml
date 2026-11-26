@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">地牢爬行石汤</string>
+    <string name="launcher_subtitle">2.5D 暗黑奇幻 · 经典肉鸽地下城</string>
+    <string name="start_game">踏入地牢 · 开始冒险</string>
+    <string name="advanced_settings_closed">偏好与键盘设置  ▾</string>
+    <string name="advanced_settings_open">偏好与键盘设置  ▴</string>
+    <string name="edit_rc">编辑配置文件</string>
+    <string name="morgue">墓志铭记录</string>
+    <string name="mods">模组与资源</string>
+    <string name="about">关于</string>
+    <string name="about_title">关于地牢爬行石汤</string>
+    <string name="about_message">基于 Dungeon Crawl Stone Soup (DCSS) 开源项目的浩科优化版。\n\n版本：%1$s\n上游作者：Linley Henzell、DCSS 开发团队及全体贡献者\n开源协议：GPL-2.0-or-later（内置中文字体回退：Noto Sans SC，SIL OFL 1.1）\n\n本版本主要优化：\n• 全量简体中文汉化（词典/图鉴/对话/帮助全覆盖），自动跟随系统首选语言切换中英文\n• 2.5D 暗黑奇幻超清地牢贴图、动态光影特效与原创沉浸式地牢音效\n• 暗金精巧触控 HUD，打开游戏内弹窗自动退让 0 遮挡\n• 内置可商用 Noto Sans SC 子集字体（0 缺字）并修复 UTF-8 文件读写</string>
+    <string name="about_upstream_link">上游开源仓库</string>
+    <string name="about_haoke_link">浩科工具站</string>
+    <string name="browser_open_error">无法打开系统浏览器</string>
+    <string name="rc_hint">在此输入自定义游戏配置。</string>
+    <string name="help">选项说明</string>
+    <string name="open_error">打开文件失败</string>
+    <string name="save">保存</string>
+    <string name="save_error">保存文件失败</string>
+    <string name="ok">确定</string>
+    <string name="cancel">取消</string>
+    <string name="back">返回</string>
+    <string name="sort_by">排序方式</string>
+    <string name="download">导出</string>
+    <string name="download_ok">导出完成</string>
+    <string name="download_error">导出失败</string>
+    <string name="upload">导入</string>
+    <string name="upload_confirm">是否覆盖 %s？</string>
+    <string name="upload_ok">导入完成</string>
+    <string name="upload_error">导入失败</string>
+    <string name="delete">删除</string>
+    <string name="delete_confirm">确定要删除 %s 吗？</string>
+    <string name="yes">是</string>
+    <string name="no">否</string>
+    <string name="delete_ok">文件已删除</string>
+    <string name="delete_error">删除文件失败</string>
+    <string name="virtual_keyboard">虚拟键盘</string>
+    <string name="extra_keyboard">额外方向键</string>
+    <string name="keyboard_size">键盘尺寸（dp）</string>
+    <string name="full_screen">全屏模式</string>
+    <string name="mods_hint">可在此覆盖游戏数据资源；额外字体需在配置文件中启用。</string>
+    <string name="tv_warning">提示\n\n游玩本游戏需要键盘、鼠标或触摸屏。\n\n若仅使用鼠标或触屏，建议在下一界面开启虚拟键盘。</string>
+    <string-array name="sort_options">
+        <item>按名称升序</item>
+        <item>按名称降序</item>
+        <item>按日期升序</item>
+        <item>按日期降序</item>
+    </string-array>
+    <string-array name="keyboard_options">
+        <item>关闭</item>
+        <item>经典键盘</item>
+        <item>透明键盘</item>
+        <item>系统输入法</item>
+    </string-array>
+    <string-array name="extra_keyboard_options">
+        <item>关闭</item>
+        <item>左上角</item>
+        <item>右上角</item>
+        <item>左下角</item>
+        <item>右下角</item>
+    </string-array>
+</resources>

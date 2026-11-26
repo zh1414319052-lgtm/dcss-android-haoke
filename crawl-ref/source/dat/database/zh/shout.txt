@@ -1,0 +1,326 @@
+%%%%
+__BUGGY
+
+# 即使 shout.cc 中的 monster_shout() 检测到异常行为，
+# 这一行也绝不应显示给玩家，
+# 因此显示本行本身就是一个 Bug。
+SOUND:你听到了双重错乱的动静！
+%%%%
+__SHOUT
+
+SOUND:你听到了一声呐喊！
+%%%%
+__SHOUT seen
+
+SOUND:@The_monster@大喊一声！
+%%%%
+__BARK unseen
+
+SOUND:你听到了犬吠声！
+%%%%
+__BARK seen
+
+SOUND:@The_monster@狂吠起来！
+%%%%
+__HOWL unseen
+
+SOUND:你听到了嚎叫声！
+%%%%
+__HOWL seen
+
+SOUND:@The_monster@仰天长嚎！
+%%%%
+__TWO_SHOUTS unseen
+
+SOUND:你听到了两声呐喊！
+%%%%
+__TWO_SHOUTS seen
+
+SOUND:@The_monster@发出了立体声般的呐喊！
+%%%%
+__ROAR unseen
+
+SOUND:你听到了咆哮声！
+%%%%
+__ROAR seen
+
+SOUND:@The_monster@发出咆哮！
+%%%%
+__SCREAM unseen
+
+SOUND:你听到了一声凄厉的尖啸！
+%%%%
+__SCREAM seen
+
+SOUND:@The_monster@发出一声凄厉的尖啸！
+%%%%
+__BELLOW unseen
+
+SOUND:你听到了低沉的怒吼！
+%%%%
+__BELLOW seen
+
+SOUND:@The_monster@发出低沉的怒吼！
+%%%%
+__BLEAT unseen
+
+SOUND:你听到了咩咩的叫声！
+%%%%
+__BLEAT seen
+
+SOUND:@The_monster@咩咩叫了起来！
+%%%%
+__TRUMPET unseen
+
+SOUND:你听到了嘹亮的长鸣！
+%%%%
+__TRUMPET seen
+
+SOUND:@The_monster@发出嘹亮的长鸣！
+%%%%
+__SCREECH unseen
+
+SOUND:你听到了刺耳的尖鸣！
+%%%%
+__SCREECH seen
+
+SOUND:@The_monster@发出刺耳的尖鸣！
+%%%%
+__BUZZ unseen
+
+SOUND:你听到了愤怒的嗡嗡声。
+%%%%
+__BUZZ seen
+
+SOUND:@The_monster@愤怒地嗡嗡作响。
+%%%%
+__MOAN unseen
+
+SOUND:你听到一阵令人毛骨悚然的呻吟。
+%%%%
+__MOAN seen
+
+SOUND:@The_monster@发出令人毛骨悚然的呻吟。
+%%%%
+__GURGLE unseen
+
+SOUND:你听到一阵恐怖的咕噜声！
+%%%%
+__GURGLE seen
+
+SOUND:@The_monster@发出恐怖的咕噜声！
+%%%%
+__CROAK unseen
+
+SOUND:你听到一声响亮而低沉的呱鸣！
+
+SOUND:你听到一声呱鸣。
+%%%%
+__CROAK seen
+
+SOUND:@The_monster@发出响亮而低沉的呱鸣！
+
+SOUND:@The_monster@呱呱叫了一声。
+%%%%
+__GROWL unseen
+
+SOUND:你听到一声愤怒的低吼。
+%%%%
+__GROWL seen
+
+SOUND:@The_monster@愤怒地低吼。
+%%%%
+__HISS unseen
+
+SOUND:你听到一声愤怒的嘶嘶声。
+%%%%
+__HISS seen
+
+SOUND:@The_monster@愤怒地嘶嘶作响。
+%%%%
+__SKITTER unseen
+
+SOUND:你听到一阵窸窣爬行声。
+%%%%
+__SKITTER seen
+
+SOUND:@The_monster_possessive@众多腿足窸窣爬动。
+%%%%
+__FAINT_SKITTER unseen
+
+SOUND:你听到一阵微弱的窸窣爬行声。
+%%%%
+__FAINT_SKITTER seen
+
+SOUND:@The_monster_possessive@众多腿足微弱地窸窣爬动。
+%%%%
+__SQUEAL unseen
+
+SOUND:你听到一声愤怒的尖啸。
+%%%%
+__SQUEAL seen
+
+SOUND:@The_monster@愤怒地尖啸。
+%%%%
+__CHERUB seen
+
+SOUND:@The_monster_possessive@鹰首厉声尖啸！
+
+SOUND:@The_monster_possessive@狮首震天怒吼！
+
+SOUND:@The_monster_possessive@牛首低沉哞鸣！
+
+SOUND:@The_monster_possessive@人首高声大喊！
+%%%%
+__CHERUB unseen
+
+SOUND:你听到一声呐喊。
+
+SOUND:你听到一声尖啸。
+
+SOUND:你听到一声咆哮。
+
+SOUND:你听到一声低沉的牛哞。
+%%%%
+__LOUD_ROAR unseen
+
+SOUND:你听到一声震耳欲聋的咆哮！
+%%%%
+__LOUD_ROAR seen
+
+SOUND:@The_monster@震耳欲聋地咆哮！
+%%%%
+__RUSTLE unseen
+
+SOUND:你听到一阵响亮的沙沙声。
+%%%%
+__RUSTLE seen
+
+SOUND:@The_monster_possessive@书页响亮地沙沙作响。
+%%%%
+__SQUEAK unseen
+
+SOUND:你听到一声响亮的吱吱声。
+%%%%
+__SQUEAK seen
+
+SOUND:@The_monster@响亮地吱吱叫。
+%%%%
+__CAW seen
+
+SOUND:@The_monster@嘎嘎鸣叫。
+%%%%
+__CAW unseen
+
+SOUND:你听到一声响亮的鸦鸣。
+%%%%
+__LAUGH seen
+
+SOUND:@The_monster@癫狂地大笑。
+%%%%
+__LAUGH unseen
+
+SOUND:你听到一阵癫狂的笑声。
+############################################
+# End of default shouts
+############################################
+############################################################
+# Player ghost shouts. Potentially different ones for each
+# class, though currently they all just copy the default
+# player ghost.
+############################################################
+%%%%
+player ghost
+
+VISUAL:@The_monster@将@possessive@怨毒目光投向你。
+%%%%
+'cap-G'
+
+VISUAL:@The_monster@将@possessive@目光投向你。
+%%%%
+'cap-J'
+
+VISUAL:@The_monster@微微颤抖。
+########################################
+# Shouts by monster genus
+########################################
+%%%%
+giant slug
+
+VISUAL:@The_monster@将@possessive@眼柄转向你。
+########################################
+# Shouts for specific monsters
+########################################
+%%%%
+ballistomycete spore
+
+VISUAL:@The_monster@挥动着@possessive@菌丝根须。
+%%%%
+glowing orange brain
+
+VISUAL:@The_monster@将@possessive@注意力转向你。
+%%%%
+moth of wrath
+
+VISUAL:@The_monster_possessive@绒毛在察觉你时因狂怒而竖起。
+%%%%
+Polyphemus
+
+# This would also work for other monsters that are surrounded by allies.
+SOUND:@The_monster@大吼道：“进攻，我的宠物们！进攻！”
+%%%%
+_riddle_adj_
+
+一道令人费解的
+
+一道精妙绝伦的
+
+w:20
+一道巧妙的
+
+一道令人迷惑的
+
+w:20
+一道狡黠的
+
+一道难如登天的
+
+一道构思精巧的
+
+一道高深莫测的
+
+一道令人烧脑的
+
+一道扑朔迷离的
+
+一道棘手恼人的
+%%%%
+_riddle_fail_acknowledged_
+
+，但@subjective@毫不理会。
+
+，但@subjective@毫无兴致。
+
+，但@subjective@嗤之以鼻。
+%%%%
+_riddle_fail_general_
+
+，但@subjective@无视了你。
+
+，但@subjective@根本听不懂。
+
+，但@subjective@假装没注意。
+
+，但@subjective@对你置之不理。
+
+w:40
+@_riddle_fail_acknowledged_@
+%%%%
+_riddle_prefix_
+
+你向@the_monster@抛出了@_riddle_adj_@谜题
+
+你向@the_monster@提出了@_riddle_adj_@谜题
+
+你用@_riddle_adj_@谜题向@the_monster@发起考验
+%%%%

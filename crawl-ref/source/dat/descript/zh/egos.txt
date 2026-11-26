@@ -1,0 +1,329 @@
+%%%%
+acid (acid) weapon ego
+
+它会将强酸溅射到受击目标身上（2d4 伤害，附带腐蚀效果）。
+%%%%
+antimagic (antimagic) weapon ego
+
+它会削减你的魔法能量，并扰乱受击目标的法术与魔法能力。天生能力与神明祈祷神力不受影响。
+%%%%
+chaos (chaos) weapon ego
+
+它的每一次命中都会触发不同的随机效果。
+%%%%
+concussion (concuss) weapon ego
+
+它会将击中的目标向后推开，并在过程中使其短暂晕眩。若将目标推撞到坚固地形上，目标则不会晕眩，而是额外承受相当于穿透护甲伤害三分之一的伤害。
+%%%%
+distortion (distort) weapon ego
+
+它会扭曲周遭的空间，命中目标时可能将其闪现挪移、放逐或造成额外伤害。卸下此武器时，你可能会被传送到敌人身旁，或被放逐至深渊。
+%%%%
+devious (devious) weapon ego
+
+它对处于可趁之机状态的脆弱目标发动背刺的几率更高，且每次成功背刺都会暂时提升持有者的闪避（EV）与杀戮加成。
+%%%%
+draining (drain) weapon ego
+
+它有时会吸取活物目标的生命力（1/2 几率）。这会额外造成相当于穿透防具伤害四分之一的伤害与 2-4 点固定伤害，并略微削弱目标。
+%%%%
+electrocution (elec) weapon ego
+
+它有时会电击受击目标（1/4 几率，8-20 点伤害）。
+%%%%
+entangling (entangle) weapon ego
+
+它有时会用藤蔓缠绕受击目标（1/2 几率，2-4 点伤害）。
+%%%%
+flaming (flame) weapon ego
+
+它会灼烧受击目标，额外造成相当于穿透防具伤害四分之一的伤害。
+%%%%
+flaming (flame) weapon ego blade
+
+它会灼烧受击目标，额外造成相当于穿透防具伤害四分之一的伤害。炽热的巨刃也是多头蛇猎手们的必备利器。
+%%%%
+freezing (freeze) weapon ego
+
+它会冻伤受击目标，额外造成相当于穿透防具伤害四分之一的伤害，并有可能使冷血生物陷入迟缓。
+%%%%
+foul flame (foul flame) weapon ego
+
+它被灌注了邪秽妖焰，只要攻击穿透护甲，便会对神圣存在额外造成四分之三的伤害，对亡灵与恶魔额外造成四分之一的伤害，对其余所有目标额外造成一半的伤害。神圣存在与善神信徒无法使用此武器。
+%%%%
+heavy (heavy) weapon ego
+
+它造成的伤害大幅提升，但挥舞攻击的速度会慢上许多。
+%%%%
+heavy (heavy) weapon ego ranged
+
+由其射出的任何弹药都会造成大幅提升的伤害，但攻击速度会慢上许多。
+%%%%
+holy wrath (holy) weapon ego
+
+它蒙受了辉光之神的赐福，对亡灵与恶魔造成穿透护甲伤害四分之三的额外伤害。亡灵与恶魔无法使用此武器。
+%%%%
+pain (pain) weapon ego
+
+它会对活物目标造成与你的死灵学技能成正比的额外伤害。{{
+    if you.god() == "Trog" then
+        return " Trog prevents you from unleashing this effect.";
+    end
+}}{{
+    if you.is_useless_skill("necromancy") then
+        return " Your inability to study Necromancy prevents you from drawing on the full power of this weapon.";
+    end
+}}
+%%%%
+penetration (penet) weapon ego
+
+由其射出的任何弹药在命中目标后都会继续飞行，有可能会穿透并击中沿途的一切事物，直至飞出视野。
+%%%%
+protection (protect) weapon ego
+
+在攻击命中后，它会为你提供短暂的防护加成（+7 AC）。
+%%%%
+reaping (reap) weapon ego
+
+任何被其所伤的活物、神圣存在或恶魔敌人，在死后都有可能被暂时复活为友方幽影；造成的伤害越高，复活的几率便越大。
+%%%%
+rebuke (rebuke) weapon ego
+
+若装备者的上一个动作是近战攻击，它会为其提供护盾防护（+10 SH），并将格挡下的近战攻击弹射转移给附近的其他敌人。
+%%%%
+spectralising (spect) weapon ego
+
+当你用它发动攻击时，此武器的兵魂会跃出并补上第二次威力略弱的攻击。兵魂承受的任何伤害都会有一部分分摊到你身上。
+%%%%
+speed (speed) weapon ego
+
+用它发动的攻击速度显著更快。
+%%%%
+sundering (sunder) weapon ego
+
+在你连续发动多次攻击后，它的下一次攻击将造成大幅提升的伤害，并横扫波及额外一格距离内的目标。
+%%%%
+valour (valour) weapon ego
+
+当持有者的剩余 HP 不低于上限的 80% 时，每次击中敌人都会射出一道能量光束。卸下此武器会使其持有者陷入短暂的虚弱状态。
+%%%%
+vampirism (vamp) weapon ego
+
+当它伤及活物时，有时会按所造成伤害的一定比例为你回复生命。
+%%%%
+venom (venom) weapon ego
+
+它会使受击目标中毒。
+%%%%
+air (Air) armour ego
+
+它会增强你的气系魔法。
+%%%%
+archery (Archery) armour ego
+
+在进行远程战斗时，它的负重惩罚减半。
+%%%%
+attunement (Attunement) armour ego
+
+与魔法法杖一同穿戴时，它会将该法杖的主要魔力增幅效果翻倍，并使挥舞法杖进行的近战攻击能恢复少量 MP。
+%%%%
+cold resistance (rC+) armour ego
+
+它能保护你免受严寒侵袭。
+%%%%
+command (Command) armour ego
+
+它会根据你的护甲技能，成比例地提升召唤系法术的威力与成功率。
+%%%%
+corrosion resistance (rCorr) armour ego
+
+它能保护你免受酸液与腐蚀之害。
+%%%%
+death (Death) armour ego
+
+它能强化你的死灵学法术并提高其施法成功率，但施放其他学派的法术时须以生命为代价。
+%%%%
+dexterity (Dex+3) armour ego
+
+它能提升你的敏捷（敏捷 +3）。
+%%%%
+earth (Earth) armour ego
+
+它能强化你的大地系魔法。
+%%%%
+energy (Energy) armour ego
+
+它有一定几率返还施法消耗的魔力，但会降低施法成功率。若施法失败，则必定全额返还所耗魔力。魔力返还的几率随你的魔具激发技能提升而增加。
+%%%%
+fire (Fire) armour ego
+
+它能强化你的火焰系魔法。
+%%%%
+fire resistance (rF+) armour ego
+
+它能保护你免受火焰伤害。
+%%%%
+flying (Fly) armour ego
+
+它能赋予你飞行能力。
+%%%%
+glass (Glass) armour ego
+
+当你击伤敌人时，有几率使其琉璃化，令其承受更高的后续伤害。你的魔具激发技能越高，触发琉璃化的几率与持续时间就越长。
+%%%%
+guile (Guile) armour ego
+
+它会同时削弱你自身的意志力以及你所施妖术目标的意志力；对后者的削弱效果随你的魔具激发技能提升而增强。
+%%%%
+harm (Harm) armour ego
+
+它会同时提高你造成的伤害与你承受的伤害。
+%%%%
+hurling (Hurl) armour ego
+
+它能提升你使用投石、标枪等投掷武器时的命中率与伤害（杀伤 +4）。
+%%%%
+ice (Ice) armour ego
+
+它能强化你的寒冰系魔法。
+%%%%
+infusion (Infuse) armour ego
+
+它能将你的些许魔力注入每次近战攻击之中，增强其威力。
+%%%%
+intelligence (Int+3) armour ego
+
+它能提升你的智力（智力 +3）。
+%%%%
+invisibility (+Inv) armour ego
+
+激活后可为你提供短暂的隐身效果，但同时会吸取你的生命上限。
+%%%%
+light (Light) armour ego
+
+它会在你周身笼罩一道耀眼光环，使隐形生物无所遁形，并提升对光环内除你之外所有目标的命中率，但同时会降低你的潜行能力。
+%%%%
+mayhem (Mayhem) armour ego
+
+它会令目睹你杀戮的旁观者陷入狂乱，以极强的力量与迅捷的速度无差别攻击周围的一切。
+%%%%
+mesmerism (Mesmerism) armour ego
+
+当你在近战中受击时，它会令周围所有敌人陷入短暂晕眩，随后必须原地站立片刻以重新充能。其持续时间、作用半径与充能速度均随你的魔具激发技能提升而增强。
+%%%%
+parrying (Parrying) armour ego
+
+若你的上一次行动为近战攻击，它便会为你提供格挡防护。若你的副手持有武器以外的物品，此防护效果减半。
+%%%%
+poison resistance (rPois) armour ego
+
+它能保护你免受毒素侵害。
+%%%%
+ponderousness (Ponderous) armour ego
+
+它极为笨重，会减缓你的移动速度。
+%%%%
+positive energy (rN+) armour ego
+
+它能保护你免受负能量的侵蚀。
+%%%%
+protection (AC+3) armour ego
+
+它能为你抵御大多数来源的伤害（AC +3）。
+%%%%
+pyromania (Pyromania) armour ego
+
+它能强化你的火焰系魔法；每当你通过直接攻击以外的方式击杀敌人时，都有几率在你周身引爆一团烈焰。爆炸几率与伤害均随魔具激发技能提升，且每回合最多触发一次。
+%%%%
+rampaging (Rampage) armour ego
+
+它会使你在向敌人移动时额外突进一格，若此举直接发动了攻击，还会令目标陷入短暂晕眩。
+%%%%
+reflection (Reflect) armour ego
+
+它能将格挡下的远程投射攻击反弹回去。
+%%%%
+repulsion (Repulsion) armour ego
+
+它能助你闪避魔法与非魔法的飞矢投射（EV +15）。
+%%%%
+resistance (rC+ rF+) armour ego
+
+它能同时保护你免受火焰与严寒的伤害。
+%%%%
+resonance (Resonance) armour ego
+
+它能提高你的锻造学法术的施法成功率，并根据你的锻造学技能按比例增强你的近战攻击。
+%%%%
+see invisible (SInv) armour ego
+
+它能让你看破隐形之物。
+%%%%
+shadows (Shadows) armour ego
+
+它会缩短你被他人发现的距离，同时也会缩减你的视野范围。
+%%%%
+sniping (Snipe) armour ego
+
+使用远程及投掷武器攻击失去行动能力的目标时，可额外造成 50% 伤害。失去行动能力的目标包括陷入沉睡、麻痹、石化、混乱或被捕网困住的敌人。
+%%%%
+spirit shield (Spirit) armour ego
+
+它会将你承受的伤害由生命值与魔力值共同分担。
+%%%%
+stardust (Stardust) armour ego
+
+每场战斗中，当你首次消耗 MP 施法或使用能力时，便会唤来一阵流星齐射；仅当周围再无敌人且你的 MP 回满时才会重新充能。你的魔具激发技能可增加流星的数量与伤害，且消耗的 MP 越多，伤害越高。
+%%%%
+stealth (Stlth+) armour ego
+
+它能提升你的潜行能力。
+%%%%
+strength (Str+3) armour ego
+
+它能提升你的力量（力量 +3）。
+%%%%
+the Archmagi (Archmagi) armour ego
+
+它能增强你所施法术的威力。
+%%%%
+willpower (Will+) armour ego
+
+它能增强你的意志力，从而抵御某些魔法效果的侵袭。
+%%%%
+wrath (*Rage) armour ego
+
+在你发动近战攻击时，有 20% 几率使你陷入狂暴。
+%%%%
+atropa-tipped (atropa) missile ego
+
+其矢尖淬有能致盲并造成短暂混乱的剧毒物质。\n\n成功触发此效果的几率随你的投掷与潜行技能提升而增加。
+%%%%
+chaos (chaos) missile ego
+
+投出后会触发随机效果。
+%%%%
+curare-tipped (curare) missile ego
+
+其矢尖淬有致窒息的箭毒，不仅能造成直接伤害，还会令命中目标中毒并减速。\n\n它在命中后损毁的几率是其他吹箭的两倍。
+%%%%
+datura-tipped (datura) missile ego
+
+其矢尖淬有令人丧失理智的迷狂之毒，中者会陷入疯狂，不分敌我地展开攻击。\n\n成功触发此效果的几率随你的投掷与潜行技能提升而增加。
+%%%%
+disjunction (disjunct) missile ego
+
+它会令命中的目标暂时脱离空间锚定，在数个回合内不断向远离你的方向闪烁瞬移，且每次瞬移都会承受少量伤害。
+%%%%
+dispersal (disperse) missile ego
+
+它会使被击中的目标发生闪烁传送，且往往会传送到离你更远的位置。
+%%%%
+poisoned (poison) missile ego
+
+它上面涂有剧毒。
+%%%%
+silver (silver) missile ego
+
+与普通弹药相比，它能造成更高的伤害；对混沌生物及受魔法变形的生物，伤害更是大幅提升。此外，它还会根据目标的变异程度，对变异生物造成额外伤害。
+%%%%

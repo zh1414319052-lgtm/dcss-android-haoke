@@ -1,0 +1,14 @@
+%%%%
+dream sheep flee
+
+w:30
+@The_monster@惊恐地咩咩叫着。
+
+VISUAL:@The_monster@陷入了惊慌！
+
+VISUAL:@The_monster@惊慌失措，转身逃窜。
+
+VISUAL:一只受惊的@monster@跃起逃走。
+
+VISUAL:@The_monster@惊惶奔逃。
+%%%%

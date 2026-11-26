@@ -1,0 +1,607 @@
+%%%%
+ablaze with memories monstatus
+
+该生物暂时获得了施放特定法术的能力。一旦受到足够严重的伤害，便会再度失去这些法术。
+%%%%
+about to teleport monstatus
+
+短暂延迟后，该生物将被传送至当前楼层的其他位置。
+%%%%
+afflicted by rimeblight monstatus
+
+该生物每回合都会承受无视 AC 的寒冰伤害，且有时会爆裂出冰霜冲击波，波及附近的盟友。当它死亡时，还有可能将霜疫传染给周围的其他盟友。
+
+自然、恶魔或神圣生物一旦生命值降至低点便会立即毙命，并在原地化作一根霜冰之柱。
+%%%%
+ally target monstatus
+
+该生物正被你的一名或多名盟友锁定为目标。
+%%%%
+anguished monstatus
+
+当该生物造成伤害时，自身也会承受等量的反噬伤害。
+%%%%
+asleep monstatus
+
+该生物无法移动、行动、格挡或闪避。任何敌意举动都会将其惊醒，但针对它的近战攻击（哪怕是由其他怪物发起的）都将造成更高伤害。
+
+[[high-tier stab monstatus]]
+%%%%
+berserk monstatus
+
+该生物的生命值上限提升 50%，近战伤害提高 50%，且移动与行动速度均加快 50%。除移动与攻击外，它无法执行任何其他动作。
+
+当狂暴怒火消退后，该生物会陷入减速状态，并在短时间内无法再次进入狂暴。
+%%%%
+blind monstatus
+
+该生物视物不清。其命中率大幅下降，无法发动借机攻击，且施放的法术有时会瞄向错误的位置。
+
+它还可能跌跌撞撞地四处乱走，并最终失去目标的踪迹——智力低下的生物尤甚。
+
+[[low-tier stab monstatus]]
+%%%%
+bound in place monstatus
+
+该生物无法靠自身力量移动，但仍可使用传送能力，或被他人强行位移。
+%%%%
+called by a tesseract monstatus
+
+这只怪物是从平行现实中被召唤而来的。击杀它不会获得任何经验值，而一旦召唤它的超立方体被摧毁，它便会被立刻遣返至原本的现实。
+%%%%
+catching its breath monstatus
+
+该生物刚刚施展过吐息能力，短时间内无法再次使用。
+%%%%
+catching his breath monstatus
+
+[[catching its breath monstatus]]
+%%%%
+catching her breath monstatus
+
+[[catching its breath monstatus]]
+%%%%
+catching their breath monstatus
+
+[[catching its breath monstatus]]
+%%%%
+chanting recall monstatus
+
+该生物正在咏唱召回真言。经过短暂延迟后，这会将本层其他位置的智能盟友召回施法者身旁，但大多数通常会阻止其施法的效果都能打断这一吟唱。
+%%%%
+charmed monstatus
+
+该生物已被魅惑，将会短暂地为你而战。一旦你试图以任何方式伤害它，该效果便会立刻解除。
+%%%%
+concentrated venom monstatus
+
+该生物的天然毒液已被大幅浓缩，使其通过攻击或吐息武器施加的毒素有几率令易感目标减速并窒息。
+%%%%
+confused monstatus
+
+该生物无法格挡，也无法使用法术或技能，只会跌跌撞撞地随机乱窜，并攻击撞上的任何目标——无论是敌是友，有时甚至会攻击自己。
+
+[[low-tier stab monstatus]]
+%%%%
+contaminated monstatus
+
+该生物已被变形能量所污染，每当它第三次承受此类能量侵蚀时，都会受到极为可观的伤害。
+%%%%
+constricted by roots monstatus
+
+该生物正被树根死死缠绕，这不仅会降低其闪避（EV），还会每回合造成一定伤害。它也可能因此无法移动，不过每次尝试挣扎移动都有几率彻底挣脱该效果。
+%%%%
+constricted by zombie hands monstatus
+
+该生物正被地底深处探出的僵死鬼手死死扼住，这不仅会降低其闪避（EV），还会每回合造成一定伤害。它也可能因此无法移动，不过每次尝试挣扎移动都有几率彻底挣脱该效果。
+%%%%
+control wrested from you monstatus
+
+这只原本友好的生物已被其他生物魅惑而倒戈相向。只要你斩杀魅惑的施加者，它便会恢复神智。
+%%%%
+corroded monstatus
+
+该生物的 AC 降低了 8 点。
+%%%%
+covered in liquid flames monstatus
+
+该生物浑身裹满了粘稠烈焰，每回合都会承受无视 AC 的火焰伤害。移动可以抖落身上的火焰，使其消散得快得多；而踏入水中则会将其彻底熄灭。
+%%%%
+covered in magnetic dust monstatus
+
+该生物无法闪避攻击，也无法进入隐身状态。若它死亡，将在原地留下一团带磁碎片云雾。
+
+每当施放磁伏特法术时，一道电弧便会自动射向该生物。
+%%%%
+covered in terrible wounds monstatus
+
+该生物被剥皮幽魂施加了幻象创伤。这些伤口会随时间流逝或随着剥皮幽魂的覆灭而消失。
+%%%%
+covering ground quickly monstatus
+
+该生物的移动速度略有加快。
+%%%%
+covering ground slowly monstatus
+
+该生物深陷液化地面之中，导致移动速度变慢，且发动的近战攻击有 25% 的几率失手。
+%%%%
+crumbling away monstatus
+
+该生物将在几回合后自动崩解毁灭。
+%%%%
+cursed with the promise of agony monstatus
+
+该生物身负诅咒，当施咒者下一次以近战攻击命中它时，它将立即失去当前生命值的一半。
+%%%%
+damage-immune at range monstatus
+
+除非伤害的原始来源紧邻该生物，否则它免疫任何方式造成的伤害。非伤害性的附加效果仍会正常生效。
+
+（云雾及狐火等投射物类怪物所造成伤害的来源，始终视为最初创造它们的生物。）
+%%%%
+dazed monstatus
+
+该生物暂时无法行动，但任何敌意举动都会使其立刻恢复神智。
+%%%%
+diminished spells monstatus
+
+该生物的法术威力被削弱了——造成的伤害降低，更难突破目标的意志力，有时在其他方面也会有所减弱。
+%%%%
+dormant monstatus
+
+[[asleep monstatus]]
+%%%%
+doubled in vigour monstatus
+
+该怪物的当前生命值与生命值上限暂时翻倍。
+%%%%
+empowered by the touch of Beogh monstatus
+
+贝奥格赐予了此生物强大的力量以向你发起挑战。它的近战与远程攻击伤害提高33%，生命值获得提升，施法也更加频繁。无论你逃往当前楼层的何处，它都能追踪到你的踪迹。
+
+待这场挑战结束后，这些加成便会消散。
+%%%%
+encased in ice monstatus
+
+此生物被瞬间冰封，移动速度在短时间内大幅降低。
+%%%%
+entangled in a net monstatus
+
+此生物正被罗网困住，闪避大幅降低且无法格挡。它每次试图移动或攻击都会变为挣扎脱网，久而久之或许能将其撕裂。施法不受影响。
+
+[[low-tier stab monstatus]]
+%%%%
+entangled in a web monstatus
+
+此生物正被蛛网缠住，闪避大幅降低且无法格挡。它每次试图移动或攻击都会变为挣扎脱网，久而久之或许能将其扯破。施法不受影响。
+
+[[low-tier stab monstatus]]
+%%%%
+extremely poisoned monstatus
+
+此生物每回合都会承受毒素伤害，且中毒程度已达极限，无法进一步加深。
+%%%%
+fast monstatus
+
+此生物的移动与行动速度加快50%。
+%%%%
+feeble figment monstatus
+
+此生物不过是另一生物的脆弱幻影分身。其生命值减少66%，攻击伤害降低33%，所施放的法术也大幅削弱。
+%%%%
+flame-wreathed monstatus
+
+此生物受伊格尼斯之焰赐福强化。它的近战攻击会附带额外火焰伤害，移动速度加快33%，且AC与火焰抗性均有所提高。
+%%%%
+fleeing monstatus
+
+此生物正因恐惧而溃逃，每回合都会竭力远离令它畏惧的源头。除了逃跑之外，它只会施放自认为有助脱身的法术（例如闪烁）。
+
+若遭到直接伤害或被地形逼入绝境，它会转身再度拼死一战。
+%%%%
+fragile as glass monstatus
+
+此生物承受来自一切来源的伤害均提高50%。
+%%%%
+frenzied and wild monstatus
+
+此生物的近战攻击伤害提高50%，移动与攻击速度均加快50%。它无法施法，且每回合都会优先扑向距离最近的其它生物——无论敌友。
+%%%%
+fully charged monstatus
+
+此生物已积蓄足够施放法术的全部魔力。
+%%%%
+grapneled monstatus
+
+此生物被动能飞爪击中。来自飞爪施放者的下一次近战攻击必定命中，并造成略微提升的伤害。
+%%%%
+heavily contaminated monstatus
+
+[[contaminated monstatus]]
+%%%%
+heavily drained monstatus
+
+此生物已被重度吸取生命能量，其近战攻击命中率、法术威力及特殊攻击效果均有所下降，且更容易受到各类异常状态的影响。
+%%%%
+idealised monstatus
+
+此生物周身流转着臻于完美巅峰的光辉。它的近战攻击伤害提高100%，获得额外AC，施法威力也大幅增强。
+%%%%
+incited by Gozag monstatus
+
+此生物受戈扎格·伊姆·萨戈兹之怒鼓动而陷入极速狂热。它的加速或狂暴状态将永久持续，既不会随时间消退，也无法被魔法刻意驱散。
+%%%%
+indifferent monstatus
+
+此生物既非敌对也非友方；一旦游荡撞见其他生物，无论对方立场如何，它都可能发起攻击。
+%%%%
+infested monstatus
+
+此生物体内寄生着一只死亡圣甲虫，待其死去时便会破体而出。
+%%%%
+inner flame monstatus
+
+每当此生物受到伤害，其脚下都会短暂涌现一团火焰云。当它死去时，体内烈焰会猛烈爆裂，波及周围的一切并留下更多火焰云。
+
+体型庞大的生物死亡时将引发更为剧烈的爆炸。
+%%%%
+inspiring fear monstatus
+
+你此刻正对该生物心生恐惧，无法主动向其靠近，且你对它发动的近战攻击有33%的几率落空失手。
+
+一旦该生物脱离你的视野，此效果便会解除。
+%%%%
+interlaced with chaos monstatus
+
+此生物的近战攻击可能附带随机元素的额外伤害，或施加各种无法抵抗的异常状态。
+%%%%
+lashing out in frustration monstatus
+
+此生物被魔法激得暴躁狂乱，每回合都只能随机攻击相邻的一格，而无法执行任何其他行动。相较于空地，它更有可能攻击存在生物的格子，但下手时对同伴与敌人一视同仁。
+%%%%
+lightly drained monstatus
+
+此生物已被轻度吸取生命能量，其近战攻击命中率、法术威力及特殊攻击效果略微下降，且更容易受到各类异常状态的影响。
+%%%%
+lost in madness monstatus
+
+此生物已被津的神力逼入癫狂。它将再也无法施法或动用能力，只会踉跄乱撞，对迎面碰上的一切挥爪相向——无论敌友，有时甚至会自残。
+%%%%
+magic disrupted monstatus
+
+此生物的法术与魔法能力遭到扰乱，施放时可能会失败。失败几率取决于此效果的剩余持续时间。
+%%%%
+magic-sapped monstatus
+
+此生物通往魔力的脉络已被污蚀。每当它施放法术，其魔力便会遭到严重扰乱，极可能导致后续施法接连失败。
+%%%%
+marked with the sign of ruin monstatus
+
+此生物已被烙上不可逆转的朽坏与毁灭印记。每当它受到近战攻击伤害时，都会被重度吸取生命能量，并陷入迟缓、虚弱或致盲之一。
+%%%%
+mesmerising monstatus
+
+此生物已将你魅惑，使你无法主动远离它。
+
+一旦该生物脱离你的视野，此效果便会解除。
+%%%%
+minion monstatus
+
+此生物乃魔法造物，一旦其创造者身亡，它便会随之消散。
+%%%%
+missing a shadow monstatus
+
+此生物的影子已被硬生生扯离，今后绝无可能再受到无光傀儡术的影响。
+%%%%
+misshapen and mutated monstatus
+
+此生物的AC降低8点，其命中率、法术威力、武器附魔伤害及意志力均有所下降。
+%%%%
+more vulnerable to fire monstatus
+
+此生物的火焰抗性降低一级。
+%%%%
+more vulnerable to poison monstatus
+
+此生物的毒素抗性降低一级。
+%%%%
+mute monstatus
+
+此生物已被津的神力永久剥夺了声音。这会阻断它能发出的一切声响，包括绝大多数生物施法时所需的咏唱。
+# Are demons silenced?
+%%%%
+not watching you monstatus
+
+此生物暂时被其他事物分散了注意力。
+
+[[low-tier stab monstatus]]
+%%%%
+paralysed monstatus
+
+此生物无法移动、行动、格挡或闪避攻击。
+
+[[high-tier stab monstatus]]
+%%%%
+paralysed with fear monstatus
+
+[[paralysed monstatus]]
+%%%%
+partially charged monstatus
+
+此生物已积蓄了施放法术或启动能力所需的部分充能。
+%%%%
+peaceful monstatus
+
+此生物绝不会攻击你，并可能攻击对你抱有敌意的其他生物，但它既不会追随你，也不会听从任何直接指令。
+%%%%
+petrifying slowly monstatus
+
+此生物很快便会彻底石化。它的移动与行动速度减缓50%，几乎无法闪避攻击，不过所受伤害也会减少33%。
+
+[[low-tier stab monstatus]]
+%%%%
+petrified monstatus
+
+此生物无法移动、行动、格挡或闪避攻击。由于化为顽石之躯，它承受的伤害减少50%，并免疫负能量与毒素，但对解构类效果变得尤为脆弱。
+
+[[high-tier stab monstatus]]
+%%%%
+poisoned monstatus
+
+此生物每回合都会承受毒素伤害。
+%%%%
+radiating silence monstatus
+
+该生物周身笼罩着一片诡异的静默力场，能隔绝其中的一切声响，并使诸多生物（包括你在内）无法发声，从而不能阅读卷轴、施放法术或祈求神明相助。
+
+若此效果由法术引发，力场半径将随时间推移逐渐缩小。
+%%%%
+radiating toxic energy monstatus
+
+该生物身上散发着奥尔格雷布的剧毒光辉，将在数个回合内持续对视野内的所有敌人造成毒素伤害。
+%%%%
+ready to become your apostle monstatus
+
+该生物已在堂堂正正的决斗中落败，你可通过能力菜单将其招募为你的使徒。
+%%%%
+ready to howl monstatus
+
+该生物尚未对你施展过湮灭嚎叫，随时可能尝试对你使用该能力。
+%%%%
+ready to sunder monstatus
+
+该生物的碎裂武器已蓄力完毕，其下一次攻击将更为精准，造成大幅提升的伤害，并以更广的范围进行横扫劈砍。若其发生移动，该效果便会消散。
+%%%%
+reflecting blocked projectiles monstatus
+
+该生物会将任何被其格挡的投射物反弹回发射者。
+%%%%
+reflecting injuries monstatus
+
+每当该生物受到伤害时，都会将等同于所受伤害 2/3 的反伤施加回伤害来源。
+%%%%
+regenerating monstatus
+
+该生物正以极快的速度回复生命值，回复量与其最大 HP 成正比。
+%%%%
+repelling missiles monstatus
+
+该生物在闪避投射物（无论是物理还是魔法投射物）时获得 +15 EV。
+%%%%
+retreating monstatus
+
+该生物已奉命朝指定方向撤退；在收到新的指令或逃出足够远的距离之前，它不会主动攻击，也不会回到你身边。
+%%%%
+rolling monstatus
+
+该生物已蜷缩成一团球体，其移动速度与近战伤害均提升 100%，直到它下一次发动攻击（或变得无法移动）为止。
+%%%%
+sharing its pain monstatus
+
+该生物会将自身所受伤害的一部分转嫁给附近的友军，距离越近的友军承受的伤害越多。
+%%%%
+sharing his pain monstatus
+
+[[sharing its pain monstatus]]
+%%%%
+sharing her pain monstatus
+
+[[sharing its pain monstatus]]
+%%%%
+sharing their pain monstatus
+
+[[sharing its pain monstatus]]
+%%%%
+sheltered from injuries monstatus
+
+该生物所受伤害的一半将转由庇护它的友军承担。
+%%%%
+sick monstatus
+
+该生物身染疾病，无法自然回复生命值。
+%%%%
+silenced monstatus
+
+该生物被笼罩在一片诡异的静默力场之中，无法发出任何声响，也包括许多生物施法所需的吟唱发声。
+%%%%
+skewered by barbs monstatus
+
+该生物每当移动时都会受到轻微伤害。
+%%%%
+slightly transparent monstatus
+
+该生物原本处于隐形状态，但你的魔法视觉仍能将其识破。这虽然不会对你造成影响，但你的友军未必能像你一样看见它。
+%%%%
+slow monstatus
+
+该生物的移动与行动速度仅为正常的 66%。
+%%%%
+softly glowing monstatus
+
+该生物周身被一圈光晕勾勒出来，不仅更容易被击中，若其原本隐形也会被显形。
+%%%%
+soul bound monstatus
+
+该生物的灵魂已被封印于寒冰之中。当它死亡时，一具保留其原本形态的拟像将在原地苏醒。
+%%%%
+soul-gripped monstatus
+
+该生物一旦死亡，其灵魂便会受缚为你效力；但若让它离开你的视线超过片刻，你对它灵魂的钳制便会松脱。
+%%%%
+soul-splintered monstatus
+
+该生物的一缕灵魂碎片已被剥离并化为灵魂幽火，在幽火重新归体之前，无法再次使用该法术。
+%%%%
+spells empowered monstatus
+
+该生物的法术得到了强化，且它会更频繁地施法。
+%%%%
+spells diminished monstatus
+
+该生物的法术被显著削弱了。
+%%%%
+stilling the winds monstatus
+
+该生物正在压制气流，阻止当前楼层内产生任何云雾。
+%%%%
+strong monstatus
+
+该生物的近战攻击额外造成 50% 伤害。
+%%%%
+strong-willed monstatus
+
+该生物的意志力提升了 2 格。
+%%%%
+stupefied monstatus
+
+该生物被津的神威震慑得呆若木鸡，无法行动。
+
+[[high-tier stab monstatus]]
+# The summoned monstatus is left out due to being covered on the main monster
+# xv screen.
+%%%%
+surrounded by a freezing vortex monstatus
+
+该生物正是毁灭性极地漩涡的源头。
+%%%%
+surrounded by acidic fog monstatus
+
+该生物周身环绕并拖曳着一圈强酸雾云。
+%%%%
+surrounded by chaotic energy monstatus
+
+该生物周身环绕并拖曳着一圈翻腾的混沌云雾。
+%%%%
+surrounded by flames monstatus
+
+该生物周身环绕并拖曳着一圈烈焰云雾。
+%%%%
+surrounded by fog monstatus
+
+该生物周身环绕并拖曳着一圈紫色烟雾。
+%%%%
+surrounded by foul miasma monstatus
+
+该生物周身环绕并拖曳着一圈恶臭瘴气。
+%%%%
+surrounded by freezing clouds monstatus
+
+该生物周身环绕并拖曳着一圈冰霜云雾。
+%%%%
+surrounded by mutagenic energy monstatus
+
+该生物周身环绕并拖曳着一圈致变浓雾。
+%%%%
+surrounded by negative energy monstatus
+
+该生物周身环绕并拖曳着一圈蚀骨哀痛的负能量云雾。
+%%%%
+surrounded by restless winds monstatus
+
+该生物近期刚施放过极地漩涡，短时间内无法再次施放。
+%%%%
+surrounded by thunder monstatus
+
+该生物周身环绕并拖曳着一圈雷暴云雾。
+%%%%
+target of orcish vengeance monstatus
+
+该生物曾致使你的一名使徒陨落。击败所有兽人复仇的目标，将大幅缩短贝奥格复活你使徒所需的时间。
+%%%%
+targeted by your dimensional bullseye monstatus
+
+每当你瞄准其他生物发动远程攻击时，该投射物在飞行结束时都会有一道复制体被传送至该生物所在位置。
+%%%%
+tempered monstatus
+
+该生物的近战攻击额外造成 25% 伤害，命中率略有提升，且其法术与能力也得到了小幅强化。
+%%%%
+touched by paradox monstatus
+
+该生物已脱离空间锚定，使其能够将“叠象突袭”作为天生能力施展。每次施展时，都有 33% 的几率同时闪烁至附近的随机位置。
+%%%%
+unable to see you monstatus
+
+由于你处于隐身状态，该生物无法看见你。它对你的命中率大幅降低，无法发动借机攻击，且施放的法术有时会瞄准错误的位置。
+
+它还可能四处跌撞摸索，最终彻底丢失你的踪迹——智力低下的生物尤其如此。
+
+[[low-tier stab monstatus]]
+%%%%
+unable to translocate monstatus
+
+该生物无法闪烁或传送。
+%%%%
+unaffected by silence monstatus
+
+尽管身陷非自然的寂静之中，该生物的魔法无需发声吟唱，因此不受影响。
+%%%%
+unrewarding monstatus
+
+击杀该生物不会提供任何经验值或虔诚度。
+%%%%
+untethered in space monstatus
+
+每回合，该生物都会向远离你的方向短距离闪烁，并承受少量伤害。
+%%%%
+unusually agile monstatus
+
+该生物的闪避（EV）略微提升。
+%%%%
+unusually resistant monstatus
+
+该生物对火焰、寒冷、毒素、闪电和腐蚀的抗性均提升一级。
+%%%%
+very poisoned monstatus
+
+该生物已中毒，每回合都会受到伤害。
+%%%%
+unable to breathe monstatus
+
+该生物无法呼吸，不能施放法术或祈求神助。此外，它每回合还会受到轻微的窒息伤害。
+%%%%
+weak monstatus
+
+该生物的近战攻击造成的伤害减少 33%。
+%%%%
+weak-willed monstatus
+
+该生物的意志力减半。
+%%%%
+winding a clockwork bee monstatus
+
+该生物正在准备放出发条蜂，必须为此专注数个回合。大多数会阻止该生物施法的效果同样会打断这一过程。
+%%%%
+withering away monstatus
+
+该生物将在数个回合内死去。
+## Not real statuses, but common clauses to add to some others
+%%%%
+low-tier stab monstatus
+
+<blue>你对该生物发动的近战攻击有一定几率（与你的潜行及武器技能成正比）打它个措手不及并造成额外伤害，使用短刃武器时尤为显著。</blue>
+%%%%
+high-tier stab monstatus
+
+<blue>你对该生物发动的近战攻击将造成大幅提升的伤害，使用短刃武器时尤为显著。</blue>
+%%%%

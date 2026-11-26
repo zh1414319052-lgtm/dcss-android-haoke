@@ -1,0 +1,7861 @@
+%%%%
+_shouts_
+
+高喊
+
+大叫
+
+咆哮
+%%%%
+_yells_
+
+大叫
+
+哀嚎
+
+哭喊
+
+尖叫
+
+嚎叫
+%%%%
+_wails_
+
+哀嚎
+
+大喊
+
+说
+
+尖叫
+
+嘶喊
+%%%%
+_begs_
+
+哀求
+
+恳求
+
+w:3
+苦苦乞求
+
+w:1
+卑微地乞求
+%%%%
+_mutters_
+
+嘟囔
+
+含糊嘀咕
+
+w:2
+低声呢喃
+%%%%
+_pointless_
+
+毫无意义
+
+白费力气
+
+徒劳无功
+%%%%
+_high_priest_common_
+
+@The_monster@正在祈祷。
+
+@The_monster@低声念诵着诡异的祷词。
+
+@The_monster@吟诵起一段令人毛骨悚然的祷文。
+
+@The_monster@开始唱诵祈祷词。
+%%%%
+_high_priest_medium_
+
+VISUAL:@The_monster@比划了一个诡异的手势。
+
+@The_monster@ @at_foe@ 怒吼道：“你是异端，必须被毁灭！”
+
+@The_monster@ @to_foe@ 说道：“你会成为一件上好的祭品。”
+
+@The_monster@ @at_foe@ 大喊道：“你必将受到惩罚！”
+
+@The_monster@ @to_foe@ 说道：“所有罪人都得死。”
+
+@The_monster@ @to_foe@ 说道：“不信神者，归于虚无。”
+%%%%
+_high_priest_rare_
+
+@The_monster@ @to_foe@ 说道：“偏偏挑在我布道到一半的时候。”
+
+@The_monster@ @to_foe@ 说道：“要知道，罪的工价乃是死。”
+
+@The_monster@ @to_foe@ 低语道：“你要是肯接我的班，我就饶你一命。”
+
+# Mother Theresa
+@The_monster@ @to_foe@ 低语道：“在内心深处，有时真是空虚啊。”
+
+@The_monster@ @to_foe@ 说道：“@my_God@的怒火将降临在你头上。”
+
+@The_monster@ @to_foe@ 说道：“尝尝神圣之力的滋味吧，蠢货。”
+
+@The_monster@ @to_foe@ 说道：“你的苦痛将洗净你的异端罪孽。”
+## END _high_priest_ ##
+%%%%
+_mercenary_guard_common_
+
+VISUAL:@The_monster@看起来很不友善。
+
+VISUAL:@The_monster@露出邪恶的狞笑。
+
+@The_monster@ @at_foe@ 尖声咆哮道：“敢乱动一步我就杀了你。”
+
+@The_monster@ @at_foe@ 咆哮道：“我要杀了你！现在就杀！”
+
+@The_monster@大喊道：“你休想拿到宝珠！” @player_only@
+
+@The_monster@ @to_foe@ 说道：“此地严禁擅闯。”
+
+@The_monster@ @to_foe@ 说道：“把你在这儿捡到的东西全放下，滚回老家去。”
+
+@The_monster@ @to_foe@ 说道：“把偷来的东西统统交出来！”
+
+@The_monster@ @at_foe@ 大喊道：“入侵者！”
+
+@The_monster@ @at_foe@ 怒吼道：“你必须受到惩罚！”
+%%%%
+_mercenary_guard_medium_
+
+@The_monster@ @to_foe@ 说道：“你的旅程到此为止了。”
+
+@The_monster@ @to_foe@ 说道：“别往心里去，公事公办罢了。”
+
+@The_monster@ @to_foe@ 说道：“踏足此地是你这辈子犯下的最后一个错误。”
+
+@The_monster@ @to_foe@ 说道：“最好的进攻就是痛快地进攻。”
+
+@The_monster@ @at_foe@ 大喊道：“立刻原路滚回去，否则我宰了你！”
+%%%%
+_mercenary_guard_rare_
+
+@The_monster@说道：“死掉的冒险者才是好冒险者。” @player_only@
+
+@The_monster@ @at_foe@ 大喊道：“狂欢到此结束！”
+
+@The_monster@ @at_foe@ 大喊道：“投降受死吧！”
+## END _mercenary_guard_ ##
+%%%%
+_wizard_common_spell_
+
+@The_monster@疯狂地比划着施法手势。
+
+@The_monster@含糊地念出几句怪异的咒语。
+
+@The_monster@高声嚎叫着咏唱咒文。
+%%%%
+_fake_spell_effect_
+
+VISUAL:@The_monster@剧烈地闪烁起来。
+
+VISUAL:@The_monster@骤然亮起一阵刺目的光芒。
+
+VISUAL:@The_monster_possessive@@hands@开始泛起微光。
+
+VISUAL:你感到一阵晕头转向。 @player_only@
+
+VISUAL:你感到心中隐隐不安。 @player_only@
+%%%%
+_wizard_medium_
+
+VISUAL:@The_monster@的身形瞬间膨胀了一圈。
+
+VISUAL:@The_monster_possessive@双眼开始泛出幽光。
+
+@The_monster@ @at_foe@ 大喊道：“你承受不住我的力量！”
+
+@The_monster@ @at_foe@ 大喊道：“你很快就会成为历史！”
+%%%%
+_wizard_rare_
+
+@The_monster@ @to_foe@ 念道：“阿加塔克斯·内特拉诺克·德尔泰克斯。”
+
+@The_monster@ @to_foe@ 念道：“多格鲁·努图·贝尔格。”
+
+@The_monster@ @at_foe@ 高喊道：“恩特拉姆·莫斯·德格·乌拉格！”
+## END _wizard_ ##
+%%%%
+_friendly_imp_common_
+
+VISUAL:@The_monster@兴奋得上蹿下跳。
+
+VISUAL:@The_monster@朝你露出小恶魔般狡黠的笑容。
+
+VISUAL:@The_monster@从@surface@上抓起几只甲虫递给你。
+
+VISUAL:@The_monster@吐出几个烟圈。
+
+@The_monster@说道：“遵命，老大！”
+
+@The_monster@说道：“宝珠全是你的了。”
+
+@The_monster@说道：“有同伴一起是不是有意思多了？”
+%%%%
+_friendly_imp_rare_
+
+@The_monster@说道：“哎呀！等等……好吧。”
+
+@The_monster@说道：“你可比我上个老大友善多啦。”
+
+@The_monster@大喊道：“退后！这可能是个[诡计|花招|圈套|陷阱]！”
+
+@The_monster@大喊道：“在这边！我找到了！”
+
+@The_monster@说道：“你只要告诉我别杀谁就行了。”
+## END _friendly_imp_ ##
+%%%%
+_friendly_imp_greeting
+
+@The_monster@说道：“我来啦！”
+
+@The_monster@说道：“您叫我？”
+
+@The_monster@说道：“咱们去@_cause_or_spread_@@_mayhem_@吧！”
+
+@The_monster@说道：“我向您@_truckle_@，甘受您的@_vassalage_@，@_suck_up_address_@@_suck_up_adj1_@又@_suck_up_adj2_@的@_suck_up_noun_@！”
+
+w:300
+__NONE
+%%%%
+_cause_or_spread_
+
+制造
+
+散播
+
+掀起
+
+惹出
+%%%%
+_mayhem_
+
+大乱子
+
+大破坏
+
+大浩劫
+
+大骚动
+%%%%
+_truckle_
+
+卑躬屈膝
+
+委身效命
+
+俯首听命
+
+躬身下拜
+
+臣服归顺
+%%%%
+_vassalage_
+
+统御
+
+差遣
+
+奴役
+
+威权
+%%%%
+_suck_up_address_
+
+哦，
+
+我的
+%%%%
+_suck_up_adj1_
+
+口若悬河
+
+英明盖世
+
+威仪赫赫
+%%%%
+_suck_up_adj2_
+
+{{
+if you.race() == "Mummy" then
+    return "velvet-covered"
+elseif you.mutation('beak') > 0 then
+    return "pearl-beaked"
+elseif you.transform() == "death" then
+    return "well-preserved"
+elseif you.transform() == "statue" then
+    return "marble-toed"
+elseif you.transform() == "dragon" then
+    return "opal-scaled"
+elseif you.race() == "Felid" then
+    return "pillow-pawed"
+elseif you.race() == "Octopode" then
+    return "soft-tentacled"
+elseif you.race() == "Formicid" then
+    return "massive-mandibled"
+elseif you.race() == "Poltergeist" then
+    return "high-spirited"
+elseif you.race() == "Revenant" then
+    return "ivory-boned"
+else
+    return "rosy-lipped"
+end
+}}
+
+令人敬畏
+
+最为伟大
+
+宛若神明
+%%%%
+_suck_up_noun_
+
+督军
+
+主人
+
+统治者
+
+领主
+
+巨擘
+
+温文尔雅的{{ return you.genus() }}
+%%%%
+_hostile_imp_common_
+
+@The_monster@疯狂地大笑起来。
+
+VISUAL:@The_monster@露出邪恶的狞笑。
+
+VISUAL:@The_monster@狂乱地甩动着@possessive@尾巴。
+
+VISUAL:@The_monster@把@possessive@牙齿咬得咯咯作响。
+
+VISUAL:@The_monster@朝@foe@喷出一团雾气。
+%%%%
+_hostile_imp_rare_
+
+VISUAL:@The_monster@朝@foe@吐了口唾沫。
+
+VISUAL:@The_monster@捡起一只甲虫吞进肚里。
+
+@The_monster@气急败坏地咕哝了几声。
+
+VISUAL:@The_monster@的身影闪烁着消失了一瞬。
+
+VISUAL:@The_monster@唤来了一群苍蝇。
+## END _hostile_imp_ ##
+%%%%
+default silenced confused humanoid
+
+w:40
+VISUAL:@The_monster@疯狂地胡乱比划着。
+
+w:20
+VISUAL:@The_monster@似乎说了些什么，但你什么也听不见。
+
+VISUAL:@The_monster@看起来一脸迷茫。
+
+VISUAL:@The_monster@露出邪恶的狞笑。
+
+VISUAL:@The_monster@开心地笑了起来。
+
+VISUAL:@The_monster@哭了起来。
+## END silenced confused humanoid ##
+%%%%
+_fleeing_silenced_common_
+
+VISUAL:@The_monster@惊慌失措地四下张望。
+
+VISUAL:@The_monster@似乎在说着什么。
+%%%%
+_fleeing_silenced_rare_
+
+VISUAL:@The_monster@张大@possessive@嘴，仿佛在嘶声大喊。
+
+VISUAL:@The_monster@发疯似的环顾四周。
+
+VISUAL:@The_monster@思索着眼前的处境。
+## END fleeing silenced humanoid ##
+%%%%
+_friendly_silenced_common_
+
+VISUAL:@The_monster@朝你竖起了大拇指。
+
+VISUAL:@The_monster@说了些什么，但你听不见。
+%%%%
+_friendly_silenced_rare_
+
+VISUAL:@The_monster@看着你。
+
+VISUAL:@The_monster@朝你挥了挥手。
+
+VISUAL:@The_monster@开心地笑了起来。
+
+VISUAL:@The_monster@上蹿下跳，试图引起你的注意。
+
+VISUAL:@The_monster@朝你眨了眨眼。
+## END friendly silenced humanoid ##
+%%%%
+default silenced humanoid
+
+w:6
+@_silenced_humanoid_common_@
+
+w:4
+@_silenced_humanoid_rare_@
+
+@The_monster@懊恼地重重跺脚。
+%%%%
+_silenced_humanoid_common_
+
+VISUAL:@The_monster@似乎说了些什么，但你什么也听不见。
+
+VISUAL:@The_monster@比划着做了个手势。
+%%%%
+_silenced_humanoid_rare_
+
+VISUAL:@The_monster@比了个下流的手势。
+
+VISUAL:@The_monster@咧嘴一笑。
+
+VISUAL:@The_monster@看起来怒不可遏。
+
+VISUAL:@The_monster@似乎正在侧耳倾听。
+## END silenced humanoid ##
+%%%%
+_friendly_confused_common_
+
+@The_monster@尖叫道：“救命！”
+
+@The_monster@大喊道：“这是怎么回事？！”
+
+@The_monster@含糊地嘟囔了些什么。
+
+@The_monster@疯狂地大笑起来。
+
+VISUAL:@The_monster@哭了起来。
+
+VISUAL:@The_monster@看起来十分混乱迷茫。
+%%%%
+_friendly_confused_medium_
+
+@The_monster@神经质地咯咯傻笑。
+
+@The_monster@尖叫道：“@player_name@！到底出什么事了？！”
+
+@The_monster@祈求着救援。
+
+@The_monster@对着空气得意地嗤笑道：“抓不到我！”
+
+VISUAL:@The_monster@疯癫地咧嘴大笑。
+
+VISUAL:@The_monster@思索着眼前的处境。
+
+VISUAL:@The_monster@焦躁地来回踱步跺脚。
+%%%%
+_friendly_confused_rare_
+
+@The_monster@大喊道：“我要失控了！”
+
+@The_monster@大喊道：“耶！”
+
+@The_monster@唱起歌来。
+
+@The_monster@尖叫道：“@player_name@！救命！”
+
+@The_monster@说道：“@player_name@，我有点晕头转向了！”
+
+VISUAL:@The_monster@似乎对@foe@神魂颠倒。
+## END friendly confused humanoid ##
+%%%%
+_confused_humanoid_common_
+
+w:20
+VISUAL:@The_monster@疯狂地胡乱比划着。
+
+@The_monster@大喊道：“这是怎么回事？！”
+
+VISUAL:@The_monster@哭了起来。
+
+@The_monster@疯狂地大笑起来。
+
+VISUAL:@The_monster@疯癫地咧嘴大笑。
+
+VISUAL:@The_monster@对着空无一物哈哈大笑。
+
+VISUAL:@The_monster@咯咯傻笑着两眼发直。
+
+VISUAL:@The_monster@看起来十分混乱迷茫。
+
+@The_monster@含糊地嘟囔了些什么。
+%%%%
+_confused_humanoid_medium_
+
+VISUAL:@The_monster@思索着眼前的处境。
+
+@The_monster@说道：“我有点犯迷糊了。”
+
+@The_monster@问道：“我在哪儿？”
+
+@The_monster@纳闷道：“我怎么跑这儿来了？”
+
+@The_monster@说道：“怎么所有东西都在天旋地转？”
+
+@The_monster@尖叫道：“不管怎样，我照样要杀了你！”
+%%%%
+_confused_humanoid_rare_
+
+@The_monster@大叫道：“把它们从我身上弄走！”
+
+@The_monster@大喊道：“不！”
+
+@The_monster@嚎叫道：“我的鼻孔啊！”
+
+@The_monster@大喊道：“好啊！”
+
+VISUAL:@The_monster@浑身直颤。
+
+VISUAL:@The_monster@突然对整个地牢露出满腔怒容。
+
+@The_monster@向@foe,@ 问道：“你是谁？”
+
+@The_monster@向@foe,@ 问道：“我们到底在这鬼地方干嘛呢？嗯，我明白了……”
+
+@The_monster@哭喊道：“我的头！我的头啊！！！”
+
+@The_monster@尖叫道：“不！我受不了这么吵的噪音了。”
+## END confused humanoid ##
+%%%%
+_friendly_fleeing_common_
+
+w:20
+VISUAL:@The_monster@试图找个地方躲起来。
+
+@The_monster@尖叫道：“救命！”
+
+@The_monster@大喊道：“掩护我！”
+
+@The_monster@尖叫道：“@player_name@！救救我！”
+
+@The_monster@祈求着救援。
+%%%%
+_friendly_fleeing_rare_
+
+@The_monster@@_shouts_@道：“等等我，@player_name@！能帮帮我吗？”
+
+@The_monster@喊道：“别抛下你的同伴啊！”
+
+@The_monster@大喊道：“请保护我！”
+## END friendly fleeing humanoid ##
+%%%%
+_fleeing_humanoid_common_
+
+w:20
+VISUAL:@The_monster@放弃了抵抗。
+
+w:20
+@The_monster@@_yells_@道：“救命！”
+
+# This one won't work for nagas.
+VISUAL:@The_monster@在仓皇逃命时[差点|几乎]绊倒。
+
+@The_monster@祈求着救援。
+
+@The_monster@畏缩了一下，随即飞奔而逃。
+
+@The_monster@哭了起来。
+
+@The_monster@冲你大叫道：“滚开！”
+
+@The_monster@语无伦次地乱叫着。
+
+@The_monster@惊恐地嚎叫起来。
+
+@The_monster@[呻吟|哀嚎|哭喊]道：“天哪！天哪！”
+
+@The_monster@ @to_foe@ @_begs_@道：“求求你别杀我！”
+
+@The_monster@苦苦求饶。
+
+@The_monster@ @to_foe@ 哭喊道：“饶命啊！”
+%%%%
+_fleeing_humanoid_rare_
+
+@The_monster@ @_begs_@ @to_foe@：“为什么我们不能和平相处呢？”
+
+@The_monster@ @_mutters_@：“真是见鬼，该死！”
+
+@The_monster@ @at_foe@ 大喊：“不！我再也不敢了！”
+
+@The_monster@[抽泣|哭喊]着：“[妈妈呀呀呀|爸爸呀呀呀|呜呜呜|救命啊啊啊|咿呀啊啊啊|哦不不不不|哇啊啊啊]！”
+
+@The_monster@ @_begs_@ @to_foe@：“求求你！我家里还有一大群孩子要养！”
+
+VISUAL:@The_monster@看起来[惊慌失措|吓僵了|吓呆了]。
+
+@The_monster@默默地哭泣着。
+
+VISUAL:@The_monster@绝望地四处寻找逃生路线。
+
+@The_monster@拼命对@reflexive@哼着曲子，试图保持镇定。
+
+VISUAL:@The_monster@试图恢复@possessive@镇定。
+
+@The_monster@ @_mutters_@：“真是倒了八辈子霉！”
+
+VISUAL:@The_monster@试图重拾@possessive@勇气。
+## END fleeing humanoid ##
+%%%%
+_friendly_family_
+
+@The_monster@说道：“我喜欢你，同族亲戚！”
+
+@The_monster@说道：“自家人就得团结一致，@player_name@！”
+
+@The_monster@说道：“@player_genus@一族必须抱团才行！”
+
+@The_monster@高喊：“@player_genus_plural@是最棒的！”
+
+@The_monster@高兴地说道：“你和我，咱们是一家人。”
+%%%%
+_friendly_humanoid_common_
+
+@The_monster@大喊：“快跑！我来掩护你！”
+
+@The_monster@ @at_foe@ 大吼：“受死吧，怪物！”
+
+VISUAL:@The_monster@看着你。
+
+VISUAL:@The_monster@朝你微笑。
+
+@The_monster@说道：“@player_name@，我挺喜欢你的。”
+
+VISUAL:@The_monster@向你挥手。
+
+@The_monster@说道：“小心点！”
+
+@The_monster@说道：“我绝不会抛下你。”
+%%%%
+_friendly_humanoid_medium_
+
+@The_monster@说道：“有朋友真好。”
+
+@The_monster@说道：“@player_name@，你是我唯一的朋友。”
+
+@The_monster@高呼：“绝不留情！把它们全杀光！”
+
+@The_monster@说道：“别担心，有我陪着你呢。”
+
+VISUAL:@The_monster@开心地笑了。
+
+@The_monster@大喊：“当心怪物！”
+%%%%
+_friendly_humanoid_rare_
+
+VISUAL:@The_monster@看起来很友善。
+## END friendly humanoid ##
+%%%%
+hound
+
+VISUAL:@The_monster@[停顿了一下|停下脚步]，嗅了嗅@surface@。
+%%%%
+friendly hound
+
+VISUAL:@The_monster@摇着@possessive@尾巴。
+
+VISUAL:@The_monster@[开心地|兴奋地]汪汪叫！
+
+VISUAL:@The_monster@傻乎乎地原地打转！
+
+VISUAL:@The_monster@满怀期待地朝 {{
+  if you.race() == "Felid" then
+      return "down"
+  else
+     return "up"
+  end
+}} 方看着你。
+
+VISUAL:@The_monster@挠了挠@possessive@耳朵。
+
+VISUAL:@The_monster@歪着@possessive@脑袋看着你。
+
+VISUAL:@The_monster@抓挠着身上的跳蚤。
+
+w:1
+VISUAL:@The_monster@啃着一根骨头——那是从哪儿来的？
+
+@hound@
+%%%%
+friendly Shoals hound
+
+w:50
+@friendly hound@
+
+VISUAL:@The_monster@在浪花中[嬉戏|欢腾]！
+
+{{
+if you.can_smell() then
+    return "VISUAL:A distinct wet dog smell emanates from @the_monster@."
+else
+    return "VISUAL:@The_monster@ motions as if to dry @reflexive@ off on you."
+end
+}}
+
+w:1
+VISUAL:@The_monster@满怀希望地叼起一块浮木看着你。
+%%%%
+default insect
+
+VISUAL:@The_monster@挥动着@possessive@触角。
+%%%%
+default confused insect
+
+VISUAL:@The_monster@胡乱地挥舞着@possessive@触角。
+
+VISUAL:@The_monster@似乎很难协调好@possessive@全部六条腿。
+%%%%
+default confused winged insect
+
+VISUAL:@The_monster@凌乱地盘旋扑腾。
+
+VISUAL:@The_monster@胡乱地挥舞着@possessive@触角。
+
+VISUAL:@The_monster@在@possessive@飞行中东倒西歪。
+%%%%
+default confused arachnid
+
+VISUAL:@The_monster@似乎很难协调好@possessive@全部八条腿。
+%%%%
+centipede
+
+VISUAL:@The_monster@挥动着@possessive@触角。
+%%%%
+default confused centipede
+
+VISUAL:@The_monster@似乎很难协调好@possessive@众多步足。
+
+VISUAL:@The_monster@胡乱地挥舞着@possessive@触角。
+#########################################
+# Speech strings by monster symbol
+#########################################
+%%%%
+default confused 'b'
+
+VISUAL:@The_monster@凌乱地盘旋扑腾。
+%%%%
+default 'cap-G'
+
+VISUAL:@The_monster@不祥地搏动着。
+%%%%
+default 'cap-J'
+
+VISUAL:@The_monster@颤动着。
+%%%%
+'l'
+
+@The_monster@发出充满威胁的嘶嘶声。
+%%%%
+'r'
+
+VISUAL:@The_monster@抽动着@possessive@胡须。
+%%%%
+default confused 'r'
+
+VISUAL:@The_monster@原地兜着圈子跑。
+%%%%
+default confused 'y'
+
+SOUND:@The_monster@嗡嗡叫着紧绕圈子乱飞。
+%%%%
+default silenced confused 'y'
+
+VISUAL:@The_monster@紧绕着小圈子乱飞。
+%%%%
+elephant slug
+
+VISUAL:@The_monster@短暂地伸出了@possessive@眼柄。
+%%%%
+silenced player ghost
+
+VISUAL:@The_monster@死死盯着@foe@。
+
+w:5
+VISUAL:@The_monster@充满威胁地指向@foe@。
+
+w:5
+VISUAL:@The_monster@盯着@foe@，同时用一根手指缓缓划过@possessive@喉咙。
+## END silenced player ghost ##
+%%%%
+Fighting player ghost
+
+@The_monster@吹嘘道：“我击败过的怪物，你连见都没见过。”
+
+VISUAL:@The_monster@摆出战斗架势。
+
+@The_monster@说道：“我无懈可击的战术注定会让你一败涂地。”
+
+@The_monster@说道：“你做好战死的觉悟了吗？我当年可是做好了！”
+
+@The_monster@嗤笑道：“这也算战斗？”
+
+@The_monster@大笑道：“就凭你还想找到宝珠？告诉你，我曾经拥有过它。后来我故意把它扔了，好再偷一次。”
+%%%%
+Short Blades player ghost
+
+@The_monster@说道：“重要的不是刀刃的长短，而是怎么使它。”
+
+@The_monster@ @to_foe@ 说道：“你嘲笑我的短刃，我便嘲笑你冰冷的尸体。”
+
+VISUAL:@The_monster@将@possessive@短刃在双手中来回抛接，快得让人眼花缭乱。
+%%%%
+Long Blades player ghost
+
+VISUAL:@The_monster@握紧@possessive@长剑，严阵以待。
+
+@The_monster@说道：“以剑而生，以剑而死。”
+%%%%
+Axes player ghost
+
+@The_monster@说道：“我要把你劈成两半！”
+
+@The_monster@喃喃自语：“在我眼里，他们全长得像枕头套……”
+
+@The_monster@说道：“尽量别流太多血啊。”
+%%%%
+Maces & Flails player ghost
+
+@The_monster@ @to_foe@ 说道：“等我收拾完你，他们非得拿扫帚把你从地板上扫起来不可！”
+
+VISUAL:@The_monster@碾碎了旁边的一只虫子，大笑起来。
+
+@The_monster@ @to_foe@ 说道：“把你砸成肉泥会很疼。但那之后呢？一点都不疼！我保证！”
+%%%%
+Polearms player ghost
+
+@The_monster@说道：“香烤@foe_genus@肉串一份，马上就好。”
+
+@The_monster@ @to_foe@ 说道：“把你的脑袋挑在长矛上，跟这层地牢可太配了。”
+
+@The_monster@ @to_foe@ 说道：“你的脑袋跟我的长矛可太配了。”
+%%%%
+Staves player ghost
+
+@The_monster@说道：“我最擅长拿长杖打发弱小的冒险者了。”
+
+VISUAL:@The_monster@挥舞着@possessive@长杖。
+
+@The_monster@威胁要敲碎你的天灵盖。 @player_only@
+%%%%
+Slings player ghost
+
+@The_monster@说道：“块头越大，摔得越惨！”
+
+VISUAL:@The_monster@在@possessive@头顶挥转着一条幽灵投石索。
+
+@_generic_ranged_@
+%%%%
+Ranged Weapons player ghost
+
+@_generic_ranged_@
+
+@The_monster@说道：“你有苹果吗？我想试一箭。”
+
+VISUAL:@The_monster@在@possessive@头顶挥转着一条幽灵投石索。
+
+VISUAL:@The_monster@[吃力地装填|行云流水般装填]着@possessive@武器。
+%%%%
+Crossbows player ghost
+
+@_generic_ranged_@
+
+VISUAL:@The_monster@[吃力地装填|行云流水般装填]着@possessive@武器。
+%%%%
+Throwing player ghost
+
+VISUAL:@The_monster@环顾四周，寻找可以投掷的东西。
+
+@The_monster@犀利地向你抛出一连串辱骂。 @player_only@
+
+@_generic_ranged_@
+%%%%
+Armour player ghost
+
+@The_monster@说道：“你伤不到我！”
+
+@The_monster@说道：“我天下无敌！”
+
+@The_monster@说道：“我乃钢筋铁骨！”
+%%%%
+Dodging player ghost
+
+@The_monster@说道：“没打着！”
+
+@The_monster@俯身一躲，说道：“打高了！”
+
+@The_monster@侧身闪避，说道：“太慢了！”
+%%%%
+Stealth player ghost
+
+VISUAL:@The_monster@试图悄悄溜走。
+
+VISUAL:@The_monster@试图融入@possessive@周围环境之中。
+
+VISUAL:@The_monster@低声嘀咕了句什么，声音小得让你根本听不清@objective@。
+
+VISUAL:有那么一瞬间，你跟丢了@the_monster@的踪迹。
+
+@The_monster@低语道：“嘘，千万别出声，我正在猎杀@player_genus_plural@呢。” @player_only@
+
+VISUAL:有那么一瞬间，@the_monster@融进了阴影之中。
+%%%%
+Shields player ghost
+
+@The_monster@说道：“打得中我，你却伤不着我。”
+%%%%
+Unarmed Combat player ghost
+
+@The_monster@冷笑道：“只有弱者才需要武器。”
+
+VISUAL:@The_monster@向[左|右]虚晃一招。
+
+VISUAL:@The_monster@摆出摔跤架势。
+
+@The_monster@说道：“断筋碎骨、劈颅裂脑……全凭我这双赤手空拳。”
+
+VISUAL:@The_monster@朝你挥出@possessive@双拳。 @player_only@
+
+VISUAL:@The_monster@活动着@possessive@手指。
+%%%%
+Spellcasting player ghost
+
+@The_monster@说道：“无论什么局面，我都有法术应对。”
+
+@The_monster@说道：“我就是‘知识就是力量’的活证明。”
+
+@The_monster@说道：“看好吧，准备惊叹吧！”
+
+@The_monster@说道：“死后这段时间，我可没少勤加练习。”
+
+VISUAL:@The_monster_possessive@指尖开始泛起微光。
+
+VISUAL:@The_monster@凝神聚气，眉头紧锁。
+
+@The_monster@说道：“我比你聪明多了！”
+%%%%
+Conjurations player ghost
+
+VISUAL:@The_monster@瞄准目标。
+
+@The_monster@说道：“我要把你轰成碎片。”
+
+@The_monster@[熟练地吟诵起|磕磕巴巴地念错了]一段几乎无法言喻的咒语。
+
+VISUAL:@The_monster@沐浴在伊斯肯德伦的璀璨光辉之中。
+
+VISUAL:能量在@the_monster@身前凝聚，却又迅速消散。
+%%%%
+Hexes player ghost
+
+@The_monster@ @to_foe@ 说道：“很快你就会在我的法力面前束手无策。”
+
+@The_monster@ @to_foe@ 说道：“等我打个响指，你就会以为自己是一只鸡。”
+%%%%
+Summonings player ghost
+
+@The_monster@说道：“独自冒险可是很危险的。”
+
+VISUAL:@The_monster@从@possessive@帽子里变出一只短尾矮袋鼠。
+
+@The_monster@ @at_foe@ 一指，大喊：“攻击！”
+
+@The_monster@说道：“有朋友真好。”
+%%%%
+Necromancy player ghost
+
+@The_monster@说道：“死亡会终结你的痛苦。”
+
+@The_monster@ @to_foe@ 说道：“别担心，我不会白白浪费你的尸体的。”
+
+@The_monster@ @to_foe@ 说道：“等我杀了你，我还要再杀你一次。”
+
+@The_monster@ @to_foe@ 说道：“我正好需要你的骨头来施展一个法术。”
+%%%%
+Translocations player ghost
+
+VISUAL:@The_monster@的身影在现实的边缘明灭闪烁。
+
+VISUAL:@The_monster@周身缭绕着一团空间易位能量。
+
+VISUAL:@The_monster@@at_foe@闪烁逼近。
+%%%%
+Fire Magic player ghost
+
+@The_monster@说道：“我最喜欢皮肉焦糊的气味了。”
+
+@The_monster@说道：“想不想体验一把现场火化？”
+
+@The_monster@说道：“别担心，你马上就会暖和起来的。”
+%%%%
+Ice Magic player ghost
+
+VISUAL:一阵刺骨的寒意顺着你的脊背直窜而上。 @player_only@
+
+@The_monster@@to_foe@说道：“希望下一个碰上你的怪物喜欢吃冷冻食品！”
+
+@The_monster@@to_foe@说道：“把你冻成一尊冰雕摆在这里，肯定很气派。”
+%%%%
+Air Magic player ghost
+
+VISUAL:@The_monster@周身电弧四溅，火花飞舞。
+
+@The_monster@说道：“这一仗真是让我浑身来电啊。”
+
+@The_monster@说道：“抵抗是徒劳的！”
+%%%%
+Earth Magic player ghost
+
+@The_monster@说道：“都说滚石不生苔，可我的巨石偏偏专碾@foe_name@。”
+
+@The_monster@说道：“整片大地皆听我号令。”
+
+VISUAL:大地骤然震颤了片刻。
+%%%%
+Alchemy player ghost
+
+@The_monster@说道：“区区这点小擦伤，肯定无伤大雅吧。”
+
+@The_monster@@to_foe@说道：“跑啊，尽管逃吧。”
+
+@The_monster@@to_foe@说道：“就算你杀了我又怎样？你照样活不成。”
+
+@The_monster@@to_foe@说道：“别动，不然毒发得更快。”
+
+@The_monster@@to_foe@说道：“我已经不需要呼吸了，可你还得喘气呢！”
+%%%%
+Invocations player ghost
+
+@The_monster@咒骂着诸神。
+
+@The_monster@说道：“这就是仰仗神明给我换来的下场。”
+
+@The_monster@@at_foe@冷笑道：“你的神明如今又在何处？”
+
+@The_monster@说道：“呸，众神全都是群废物！”
+
+@The_monster@喃喃道：“说好的死后荣光，不过如此。”
+
+VISUAL:@The_monster@低头祈祷起来。
+%%%%
+Evocations player ghost
+
+@The_monster@@to_foe@说道：“你确定那根魔杖没拿反方向吗？”
+%%%%
+Shapeshifting player ghost
+
+# The Heart Sutra
+@The_monster@说道：“色即是空，空即是色。”
+
+VISUAL:@The_monster@的身影一瞬间竟莫名呈现出@_form_@的模样。
+
+VISUAL:@The_monster@刹那间化作@_form_@，随即便又变回原形。
+%%%%
+Forgecraft player ghost
+
+# Ozymandias
+@The_monster@@to_foe@说道：“瞻仰我的伟业吧，然后绝望！”
+
+@The_monster@@to_foe@说道：“我锻造的构装体，寿命可比你长久得多。”
+%%%%
+Ashenzari player ghost
+
+@The_monster@@to_foe@说道：“生命本就是一场诅咒，你很快就会明白的。”
+
+@The_monster@@to_foe@说道：“你的未来甚至连暗淡都谈不上。”
+
+@The_monster@@to_foe@说道：“你将永生永世被钉死在这片地面之上。”
+
+@The_monster@低语道：“临死之际，我看清了自己的谬误，也看清了无数人的过错……”
+
+@The_monster@笑着说道：“可笑的是，我早就算到自己会落得这般田地……”
+
+@The_monster@许诺道：“我会剖开你的脏腑，从中卜算你的未来。”
+%%%%
+Beogh player ghost
+
+@The_monster@说道：“没人愿意追随一个死掉的救世主！”
+
+@The_monster@说道：“我生前曾踏水而行，如今干脆凌空飞渡了。”
+
+@The_monster@@to_foe@说道：“杀你，我根本不需要大军压境！”
+%%%%
+Cheibriados player ghost
+
+@The_monster@@to_foe@说道：“急什么？横竖都是一死。”
+
+@The_monster@@to_foe@说道：“你可以逃，但你无处可藏！”
+%%%%
+Dithmenos player ghost
+
+@The_monster@@to_foe@说道：“我将把你送入暗影之中！”
+
+@The_monster@@to_foe@说道：“任由黑暗将你吞噬吧。”
+
+@The_monster@@to_foe@说道：“我行于幽影之中，而你很快也将步我后尘。”
+%%%%
+Elyvilon player ghost
+
+@The_monster@@to_foe@说道：“若是在生前，我说不定还会为你疗伤呢。”
+
+@The_monster@说道：“我曾以为暴力解决不了任何问题，可它却彻底解决了我。”
+
+@The_monster@沉吟道：“杀戮原来比我想象的痛快多了。”
+%%%%
+Fedhas player ghost
+
+@The_monster@呻吟道：“我当初怎么会指望一群花草树木来救我的命？”
+
+@The_monster@@to_foe@说道：“我已无法播撒生机，却仍能赐你一死！”
+
+@The_monster@说道：“你一定会成为上好的肥料。”
+
+@The_monster@说道：“生命皆有轮回。用不了多久，你就会投胎变成一条绦虫。”
+%%%%
+Gozag player ghost
+
+VISUAL:@The_monster@冲你挥了挥一个鼓鼓囊囊的钱袋。
+
+@The_monster@说道：“在我眼里，你跟金子没两样。”
+
+@The_monster@说道：“看来死后的好去处，还真是拿钱买不来的。”
+%%%%
+Hepliaklqana player ghost
+
+@The_monster@@to_foe@说道：“就算我现在杀不了你，日后我也会帮我的后裔把你解决掉。”
+
+@The_monster@@to_foe@说道：“我会赐你一场永生难忘的战斗！”
+
+@The_monster@@to_foe@说道：“我正把你的招式一一铭记于心。”
+%%%%
+Ignis player ghost
+
+@The_monster@说道：“我燃烧得比旁人耀眼一倍，可你看我落得了什么下场……”
+
+VISUAL:@The_monster@如同一支融化的蜡烛般垂落下来。
+
+@The_monster@说道：“尘归尘，灰归灰……我已化作灰烬，下一个就轮到你了！”
+%%%%
+Jiyva player ghost
+
+@The_monster@@to_foe@说道：“还在迷恋那些闪闪发亮的玩意儿？”
+
+@The_monster@@to_foe@说道：“愚蠢的家伙，满脑子只想着搜刮战利品。”
+
+@The_monster@@to_foe@说道：“我生前不需要那些身外俗物，如今更不需要。”
+%%%%
+Kikubaaqudgha player ghost
+
+@The_monster@说道：“我原本打算修成巫妖的，不过变成这样也差不了多少。”
+
+@The_monster@朝@foe@尖啸道：“等待着你的痛苦与折磨，你根本无法想象！”
+
+@The_monster@朝@foe@尖啸道：“你还没见识过真正的毁灭与绝望呢！”
+
+@The_monster@@to_foe@说道：“死亡终将征服生命。”
+
+@The_monster@@to_foe@说道：“你倒是个做僵尸的好材料。”
+%%%%
+Lugonu player ghost
+
+# These first two only really make sense outside the Abyss
+@The_monster@遗憾地说道：“真后悔当初没把这里彻底腐化掉！”
+
+@The_monster@说道：“多么贫瘠的地方。真可惜，你没机会去深渊见识见识了！”
+
+@The_monster@傲然宣称道：“叛逆之神，正配得上叛逆的幽灵。”
+%%%%
+Makhleb player ghost
+
+@The_monster@说道：“对付你，我还用不着恶魔助阵。”
+
+@The_monster@说道：“我死都要把毁灭你这种人当成乐子。”
+
+@The_monster@说道：“毁灭这项事业，可不受生死所限。”
+
+@The_monster@@to_foe@说道：“你会先受尽苦楚，然后再咽下最后一口气。”
+
+@The_monster@吹嘘道：“我可是从血肉熔炉里活下来的人！事到如今，我无所畏惧！”
+%%%%
+Nemelex Xobeh player ghost
+
+@The_monster@告诉你：“牌面显示，你的未来可不怎么妙。”
+
+@The_monster@@to_foe@说道：“你的死期，就由我亲手发牌！”
+%%%%
+Okawaru player ghost
+
+@The_monster@说道：“我曾是一名伟大的战士，如今依然如此！”
+
+@The_monster@说道：“啊，又一次在战场上证明自己的良机！”
+%%%%
+Pakellas player ghost
+
+@The_monster@说道：“你不过是又一道待解的难题罢了。”
+
+@The_monster@说道：“这一发绝对能让你‘电力十足’。”
+
+@The_monster@说道：“法术？哈！我的魔导器会让你见识见识什么才是真正的魔法！”
+%%%%
+Qazlal player ghost
+
+@The_monster@说道：“风暴将至……”
+
+@The_monster@说道：“让自然的天威亲自向你降下制裁吧！”
+
+@The_monster@说道：“大地将把你彻底吞噬毁灭！”
+%%%%
+Ru player ghost
+
+@The_monster@说道：“为了究极的力量，我连肉身都已献祭！”
+
+@The_monster@说道：“我会向你揭示那湮灭万物的终极真理！”
+
+@The_monster@告诉你：“这一切都毫无意义。这一切皆为虚妄！”
+
+@The_monster@@to_foe@说道：“你会先历经苦痛，而后走向灭亡。”
+%%%%
+Sif Muna player ghost
+
+@The_monster@说道：“死亡不过是求知之路上迈出的又一步。”
+
+@The_monster@说道：“现在，我有的是时间钻研学问了。”
+%%%%
+The Shining One player ghost
+
+@The_monster@说道：“神明曾许诺庇佑于我。到头来也不过如此。”
+
+@The_monster@说道：“生前我与滔天邪恶厮杀，如今我只是单纯地厮杀。”
+
+@The_monster@说道：“人们都说骑士精神已死。巧了，我也一样。”
+
+@The_monster@低语道：“我终究还是变成了它们的一员。”
+
+@The_monster@含混地嘟囔道：“昔日我们曾并肩踏破邪恶的堡垒，如今却只剩我形单影只。”
+
+@The_monster@叹息道：“再也没有明灯为我指引前路了……”
+%%%%
+Trog player ghost
+
+@The_monster@咆哮道：“谁能想到，即便化作亡魂，斩断躯体的快感依旧叫人痛快！”
+
+@The_monster@狂喜地嘶吼道：“生死如一：杀！杀！！杀！！！”
+%%%%
+Uskayaw player ghost
+
+@The_monster@@to_foe@说道：“这是你的最后一舞！”
+
+@The_monster@@to_foe@说道：“让我为你展现真正的律动。”
+
+@The_monster@说道：“要么跟着节拍跺脚，要么被踩进尘埃。”
+
+# La Vie Dansante, Jimmy Buffett
+@The_monster@说道：“我曾四处漫游，追随舞动的人生。瞧瞧这把我带到了何处。”
+
+@The_monster@高喊道：“终于来了位像样的观众！”
+%%%%
+Vehumet player ghost
+
+@The_monster@威胁道：“我刚把地狱之火挥霍一空，但你的末日依旧跑不了。”
+
+@The_monster@说道：“彻底毁灭的代行者，绝不会因死亡而止步。”
+
+@The_monster@狂妄地吹嘘道：“解决掉你之后，我就要去钻研足以吞噬世界的法术。”
+
+@The_monster@厉声威胁道：“伊斯坎德伦的烈焰啊，莫要令我失望！”
+%%%%
+Wu Jian player ghost
+
+@The_monster@@to_foe@说道：“你的修为还远不足以击败我。”
+
+@The_monster@@to_foe@说道：“让我见识见识你的身法。”
+
+@The_monster@说道：“摆脱了血肉之躯的束缚，我的身法可灵动得多。”
+%%%%
+Xom player ghost
+
+@The_monster@@_laughs_@：“我杀人的时候大笑，所以你死的时候也得微笑。笑一个啊！”
+
+@The_monster@抱怨道：“杀你倒是不费劲，可真够无趣的。”
+
+@The_monster@追忆道：“真怀念那些恩赐和恶作剧啊。”
+
+@The_monster@胡扯道：“我生前过得快活无比，现在也一样快活得很！”
+
+@The_monster@咯咯傻笑道：“喂，呆头鹅，看着你的脑袋啪嗒掉地一定好玩极了！”
+
+@The_monster@说道：“快给我剪刀！我好像在哪儿把指甲劈了……”
+
+@The_monster@试图挤出一个滑稽的鬼脸。
+%%%%
+Yredelemnul player ghost
+
+@The_monster@@to_foe@说道：“你的灵魂或许还能为我所用。”
+
+@The_monster@@to_foe@说道：“你会先死去，然后再承受永恒的折磨。”
+%%%%
+Zin player ghost
+
+@The_monster@@to_foe@说道：“我死得一贫如洗、徒劳无功，但至少没沦为畸变的怪物。”
+
+@The_monster@@to_foe@说道：“我纳了那么多什一税，本以为死后能得个更体面的归宿呢。”
+%%%%
+_generic_ranged_
+
+@The_monster@@at_foe@凝神瞄准。
+
+你感到有什么东西擦着你的脑袋危险地掠了过去。 @player_only@
+%%%%
+_form_
+
+蜘蛛
+
+石像
+
+w:5
+巨龙
+%%%%
+_laughs_
+
+癫狂地咯咯怪笑
+
+沙哑地阴笑
+
+w:6
+阴森地胡言怪笑
+%%%%
+_player_ghost_common_
+
+VISUAL:@The_monster@死死盯着@foe@。
+
+@The_monster@发出一声凄厉的哀嚎。
+
+@The_monster@痛哭哀号，悲恸不已。
+
+@The_monster@发出阵阵悲鸣。
+
+VISUAL:@The_monster@的轮廓如水波般荡漾扭曲。
+
+@The_monster@@_wails_@：“你身上究竟有什么是我当年没有的？”
+
+@The_monster@一字一顿地缓缓说道：“已经没有希望了。”
+
+@The_monster@@_wails_@：“你休想拿到那颗宝珠！” @player_only@
+
+@The_monster@低语道：“宝珠根本就不存在。” @player_only@
+
+@The_monster@@_wails_@：“他们骗了你。这座地牢只会无休无止地向下延伸，永远没有尽头。”
+
+@The_monster@@_wails_@：“你很快就会来陪我的！”
+
+@The_monster@@_wails_@：“我栽倒的地方，绝不容许你踏过去！”
+
+# Sid Vicious II
+@The_monster@@to_foe@低语道：“你已经没有未来了。”
+%%%%
+_player_ghost_medium_
+
+@The_monster@癫狂地大笑起来。
+
+VISUAL:@The_monster@露出狰狞阴险的笑容。
+
+@The_monster@发出铁链哗啦作响的声音。
+
+@The_monster@@_wails_@：“我曾经也和你一样。”
+
+@The_monster@@_wails_@：“真是了不起。但那毫无用处。什么都救不了你。”
+
+@The_monster@@_wails_@：“我窥见过你的未来，它早已消耗殆尽。”
+
+@The_monster@@_wails_@：“你真以为神明会庇佑你吗？”
+
+@The_monster@尖啸道：“谁敢染指宝珠，我就杀光谁！” @player_only@
+
+@The_monster@@at_foe@尖啸道：“别挣扎着招架了！你毫无胜算！”
+
+@The_monster@尖啸道：“佐特只是神话，宝珠不过寓言，你很快也会沦为一则传闻！” @player_only@
+
+@The_monster@低语道：“死亡即是解脱。”
+
+@The_monster@@_wails_@：“死亡是你唯一的归宿！”
+
+@The_monster@低语道：“来拥抱死亡的虚无吧！”
+
+# Sid Vicious I
+@The_monster@@_wails_@：“我已经没有未来了！”
+
+@The_monster@低语道：“它们正朝你索命而来……”
+
+@The_monster@低语道：“相信我，乖乖屈服吧。”
+%%%%
+_player_ghost_rare_
+
+# Hamlet
+@The_monster@@_wails_@：“死去，长眠，万事皆休。”
+
+@The_monster@低语道：“永恒的寂静在等待着你……”
+
+@The_monster@低语道：“死亡并不痛苦。你感受到的痛楚，名为活着。”
+
+@The_monster@低语道：“用不了多久，你就会更理解我了。”
+
+# The Mysterious Stranger
+@The_monster@低语道：“这一切不过是一场梦——一场荒诞而又愚蠢的梦。”
+
+@The_monster@低语道：“很快你就会拥有时间，数之不尽的时间……”
+
+@The_monster@@_wails_@：“我曾功成名就之处，你可千万别失手啊！”
+%%%%
+_Aizul_common_
+
+VISUAL:@The_monster@打了个哈欠，随后装作@subjective@根本没打过一样。
+
+@The_monster@说道：“犯困了吗？”
+
+@The_monster@说道：“我才没有在打盹呢！”
+
+VISUAL:@The_monster@发出充满威胁的嘶嘶声。
+
+@The_monster@@at_foe@尖啸道：“我要缠进你的噩梦里阴魂不散！”
+%%%%
+_Aizul_rare_
+
+@The_monster@说道：“祝你好梦！”
+
+@The_monster@轻轻哼起了一首摇篮曲。
+
+VISUAL:@The_monster@盘卷起身躯，随后又舒展开来。
+
+@The_monster@说道：“是人总有要睡一觉的时候嘛。”
+
+@The_monster@@to_foe@说道：“想小睡一会儿吗？”
+
+@The_monster@说道：“他们竟然说找了个比我更强的人！”
+
+@The_monster@说道：“被顶替了！被人顶替掉是什么滋味？”
+
+@The_monster@哀怨地抱怨道：“毫无前途可言！谁会雇嗜睡的艾祖尔去看守财宝呢？”
+
+VISUAL:@The_monster@@at_foe@接连眨了好几下眼。
+%%%%
+_Agnes_common_
+
+VISUAL:@The_monster@微微鞠躬致意。
+
+@The_monster@ @to_foe@说道：“你玷污了先祖的荣光。”
+
+@The_monster@ @to_foe@说道：“我最鄙夷毫无荣誉感的对手。”
+
+@The_monster@ @to_foe@说道：“取你性命既是我的职责，亦是我的快意。”
+
+@The_monster@低声咕哝道：“我可从来没为这种事练过武。”
+
+@The_monster@ @to_foe@说道：“上了黄泉路，你就会发现‘和平之道’其实很好走。”
+%%%%
+_Agnes_rare_
+
+@The_monster@说道：“宝珠理应归我所有。”
+
+#sepaktakraw reference
+@The_monster@ @at_foe@怒喝道：“我要把你当成藤球一样踢来踢去！”
+
+@The_monster@问道：“你看见我的波状刃短剑掉哪儿了吗？”
+
+@The_monster@嘀咕道：“我现在真想来上一顿香喷喷的面包果啊。”
+%%%%
+Agnes triumphant
+
+@The_monster@说道：“愿你下辈子懂得践行和平之道。”
+## END Agnes ##
+%%%%
+Antaeus triumphant
+
+@The_monster@说道：“你的灵魂将在寒冰之中被禁锢万年。”
+## END Antaeus
+%%%%
+_Amaemon_common_
+
+@The_monster@发出阴冷的嘶嘶声。
+
+VISUAL:某种污秽的毒液正从@the_monster_possessive@利爪上滴落。
+
+VISUAL:@The_monster_possessive@双眸泛起猩红的光芒。
+
+VISUAL:@The_monster_possessive@长尾狠狠甩动。
+
+@The_monster@ @at_foe@厉声喝道：“你以为你比我高贵吗？”
+
+@The_monster@ @to_foe@说道：“怕了这么一点小毒刺不成？”
+%%%%
+_Amaemon_rare_
+
+@The_monster@哀怨地呜咽道：“他们曾说我与众不同。看看我现在这副鬼样子！”
+
+@The_monster@叹息道：“只有恶魔才是真正靠得住的同伴。”
+
+@The_monster@ @to_foe@说道：“要来点解毒剂吗？别担心，你大可以信任我。”
+
+@The_monster@低语道：“等我找到宝珠，我的病就会痊愈。我又能变回正常模样了！”
+
+@The_monster@哼唱道：“闭上眼，心跳停，乖乖进入永夜梦乡吧……”
+%%%%
+Arachne
+
+@The_monster@说道：“跟紧我的步伐，小家伙们。”
+
+@The_monster@说道：“我曾怨恨这副躯体，可世间哪个人类能织出我这样的造物？”
+
+@The_monster@咆哮道：“我绝不会再被人赶出家园。”
+
+@The_monster@ @to_foe@说道：“再靠近些吧，小飞虫。”
+
+@The_monster@ @to_foe@说道：“我已受够了为艺术受苦；现在轮到你来受罪了。”
+
+@The_monster@ @to_foe@说道：“我的蛛丝足以抗衡刀剑与法术。”
+
+@The_monster@ @to_foe@说道：“我将为我们所有人编织一座新的家园。”
+%%%%
+Arachne triumphant
+
+@The_monster@高声宣告：“这里如今是我的领地；擅闯者后果自负！”
+%%%%
+_Asterion_common_
+
+VISUAL:@The_monster@喷着粗气，蹄子重重刨着地面。
+
+VISUAL:@The_monster@缓缓用武器轻敲着@possessive@手掌。
+
+@The_monster@说道：“你的灵魂很快就要献给马科列布了。” @player_only@
+
+@The_monster@说道：“马科列布赐予了我毁灭之力。”
+
+@The_monster@说道：“你的尸骸将装饰我城堡的高墙。” @player_only@
+
+@The_monster@说道：“在我的王国里，像你这样的弱者都得死于剑下。” @player_only@
+
+@The_monster@说道：“没有任何迷宫能困得住我。”
+
+@The_monster@说道：“踏入我的殿堂吧，我将把你从邪恶中解脱。” @player_only@
+
+@The_monster@说道：“我的母亲，曾是一国之后。” @player_only@
+
+@The_monster@尖声咆哮道：“别一直盯着我看！” @player_only@
+
+@The_monster@狂吼道：“我的宫殿足有十四道大门！”
+
+@The_monster@低声吟诵着献给马科列布的祷词。
+
+@The_monster@ @to_foe@说道：“你的财宝放进我的金库正合适。” @player_only@
+%%%%
+_Asterion_rare_
+
+@The_monster@发出一声令人毛骨悚然的怒吼。
+
+@The_monster@高声念诵咒文，周身瞬间被烈焰笼罩。
+
+@The_monster_possessive@双眼闪烁着凶光。
+耳畔传来恶魔般的狂笑。
+
+@The_monster@说道：“{{
+    if you.skill("Spellcasting") >= 5 then
+      return "Ah, a wizard! I'll enjoy hearing you beg for your life."
+    else
+      return "You're no warrior. You fight like a peasant!"
+    end }}” @player_only@
+
+@The_monster@说道：“{{
+    if you.god() == "Makhleb" then
+      return "In the name of our god, lay down your life!"
+    else
+      return "Kneel before Makhleb, unbeliever!"
+    end }}” @player_only@
+
+@The_monster@ @at_foe@狂吼道：“什么破宝珠？！我拥有的可是整座王国！” @player_only@
+
+@The_monster@ @at_foe@怒吼道：“向你的国王俯首称臣！跪下！跪下！！” @player_only@
+%%%%
+Asterion triumphant
+
+@The_monster@狂啸道：“这便是马科列布的神威！”
+
+@The_monster@咆哮道：“我乃王者！众生皆须臣服！”
+%%%%
+_Azrael_common_
+
+@The_monster@发出癫狂的笑声。
+
+@The_monster@狂怒地嚎叫起来。
+
+@The_monster@ @at_foe@尖声狂吼：“烧吧！烧吧！一切都必须化作灰烬！”
+
+VISUAL:@The_monster@悠然吐出几个烟圈。
+
+VISUAL:@The_monster_possessive@双眼中仿佛燃着烈火。
+
+VISUAL:@The_monster@的身影一瞬间被翻涌的火云吞没。
+%%%%
+_Azrael_rare_
+
+@The_monster@咧嘴坏笑，向@foe,@问道：“你是属于[一点就着|极其易燃|觉得燥热]的那种吗？”
+
+@The_monster@ @to_foe@说道：“今晚我们就能吃上香喷喷的 @foe_genus@ 烤肉串咯！”
+
+@The_monster@ @at_foe@尖叫道：“不！不！对！不！”
+
+VISUAL:@The_monster@在原地疯了似的滴溜溜打转。
+
+@The_monster@ @to_foe@咒骂道：“愿一千头骆驼身上的跳蚤都钻进你的胳肢窝里。”
+
+@The_monster@ @at_foe@嘲讽道：“你至今还沉浸在自己够格的妄想里吗？”
+
+@The_monster@ @to_foe@诅咒道：“愿你屁股痒个没完，而你的@_player_arms_@短得根本挠不着！”
+
+@The_monster@ @to_foe@骂道：“你这无娘野山羊生出来的杂种。”
+
+@The_monster@ @to_foe@破口大骂：“你这疯狗崽子！臭豺狼的孙子！秃毛秃鹫的重孙！”
+
+@The_monster@ @to_foe@咒道：“愿一只豪猪钻进你的裤裆里住上一千天，然后再死在里面臭上一千零一天！”
+%%%%
+_player_arms_
+
+{{
+if you.race() == "Felid" then
+    return "paws"
+elseif you.race() == "Octopode" then
+    return "tentacles"
+elseif you.race() == "Formicid" then
+    return "limbs"
+else
+    return "arms"
+end
+}}
+## END Azrael ##
+%%%%
+_Bai_Suzhen_common_
+
+@The_monster@愤愤地抱怨道：“该死的嫉妒秃驴。”
+
+@The_monster@痴痴思念着@possessive@失散的夫君。
+
+@The_monster@怒吼道：“就算是苍天，也休想将我们永远拆散！”
+
+@The_monster@仔细端详着@possessive@采集来的草药。
+
+VISUAL:@The_monster@在狂风暴雨之中矫若游龙般盘旋翻飞。
+%%%%
+_Bai_Suzhen_rare_
+
+@The_monster@抱怨起[仙界炼丹师们的恶作剧|不懂事的妹妹]来。
+
+@The_monster@轻嘶一声道：“这种鬼天气真叫我想念喝几杯的日子。”
+
+@The_monster@向@reflexive@坚定地宽慰道：“我们的情意定能渡过此劫。”
+
+@The_monster@惆怅地自问：“难道我当初真该再多修炼一千年吗？”
+
+w:5
+@The_monster@向@reflexive@低声呢喃：“我曾救过那么多人……又曾害了那么多人……”
+
+w:5
+VISUAL:@The_monster_possessive@身影在雨幕中若隐若现，泛起微光。
+## END Bai Suzhen ##
+%%%%
+Blorkula the orcula triumphant
+
+# Rainbow Raider winning against Batman
+@The_monster@高喊道：“我相信我自己！”
+%%%%
+_Blorkula_common_
+
+# some chance of generic orc speech
+w:20
+@_generic_orc_speech_@
+
+VISUAL:@The_monster@露出了安详的笑容。
+
+VISUAL:@The_monster@周身短暂地笼罩了一圈@_blorkula_colour_@色的光晕。
+
+VISUAL:@The_monster_possessive@双眼闪烁着@_blorkula_colour_@色的微光。
+
+@The_monster@ @to_foe@说道：“你需要换个全新的视角。”
+
+@The_monster@ @at_foe@尖叫道：“让我给你瞧瞧，世间万物能有多少种色彩！”
+
+@The_monster@说道：“贝奥格赐予了我如此多五彩斑斓的血液来痛饮。”
+
+@The_monster@说道：“在成为兽人之前我很弱小，但现在我强大无比，而且还会变得更强。”
+
+@The_monster@说道：“自从那位传教士送给我这副吊带裤后，一切都变得如此不同。”
+
+@The_monster@喃喃自语道：“到处都是这么漂亮的色彩啊……”
+
+@The_monster@说道：“我最爱喝的血是@_blorkula_colour_@色的。等等，不对，是@_blorkula_colour_@色的。”
+
+@The_monster@高声喊道：“你在盯什么呢，@player_name@？我这身可时髦着呢！” @player_only@
+%%%%
+_Blorkula_rare_
+
+@The_monster@ @at_foe@尖叫道：“你里面究竟是什么颜色？我要把你撕开看个究竟！”
+
+@The_monster@ @at_foe@嘶吼道：“全都是真的！你只需要去相信！”
+
+@The_monster@ @at_foe@高喊道：“看穿表象吧！一切都并非表面看起来的那样！”
+
+@The_monster@ @at_foe@狂叫道：“我要让你亲眼看见万物真正的模样！”
+
+@The_monster@ @to_foe@说道：“这世上有着无穷无尽的色彩。让我为你展示一番。”
+
+VISUAL:@The_monster@沉思着贝奥格的神庙要是刷成@_blorkula_colour_@色会不会更好看。
+
+# Calvin and Hobbes
+@The_monster@ @to_foe@说道：“问题就在于，你看待万物总是非黑即白。”
+
+@The_monster@低声嘟囔道：“怎么突然之间，所有东西都变成@_blorkula_colour_@色的了？”
+
+@The_monster@说道：“万物不再是灰暗一片了！自从我大彻大悟以后就不再如此！”
+%%%%
+Blorkula the orcula killed
+
+一缕微弱的七彩雾气从布洛库拉破碎的身躯中升起，随即消散在空气里。
+## END Blorkula the orcula ##
+%%%%
+_Boris_common_
+
+VISUAL:@The_monster@冷冷地注视着 @at_foe@。
+
+@_wizard_common_spell_@
+@_fake_spell_effect_@
+%%%%
+_Boris_medium_
+
+@The_monster@发出冷笑。
+
+@The_monster@ @to_foe@说道：“我的力量远超你的想象。”
+
+@The_monster@说道：“你想要宝珠？痴心妄想。” @player_only@
+
+@The_monster@狂妄地吹嘘道，声音伴着凄厉的回响：“我的力量无穷无尽。”
+
+@The_monster@断言道：“你们这些凡人，唯一的独特之处就在于各自走向毁灭的方式。”
+
+@The_monster@ @to_foe@说道：“你根本无法真正杀死我。”
+
+@The_monster@ @to_foe@说道：“我洞悉永生的秘密。你懂吗？”
+
+@The_monster@ @to_foe@说道：“我早已窥见你的未来。你的未来唯有一死。”
+
+@The_monster@ @to_foe@说道：“谁想永远活下去？是我。”
+
+@The_monster@ @to_foe@说道：“对你们所有人而言，归宿只有一个——死亡。”
+
+@The_monster@ @to_foe@说道：“你永远不可能赢。”
+%%%%
+_Boris_rare_
+
+@The_monster@ @to_foe@说道：“我可没邀请你来。”
+
+@The_monster@ @to_foe@说道：“尘世、血肉，与恶魔。”
+
+@The_monster@说道：“世本无善恶之分，唯有强权与意志。”
+
+# Kill Six Billion Demons
+@The_monster@说道：“你们全都忘了死亡是什么滋味。”
+
+# Magic: the Gathering
+@The_monster@宣称道：“区区时间与死亡这等微末之力，我何曾放在眼里。”
+
+@The_monster@说道：“魔法。你对此一无所知。”
+
+@The_monster@ @to_foe@说道：“加入我这支由残破与败亡之徒组成的军团吧。”
+%%%%
+_Boris_return_common_
+
+@The_monster@ @to_foe@说道：“你以为这就甩掉我了吗！”
+
+@The_monster@ @to_foe@说道：“下次我定要取你狗命！”
+
+@The_monster@ @to_foe@说道：“这笔账还没算完！”
+
+@The_monster@说道：“我会回来的！”
+
+@The_monster@说道：“这绝不是终结，这仅仅只是开始！”
+%%%%
+_Boris_return_rare_
+
+@The_monster@ @to_foe@说道：“杀了我？我看未必！”
+
+@The_monster@ @to_foe@说道：“你休想如此轻易就击败我！”
+
+@The_monster@ @to_foe@说道：“我们很快会再见面的！”
+
+w:5
+@The_monster@反问道：“你看我像是那种会死的家伙吗？”
+%%%%
+Boris timeout
+
+@The_monster@说道：“轮不到你来开除我，老子不干了！”
+%%%%
+Boris triumphant
+
+@The_monster@说道：“总算彻底解决掉你这个麻烦了。”
+
+@The_monster@说道：“我倒想看看这回你还能怎么爬回来。”
+
+@The_monster@说道：“这次的战果我可得好好珍藏。”
+%%%%
+Boris riddle
+
+@The_monster@说道：“你竟敢拿这种无聊琐事来问一个早已参透生死之人？”
+%%%%
+Cassandra
+
+@The_monster@说道：“所有追寻宝珠之人都在劫难逃——而你的下场将最为凄惨。” @player_only@
+
+@The_monster@恳切地哀求你：“放弃这场征途吧，免得我们所有人一同坠入万劫不复之地。” @player_only@
+
+@The_monster@高喊道：“趁现在还来得及，快回头吧！”
+
+@The_monster@说道：“你脚下这条路唯有死路一条，就连对最恨的仇敌你也不会愿他踏足。”
+
+@The_monster@痛呼道：“你根本不知道此行牵涉着怎样的祸患！”
+
+# The Mysterious Stranger
+@The_monster@说道：“世人永远分不清吉凶祸福，只因无人能窥破未来。”
+
+@The_monster@说道：“听信我的忠告吧，否则我们都难逃恶果。”
+
+@The_monster@说道：“我曾目睹过世人绝不该见到的惨象。”
+
+@The_monster@说道：“先知之能，本身便是一道诅咒。”
+
+w:5
+@The_monster@说道：“即便吾等皆不过是命运的囚徒，直到咽下最后一口气，我仍要说出真相。”
+%%%%
+Cassandra triumphant
+
+@The_monster@倒吸一口凉气：“难道我……我终于改写了未来吗？”
+%%%%
+Cassandra killed
+
+@The_monster@喘着@possessive@最后一口气，艰难说道：“我……早已试着警告过你……”
+
+@The_monster@喘着@possessive@最后一口气，低语道：“从来……就没有人愿意听……”
+
+@The_monster@喘着@possessive@最后一口气，哀叹道：“你的宿命……由你自己承担吧……”
+%%%%
+friendly Cassandra
+
+@The_monster@苦苦哀求你三思而后行，放弃此番征途。
+
+@The_monster@恳求道：“难道连友人的一句肺腑之言你也不愿听从、不肯就此罢手吗？”
+
+@The_monster@说道：“倘若你一意孤行，就连我也无力救你了。”
+%%%%%
+
+############ CHUCK ### An avid rock collector.
+Chuck
+
+@_chuck_generic_@
+
+w:2
+@_chuck_rare_@
+%%%%
+_chuck_generic_
+
+@The_monster@发出低沉的嘟囔声。
+
+@The_monster@说道：“俺喜欢石头。”
+
+@The_monster@说道：“俺有很多石头。”
+
+@The_monster@说道：“想看看俺的石头吗？”
+
+@The_monster@说道：“你长得倒有点像块石头。”
+
+@The_monster@说道：“大石头、小石头、超大块石头！还有魔法石头！”
+
+VISUAL:@The_monster@嘴角流下了一点口水。
+%%%%
+_chuck_rare_
+
+@The_monster@说道：“俺有最棒的石头。”
+
+VISUAL:@The_monster@满腹狐疑地打量着你。
+
+@The_monster@说道：“不准偷石头！”
+
+@The_monster@狂吼道：“贼啊！”
+
+@The_monster@说道：“就是你拿的。俺看见了。”
+
+@The_monster@说道：“最棒的石头！石头！”
+
+@The_monster@说道：“石头！”
+
+@The_monster@说道：“俺就是大石头！”
+### End CHUCK ###
+%%%%
+Xom Crazy Yiuf
+
+# Socrates
+@The_monster@说道：“未经审视的人生不值得一过。”
+
+# Stephen Hawking
+@The_monster@说道：“我的目标很简单，就是彻底理解宇宙——它为何是这个样子，又为何会存在。”
+
+# Einstein
+@The_monster@说道：“可以说，世界永恒的奥秘就在于它的可理解性。”
+
+# Kierkegaard
+@The_monster@说道：“唤醒沉睡之人，与唤醒一个醒着却梦见自己已经醒来的人，哪一个更难？”
+
+# Chekhov
+@The_monster@说道：“所有人敬奉的都是同一位神，只是人各有异。”
+
+# Nietzsche
+@The_monster@说道：“面对无聊，连神明也徒劳抗争。”
+
+# Ralph Waldo Emerson
+@The_monster@说道：“对我而言，事实无所谓神圣，也无所谓亵渎；我只是个无休止的探索者，不断实验，身后不留过往。”
+
+# Robert Ingersoll
+@The_monster@说道：“当下是全部过往的产物，亦是必然之子，更是全部未来之母。”
+
+# Hume
+@The_monster@说道：“理性不过是我们灵魂中一种奇妙而又难以捉摸的本能。”
+
+# Kant
+@The_monster@说道：“指望被理性启迪，却又事先规定它必须偏向哪一边，这实在是荒谬透顶。”
+
+# The Principia Discordia
+@The_monster@说道：“真正的现实就在那里，但你对‘它’所知的一切都在你自己的脑海里，任凭你随心处置。”
+
+VISUAL:@The_monster@沉思着辩证唯物主义。
+
+VISUAL:@The_monster@思索着存在主义的困境。
+
+VISUAL:@The_monster@在@possessive@斗篷下翻弄着@possessive@笔记。
+
+VISUAL:@The_monster@陷入沉思，发出一声长叹。
+%%%%
+orb Crazy Yiuf
+
+@The_monster@说道：“等等我！”
+
+@The_monster@说道：“你找到它了！”
+
+@The_monster@说道：“带我离开这个鬼地方。”
+
+@The_monster@说道：“你回来接我了。”
+%%%%
+confused Crazy Yiuf
+
+@The_monster@说道：“这胡子痒得要命！”
+
+@The_monster@说道：“我寻思我是不是忘关窗户了。”
+
+VISUAL:@The_monster@若有所思地挠了挠@possessive@脑袋。
+
+@The_monster@说道：“你看见我的眼镜了吗？”
+
+@The_monster@说道：“或许我晚饭该吃点羊肉。”
+
+@The_monster@说道：“噢，这倒挺不错的。”
+
+@The_monster@说道：“你看见我的斗篷了吗？”
+
+@The_monster@笑了起来。
+
+VISUAL:@The_monster@掰着@possessive@手指头数着什么。
+
+@The_monster@说道：“天哪，我的脑袋晕乎乎的！”
+
+@The_monster@说道：“我感觉挺古怪的。”
+%%%%
+_crazy_yiuf_speech_
+
+w:300
+@The_monster@@_crazy_yiuf_speech_verbs_@：“@_crazy_yiuf_sentence_@”
+
+VISUAL:@The_monster@朝你挥舞着@possessive@长棍。@player_only@
+
+@The_monster@喊道：“你腿倒下断了歌，不？”
+
+VISUAL:@The_monster@怒目而视。
+
+VISUAL:@The_monster@在原地转了个圈。
+
+VISUAL:@The_monster@呼啦一下抖开@possessive@斗篷。
+
+@The_monster@说道：“疯了？疯了！？大豪猪！”
+
+@The_monster@唱道：“树啊，树啊，树啊，马戏团！”
+
+w:2
+@The_monster@说道：“我没疯！”
+
+w:2
+# The Lathe of Heaven
+@The_monster@说道：“活在这世上，哪有神志正常的人能不发疯？”
+%%%%
+_crazy_yiuf_speech_verbs_
+
+w:20
+说道
+
+呜咽着说
+
+大喊道
+
+狂笑着说
+
+尖叫道
+
+咆哮道
+
+咬牙切齿地说
+%%%%
+_crazy_yiuf_wordlist1_
+
+你
+
+偷窥
+
+火焰
+
+寒冰
+
+暗影
+
+精铁
+
+行动
+
+土豚
+
+通告
+
+油漆
+
+鼻咕噜
+
+哈
+
+粉末
+
+乱砍
+
+嗤笑
+
+两个
+
+蜡烛
+
+粘胶
+
+腐烂
+
+城堡
+
+胆固醇
+
+伙计
+
+降雪机
+
+皮革
+
+来福枪
+
+琐事
+
+绒毛
+
+豺狼人
+
+宝珠
+
+蝰蛇
+
+呆鸟
+
+金鱼
+
+阵雨
+
+线条
+
+高山
+
+抛掷鬼
+
+音调
+
+东方
+
+枯萎
+
+躺平
+
+白板
+
+花朵
+
+爸爸
+
+妈妈
+
+惠比特犬
+
+干草叉
+
+鳕鱼
+
+食尸鬼
+
+噗噜怪
+
+傻大个
+
+序章
+
+质子
+
+钥匙
+
+岛屿
+
+十
+
+纸牌
+
+西夫·穆纳
+
+卢戈努
+
+小疙瘩
+
+赛跑
+
+种子
+
+蛋糕
+
+柑橘
+
+烟卷
+
+诽谤
+
+肝脏
+
+劫匪
+
+散步
+
+耳屎
+
+千年
+
+神圣
+
+亵渎
+%%%%
+_crazy_yiuf_wordlist2_
+
+哼唱小调
+
+歌唱
+
+歌谣
+
+破碎
+
+手
+
+腿
+
+往下
+
+灌木丛
+
+疲倦
+
+蜗牛
+
+鸡
+
+河马
+
+小虾
+
+佐姆
+
+畏缩
+
+椅子
+
+蓝色
+
+绿色
+
+蜡黄
+
+母猪
+
+马
+
+驴子
+
+楼梯
+
+包装纸
+
+国王
+
+王后
+
+无穷
+
+云朵
+
+袋子
+
+茶
+
+光亮
+
+黑暗
+
+木料
+
+铸锭
+
+水
+
+脚
+
+鞋子
+
+膝盖
+
+手臂
+
+脑袋
+
+眼球
+
+咕噜希姆
+
+呼噜噜
+
+嘟嘟呜嘟
+
+幼稚
+
+布娃娃
+
+七十
+
+噗噗怪
+
+梯子
+
+伊利威利迪利基利
+
+宝珠守卫
+
+蜂巢
+
+陆龟
+
+海龟
+
+龟壳似的
+
+回归歌谣
+
+移动
+
+老糊涂
+
+犬科
+
+猫科
+
+牛科
+
+轻蔑
+
+装腔作势
+
+翠绿
+
+肥猪
+
+埃纳
+
+纺纱虫
+
+阿格雷
+
+阿尔加
+
+梅卡洛洛
+
+迅速
+
+茄紫
+
+血红
+
+二十三
+
+二十七
+
+四十二
+
+不可思议
+
+高高在上
+
+行动
+
+披萨泡泡
+
+捞面勺
+
+嘀咕乱窜
+
+唉呀
+
+咚咚扑通
+
+嘶嘶冒泡
+%%%%
+_dissolution_common_
+
+@The_monster@发出咕噜声。
+
+@The_monster@发出响亮的咕噜声。
+
+@The_monster@发出嘶嘶的腐蚀声。
+
+VISUAL:@The_monster@一阵颤动。
+
+VISUAL:@The_monster@晃了晃身子。
+%%%%
+_dissolution_speech_
+
+@The_monster@说道：“与我永世融为一体吧！”
+
+@The_monster@说道：“融入我的悲伤吧！”
+
+@The_monster@说道：“献给史莱姆之神的粘液！”
+
+@The_monster@说道：“酸液浓于水。”
+
+@The_monster@说道：“酸归酸，泥归泥。”
+
+w:5
+@_dissolution_rare_@
+%%%%
+_dissolution_rare_
+
+@The_monster@说道：“我们生于粘液，终将化为粘液。”
+
+w:1
+@The_monster@说道：“粘液中来，粘液中去。”
+
+@The_monster@说道：“下定决心，融为一体！”
+
+@The_monster@预言道：“酸液洪流必将蚀尽一切污垢！”
+
+w:2
+@The_monster@说道：“万物皆有解药，@possessive@名字就叫溶解者！”
+## END Dissolution ##
+%%%%
+Temple Donald
+
+w:50
+@_generic_Donald_@
+
+@The_monster@说道：“我在这儿永远找不到我想要的祭坛。”
+
+@The_monster@说道：“这儿一堆神明等着人去跪拜，我讨厌这样。”
+
+@The_monster@说道：“你大老远把我引到这儿，就为了逛一逛神庙？”
+
+@The_monster@说道：“这儿的财宝根本不够多。”
+
+@The_monster@说道：“你早就把这儿的符文拿走了，对吧？”
+
+@The_monster@说道：“那些所谓的‘善神’跟别的神一样邪恶。我最讨厌虚伪。”
+
+@The_monster@说道：“我讨厌神庙。”
+
+w:5
+@The_monster@说道：“整座兼容并蓄的酒馆不行吗？”
+%%%%
+Orc Donald
+
+w:50
+@_generic_Donald_@
+
+@The_monster@说道：“兽人可真爱抱怨，不是吗？我讨厌这帮家伙。”
+
+@The_monster@说道：“兽人身上真臭。恶心。”
+
+@The_monster@说道：“好歹这儿有点金币，但也抵消不了这破地方的糟心。”
+
+@The_monster@说道：“我根本扛不动这么多金币！真讨厌。”
+
+@The_monster@说道：“他们到底在挖什么矿啊？我压根没见他们挖过任何东西。”
+
+@The_monster@说道：“你见过半兽人矿工吗？我也没见过。”
+
+VISUAL:@The_monster@踢了一脚石头，沉下脸来。
+
+@The_monster@说道：“这儿怎么这么黑？他们没听说过火把吗？”
+
+@The_monster@琢磨着说：“而且他们丑得像地狱魔鬼一样！”
+
+@The_monster@说道：“我碰见一个兽人，他自称战争领主，我就问他哪儿来的战争？”
+
+@The_monster@说道：“这群兽人蠢得要命，准是把符文当饭吃进肚子里了。”
+
+@The_monster@说道：“我问他们符文怎么走，结果他们冲我打了个饱嗝。”
+
+@The_monster@说道：“说实话，我宁愿去巢穴。起码那里的野兽不会整天发牢骚。”
+
+@The_monster@说道：“我最讨厌爱抱怨的家伙了。”
+%%%%
+Elf Donald
+
+w:50
+@_generic_Donald_@
+
+@The_monster@说道：“谁会把自家大门修在矿坑里啊？蠢透了。”
+
+@The_monster@说道：“但愿这枚符文值回票价！”
+
+@The_monster@说道：“我原以为精灵挺适合开派对的，看来并不是。”
+
+@The_monster@说道：“长得倒挺好看，可无聊得要死。我讨厌这样。”
+
+@The_monster@说道：“老在那儿比比划划的干嘛？我最讨厌这套。”
+
+@The_monster@说道：“这些精灵没一个懂得怎么打架的。我讨厌这帮家伙。”
+
+@The_monster@说道：“话说回来，修个刀剑大厅到底图啥？”
+%%%%
+Swamp Donald
+
+w:50
+@_generic_Donald_@
+
+@The_monster@说道：“什么味儿这么难闻？简直像……呃，恶心死了。”
+
+@The_monster@说道：“如果说有啥比水更让我讨厌，那就是发臭的沼泽死水。”
+
+@The_monster@说道：“我讨厌树。我讨厌沼泽水。我讨厌这鬼地方。”
+
+@The_monster@说道：“听见那嗡嗡声没？我最讨厌那个声音。”
+
+@The_monster@说道：“蚊子吸我的血到底图个啥？”
+
+@The_monster@说道：“真希望这些沼泽蠕虫全淹死。”
+
+@The_monster@说道：“该死，我把火焰剑落在家里了。”
+
+@The_monster@说道：“你不讨厌水蛭吗？反正我讨厌死了。”
+
+@The_monster@说道：“我讨厌蚊子，讨厌程度几乎跟沼泽水不相上下。”
+
+@The_monster@说道：“好歹还有几块干地，我最讨厌浑身湿漉漉的。”
+
+@The_monster@说道：“这儿是闹青蛙灾了还是怎么着？好歹不是蝗虫。”
+
+@The_monster@说道：“九头蛇的脑袋长得越多，我就越讨厌它们。”
+%%%%
+Shoals Donald
+
+w:50
+@_generic_Donald_@
+
+@The_monster@说道：“潮汐？我鄙视潮汐。不，等等，我讨厌潮汐！”
+
+@The_monster@说道：“我爱喝海龟汤，但我讨厌海龟。”
+
+@The_monster@说道：“我还一个海盗都没见着呢。我讨厌海盗。”
+
+@The_monster@说道：“起码这地方没沼泽那么臭。”
+
+@The_monster@说道：“那些海妖快把我的耳朵吵聋了。”
+
+@The_monster@说道：“海妖就该这么唱歌吗？我唱得都比她们好听！”
+
+@The_monster@说道：“这海是从哪儿冒出来的？我以为这儿是地底呢。”
+
+@The_monster@说道：“我喜欢海滩，但我讨厌大海。”
+
+@The_monster@说道：“这潮水涨落也太快了，绝对不正常！”
+
+@The_monster@说道：“好歹周围没有鸭子。我讨厌鸭子。”
+
+@The_monster@说道：“我都湿透了。我最讨厌浑身湿哒哒的！”
+
+@The_monster@说道：“那些克拉肯看起来假得要命。”
+
+@The_monster@说道：“我在找美杜莎女士，你看见她了吗？”
+
+@The_monster@说道：“这些人说的话我一半都听不懂，简直跟希腊天书一样。”
+
+@The_monster@说道：“我还以为他们以诗歌闻名呢。”
+
+@The_monster@说道：“我刚才滑了一跤。我最讨厌摔跤了。”
+
+@The_monster@说道：“真希望这潮水赶紧拿定主意，一涨一落，一涨一落的……”
+
+@The_monster@说道：“一只海龟咬了我一口。我讨厌海龟。”
+
+@The_monster@说道：“刚才有根触手不知从哪儿冒出来摸了我一下。我讨厌触手！”
+%%%%
+Spider Donald
+
+w:50
+@_generic_Donald_@
+
+@The_monster@说道：“你脖子上趴着一只蜘蛛！”
+
+@The_monster@说道：“我讨厌爬来爬去的东西。”
+
+@The_monster@说道：“真该找人打扫一下这儿了。我讨厌蜘蛛网。”
+
+@The_monster@说道：“我叔叔家阁楼里的蜘蛛网比这儿还大。我讨厌死那儿了。”
+
+@The_monster@说道：“我最讨厌被困住动弹不得了。”
+
+@The_monster@说道：“会跳舞的蜘蛛？既没拄拐杖也没戴高礼帽？”
+
+@The_monster@说道：“有东西钻进我裤腿里了！哎呀妈呀！”
+
+@The_monster@说道：“我讨厌毒液，也讨厌被咬。”
+
+@The_monster@说道：“蜘蛛恐惧症才不是病，那是基本常识。”
+
+@The_monster@说道：“那儿，天花板上！还有那面墙上！”
+
+# TODO: If the Hellspider is added, you know what to do.
+%%%%
+Slime Donald
+
+w:50
+@_generic_Donald_@
+
+@The_monster@说道：“战利品都跑哪儿去了？”
+
+@The_monster@说道：“我现在觉得自己像块果冻三明治。”
+
+@The_monster@说道：“这地方真是名副其实的大坑，烂透了。”
+
+@The_monster@说道：“我讨厌绿色。”
+
+@The_monster@说道：“我在这儿什么味儿也闻不出来。我讨厌这样。”
+
+@The_monster@说道：“脚上沾的这层黏糊糊的史莱姆怎么也甩不掉。”
+
+@The_monster@说道：“我老觉得有人在盯着我看，毛骨悚然的。”
+
+@The_monster@说道：“每次觉得有人在盯着我，我都会浑身僵住。”
+
+@The_monster@说道：“酸液团老让我想起胃酸反流。我讨厌反酸。”
+
+@The_monster@说道：“到处都是黏液是怎么回事？简直像个黏液世界。我讨厌黏糊糊的东西。”
+
+@The_monster@说道：“有人说我可以用酸液解决所有麻烦，结果事情变得更糟了。”
+
+@The_monster@说道：“希望那枚符文别黏糊糊的。”
+
+@The_monster@说道：“有块石头自己撞到了我脚趾头上。我讨厌这样。”
+
+@The_monster@说道：“话说水银到底有啥魔法可言的？”
+%%%%
+Snake Donald
+
+w:50
+@_generic_Donald_@
+
+@The_monster@说道：“听见那嘶嘶声没？我讨厌那声音。”
+
+@The_monster@说道：“听见那蜿蜒爬行的沙沙声没？我讨厌那声音。”
+
+@The_monster@说道：“我倒想把这些蛇做成手套，但我讨厌手套。”
+
+@The_monster@说道：“这地方真是个名副其实的大坑。”
+
+@The_monster@说道：“娜迦要蛇甲干嘛？”
+
+@The_monster@说道：“再说了，‘马铠（barding）’到底算啥玩意儿？难不成它还会像吟游诗人一样卖唱换晚饭？”
+
+@The_monster@说道：“法袍是懦夫穿的，真正的战士就该穿重甲！”
+
+@The_monster@说道：“娜迦长得真够丑的。我讨厌娜迦。”
+
+@The_monster@说道：“难道这儿所有的战士都去上过盾牌学校吗？”
+
+@The_monster@说道：“话说回来，那条大蛇干嘛会说话？”
+
+@The_monster@说道：“‘娜迦（naga）’这算哪门子名字？他们连唠叨（nagging）都不怎么在行。”
+
+@The_monster@说道：“好歹这儿没有迦楼罗。我讨厌迦楼罗。”
+
+@The_monster@说道：“本以为这儿应该有更多坑洞才对，结果我一个也没瞧见。”
+
+@The_monster@说道：“我都快待吐了……又或者是我中毒了……”
+
+@The_monster@说道：“我讨厌变异的大蛇。”
+
+@The_monster@说道：“就娜迦还擅长潜行？别逗我笑了。”
+
+@The_monster@说道：“真希望他们能动作快点，别老堵在走廊里。”
+
+@The_monster@说道：“天哪，蜗牛怕是都比这些家伙爬得快。”
+
+@The_monster@说道：“说到底，蛇到底是怎么放出闪电的？”
+
+w:1
+@The_monster@说道：“先是娜迦，又是火蜥蜴。接下来是什么，头上顶着镜子的鳄鱼吗？”
+%%%%
+Vaults Donald
+
+w:50
+@_generic_Donald_@
+
+@The_monster@说道：“宝库？我看这儿干脆叫垃圾场算了。”
+
+@The_monster@说道：“别费劲了，最底层全是一堆破烂。”
+
+@The_monster@说道：“我问典狱长符文在哪儿，她直接把门摔在了我脸上。”
+
+@The_monster@说道：“我可不记得自己收到过什么聚会邀请函。”
+
+@The_monster@说道：“这地方谁设计的？简直就是把一堆古怪的小房间硬凑在一起。”
+
+@The_monster@说道：“这么大一块地方，结果就用来堆这么点破烂。”
+
+@The_monster@说道：“我刚才碰见几个牦牛人，二话不说拔腿就溜，跑得比弩箭还快。”
+
+@The_monster@说道：“我刚才看见一条龙，没敢靠太近——它瞧着性子太反复无常了。”
+
+@The_monster@说道：“为什么守卫这地方的是一群喧闹鬼，而不是去守墓穴？”
+%%%%
+Crypt Donald
+
+w:50
+@_generic_Donald_@
+
+@The_monster@说道：“僵尸真是无聊透顶。”
+
+@The_monster@说道：“天哪，我都等不及要找到符文了。”
+
+@The_monster@说道：“他们得造了几个世纪的僵尸，才能把这地方塞满吧。”
+
+@The_monster@说道：“我脖子好疼。”
+
+@The_monster@说道：“这玩意到底是被诅咒了，还是会下诅咒？我永远分不清。”
+
+@The_monster@说道：“诅咒颅骨、诅咒脚趾……接下来还有啥？”
+
+@The_monster@说道：“这地方连渗人都算不上。”
+
+@The_monster@说道：“这墓穴还真是够‘神秘莫测’的。”
+
+@The_monster@说道：“骷髅看得我直起鸡皮疙瘩。”
+
+@The_monster@说道：“我讨厌骷髅。”
+
+@The_monster@说道：“我讨厌德劳格。”
+
+@The_monster@说道：“我讨厌僵尸。”
+
+@The_monster@说道：“我讨厌吸血鬼。”
+
+@The_monster@说道：“那只食尸鬼害得我直烧心。”
+
+@The_monster@说道：“‘噬尸鬼’到底算哪门子名字啊？”
+
+@The_monster@说道：“门都去哪儿了？”
+
+@The_monster@说道：“说真的，我原以为墓穴里棺材会更多点……”
+
+@The_monster@说道：“这附近你见过装满财宝的石棺吗？我也没见过。”
+
+@The_monster@说道：“但愿战利品别让巫妖看守着。我讨厌巫妖。”
+
+@The_monster@说道：“那具木乃伊也没什么了不起的。”
+
+@The_monster@说道：“这地方的破烂跟别处一模一样。我讨厌那样。”
+
+@The_monster@说道：“这儿怎么这么安静？”
+
+@The_monster@说道：“还什么‘躁动不安的亡灵’呢，就这？”
+
+@The_monster@说道：“它们走起路来一点也不蹒跚嘛，对吧？真讨厌。”
+
+@The_monster@说道：“它们甚至连点曲子都不放。”
+
+@The_monster@说道：“什么破陵墓嘛。”
+
+@The_monster@说道：“刚才我还看见一只斯芬克斯。真讨厌。”
+
+@The_monster@说道：“先是墓穴，又是陵墓，下一个是啥？棺材吗？”
+
+@The_monster@说道：“这么多吸血鬼快把我气得跳脚了！”
+
+@The_monster@说道：“我讨厌复生亡灵，可我忘了为什么！这也让我讨厌！”
+
+@The_monster@说道：“我被一只德劳格扎了根木刺。真讨厌。”
+%%%%
+Abyss Donald
+
+w:50
+@_generic_Donald_@
+
+@The_monster@说道：“可我不想继续往下走了啊！”
+
+@The_monster@说道：“‘不可名状’到底是什么意思啊？”
+
+@The_monster@说道：“我脑子里老是响起那种怪异的尖啸。真讨厌。”
+
+@The_monster@说道：“我从没听说过星星还会诅咒什么东西。”
+
+@The_monster@说道：“我从没听说过星星还会下崽儿的。”
+
+@The_monster@举起@possessive@双手说道：“好吧，我承认，我迷路了！”
+
+@The_monster@说道：“我讨厌那种天旋地转的撕扯感。”
+
+@The_monster@说道：“触手和星星到底跟深渊有什么关系啊？”
+
+@The_monster@说道：“尖啸折光？接下来是不是还要来个唱约德尔调的大石头？”
+%%%%
+Zot Donald
+
+w:50
+@_generic_Donald_@
+
+@The_monster@说道：“我刚才看到个一直变色的龙裔。有些人真是优柔寡断。”
+
+@The_monster@说道：“这下面怎么人人都披着一件斗篷啊？”
+
+@The_monster@说道：“我拿了件多余的护甲给一个龙裔，结果他说穿不下。”
+
+@The_monster@说道：“我老觉得有东西在盯着我。是你吗？”
+
+@The_monster@说道：“到底怎么用电流造出个魔像来啊？”
+
+@The_monster@说道：“‘宝珠守卫’到底是个什么东西？”
+
+@The_monster@说道：“火焰宝珠、毁灭宝珠、佐特宝珠……怎么全都是宝珠？”
+
+@The_monster@说道：“我讨厌宝珠。”
+
+@The_monster@说道：“我讨厌小丑。”
+
+@The_monster@说道：“我讨厌龙裔。”
+
+@The_monster@说道：“我讨厌紫色。”
+
+@The_monster@说道：“他们是在这下面搭马戏团吗？”
+
+@The_monster@说道：“这地方大概平时没什么游客吧。”
+
+@The_monster@说道：“哦，原来那些符文是干这个用的啊！”
+
+@The_monster@说道：“为什么每一层的墙壁都要换个颜色？难道是油漆老用完吗？”
+
+@The_monster@说道：“为什么那些守卫不干脆自己把宝珠偷走呢？”
+
+@The_monster@说道：“但愿别在这下面撞见什么寒冰宝珠！”
+
+@The_monster@说道：“你带了你的寒冰之戒吗？”
+
+@The_monster@说道：“力量宝珠就在这儿？那其他的宝珠又在哪儿？”
+
+@The_monster@说道：“刚才我看到几根看着挺诱人的玉米，结果它居然想吃掉我。真讨厌。”
+%%%%
+orb Donald
+
+w:25
+@_generic_Donald_@
+
+@The_monster@说道：“多谢你替我一路扛着力量宝珠。”
+
+@The_monster@说道：“那玩意重不重啊？我也可以轮流拿一会儿。”
+
+@The_monster@说道：“你不担心有辐射吗？我看你还是把它放下吧。”
+
+@The_monster@说道：“你打算拿那颗宝珠干嘛？”
+
+@The_monster@说道：“你不觉得力量宝珠被放在下面是有原因的吗？”
+
+@The_monster@说道：“我听说要是把它带到地表，世界就会毁灭。”
+
+@The_monster@说道：“肯定会有人来找那颗宝珠的。”
+
+@The_monster@说道：“你确定那是真宝珠，不是什么廉价仿制品？”
+
+@The_monster@说道：“宝珠是到手了。值得吗？”
+
+######################################################################## GODS #
+%%%%
+Zin Donald
+
+w:50
+@_generic_Donald_@
+
+@The_monster@说道：“还说什么传道布教呢，结果换来的就是迎面一拳。”
+
+@The_monster@说道：“这本传教小册子上也没写‘诵经’到底有啥用啊。”
+
+@The_monster@说道：“我想当冒险者，可不想当传教士！”
+
+@The_monster@说道：“话说回来，津要我们的金币到底干嘛用？”
+
+@The_monster@说道：“一个要收钱的神明，怎么看都觉得有点古怪。”
+
+@The_monster@说道：“我这儿有两百枚金币。够治好这些变异了吗？”
+
+@The_monster@说道：“你不是挺喜欢自己那对角的吗？”
+
+@The_monster@说道：“要是我给你二十枚金币，你能把我身上这片讨厌的鳞片弄掉吗？”
+
+@The_monster@捂住@possessive@耳朵。“闭嘴！”
+
+@The_monster@说道：“去信戈扎格的话，同样的钱不是能买到更多东西吗？”
+%%%%
+the Shining One Donald
+
+w:50
+@_generic_Donald_@
+
+@The_monster@说道：“要是别人根本不讲骑士精神，那自己讲骑士精神还有啥意义？”
+
+@The_monster@说道：“我帮一只地精开了门，结果他反手一拳打在我脸上。我讨厌骑士精神。”
+
+@The_monster@说道：“哈！我老远就看见你过来了。”
+
+@The_monster@说道：“你这也太扎眼了，简直像个‘辉光’大灯泡。”
+
+@The_monster@说道：“那我这枚正能量之戒岂不是派不上用场了？”
+
+@The_monster@说道：“你能不能把身上的光调暗一点？刺得我都看不清你，没法下手了。”
+
+@The_monster@说道：“净化之焰？它到底打算净化啥？地板吗？”
+
+@The_monster@说道：“我讨厌光环。”
+%%%%
+Kikubaaqudgha Donald
+
+w:50
+@_generic_Donald_@
+
+@The_monster@说道：“基库巴——啥玩意？这名字到底怎么念啊？”
+
+@The_monster@说道：“抱歉，没听清。你信奉谁来着？这名字怎么拼？”
+
+@The_monster@说道：“你能给我拼一下吗——慢点儿拼？”
+
+@The_monster@说道：“那名字到底怎么发音啊？”
+
+@The_monster@说道：“我讨厌僵尸。”
+
+@The_monster@说道：“呕，你身上一股瘴气味儿！”
+
+@The_monster@说道：“我讨厌苦骸。”
+
+@The_monster@说道：“得挖多深才能源源不断地挖出这么多苦骸啊？”
+
+@The_monster@说道：“你肯定很喜欢受苦吧。我最讨厌痛苦了。”
+
+@The_monster@说道：“这么说，你不管干啥都只会用死灵法术咯？”
+
+@The_monster@说道：“为什么叫‘魔神’？叫‘僵尸之神’不是更贴切吗？”
+
+@The_monster@说道：“我讨厌毁灭。”
+
+@The_monster@说道：“我讨厌绝望。”
+%%%%
+friendly Yredelemnul Donald
+
+@_yredelemnul_Donald_@
+
+__NEXT
+%%%%
+Okawaru Donald
+
+w:50
+@_generic_Donald_@
+
+@The_monster@说道：“一听‘奥卡瓦鲁’这名字，我就老想到佛手瓜。”
+
+@The_monster@说道：“哦，嘿！我正缺一面新盾牌呢。你有多余的吗？”
+
+@The_monster@说道：“装备不错啊。”
+
+@The_monster@问道：“为了那双鞋子，你杀了多少无辜的生灵？”
+
+@The_monster@说道：“奥卡瓦鲁的赏赐简直要人命。”
+
+@The_monster@说道：“你一次只能穿一件斗篷，知道吗？”
+
+@The_monster@说道：“你真以为自己是个英雄吗？我讨厌那样。”
+
+@The_monster@说道：“把胳膊抡飞快到底需要多少‘灵巧’技巧啊？”
+
+@The_monster@说道：“要是公平决斗，我绝对能赢你。不许作弊！”
+%%%%
+Makhleb Donald
+
+w:50
+@_generic_Donald_@
+
+@The_monster@说道：“至少你还有恶魔陪着作伴呢。”
+
+@The_monster@说道：“你确定召唤恶魔是个好主意？”
+
+@The_monster@说道：“喂，扔那些射线的时候看准点儿！”
+
+@The_monster@说道：“等一切都被摧毁之后，你又打算干嘛？”
+
+@The_monster@说道：“我讨厌恶魔。”
+
+@The_monster@说道：“我讨厌鲜血。”
+
+@The_monster@说道：“我讨厌苦痛。”
+
+@The_monster@说道：“我讨厌烙印。”
+
+@The_monster@说道：“我讨厌契约。”
+
+@The_monster@说道：“我讨厌地狱。”
+
+@The_monster@说道：“我刚才踢到脚趾了。这算不算我也被净化了？”
+
+@The_monster@说道：“要是我往自己身上刻个‘滚蛋’，马科列布会照办吗？”
+
+@The_monster@说道：“‘血肉坩埚’是啥玩意？什么高级烧烤店吗？”
+%%%%
+Sif Muna Donald
+
+w:50
+@_generic_Donald_@
+
+@The_monster@说道：“你就没想过要个便携书架吗？”
+
+@The_monster@说道：“想想看，为了满足你这爱好，得砍掉多少棵树啊。”
+
+@The_monster@说道：“天哪，那座图书馆一定大得离谱吧。”
+
+@The_monster@说道：“找到你想要的法术了吗？”
+
+@The_monster@说道：“既然这么爱看书，干嘛不当个图书管理员去？”
+
+@The_monster@说道：“你想起之前忘掉的那件事了吗？真讨厌。”
+
+@The_monster@说道：“感觉就像什么……自助畅读大餐似的。”
+
+@The_monster@说道：“我讨厌书。”
+
+@The_monster@说道：“你身上能带的书总有个上限吧，对吧？”
+
+@The_monster@说道：“能跟变魔术一样学魔法，倒是挺不错的。”
+
+@The_monster@说道：“我讨厌法术。”
+
+@The_monster@说道：“施法反噬最讨厌了，不是吗？”
+%%%%
+Trog Donald
+
+w:50
+@_generic_Donald_@
+
+@The_monster@说道：“话说，你现在还被允许看书吗？”
+
+@The_monster@说道：“你这穴居野人！”
+
+@The_monster@说道：“我听说特罗格有被抛弃的心理阴影。”
+
+@The_monster@说道：“我打赌特罗格下次赐你的斧头会把你送进深渊。”
+
+@The_monster@说道：“我以前也考虑过信特罗格，可狂暴的后遗症太吓人了。”
+
+@The_monster@说道：“我打赌你现在肯定巴不得能施法吧，对不对？”
+
+@The_monster@说道：“你确定你被允许读卷轴吗？”
+
+@The_monster@说道：“嘿，我还以为法杖也是禁用的呢！”
+
+@The_monster@说道：“要是我跟你说我也讨厌魔法，你会改信我吗？”
+
+@The_monster@说道
+%%%%
+Nemelex Xobeh Donald
+
+w:50
+@_generic_Donald_@
+
+@The_monster@说道：“那些牌里都藏着啥？你的未来吗？”
+
+@The_monster@说道：“我敢打赌你现在肯定觉得自己蠢透了吧，嗯？”
+
+@The_monster@说道：“要是我抽一张牌，你能猜出是哪一张吗？”
+
+@The_monster@说道：“你把那么多副牌都塞哪儿去了？”
+
+@The_monster@说道：“我刚才明明看见有张牌从那副牌里掉出来了。”
+
+@The_monster@说道：“这把戏我早见过了。你袖子里藏着一张A，对吧？”
+
+@The_monster@说道：“你真得好好正视一下自己的赌瘾了。”
+
+@The_monster@说道：“来一局‘满地捡52张牌’怎么样？”
+
+@The_monster@大笑道：“孤注一掷的爆炸牌阵……真讨厌。”
+%%%%
+Elyvilon Donald
+
+w:50
+@_generic_Donald_@
+
+@The_monster@说道：“说好的‘首要之义，莫害生灵’呢？”
+
+@The_monster@说道：“替自己的敌人疗伤，听起来难道不是多此一举吗？”
+
+@The_monster@说道：“我看你还是赶紧开始祈祷吧。”
+
+@The_monster@说道：“要是我把武器交给你，你会放过我吗？”
+
+@The_monster@说道：“来啊，开一个我无法拒绝的和平条件吧！”
+
+@The_monster@说道：“你每少杀一个怪物，我就多杀三个。”
+%%%%
+Lugonu Donald
+
+w:50
+@_generic_Donald_@
+
+@The_monster@说道：“你干嘛非要去深渊？度个假吗？”
+
+@The_monster@说道：“我在深渊的时候，从来没有东西攻击过我。”
+
+@The_monster@说道：“你是不是也打算把我放逐过去？”
+
+@The_monster@说道：“你不去腐化它，这世界就已经够糟糕了。”
+
+@The_monster@说道：“你一定很喜欢那些不可名状的恐怖怪物吧。我讨厌它们。”
+
+@The_monster@说道：“一个神明怎么会被放逐到深渊里去呢？”
+%%%%
+Beogh Donald
+
+w:50
+@_generic_Donald_@
+
+@The_monster@说道：“贝奥格肯定挺虚荣的，居然让所有信徒都照着贝奥格自己的模样重塑。”
+
+@The_monster@说道：“刚才有个祭司看着好像要拉我入伙……大概后来又改主意了吧。”
+
+@The_monster@说道：“你以为在水上行走很酷吗？我会游泳。”
+
+@The_monster@说道：“老有人跑过来向你发起挑战，想躲都躲不掉，难道不觉得烦吗？”
+
+@The_monster@说道：“要是最多只能带三个追随者，我肯定会腻歪死的。”
+
+@The_monster@说道：“你上哪儿找那么多骨灰和木炭去给他们全都行膏礼啊？”
+
+@The_monster@说道：“光凭几只兽人可拿不下我。”
+
+@The_monster@说道：“你喜欢站在山顶上布道吗？”
+
+@The_monster@说道：“‘神佑天命’到底是个啥玩意？真讨厌。”
+
+@The_monster@说道：“你最好留神点。左边那个看着就挺容易走丢的。”
+
+@The_monster@说道：“你以为你是救世主？我之前还见过另一个兽人也这么以为呢。”
+
+@The_monster@说道：“救世主？我讨厌救世主。”
+
+@The_monster@鞠了一躬，向你表示臣服。“嘁，开个玩笑罢了。”
+%%%%
+Ignis Donald
+
+w:50
+@_generic_Donald_@
+
+@The_monster@说道：“别打得那么拼命啊！你会把自己烧成灰的。”
+
+@The_monster@说道：“呵，这么说你一死，伊格尼斯也会跟着完蛋……你心里作何感想？”
+
+@The_monster@说道：“按理说火焰之神脑子应该更‘灵光’点才对吧。”
+
+@The_monster@说道：“觉得自己的火焰快熄灭了吗？真讨厌。”
+
+@The_monster@说道：“要是你成了某位神明唯一的信徒，那这神肯定混得特成功，对吧？”
+
+@The_monster@说道：“哦，我还在纳闷那股焦糊味儿是哪儿来的呢。”
+
+@The_monster@说道：“干嘛不去改信那些风头正盛的新锐火焰神明呢？”
+
+@The_monster@说道：“一头撞穿天花板难道不疼吗？”
+
+@The_monster@说道：“哇，居然能升到更高一层楼……这不就叫‘爬楼梯’吗？”
+
+@The_monster@说道：“哇，到处都是火！真讨厌。”
+%%%%
+Jiyva Donald
+
+w:50
+@_generic_Donald_@
+
+@The_monster@说道：“来跟我一起变成黏液吧！”
+
+@The_monster@说道：“你看起来有点黏糊糊的。”
+
+@The_monster@说道：“啊，这就难怪东西全都不见了。”
+
+@The_monster@说道：“等你找到宝珠后，打算去开个果冻养殖场吗？”
+
+@The_monster@说道：“我最讨厌果冻怪占领整层楼了。”
+
+@The_monster@说道：“你的果冻怪把我的午饭吃掉了。我最讨厌那样。”
+
+@The_monster@说道：“我讨厌黏液。”
+
+@The_monster@说道：“你肯定非常讨厌门吧。”
+
+@The_monster@说道：“要是我假装成一只果冻怪，能把你的东西分我点吗？”
+%%%%
+Fedhas Donald
+
+w:50
+@_generic_Donald_@
+
+@The_monster@说道：“浑身上下这么多真菌是怎么回事？”
+
+@The_monster@说道：“我讨厌[树木|植物|真菌]。”
+
+@The_monster@说道：“你喜欢搞园艺吗？我讨厌园艺。”
+
+@The_monster@说道：“话说，你平时是怎么除草的？”
+
+@The_monster@说道：“有株植物朝我吐酸液。我最讨厌那样。”
+
+@The_monster@说道：“你最好祈祷自己别染上过敏症。”
+%%%%
+Cheibriados Donald
+
+w:50
+@_generic_Donald_@
+
+@The_monster@说道：“慢点！”
+
+@The_monster@说道：“你反应可真够慢的，不是吗？”
+
+@The_monster@说道：“其实吧，你要是想的话，我认识一位很厉害的体态训练师。”
+
+@The_monster@说道：“我说话对你来说是不是太快了？”
+
+@The_monster@说道：“看我！我在跑，我在跑呢！”
+
+@The_monster@说道：“快，逃命啊！”
+
+@The_monster@说道：“要不我们赛跑分个胜负怎么样？”
+%%%%
+Xom Donald
+
+w:50
+@_generic_Donald_@
+
+@The_monster@说道：“佐姆？你疯了吗？”
+
+@The_monster@说道：“我实在搞不懂佐姆。”
+
+@The_monster@说道：“我讨厌佐姆。”
+
+@The_monster@说道：“我讨厌神经质的狂笑。”
+
+@The_monster@说道：“我讨厌天降神雷。”
+
+@The_monster@说道：“你要是想要变异，拜吉瓦不是划算得多吗？”
+
+@The_monster@说道：“但愿你喜欢跳舞武器。我讨厌那玩意儿。”
+
+@The_monster@说道：“最近有没有被成群恶魔围攻过？我最讨厌那样了。”
+
+@The_monster@说道：“佐姆根本毫无章法。我最讨厌那样。”
+
+@The_monster@说道：“话说回来，‘佐姆’这算什么名字？”
+
+@The_monster@说道：“话说，‘随机数之神’到底是个什么东西？”
+
+@The_monster@说道：“我以前有过一只泰迪熊。我讨厌它。”
+%%%%
+Vehumet Donald
+
+w:50
+@_generic_Donald_@
+
+@The_monster@说道：“只给法术不给法术书，这算哪门子神明？”
+
+@The_monster@说道：“‘让一切终结于地狱之火’？那为什么只有一个地狱火法术？”
+
+@The_monster@说道：“我讨厌维胡梅特。”
+
+@The_monster@说道：“我讨厌地狱火。”
+
+@The_monster@说道：“话说回来，玩塑能咒法到底有什么意义？”
+
+@The_monster@说道：“你现在觉得施法更容易了吗？”
+
+@The_monster@说道：“我讨厌爆炸。”
+
+@The_monster@说道：“一个几乎不赐予你神力的神明，你却得为他把一切炸个稀巴烂？”
+%%%%
+Ashenzari Donald
+
+w:50
+@_generic_Donald_@
+
+@The_monster@说道：“你看起来像个自以为无所不知的家伙。我最讨厌这种人。”
+
+@The_monster@说道：“如果什么都做不了，全知全能又有什么用？”
+
+@The_monster@冲你做了个鬼脸，高喊道：“该死的诅咒！”
+
+@The_monster@说道：“我曾经被钉在天上过。其实也没什么大不了的。”
+
+@The_monster@说道：“我讨厌偷窥狂。”
+
+@The_monster@说道：“话说回来，一个神明到底得干出什么事才会被诅咒啊？”
+%%%%
+Dithmenos Donald
+
+w:50
+@_generic_Donald_@
+
+@The_monster@说道：“听起来你侍奉的是一位相当见不得光的神明啊。”
+
+@The_monster@说道：“我敢打赌你的前途一片漆黑。”
+
+@The_monster@眯起眼四处张望。“我什么都看不见。我最讨厌那样。”
+
+@The_monster@说道：“我讨厌阴影。”
+
+@The_monster@说道：“我讨厌没有星光的夜晚。”
+
+@The_monster@说道：“你现在还怕黑吗？”
+
+@The_monster@说道：“小心点，别被自己的影子绊倒了。”
+%%%%
+Gozag Donald
+
+w:50
+@_generic_Donald_@
+
+@The_monster@说道：“赏几个子儿花花？”
+
+@The_monster@说道：“我讨厌有钱人。”
+
+@The_monster@说道：“我敢说你连交朋友都得花钱买。”
+
+@The_monster@说道：“难道还嫌药水不够多吗？”
+
+@The_monster@说道：“看来这儿的商店还满足不了你是吧？”
+
+@The_monster@说道：“我看见那边有金币。快，赶紧去捡吧！”
+
+@The_monster@说道：“话说回来，药水跟黄金之神到底有什么关系？”
+
+@The_monster@说道：“如果你把所有金币都给我，我保证我也当你的朋友。”
+%%%%
+Qazlal Donald
+
+w:50
+@_generic_Donald_@
+
+@The_monster@说道：“头顶着这么多风暴云，你晚上到底怎么睡得着？”
+
+@The_monster@说道：“穿过这么厚重的沙尘看东西肯定很费劲吧。”
+
+@The_monster@说道：“我讨厌风暴。”
+
+@The_monster@说道：“我讨厌灾难。”
+
+@The_monster@说道：“我讨厌元素生物。”
+
+@The_monster@说道：“你刚说什么？抱歉，这儿实在太吵了，我没听清。”
+
+@The_monster@说道：“好吧，至少你永远不缺伴儿。”
+
+@The_monster@说道：“太棒了，这下我的盾牌全弄脏了。”
+%%%%
+Ru Donald
+
+w:50
+@_generic_Donald_@
+
+@The_monster@说道：“是不是少了点什么东西？”
+
+@The_monster@说道：“我讨厌献祭。”
+
+@The_monster@说道：“我讨厌献祭者。”
+
+@The_monster@说道：“我有一次整整一个星期不吃肉。我讨厌那样。”
+
+@The_monster@说道：“我有一次整整一个星期不喝酒。我讨厌那样。”
+
+@The_monster@说道：“我讨厌现实隐藏的层面。”
+
+@The_monster@说道：“我讨厌存在主义的怀疑。”
+
+@The_monster@说道：“那伟大的湮灭真理就是——我讨厌你。”
+%%%%
+Pakellas Donald
+
+w:50
+@_generic_Donald_@
+
+@The_monster@说道：“我讨厌发明家。”
+
+@The_monster@说道：“你带着这么一大堆小玩意儿，是把自个儿当成典当行了吗？”
+
+@The_monster@说道：“话说回来，你拿到宝珠后打算干嘛？拿它做实验吗？”
+
+@The_monster@说道：“我敢打赌，这次你靠[分析|发明]可蒙混不过去了。”
+
+@The_monster@说道：“能借你那[魔杖|神灯|扇子]用一下吗？你肯定有多余的。”
+%%%%
+Hepliaklqana Donald
+
+w:50
+@_generic_Donald_@
+
+@The_monster@说道：“我参加过一次家族聚会。我讨厌透了。”
+
+@The_monster@说道：“谁会想去铭记自己的先祖啊？他们早就死透了。”
+
+@The_monster@说道：“要是你的先祖真那么骁勇善战，那怎么还会死呢？”
+
+@The_monster@说道：“你还记得宝珠在哪儿吗？”
+
+@The_monster@说道：“鬼故事？哦哟，我好怕怕哦！”
+
+@The_monster@说道：“你的先祖总是正好懂得怎么打架，未免也太巧了吧？”
+
+@The_monster@说道：“我忘了刚才想说什么了。我最讨厌那样。”
+%%%%
+Uskayaw Donald
+
+w:50
+@_generic_Donald_@
+
+@The_monster@说道：“跳舞？谢了，我不跳舞。”
+
+@The_monster@说道：“我讨厌鼓声。”
+
+@The_monster@说道：“我讨厌圣咏。”
+
+@The_monster@说道：“足尖之诗？我看你只是在乱踩乱跺罢了。”
+
+@The_monster@说道：“你这么手舞足蹈的，看起来真滑稽。”
+
+@The_monster@说道：“那算什么跳舞，不过是花里胡哨地杀人罢了。”
+
+@The_monster@说道：“哪门子的舞蹈会把观众给炸飞啊？”
+%%%%
+Wu Jian Donald
+
+w:50
+@_generic_Donald_@
+
+@The_monster@说道：“道？我怎么哪儿都看不见路呢。”
+
+@The_monster@说道：“你还要蹬墙乱跳？我最讨厌那样。”
+
+@The_monster@说道：“看你转来转去的我都头晕了。我讨厌那样。”
+
+@The_monster@说道：“干嘛不直接砍过去，非要搞这些转圈翻跟头的鬼把戏？”
+
+@The_monster@说道：“整天听那帮老顽固对你指手画脚，你不嫌烦吗？”
+
+@The_monster@说道：“以无道为道？听起来简直一派胡言。”
+%%%%
+No God Donald
+
+w:50
+@_generic_Donald_@
+
+@The_monster@说道：“没有神明相伴，你不觉得孤单吗？”
+
+@The_monster@说道：“我讨厌诸神。”
+
+@The_monster@说道：“我讨厌无神论者。”
+
+w:5
+@The_monster@说道：“我讨厌诸神，诸神也讨厌我。”
+
+@The_monster@说道：“你连赌咒发誓都找不到神明可搬出来了吧。”
+
+@The_monster@说道：“你是不是错过了万神庙？”
+%%%%
+_generic_Donald_
+
+@The_monster@说道：“你长得真丑。你自己知道吗？”
+
+@The_monster@说道：“这真是一场毫无意义的冒险。”
+
+@The_monster@说道：“没有宝珠，他们就不让我加入冒险者俱乐部。”
+
+@The_monster@说道：“我讨厌这鬼地方。”
+
+@The_monster@说道：“我也讨厌你。”
+
+@The_monster@说道：“我脚疼。”
+
+@The_monster@说道：“我手也疼。”
+
+@The_monster@说道：“我觉得我快要咳嗽了。我最讨厌那样。”
+
+@The_monster@说道：“我头疼死了。我最讨厌那样。”
+
+@The_monster@说道：“你身上穿的那个颜色？我讨厌。”
+
+@The_monster@说道：“正所谓，罐子总是半空的。”
+
+@The_monster@说道：“而你还以为自己够倒霉了……”
+
+@The_monster@说道：“真想知道这鬼地方有没有尽头。”
+
+@The_monster@说道：“难道下面一层层全都是乌龟不成？”
+
+@The_monster@说道：“建造这鬼地方的人？他们肯定都疯了。”
+
+@The_monster@说道：“这儿的空气臭死了。我讨厌那样。”
+
+@The_monster@说道：“我敢说那颗宝珠根本也没什么了不起的。”
+
+@The_monster@说道：“话说回来，那个‘宝珠’到底是个啥玩意儿？”
+
+@The_monster@说道：“但愿我大老远跑来，不是为了找一个高级镇纸。”
+
+@The_monster@说道：“我实在搞不懂二十七这个数字到底特别在哪里。”
+
+@The_monster@说道：“这儿的其他家伙全都粗鲁极了。”
+
+@The_monster@说道：“也许我下次会去地狱逛逛。”
+
+@The_monster@说道：“宝库看起来有点无聊啊。”
+
+@The_monster@说道：“我从来都看不懂这些卷轴上写的什么鬼玩意儿。”
+
+@The_monster@叹了口气。
+
+VISUAL:@The_monster@痛苦地皱起眉。
+
+VISUAL:@The_monster@朝你比了个粗鲁的手势。
+
+VISUAL:@The_monster@摇了摇@possessive@头。
+
+@The_monster@说道：“哪个疯子会用门来盖一间屋子啊？”
+
+@The_monster@说道：“为什么会有人把一把剑放进小盒子里？”
+
+@The_monster@说道：“我觉得我讨厌河流，但我想不起为什么了。”
+
+@The_monster@说道：“那个拿着镰刀的家伙真是坏透了。”
+
+w:1
+@The_monster@说道：“‘方特勒罗伊’到底算什么名字？”
+
+w:1
+@The_monster@说道：“这到底是怎么一回事？！”
+%%%%
+friendly Donald
+
+w:50
+@_generic_Donald_@
+
+@The_monster@唱道：“玫瑰是红的 / 紫罗兰是蓝的 / 我讨厌许多东西 / 但最讨厌的还是你！”
+%%%%
+default hostile confused Donald
+
+@The_monster@说道：“我想现在一切都好起来了吧？”
+
+@The_monster@说道：“其实嘛，我还挺喜欢你的。”
+
+@The_monster@说道：“哦天哪，哦天哪，太棒了！”
+
+@The_monster@说道：“哎呀，呸！”
+
+@The_monster@说道：“可是我有老婆！还有孩子！我有吗？”
+
+@The_monster@尖叫起来。
+
+@The_monster@发出呱呱的鸭叫声。
+
+@The_monster@说道：“我的腿！我的腿！我的腿怎么了？”
+
+@The_monster@五音不全地哼唱起来。
+
+VISUAL:@The_monster@跳起了一段欢快的小舞蹈。
+
+VISUAL:@The_monster@把一根手指塞进了@possessive@鼻孔里。
+
+VISUAL:@The_monster@用力拉扯着@possessive@头发。
+
+VISUAL:@The_monster@在原地轻轻地转着圈。
+%%%%
+Donald marionette
+
+@The_monster@说道：“别像摆弄廉价袜子木偶一样摆布我。我讨厌那样。”
+%%%%
+Donald riddle
+
+@The_monster@说道：“那个老掉牙的谜语谁都知道了。来点有创意的行不行。”
+%%%%
+Donald killed
+
+w:100
+__NONE
+
+w:1
+@The_monster@说道：“我要死了。我讨厌这样。”
+%%%%
+Donald banished
+
+w:100
+__NONE
+
+w:1
+@The_monster@说道：“被放逐到深渊了。我讨厌这样。”
+%%%%
+Donald triumphant
+
+@The_monster@说道：“我赢了。我……倒是不讨厌这样。”
+
+@The_monster@说道：“好吧，也许你其实也没那么讨厌。”
+%%%%
+twin_died Dowan
+
+VISUAL:@The_monster@悲痛欲绝，浑身颤抖。
+
+@The_monster@说道：“魔法终将战胜一切！”
+
+@The_monster@说道：“她的死绝不会白费！”
+
+@The_monster@说道：“没有她，我该怎么活下去？”
+
+@The_monster@气息微弱地低喃道：“可她是我唯一的……”
+%%%%
+twin_banished Dowan
+
+VISUAL:@The_monster@悲痛欲绝，浑身颤抖。
+
+@The_monster@说道：“我一定会找到她！我一定会把她带回来！”
+
+@The_monster@说道：“她绝不会永远迷失！”
+%%%%
+twin_slimified Dowan
+
+VISUAL:@The_monster@悲痛欲绝，浑身颤抖。
+
+@The_monster@说道：“我一定会找到办法解除这一切！”
+
+@The_monster@说道：“把她变回来！立刻！”
+%%%%
+fleeing Dowan
+
+VISUAL:@The_monster@惊恐地哭喊起来。
+%%%%
+_Dowan_common_
+
+VISUAL:@The_monster@冷笑一声，朝@at_foe@伸出一根纤细的手指。
+
+@The_monster@@to_foe@说道：“我的弱点，正是她的强项！”
+
+@The_monster@@to_foe@说道：“别碰我的脸！”
+
+@The_monster@@to_foe@说道：“魔法与剑刃并肩，必将把你击败。” @player_only@
+%%%%
+_Dowan_rare_
+
+VISUAL:@The_monster@抛起并接住一团魔法烈焰，随后冷笑一声。
+
+VISUAL:@The_monster_possessive@长袍被一阵魔法微风吹得猎猎作响。
+
+VISUAL:@The_monster_possessive@双脚短暂地与地面融为一体。
+
+VISUAL:@The_monster@凭空唤出一股清泉，残忍地大笑起来。
+
+@The_monster@@to_foe@低声耳语道：“很快就要结束了。”
+
+@The_monster@@to_foe@嘶声道：“侮辱我的美貌只会让我战斗得更加凶猛！”
+
+@The_monster@@to_foe@说道：“剑刃力有未逮之处，魔法自会得胜！”
+
+@The_monster@@to_foe@说道：“死亡之中也有某种美感，你不觉得吗？”
+
+@The_monster@嗤笑着你。“别异想天开了，你是不可能赢的！”
+%%%%
+Dowan_Duvessa_dies
+
+@The_monster@惨叫道：“不！不！”
+
+VISUAL:@The_monster@似乎被悲痛彻底淹没。
+
+@The_monster@惨叫道：“不！哦不！”
+
+@The_monster_possessive@双眸骤然暗沉。“你犯下了不可挽回的大错。”
+%%%%
+Dowan_Duvessa_dies_invisible
+
+@The_monster@声嘶力竭地惨叫道：“不！不！不！”
+%%%%
+Dowan_Duvessa_dies_distance
+
+你听见远处传来一声绝望的哀嚎。
+%%%%
+twin_died Duvessa
+
+VISUAL:@The_monster@在暴怒与悲痛的交织中浑身颤抖。
+
+VISUAL:@The_monster@咬紧@possessive@牙关，凝神聚气。
+
+@The_monster@说道：“剑刃必将斩断悲伤！”
+
+@The_monster@说道：“他的死绝不会白费！”
+
+@The_monster@说道：“我一定要为他报仇！”
+
+@The_monster@说道：“哪怕踏入地狱，我也要把他带回来！”
+
+VISUAL:@The_monster@痛哭失声。
+%%%%
+twin_ikilled Duvessa
+
+VISUAL:@The_monster@在悲痛与惊骇中浑身颤抖。
+
+@The_monster@说道：“我都做了些什么？我都做了些什么？”
+
+@The_monster@说道：“犯下如此大错，我还有何颜面活下去？”
+
+@The_monster@凄厉地尖叫起来。
+%%%%
+twin_banished Duvessa
+
+VISUAL:@The_monster@在暴怒与悲痛的交织中浑身颤抖。
+
+VISUAL:@The_monster@咬紧@possessive@牙关，凝神聚气。
+
+@The_monster@说道：“我一定会把他带回来！”
+%%%%
+twin_ikilled Dowan
+
+VISUAL:@The_monster@惊恐地瞪大了双眼。
+
+@The_monster@放声尖叫。
+
+@The_monster@摇着@possessive@头说道：“不，不，不！”
+
+@The_monster@尖叫道：“不！我都干了些什么？”
+%%%%
+_Duvessa_common_
+
+VISUAL:@The_monster@拿着@possessive@武器@at_foe@比划了一下。
+
+@The_monster@@to_foe@说道：“我的弱点，正是他的强项！”
+
+@The_monster@@to_foe@说道：“法术折戟之处，利剑自当破敌！”
+
+@The_monster@@to_foe@说道：“当魔法与剑刃合二为一，世间无可阻挡。”
+%%%%
+_Duvessa_rare_
+
+@The_monster@@_shouts_@@to_foe@：“你跑得了一时，可永远逃不出我们的掌心！” @player_only@
+
+@The_monster@@to_foe@说道：“我不在乎花架子，我只在乎剑技！”
+
+@The_monster@@to_foe@说道：“看见刚才那一招了吗？完美无瑕！”
+
+@The_monster@@to_foe@说道：“美貌不过浮于表皮，而我的利刃能刺穿得深得多。”
+
+@The_monster@@to_foe@说道：“苦练，苦练，再苦练！总有一天你能赶上我的。” @player_only@
+%%%%
+Duvessa_Dowan_dies
+
+@The_monster@愤怒地嘶吼起来。
+
+@The_monster@怒吼道：“不！你竟敢如此！”
+
+VISUAL:@The_monster@失声痛哭，并@at_foe@挥舞着@possessive@武器。
+%%%%
+Duvessa_Dowan_dies_invisible
+
+@The_monster@愤怒地嘶吼起来。
+
+@The_monster@用充满怒火的声音尖叫道：“不，不！”
+
+@The_monster@盛怒之下大喊道：“不！”
+%%%%
+Duvessa_Dowan_dies_distance
+
+你听到远处传来一声愤怒的尖叫。
+%%%%
+Duvessa_Dowan_dies_bytwin
+
+@The_monster@惊恐地尖叫。
+
+w:1
+@The_monster@尖叫道：“不！我都干了些什么？”
+%%%%
+_Edmund_common_
+
+VISUAL:@The_monster@用@possessive@连枷@at_foe@晃了晃。
+
+@The_monster@清了清@possessive@嗓子。
+
+@The_monster@说道：“你绝对不敢相信我花多少钱买的这把连枷。”
+
+@The_monster@问@foe,@“你见过我那了不起的哥哥了吗？”
+
+@The_monster@@to_foe@说道：“我兴许不擅长魔法，但我照样能宰了你！”
+
+@The_monster@说道：“大伙儿都觉得我哥天下第一。我看他就是个疯子。”
+
+@The_monster@说道：“其实我算账也挺厉害的。”
+
+@The_monster@说道：“居然有人诬蔑我是个扒手！”
+%%%%
+_Edmund_rare_
+
+VISUAL:@The_monster@咬了咬@possessive@牙，随即叹了口气。
+
+w:1
+VISUAL:@The_monster@看上去满脸嫉妒。
+
+@The_monster@说道：“不管哪天比，连枷都比镰刀强多了！”
+
+w:5
+@The_monster@说道：“法术这玩意儿到底有什么用？”
+
+w:5
+@The_monster@嘟囔道：“谁稀罕那些法术啊？”
+
+@The_monster@说道：“人人嘴里念叨的都是我哥。‘埃德蒙是谁？’他们居然这么问！”
+
+@The_monster@说道：“人们会记住我的！记住我，然后去死！”
+
+w:1
+@The_monster@说道：“兴许我该买个爵位。‘埃德蒙伯爵’听起来怎么样？”
+
+w:1
+@The_monster@抱怨道：“我爹娘从来就没空搭理过我！”
+%%%%
+Edmund triumphant
+
+@The_monster@说道：“这下总算让我哥见识见识了！”
+
+@The_monster@说道：“我倒想看看镰刀能不能打出这效果！”
+
+@The_monster@嘟囔着抱怨道：“这回他们总该把目光放在我身上了吧！”
+%%%%
+_Erica_common_
+
+VISUAL:@The_monster@愤怒地扭动着她的触手。
+
+@The_monster@狂乱地咕噜作响。
+
+@The_monster@@to_foe@说道：“我比你强出太多了。”
+
+@The_monster@@to_foe@说道：“我喜欢令人战栗，但杀戮更让人愉悦。”
+
+@The_monster@@to_foe@说道：“迅疾而完美。这就是我的杀戮之道。”
+
+# Victor Hugo
+@The_monster@@at_foe@尖啸道：“你的鲜血将喷涌，你的皮肉将爆裂！”
+%%%%
+_Erica_rare_
+
+@The_monster@@at_foe@尖啸道：“快点，死亡正等着你！”
+
+@The_monster@@at_foe@尖啸道：“我死也不会说出它在哪儿！”
+
+@The_monster@@at_foe@尖啸道：“你休想拿到它！”
+
+# Victor Hugo again
+@The_monster@@to_foe@说道：“与吸盘相比，利爪算得了什么！”
+
+@The_monster@@to_foe@自夸道：“若论制造恐惧，我便是杰作！”
+
+@The_monster@@to_foe@自夸道：“若非因为我，理性本该大获全胜！”
+%%%%
+Erica triumphant
+
+@The_monster@开始得意忘形地发出阵阵无法自抑的咕噜声。
+## END Erica ##
+%%%%
+_Erolcha_common_
+
+@The_monster@发出震天咆哮。
+
+@The_monster@低声咆哮。
+
+VISUAL:@The_monster@试图咧嘴露出邪恶的笑容。
+
+@The_monster@@at_foe@怒吼道：“去死！”
+
+@The_monster@@at_foe@大喊道：“午饭！”
+
+@The_monster@@at_foe@咆哮道：“埃罗尔查宰了你！”
+%%%%
+_Erolcha_rare_
+
+@The_monster@@at_foe@吼道：“开吃！”
+
+@The_monster@@at_foe@喊道：“站住！埃罗尔查打你！”
+
+@The_monster@@at_foe@吼道：“血！”
+
+@The_monster@@at_foe@咆哮道：“埃罗尔查砸扁你的脑袋！”
+
+@The_monster@@at_foe@吼道：“埃罗尔查最喜欢杀掉你了！”
+
+@The_monster@@at_foe@咆哮道：“埃罗尔查生气了！”
+%%%%
+Erolcha banished
+
+__NONE
+
+w:1
+@The_monster@尖叫道：“等等！本来该是埃罗尔查这么干的！”
+
+## END Erolcha ##
+%%%%
+_Eustachio_common_
+
+@The_monster@@at_foe@高喊道：“我终于能报仇雪恨了！”
+
+@The_monster@@at_foe@大喊道：“喂，你杀了我最心爱的蝙蝠！”
+
+@The_monster@@to_foe@说道：“召唤术可真有意思！”
+
+@The_monster@@to_foe@说道：“我的盟友们会为我复仇的。”
+
+@The_monster@怒吼道：“此等暴行唯有鲜血方能洗刷！”
+
+@The_monster@立下誓言：“吾愿为挚友赴死！”
+
+@The_monster@怒斥道：“下地狱去吧，毫无荣誉的恶徒！”
+
+@The_monster@质问道：“没有礼数、美德与荣誉，你究竟是如何活在世上的？”
+%%%%
+_Eustachio_rare_
+
+@The_monster@@at_foe@喝骂道：“背信弃义的叛徒，受死吧！”
+
+VISUAL:@The_monster@捻了捻@possessive@八字胡。
+
+@The_monster@呼唤暗影之力！
+
+@The_monster@吹嘘道：“我能自那无垠深渊唤出幽灵。”
+%%%%
+Eustachio triumphant
+
+VISUAL:@The_monster@捻了捻@possessive@八字胡。
+
+@The_monster@说道：“一切毫无荣誉的无赖皆是此等下场。”
+## END Eustachio ##
+%%%%
+_Frances_common_
+
+VISUAL:@The_monster@@at_foe@冷笑了一声。
+
+VISUAL:@The_monster@用手指抚过@possessive@伤疤。
+
+@The_monster@用一种晦涩难解的语言开口说道。
+
+@The_monster@低声念出一个几乎难以启齿的词。
+
+@The_monster@说道：“拿出你征战四方的凭证，我便称你为伟大的冒险者。” @player_only@
+
+@The_monster@说道：“我统御着恶魔大军。而你又统御着什么？” @player_only@
+
+@The_monster@说道：“我只敬重实力与力量。我在你身上却丝毫看不出。” @player_only@
+
+@The_monster@说道：“我通晓恶魔的语言！”
+
+@The_monster@嚎叫出一句无法形容的诅咒。
+
+@The_monster@说道：“我曾见识过超越一切想象的世界与宇宙。”
+%%%%
+_Frances_rare_
+
+VISUAL:@The_monster@摆出防御架势。
+
+@The_monster@从喉咙深处发出一连串含混的音节。
+
+@The_monster@说道：“魔鬼身上自有一种诡异的美感，你不觉得吗？”
+
+@The_monster@说道：“明知我的实力，你还敢向我发起挑战？”
+
+@The_monster@说道：“在单打独斗中，我从未败过。”
+
+@The_monster@说道：“战士生来便是为了战争与厮杀。你也配自称战士？”
+
+w:1
+@The_monster@说道：“就连地狱大厅也困不住我。”
+
+@The_monster@说道：“我定会击败你，对此我毫不怀疑！” @player_only@
+%%%%
+Beogh Frederick
+
+w:2
+@The_monster@说道：“你带来的援兵还不够多。等凑齐了再来吧！”
+
+w:30
+@Frederick@
+%%%%
+Okawaru Frederick
+
+w:2
+@The_monster@说道：“呸！靠神明赐予力量的人一辈子都难成大器。”
+
+w:30
+@Frederick@
+%%%%
+_Frederick_common_
+
+VISUAL:@The_monster@渴望着一位旗鼓相当的对手。
+
+VISUAL:@The_monster@夸张地打了个哈欠。
+
+@The_monster@随口指点了几句战术。
+
+@The_monster@说道：“如今的冒险者连路都走不明白，更别提战斗了。”
+
+@The_monster@说道：“在我那个年代，英雄二字分量极重。如今嘛，不过是死得更快罢了。”
+
+@The_monster@说道：“这也敢自称冒险者？哈！”
+
+@The_monster@说道：“我今天已经宰了五个所谓的‘冒险者’。你会是第六个吗？”
+
+@The_monster@说道：“挑战我？凭你，还是凭你背后的哪路大军？” @player_only@
+
+@The_monster@@to_foe@说道：“我何必费神与你这种货色交手？”
+%%%%
+_Frederick_rare_
+
+VISUAL:@The_monster@擦拭着@possessive@单片眼镜。
+
+VISUAL:@The_monster@露出百无聊赖的神情。
+
+VISUAL:@The_monster@叹了口气。
+
+@The_monster@痛斥着世风日下、荣誉沦丧。
+
+@The_monster@说道：“在我眼里，你们这些冒险者全是一个模子刻出来的！一群笨手笨脚的软脚虾！” @player_only@
+
+# extra-silly
+w:5
+@The_monster@说道：“对你而言，今天是你一生中最艰难的死战。而对我而言……嗯，一会儿就该吃午饭了。” @player_only@
+
+@The_monster@说道：“兴许我当年该去当个伐木工。大树反抗起来说不定还更像样些。”
+
+@The_monster@说道：“杀你简直是桩苦差事，半点乐趣也没有。” @player_only@
+
+@The_monster@仔细打量着@foe@。“旁人曾告诉我，只有像样的对手才能走到这里。”
+%%%%
+Frederick triumphant
+
+@The_monster@嗤笑道：“你根本没有半点胜算。”
+
+@The_monster@叹道：“总有一天，我会遇上真正的强敌吧。”
+
+@The_monster@说道：“真是一桩苦差。”
+
+@The_monster@说道：“你甚至连死都死不像样。”
+
+@The_monster@叹道：“屠戮孱弱的@player_genus_plural@，丝毫不能证明我的高人一等。”
+
+@The_monster@叹道：“又是一场白费功夫。”
+%%%%
+Frederick riddle
+
+@The_monster@叹道：“你的脑子不知怎的，竟比你的爪子还要迟钝。”
+%%%%
+Ashenzari Frederick triumphant
+
+@The_monster@遗憾地摇着@possessive@头：“心甘情愿戴上神明的枷锁……真是可悲。”
+
+@Frederick@
+%%%%
+Beogh Frederick triumphant
+
+@The_monster@叹道：“你的同胞只会拖你的后腿，@player_genus@。”
+
+@Frederick@
+%%%%
+Cheibriados Frederick triumphant
+
+@The_monster@说道：“高兴点吧——死透之后，你可就再也慢不到哪儿去了。”
+
+@Frederick@
+%%%%
+Dithmenos Frederick triumphant
+
+@The_monster@说道：“是你消失在黑暗中的时候了。”
+
+@Frederick@
+%%%%
+Elyvilon Frederick triumphant
+
+@The_monster@说道：“医者，先自医吧。”
+
+@Frederick@
+%%%%
+Fedhas Frederick triumphant
+
+@The_monster@说道：“你已经是坟头草了，凡人。”
+
+@Frederick@
+%%%%
+Gozag Frederick triumphant
+
+@The_monster@说道：“你的贪婪拖垮了你。”
+
+@Frederick@
+%%%%
+Hepliaklqana Frederick triumphant
+
+@The_monster@说道：“仰仗先祖的功业，并没能给你带来丝毫荣光。”
+
+@Frederick@
+%%%%
+Ignis Frederick triumphant
+
+@The_monster@说道：“信奉一位连余烬都比你还要黯淡的神明，真是愚不可及。”
+
+@Frederick@
+%%%%
+Jivya Frederick triumphant
+
+@The_monster@说道：“我们的这场交锋，就像你信奉的神明一样索然无味、毫无章法。”
+
+@Frederick@
+%%%%
+Kikubaaqudgha Frederick triumphant
+
+@The_monster@叹道：“去和你顶礼膜拜的尸骸作伴吧，凡人。”
+
+@Frederick@
+%%%%
+Lugonu Frederick triumphant
+
+@The_monster@说道：“这就送你一场更彻底的放逐，凡人。”
+
+@Frederick@
+%%%%
+Makhleb Frederick triumphant
+
+@The_monster@说道：“顺便把你的恶魔也一并带走。”
+
+@Frederick@
+%%%%
+Nemelex Xobeh Frederick triumphant
+
+@The_monster@说道：“看来你只能弃牌认输了，赌徒。”
+
+@Frederick@
+%%%%
+Okawaru Frederick triumphant
+
+@The_monster@说道：“现在，你可觉得我是个够格的对手了？”
+
+@Frederick@
+%%%%
+Qazlal Frederick triumphant
+
+@The_monster@说道：“总算能清静一会儿了。”
+
+@Frederick@
+%%%%
+Ru Frederick triumphant
+
+@The_monster@说道：“你舍弃了太多本属于自己的东西。”
+
+@Frederick@
+%%%%
+Sif Muna Frederick triumphant
+
+@The_monster@叹道：“一味依赖他人的学识毫无用处，凡人。”
+
+@Frederick@
+%%%%
+Trog Frederick triumphant
+
+@The_monster@说道：“我敢肯定，你死后会变成一个非常暴躁的幽灵。”
+
+@Frederick@
+%%%%
+Uskayaw Frederick triumphant
+
+@The_monster@说道：“你的舞步就此跳到尽头了。”
+
+@Frederick@
+%%%%
+Vehumet Frederick triumphant
+
+@The_monster@说道：“法师只应当依靠自己的真本事。”
+
+@Frederick@
+%%%%
+Wu Jian Frederick triumphant
+
+@The_monster@说道：“你只该依仗自己锤炼出来的武艺。”
+
+@Frederick@
+%%%%
+Xom Frederick triumphant
+
+@The_monster@皱起眉头说道：“甘愿沦为佐姆的玩物……真是古怪的行径。”
+
+@Frederick@
+%%%%
+Yredelemnul Frederick triumphant
+
+@The_monster@说道：“去加入你所侍奉的亡灵军团，从中寻求慰藉吧。”
+
+@Frederick@
+%%%%
+Zin Frederick triumphant
+
+@The_monster@说道：“比信徒更令人厌烦的，也就只有到处传教的家伙了。”
+
+@Frederick@
+%%%%
+the Shining One Frederick triumphant
+
+@The_monster@说道：“光芒越是耀眼的冒险者，燃尽得也越快。”
+
+@Frederick@
+%%%%
+_Fannar_common_
+
+VISUAL:@The_monster@冰冷地瞪着@at_foe@。
+
+VISUAL:点点雪花在@the_monster@身上凝结。
+
+VISUAL:@The_monster@拂去@possessive@长袍上的几片雪花。
+
+@The_monster@对着@reflexive@低声念诵着神秘的咒语。
+%%%%
+_Fannar_rare_
+
+@The_monster@@to_foe@说道：“冻结吧！”
+
+@The_monster@@to_foe@说道：“我将把你连同灵魂一起冻成冰！”
+
+@The_monster@@to_foe@说道：“冰冷的拥抱正等待着你……”
+
+@The_monster@@to_foe@说道：“你会变成一座相当精致的冰雕。”
+
+@The_monster@@to_foe@说道：“这难道没有让你感到阵阵寒意吗？”
+%%%%
+_Gastronok_common_
+
+VISUAL:@The_monster@发出哗啦哗啦的黏液声四处挪动。
+
+@The_monster@咕噜咕噜地说道：“我要吃了你，我一定要吃了你！”
+
+@The_monster@咕噜咕噜地说道：“小点心！小点心！”
+
+@The_monster@咕噜咕噜地叫了一声。
+
+@The_monster@发出了一声怪响。
+%%%%
+_Gastronok_rare_
+
+VISUAL:@The_monster_possessive@大嘴张开，齿舌疯狂地舞动着。
+
+VISUAL:@The_monster@被一阵突如其来的微风吹得晃了晃。
+
+VISUAL:@The_monster_possessive@眼柄摇摇晃晃，差点把@possessive@巫师帽甩掉。
+
+@The_monster@咕噜咕噜地说道：“我就喜欢这种口感的食物——跑得够快！”
+
+@The_monster@咕噜咕噜地说道：“慢点儿，好让我吃掉你。”
+
+@The_monster@咕噜咕噜地说道：“你是巫师吗？巫师尝起来挺美味的……”
+
+@The_monster@咕噜咕噜地说道：“好————饿————啊！”
+
+@The_monster@咕噜咕噜地说道：“吃啥补啥，这话一点不假。”
+
+@The_monster@咕噜咕噜地说道：“我敢打赌你一定很美味。”
+%%%%
+Gastronok triumphant
+
+@The_monster@咕噜咕噜地说道：“开饭时间到！”
+
+@The_monster@咕噜咕噜地说道：“总算赶上了，我都快饿死了！”
+
+@The_monster@咕噜咕噜地说道：“让我尝尝你是不是跟上次那个巫师一样美味。”
+%%%%
+_Grinder_common_
+
+VISUAL:@The_monster@咧嘴一笑，露出尖利的牙齿。
+
+@The_monster@说道：“你看起来很需要好好上一次拉肢刑架。”
+
+@The_monster@说道：“我以前在黑市上倒卖过脚趾甲。”
+
+@The_monster@说道：“舌头唯一的用处，就是割下来。”
+
+@The_monster@说道：“大多数时候，我都留不住他们的命。”
+
+@The_monster@说道：“快低头！”
+
+@The_monster@叹了口气：“没人懂得欣赏我的手艺。”
+
+@The_monster@说道：“等等。”
+
+@The_monster@说道：“就在那儿停一秒……”
+
+@The_monster@说道：“一根汗毛都别动。”
+
+@The_monster@说道：“把你的秘密全都交代出来，不然我就杀了你。”
+%%%%
+_Grinder_rare_
+
+@The_monster@说道：“你是鱼吗？”
+
+@The_monster@说道：“宇宙存在的意义是什么？”
+
+@The_monster@说道：“我上司说我是个废物。他的内脏可不是这么说的。”
+
+@The_monster@说道：“至少@my_God@懂得欣赏我所做的一切。”
+
+@The_monster@说道：“像棵树一样给我滚开！”
+
+VISUAL:@The_monster@翻了翻@possessive@白眼。
+%%%%
+Grinder triumphant
+
+@The_monster@说道：“现在好戏才真正开始！”
+
+@The_monster@说道：“喂，我还没折磨够你呢！”
+
+@The_monster@叹了口气：“这就死了？我要退货。”
+%%%%
+_Grum_common_
+
+VISUAL:@The_monster@龇起了@possessive@獠牙。
+
+@The_monster@@_Grum_verb_@。
+
+@The_monster@死死盯着@at_foe@，@_Grum_verb_@。
+
+@The_monster@发出一声威吓的嚎叫。
+
+VISUAL:@The_monster@嗅了嗅空气，迅速环顾四周。
+
+## The following ones make little sense after you've killed his dogs. Maybe Grum is a little bit crazy..? ##
+@The_monster@用@possessive@手指指着@at_foe@，@_Grum_verb_@：“上！”
+
+@The_monster@用@possessive@手指指着@at_foe@，大喊道：“@_Grum_dog_name_@！咬死他！”
+
+@The_monster@环顾四周，大喊道：“@_Grum_dog_name_@！过来，乖孩子！”
+
+@The_monster@大喊道：“@_Grum_dog_name_@！好孩子！”
+%%%%
+_Grum_rare_
+
+VISUAL:@The_monster@被@possessive@皮毛里的一只跳蚤分散了片刻注意力。
+
+@The_monster@朝@at_foe@@_Grum_verb_@：“我要日夜对你紧追不舍！”
+
+@The_monster@朝@at_foe@@_Grum_verb_@：“今晚我和我的爱犬们要大快朵颐一番……”
+
+@The_monster@朝@at_foe@@_Grum_verb_@：“你看起来很下饭啊。”
+
+@The_monster@朝@at_foe@@_Grum_verb_@：“我要像踩死只小狗一样把你碾碎。”
+
+@The_monster@厌恶地看着@at_foe@，@_Grum_verb_@：“你可算不上我的朋友。”
+
+@The_monster@兴高采烈地说道：“今晚格鲁姆不用吃狗肉了！”
+
+@The_monster@@_Grum_verb_@：“你是狗粮啦，@player_name@！”
+
+@The_monster@问道：“@player_genus_plural@的骨头是什么样的？我的狗可急着想知道呢。” @player_only@
+
+@The_monster@@to_foe@说道：“想知道我的秘诀吗？我拿@player_genus_plural@喂狗。那能让它们的毛皮又亮又顺滑。” @player_only@
+
+@The_monster@看着@at_foe@，@_Grum_verb_@：“是时候解决掉这窝里最弱的那只小崽子了。”
+
+@The_monster@朝@at_foe@@_Grum_verb_@：“我和@_Grum_dog_name_@会拿你的骨头玩捡球游戏！”
+
+@The_monster@@_Grum_verb_@：“谁是好孩子？没错，@_Grum_dog_name_@……就是你！”
+
+# stupid dog pun
+
+@The_monster@朝@at_foe@@_Grum_verb_@：“你想跟我打？这可够‘汪’的！”
+
+@The_monster@大喊道：“放狗！”
+
+@The_monster@@to_foe@说道：“我这儿正卖着这些上好的皮毛呢。”
+
+@The_monster@大喊道：“快点，@_Grum_dog_name_@！杀！杀了它！”
+%%%%
+_Grum_verb_
+
+低声嘶吼
+
+怒声咆哮
+
+闷声咕哝
+
+大声狂吠
+%%%%
+_Grum_dog_name_
+
+鲍泽
+
+库乔
+
+杜克
+
+菲多
+
+毛毛
+
+小宝
+
+国王
+
+淑女
+
+普鲁托
+
+雷克斯
+
+罗孚
+
+火花
+
+斑点
+
+刺头
+
+
+
+
+
+## END Grum ##
+%%%%
+_Grunn_rare_
+
+VISUAL:@the_monster_possessive@一只爪子掉了下来。
+
+VISUAL:@The_monster@拍了拍一片掉毛的地方，叹了口气。
+
+@The_monster@朝@at_foe@@_Grum_verb_@：“今晚我和我的爱犬们要大快朵颐一番……”
+
+@The_monster@朝@at_foe@@_Grum_verb_@：“我已经不需要进食了，不过为你破个例也无妨。”
+
+@The_monster@问道：“@player_genus_plural@的骨头是什么样的？我的狗可急着想知道呢。” @player_only@
+
+@The_monster@看着@at_foe@，@_Grum_verb_@：“是时候解决掉这窝里最弱的那只小崽子了。”
+
+@The_monster@朝@at_foe@@_Grum_verb_@：“我和@_Grum_dog_name_@会拿你的骨头玩捡球游戏！”
+
+@The_monster@大喊道：“快点，@_Grum_dog_name_@！杀！杀了它！”
+
+@The_monster@发出一声漫长而凄凉的呜咽。
+
+@The_monster@说道：“出卖灵魂也没那么糟。管他呢，对吧？”
+
+@The_monster@呻吟道：“好冷……好冷啊。”
+%%%%
+_Harold_common_
+
+VISUAL:@The_monster@看起来迫不及待想赶紧收工。
+
+@The_monster@朝@at_foe@大喊：“我可没一整天的时间耗在这儿！”
+
+@The_monster@朝@at_foe@抱怨道：“赶紧投降吧，我想回家了！”
+
+@The_monster@@to_foe@说道：“我本来指望最后一单能有点挑战性，不过有钱赚就行。”
+
+@The_monster@朝@at_foe@喊道：“你能现在就死吗？我今天后面还有安排呢！”
+
+@The_monster@说道：“@player_name@，你知道别人愿意花多少钱买你的命吗？” @player_only@
+
+@The_monster@@to_foe@说道：“咱们速战速决，行吗？我家里还有几张嘴要养呢。”
+
+@The_monster@@to_foe@说道：“听着，这跟私人恩怨无关，纯粹是公事。”
+
+@The_monster@@to_foe@说道：“真是太刺激了！多棒的收山之战啊！”
+
+@The_monster@@to_foe@说道：“啊，我干这一行不就是为了这一刻吗！”
+%%%%
+_Harold_rare_
+
+VISUAL:@The_monster@停顿了片刻，脸上浮现出微笑，不知在憧憬着什么。
+
+@The_monster@盘算着：“我想拿你的赏金去买@_Harold_retirement_plan_@……” @player_only@
+
+@The_monster@问道：“我把自己的船命名为‘@player_name@’号，你不会介意吧？毕竟它可是用你的项上人头付的款。” @player_only@
+
+@The_monster@欢快地说道：“你脑袋上的赏金够我攒一大笔养老钱了！” @player_only@
+
+@The_monster@想了想，@to_foe@说道：“等这儿的事了结了，说不定我会去学学@_Harold_ret_hobby_@……”
+
+@The_monster@说道：“往好处想吧，你的死能帮我供孩子们念完书。” @player_only@
+
+@The_monster@@to_foe@说道：“当赏金猎人挺不错的，但我实在等不及要退休了。”
+
+@The_monster@@to_foe@说道：“以后我老婆再也不用帮我洗衣服上的血迹，她肯定高兴坏了。”
+%%%%
+fleeing Harold
+
+__NEXT
+
+w:5
+@The_monster@@_yells_@：“我一把老骨头可经不起这么折腾了！”
+%%%%
+Harold killed
+
+__NONE
+
+w:4
+@The_monster@呻吟着：“我的……家人……”随后倒地身亡。
+
+w:3
+@The_monster@低头看着@possessive@致命伤口，哭喊道：“可是……今天是我退休前的最后一天……”
+
+w:2
+@The_monster@用@possessive@最后一口气喘息道：“我真希望自己少加点班……”
+
+w:1
+@The_monster@倒了下去，捂住@possessive@伤口。“可是我还打算去买@_Harold_retirement_plan_@呢……”
+%%%%
+Harold triumphant
+
+@The_monster@说道：“等不及要回去跟家里那群小家伙吹嘘一番了。”
+
+@The_monster@说道：“退休的时候到了。”
+
+@The_monster@叹了口气：“总算能买下@_Harold_retirement_plan_@，安顿下来了。”
+
+@The_monster@叹了口气：“这趟过后，老@the_monster@就只剩下@_Harold_ret_hobby_@陪着喽。”
+%%%%
+_Harold_retirement_plan_
+
+一栋位于@_Harold_ret_place_@的@_Harold_ret_house_@
+
+一艘渔船
+
+一座马场
+
+一座牧牛场
+
+一块惬意的地皮
+%%%%
+_Harold_ret_house_
+
+别墅
+
+豪宅
+
+房子
+
+小屋
+
+宅院
+%%%%
+_Harold_ret_place_
+
+深山
+
+湖畔
+
+海滨
+
+乡野
+
+林间
+%%%%
+_Harold_ret_hobby_
+
+钓鱼
+
+徒步
+
+木工
+
+拼模型
+
+写作
+
+画画
+## END Harold ##
+%%%%
+_Ignacio_common_
+
+VISUAL:@The_monster@看了看@possessive@斧头，又看了看@foe@，再看了看@possessive@斧头，又看向@foe@……
+
+VISUAL:@The_monster@欢愉地咧嘴大笑。
+
+@The_monster@兴奋地叫道：“哦，太棒了！我们要玩得尽兴啦！”
+
+@The_monster@@to_foe@说道：“制造痛苦就是我的本行，你很快就会领教到的！”
+
+@The_monster@@to_foe@大喊道：“砍下你的脑袋！”
+%%%%
+_Ignacio_rare_
+
+@The_monster@说道：“我享受死亡。我喜欢那股气味，喜欢冷却中的鲜血那滑腻的触感。”
+
+@The_monster@说道：“我得承认，我钦佩美丽与完美之物。我喜欢看着它们死去。腐朽与完美之间的反差简直妙不可言。”
+
+@The_monster@用低沉沙哑的声音平静地说道：“干掉 173 个了，还有一百万个等着呢。”
+
+@The_monster@说道：“致命一击固然痛快，但真正的乐趣在于行刑前的折磨。”
+
+@The_monster@@to_foe@说道：“这儿没有绞刑架，那就直接斩首吧。”
+## END Ignacio ##
+%%%%
+_Ijyb_common_
+
+VISUAL:@The_monster@邪恶地咧嘴一笑。
+
+VISUAL:@The_monster@停下来[端详|摆弄]着@possessive@魔杖。
+
+@The_monster@朝@at_foe@尖叫道：“继续做实验的时间到啦！”
+
+@The_monster@朝@at_foe@尖叫道：“俺的魔杖比你厉害！”
+
+@The_monster@朝@at_foe@尖叫道：“全都是俺的！”
+
+@The_monster@朝@at_foe@尖叫道：“这一层是俺的！全都是俺的！”
+
+@The_monster@朝@at_foe@尖叫道：“{{
+    if you.skill("Evocations") >= 2 then
+      return "Me learn from your wands next!"
+    else
+      return "You look like good test subject!"
+    end }}" @player_only@
+%%%%
+_Ijyb_rare_
+
+@The_monster@朝@at_foe@尖叫道：“别挡着科学进步的道！”
+
+@The_monster@朝@at_foe@尖叫道：“俺是在扮演神明！”
+
+@The_monster@尖叫道：“他们都叫俺疯子！”
+
+w:5
+@The_monster@朝@at_foe@尖叫道：“俺还没见过谁能斗得过魔杖的！”
+
+@The_monster@朝@at_foe@尖叫道：“俺不喜欢你！”
+%%%%
+confused Ijyb
+
+@The_monster@瑟缩着尖叫道：“俺的头！啊啊啊！快滚出去！”
+
+@The_monster@朝@at_foe@尖叫道：“俺把整层都让给你！然后你别来烦俺！”
+
+@The_monster@朝@at_foe@尖叫道：“魔杖还是更厉害！你真讨厌！”
+
+w:5
+@The_monster@尖叫道：“科学可不该受这种委屈！”
+
+@The_monster@朝@at_foe@尖叫道：“俺会对你很好的！俺发誓！”
+
+@The_monster@尖叫道：“俺得回去重新画图纸了！”
+
+@The_monster@朝@at_foe@尖叫道：“别对俺用恶心的魔法！”
+
+VISUAL:@The_monster@抱住@possessive@脑袋，晃来晃去地胡言乱语个不停。
+%%%%
+ijyb triumphant
+
+@The_monster@尖叫道：“该做下一个实验了！”
+
+@The_monster@哀叹道：“好助手真难找啊！”
+## END Ijyb ##
+%%%%
+_Ilsuiw_common_
+
+@The_monster@问@foe,@：“你不愿来与我共游吗？”
+
+@The_monster@@to_foe@轻声呢喃：“下来吧，这水可舒服了。”
+
+@The_monster@哼唱起一首[奇异|萦绕心头]的[船夫曲|旋律]。
+
+VISUAL:@The_monster@用@possessive@手指梳理着@possessive@长长的绿发。
+%%%%
+_Ilsuiw_rare_
+
+VISUAL:@The_monster@[催眠般|妩媚]地凝视着@foe@。
+
+@The_monster@吟唱道：“沉睡吧，沉睡吧……或许就此溺亡。”
+
+@The_monster@@to_foe@说道：“海浪之下美妙极了——你很快就会见到的！”
+
+@The_monster@问@foe,@：“你敢踏上这片海滩吗？”
+
+@The_monster@@to_foe@说道：“捉住我，抚摸我，爱我，喂饱我！”
+
+@The_monster@天真地@to_foe@低语：“别信那些传说，相信我！”
+
+# On the Beach, Above & Beyond presents OceanLab
+@The_monster@@to_foe@说道：“在这片海滩上，没有什么能比得上你与我……”
+## END Ilsuiw ##
+%%%%
+_Jessica_common_
+
+VISUAL:@The_monster@邪恶地咧嘴一笑。
+
+VISUAL:@The_monster@看起来怒火中烧。
+
+@The_monster@朝@at_foe@大喊道：“你打扰到我了！我非杀了你不可！”
+
+VISUAL:@The_monster@疯狂地比划着手势。
+
+@The_monster@嘟囔着某种古怪的话。
+%%%%
+_Jessica_rare_
+
+@The_monster@@to_foe@说道：“你来这里干什么？”
+
+@The_monster@@to_foe@说道：“我真的很不高兴。”
+
+@The_monster@极其冷漠地@to_foe@说道：“我讨厌有你在旁边。”
+
+@The_monster@朝@at_foe@喊道：“我不喜欢你这种东西！”
+
+@The_monster@朝@at_foe@喊道：“别再烦我了，不然我就杀了你！”
+
+@The_monster@朝@at_foe@喊道：“你真是个讨厌至极的麻烦精！”
+## END Jessica ##
+%%%%
+_Jeremiah_common_
+
+@The_monster@说道：“哦，这真是一个怪异至极的梦。”
+
+@The_monster@问道：“我在做梦吗？这是真的吗？”
+
+@The_monster@大喊道：“住手！别再逼我做这种事了！”
+
+@The_monster@@to_foe@说道：“我不想伤害你。快——走吧！快逃！”
+
+@The_monster@问道：“我在哪儿？你为什么要和我战斗？”
+
+@The_monster@低语道：“我遵命。我遵命。我遵命。”
+
+VISUAL:@The_monster_possessive@双眼短暂闭上，随后猛然睁开。
+
+VISUAL:@The_monster_possessive@双眼骤然闪过一道刺目的红光。
+
+VISUAL:@The_monster@打了个哈欠。
+
+VISUAL:@The_monster@从@possessive@指尖拖曳出流光溢彩的虹迹。
+
+# hope they didn't drop it!
+VISUAL:@The_monster@怔怔地凝望着@possessive@宝珠，神情迷离。
+
+# hope you didn't tukima it!
+VISUAL:@The_monster@一脸困惑地看着@possessive@武器。
+%%%%
+_Jeremiah_rare_
+
+@The_monster@哀嚎道：“为什么我醒不过来？”
+
+@The_monster@痛哭道：“快了结这一切吧！放过我！”
+
+@The_monster@呜咽道：“我不要这样。让它停下来！快让它停下来！”
+
+@The_monster@说道：“哦，这一定是在做梦。这也太不真实了。”
+
+@The_monster@说道：“哦，到处都是多么绚丽的星火与彩虹啊！”
+
+@The_monster@问@foe@：“你见过那块梦境碎片吗？我……我需要它……”
+
+@The_monster@低语道：“只要你死了，一切都会好起来的。它向我保证过。”
+
+@The_monster@说道：“打完这场，我想我该小睡一会儿了。”
+
+@The_monster@问@foe@：“你介意把我叫醒吗？真是太感谢了。”
+
+@The_monster@悲鸣道：“它渴望获得自由！它想奴役所有人！”
+
+@The_monster@问@foe@：“这柄三叉戟是哪儿来的？是你的吗？”
+
+@The_monster@咯咯笑道：“美梦啊，美梦啊，快出来玩吧！”
+
+VISUAL:@The_monster@掐了@reflexive@一下。
+%%%%
+Jeremiah triumphant
+
+@The_monster@问道：“发生什么事了？你……你死了吗？”
+
+@The_monster@痛哭道：“我不是故意要杀人的！我不是凶手！”
+
+@The_monster@问道：“一切都结束了吗？我现在能醒过来了吗？”
+
+@The_monster@说道：“可怖的存在啊，您的意志已然达成。”
+## END Jeremiah ##
+%%%%
+_Jorgrun_common_
+
+@The_monster@@to_foe@说道：“愿大地把你给吞噬掉！”
+
+@The_monster@@to_foe@说道：“这地方就是你的葬身之所！”
+
+@The_monster@对@reflexive@低声念诵着几句咒文。
+%%%%
+_Jorgrun_rare_
+
+@The_monster@@to_foe@说道：“这地底是俺的地盘，你这是擅闯禁地！”
+
+@The_monster@@to_foe@说道：“你小子就是不够脚踏实地。”
+
+@The_monster@说道：“这种奇特的岩层构造，俺还真是头一回见。”
+
+@The_monster@说道：“再这儿轰塌几堵墙、那儿震碎几块石，这整片地界儿就得轰然坍塌啰。”
+## END Jorgrun ##
+%%%%
+_Jory_common_
+
+w:50
+@_Jory_silent_@
+
+@The_monster@说道：“别来烦我！”
+
+@The_monster@用一种无人能懂的语言发出嘶嘶声。
+
+@The_monster@说道：“山楂木伤不了我。”
+
+@The_monster@说道：“牧师吓不倒我。”
+
+@The_monster@说道：“滚出去，滚出去，滚出去！”
+
+w:2
+@The_monster@说道：“我的妻子抛弃了我，但我已经报仇雪恨了。”
+%%%%
+_Jory_silent_
+
+VISUAL:@The_monster@冲着你疯狂地比划手势。@player_only@
+
+VISUAL:@The_monster@带着嘲弄的神情比划了一个斩首的动作。
+
+VISUAL:@The_monster@仔细地凝视着你。@player_only@
+
+VISUAL:@The_monster@照着老套的戏码猛地一甩@possessive@斗篷。
+
+VISUAL:@The_monster@皱起了眉头。
+
+VISUAL:@The_monster@瞬间被狂怒所吞噬！
+
+w:5
+VISUAL:@The_monster@悄然滑落一滴眼泪。
+
+VISUAL:@The_monster@朝你比了个粗鲁的手势。@player_only@
+
+VISUAL:@The_monster@冷笑一声，露出了闪着寒光的獠牙。
+
+VISUAL:@The_monster@做出一副袒露@possessive@脖颈的模样。
+
+VISUAL:@The_monster@无声地吐着嘶气。
+%%%%
+Jory killed
+
+@The_monster@尖叫着“不，不要！”，随即炸成了一团血雾！
+%%%%
+silent Jory killed
+
+VISUAL:@The_monster@惊恐地凝望了你一瞬，随即炸成了一团血雾！
+%%%%
+Jory triumphant
+
+@The_monster@尖啸道：“好，太好了！”
+%%%%
+_Joseph_common_
+
+w:20
+@_mercenary_guard_@
+
+VISUAL:@The_monster@露出了愉快的笑容。
+
+VISUAL:@The_monster@努力想摆出一个邪恶的狞笑。
+
+@The_monster@@to_foe@说道：“见到你真高兴。而杀了你，我会更高兴。”
+
+@The_monster@@to_foe@说道：“这一刻我已经等了太久太久。”
+
+@The_monster@@to_foe@说道：“并非针对你个人，但我必须杀了你。”
+
+@The_monster@说道：“抱歉，你永远也别想拿到那颗宝珠。”@player_only@
+
+@The_monster@@at_foe@大喊道：“我爱战斗！我爱杀戮！”
+
+@The_monster@@to_foe@说道：“我就是来宰了入侵者的。我可太喜欢这份差事了。”
+
+@The_monster@@to_foe@说道：“你必须受到惩罚！或者说……我就是想好好收拾你！”
+%%%%
+_Joseph_rare_
+
+@The_monster@@at_foe@大喊道：“总算有点乐子了！”
+
+@The_monster@@at_foe@叹了口气：“当守卫平时可真是无聊透顶……”
+
+@The_monster@@at_foe@大喊道：“哇哦！”
+## END Joseph ##
+%%%%
+_Josephina_common_
+
+VISUAL:@The_monster@邪恶地咧嘴一笑。
+
+VISUAL:@The_monster@怨毒地咧嘴一笑。
+
+@The_monster@疯狂地大笑起来。
+
+@The_monster@发出一阵长长的刺耳狂笑。
+
+VISUAL:@The_monster@周身闪烁着冰冷的霜光。
+
+@The_monster@@at_foe@尖啸道：“去死吧！”
+%%%%
+_Josephina_rare_
+
+VISUAL:@The_monster@咬牙切齿地磨着牙齿。
+
+VISUAL:@the_monster_possessive@一根冰冻的手指突然掉落了下来。
+
+@The_monster@@to_foe@说道：“我要把你的皮剥下来做成地毯。”
+
+@The_monster@嘶吼道：“地狱对我而言毫无秘密可言！”
+
+@The_monster@@at_foe@怒吼道：“你伤不了我！寒冰终将重塑……”
+
+@The_monster@尖啸道：“我永生不死！我乃不朽！”
+
+@The_monster@@at_foe@尖啸道：“我要把你的头颅拿去地狱里当摆设！”
+## END Josephine ##
+%%%%
+Josephine
+
+VISUAL:@The_monster@邪恶地咧嘴一笑。
+
+VISUAL:@The_monster@怨毒地咧嘴一笑。
+
+VISUAL:@The_monster@咬牙切齿地磨着牙齿。
+
+@The_monster@疯狂地大笑起来。
+
+@The_monster@@to_foe@说道：“我要把你的皮剥下来做成地毯。”
+
+@The_monster@@to_foe@说道：“尝尝砍头的滋味如何？”
+
+@The_monster@@at_foe@尖啸道：“去死吧！”
+
+@The_monster@@at_foe@尖啸道：“我给你准备了一件特别的东西。”
+
+@The_monster@@at_foe@尖啸道：“我要把你的头颅摆在我的小屋里当装饰！”
+## END Josephine ##
+%%%%
+Khufu
+
+@The_monster@声音如雷般轰鸣：“世人皆将膜拜胡夫，唯独你没有这个荣幸！”
+
+@The_monster@宣告道：“等我解决了你，下一个便轮到诸神！”
+
+@The_monster@质问道：“我的子民为我修筑了金字塔——你的族人又为你筑起了什么？”
+
+@The_monster@说道：“这种打了就跑的鼠辈行径，实在有失我的身份。”
+
+@The_monster@说道：“我乃超凡脱俗之存在，而你不过是一介挥汗苟活的凡胎。”
+
+@The_monster@@to_foe@说道：“你的尸骸只会玷污任何一座陵寝。”
+
+@The_monster@@to_foe@说道：“你会成为世上最丑陋的一具木乃伊。”
+
+@The_monster@说道：“我追随北极星的指引。”
+
+@The_monster@@to_foe@怒喝道：“滚进尼罗河里去吧！”
+## END Khufu ##
+%%%%
+Kirke
+
+VISUAL:@The_monster@@at_foe@泼出一瓶药水。
+
+VISUAL:@The_monster@@at_foe@撒出一把[古怪|诡异|神秘]的粉末。
+
+@The_monster@@to_foe@说道：“奥迪斯是个风度翩翩的男人；你可真是讨厌透了。”
+
+@The_monster@双手叉腰，@to_foe@说道：“你迟早要在我脚下啃泥。”
+
+# "moly" is a magic herb, mentioned only in Kirke's myth (as an antidote to
+# Kirke's potions) and in the English interjection.
+@The_monster@@to_foe@低语道：“哪怕神圣莫利草也救不了你。”
+
+@The_monster@说道：“我们能别打了么？我这儿还备着上好的美酒呢……”@player_only@
+
+@The_monster@@at_foe@厉声喝道：“你这头蠢猪！我要让你彻底变成你应有的模样。”
+
+@The_monster@@to_foe@低语道：“要是长出一条卷卷的小尾巴，你看起来一定很可爱。”
+
+@The_monster@@to_foe@低语道：“没有任何@player_genus@能抗拒我的魅力……”
+
+@_wizard_common_spell_@
+
+@_fake_spell_effect_@
+### END Kirke ###
+%%%%
+_Lodul_common_
+
+@The_monster@发出一声嘹亮的战吼。
+
+VISUAL:@The_monster@晃了晃沉甸甸的钱袋，哗啦作响，冲你眨了眨眼。
+
+@The_monster@@at_foe@大吼道：“入侵者！”
+
+@The_monster@@to_foe@说道：“我守宝库可稳当了！你休想进去！”
+
+VISUAL:@The_monster@重重地跺了跺@possessive@脚。
+%%%%
+_Lodul_rare_
+
+@The_monster@@to_foe@说道：“替我干活不？我给的工钱可高了。”
+
+@The_monster@@at_foe@大吼道：“尝尝雷霆的滋味！”
+
+VISUAL:@The_monster@摆弄调整着@possessive@身上的装置。
+
+@The_monster@大喊道：“滋啦！哈哈哈，吓你一跳吧。”
+
+@The_monster@咆哮道：“我是铁誓卫！你就是个破铜……烂铁！”
+
+@The_monster@狡黠地咧嘴一笑，说道：“金币能让世界围着转。”
+
+@The_monster@@at_foe@眨了眨眼，说道：“样样东西都有价码。”
+
+@The_monster@说道：“一切财富皆为劳动之结晶。”
+
+@The_monster@说道：“肯干活的食人魔才是快乐的食人魔。”
+
+@The_monster@说道：“我为手底下的员工感到骄傲。”
+
+@The_monster@说道：“洛杜尔的信条：宝库牢固？全怪我靠谱！”
+
+@The_monster@@at_foe@皱起眉头，说道：“你已违反区域安保条例。”
+## END Lodul ##
+%%%%
+_Louise_common_
+
+@The_monster@说道：“想出去旅个游吗？”
+
+@The_monster@说道：“连深渊都杀不死我！你凭什么觉得你行？”
+
+@The_monster@说道：“来自现实彼端的力量皆听凭我差遣！”
+
+@The_monster@说道：“想找条去拿宝珠的捷径吗？来，让我帮帮你！”
+
+@The_monster@胡言乱语地嘟囔起来。
+
+@The_monster@尖声嘶叫！
+
+@The_monster@抑制不住地狂笑起来。
+
+@The_monster@突然抽泣起来。
+
+@The_monster@问道：“你为什么不肯做我的朋友呢？”
+
+@_wizard_common_spell_@
+@_fake_spell_effect_@
+%%%%
+_Louise_rare_
+
+@The_monster@说道：“我感觉不太舒服……”
+
+@The_monster@说道：“你把我当成什么人了，随处可见的普通佣兵吗？”
+
+@The_monster@说道：“现在可正是出门度假的好时节！”
+%%%%
+Louise banished
+
+__NONE
+
+w:1
+@The_monster@说道：“我曾回来过一次……我还能再回来！”
+## END Louise ##
+%%%%
+_Maggie_common_
+
+VISUAL:@The_monster@摆弄着练习一个架势。
+
+VISUAL:@The_monster@挤出一个笑容，但怎么看都假得很。
+
+@The_monster@@to_foe@说道：“现在就走，然后把玛吉的仁慈传颂给所有人听！”
+
+@The_monster@@to_foe@说道：“别怕。我会把你写进我首杀的传奇故事里，让你流芳百世的。”
+
+VISUAL:@The_monster@在@reflexive@头顶凝聚出一道魔法光环，可光环噼啪作响，很快便熄灭了。
+
+@The_monster@含糊地念出咒语词句，可顺序全念颠倒了。
+%%%%
+_Maggie_rare_
+
+@The_monster@@to_foe@说道：“如果你死在了地牢里，却连一个旁观者都没有，那这死得还有什么意义呢？”
+
+@The_monster@@to_foe@说道：“是兰斯导师派你来的吗？”
+
+@The_monster@@to_foe@说道：“你沿途见过巨龙吗？”
+
+@The_monster@@to_foe@说道：“住在这里的人究竟是怎么忍受这种与世隔绝的？”
+
+@The_monster@@at_foe@大喊道：“别管我！”
+
+@The_monster@对着@reflexive@喃喃自语：“兰斯导师不会再收留我了。唯有向前，别无他路。”
+## END Maggie ##
+%%%%
+_Mara_common_
+
+VISUAL:@The_monster_possessive@面容接连变幻了两次。
+
+@The_monster@说道：“我乃惑乱世人心智者！”
+
+@The_monster@说道：“在我的幻象面前，刀剑与法术又有何用？”
+
+# Buddhism
+@The_monster@说道：“可是沉醉于某段诗意的遐想之中了？”
+
+@The_monster@说道：“尔已被重重罗网所缚！”
+
+# And original
+@The_monster@低声咆哮。
+
+VISUAL:@The_monster@挥手施势。
+
+VISUAL:@The_monster@煞有介事地伸手一指。
+
+VISUAL:@The_monster@编织出一片幻境。
+%%%%
+_Mara_rare_
+
+# Lord of Light
+@The_monster@厉啸道：“愿你遭受十倍的诅咒！”
+
+@The_monster_possessive@容貌刹那间化作你的模样：“尔欲弑己乎？”
+
+@The_monster@说道：“吾凌驾于尔之上，恰如星辰之于沧海幽渊。”
+
+@The_monster@冷笑道：“吾乃求道寻正之人。”
+
+@The_monster@说道：“尔形销骨立，形容枯槁，死劫已近在咫尺！”
+
+@The_monster@说道：“精进之道，难行难越，亦难入门。”
+
+@The_monster@高呼道：“止步！七日之后，转轮圣王之宝轮便将现世！”
+
+@The_monster@傲然宣称：“吾乃四大部洲及两千附属诸岛之主宰。”
+%%%%
+Mara riddle
+
+@The_monster@冷笑道：“吾将为尔之双目献上一道远为深奥的谜题。”
+%%%%
+_spell_colour_
+
+红色
+
+蓝色
+
+绿色
+%%%%
+_Margery_spell_results_
+
+VISUAL:@The_monster@周身环绕着一股强大的灵气。
+
+VISUAL:@The_monster@的身形短暂变得透明。
+
+VISUAL:@The_monster_possessive@双手开始泛起微光。
+%%%%
+_Margery_common_
+
+VISUAL:@The_monster@挥手施法。
+@_Margery_spell_results_@
+
+VISUAL:@The_monster_possessive@双眼开始泛起@_spell_colour_@的光芒。
+
+VISUAL:@The_monster@挥手施法。
+VISUAL:你感到自己仿佛[被诅咒了|劫数难逃]。
+
+w:5
+VISUAL:@The_monster@朝你洒出一把紫色的粉末。
+
+@The_monster@@to_foe@说道：“受死吧！”
+
+@The_monster@@at_foe@尖啸道：“你必须受到惩罚！”
+
+@The_monster@@at_foe@尖啸道：“你抵挡不住我的力量！”
+
+@The_monster@@at_foe@尖啸道：“所有入侵者都得死！”
+%%%%
+_Margery_rare_
+
+@The_monster@@at_foe@尖啸道：“Ergichanteg reztahaw!”
+
+VISUAL:@The_monster@看上去一副胜券在握的模样。
+
+@The_monster@@to_foe@说道：“你已经是个死人了。”
+
+@The_monster@@at_foe@尖啸道：“想过去就先过我这关！”
+
+@The_monster@@at_foe@尖啸道：“你死定了！”
+
+@The_monster@@at_foe@尖啸道：“没有任何力量能救得了你。”
+
+@The_monster@@at_foe@尖啸道：“死亡就是我的代名词！”
+
+@The_monster@@at_foe@尖啸道：“我屠过的巨龙数不胜数！”
+
+@The_monster@尖啸道：“佐特宝珠不过是个传说，但我照样要取你的性命！”@player_only@
+## END Margery
+%%%%
+_Maurice_common_
+
+VISUAL:@The_monster@试图借着阴影潜行逼近。
+
+VISUAL:@The_monster@甩动着藤蔓，咬牙切齿地磨着牙。
+
+@The_monster@说道：“行头不错啊。借几件来用用？”
+
+@The_monster@大喊道：“我的，全都是我的！”
+%%%%
+_Maurice_medium_
+
+VISUAL:@The_monster@看上去陷入了沉思，正在翻检着窃取来的记忆。
+
+@The_monster@说道：“是不是丢了什么东西？”
+
+@The_monster@说道：“真有意思。”
+
+@The_monster@说道：“手头有富余的金币吗？”
+%%%%
+_Maurice_rare_
+
+@The_monster@说道：“打赌你肯定没料到这手吧，嗯？”
+
+@The_monster@对@foe@说道：“要钱还是要命？算了，我想我全都要。”
+
+@The_monster@说道：“宰了冒险者，摸走他们的家当。他以前这么干，我现在也这么干。”
+%%%%
+Maurice nonstealing
+
+@The_monster@咕哝道：“该死！”
+
+@The_monster@嘀咕道：“你到底把东西藏哪儿去了？”
+
+@The_monster@哀叹道：“你这家伙是什么人啊，苦行僧吗？”
+%%%%
+Maurice confused nonstealing
+
+w:70
+__NONE
+
+@The_monster@笨手笨脚地抓了个空，没能顺走你的财物。
+
+@The_monster@摸索着去掏你的口袋，结果抓了个空。
+
+@The_monster@猛扑过来想摸你的口袋，结果自己绊了一跤。
+
+w:5
+@The_monster@五音不全地哼唱着：“你有没有钱给我呀？”
+%%%%
+_Menkaure_common_
+
+VISUAL:@The_monster_possessive@裹尸布随风飘动。
+
+@The_monster@用无人能懂的古语@_Menkaure_verb_@着。
+
+@The_monster@ @_wails_@道：“为何不肯让我安息？”
+
+@The_monster@咯咯笑道：“这身殓布挠得我好痒……”
+
+@The_monster@ @_Menkaure_verb_@道：“让我来完成仪式……”
+
+VISUAL:@The_monster@朝你喷出一口烟灰。
+
+VISUAL:@The_monster@浑身燃起漆黑的幽光！
+
+@The_monster@ @_Menkaure_verb_@了几句。
+
+VISUAL:@The_monster@干涩地@_Menkaure_verb_@着。
+
+@The_monster@ @_Menkaure_verb_@道：“自己把脑浆从鼻孔里抽出来其实一点都不疼。”
+
+VISUAL:@The_monster@咧嘴一笑。
+%%%%
+_Menkaure_rare_
+
+@The_monster_possessive@脚踝扬起一缕尘灰，@subjective@压低声音坦白道：“其实，我并不是真正的木乃伊，你知道吧。”
+
+VISUAL:@The_monster@被漫长岁月夺去了言语，彻底陷入沉默。
+
+VISUAL:@The_monster@ @at_foe@ 做出不祥的手势。
+
+@The_monster@ @at_foe@ 怒吼道：“你惊扰了我的长眠！受死吧！”
+
+@The_monster@ @to_foe@ @_Menkaure_verb_@道：“你本出自尘土，亦将归于尘土。”
+
+@The_monster@ @at_foe@ 呼喊道：“时光之沙会将你从历史中彻底抹去！”
+
+@The_monster@ @at_foe@ 咆哮道：“法老的诅咒将降临于你！”
+
+VISUAL:@The_monster@在尘土中画下“乌贾特之眼”的符号。
+%%%%
+_Menkaure_verb_
+
+低吟
+
+呢喃
+
+叹息
+
+嘟囔
+
+发出沙沙声
+
+低语
+## END Menkaure ##
+%%%%
+default Mennas
+
+VISUAL:@The_monster@朝你打了个手势。@player_only@
+
+VISUAL:@The_monster@仰望苍穹。
+
+VISUAL:@The_monster@悲悯地摇了摇@possessive@头。
+
+VISUAL:@The_monster@沉浸在片刻的祈祷之中。
+%%%%
+_Murray_common_
+
+VISUAL:@The_monster@在地上骨碌碌转了个圈。
+
+VISUAL:@The_monster@四处滚来滚去。
+
+VISUAL:@The_monster@像陀螺一样滴溜溜直转。
+
+VISUAL:@The_monster@露出邪恶的狞笑。
+
+@The_monster@发出邪恶的大笑。
+
+@The_monster_possessive@牙齿咯咯直响。
+
+@The_monster@ @at_foe@ 狂笑道：“我将统治整个世界！”
+%%%%
+_Murray_rare_
+
+@The_monster@ @to_foe@ 说道：“你是我见过第二大的蠢货！”
+
+@The_monster@ @at_foe@ 尖叫道：“我要是有两条腿，你早就死了二十回了！”
+
+@The_monster@ @at_foe@ 大喊道：“把你的脑袋交出来，好让我把它插在长矛尖上！”
+
+@The_monster@ @at_foe@ 咆哮道：“让邪恶与巫毒之力彻底吞噬你吧！”
+
+@The_monster@ @at_foe@ 喊道：“我可是强大无比的恶魔之力！”
+
+@The_monster@ @at_foe@ 叫嚣道：“我这副尊容可是响彻整座地牢！”
+## END Murray ##
+%%%%
+silenced Murray
+
+VISUAL:@The_monster@在地上骨碌碌转了个圈。
+
+VISUAL:@The_monster@四处滚来滚去。
+
+VISUAL:@The_monster@像陀螺一样滴溜溜直转。
+
+VISUAL:@The_monster@露出邪恶的狞笑。
+
+VISUAL:@The_monster@似乎在说些什么。
+
+VISUAL:@The_monster@说了些你听不见的话，多半不是什么好话。@player_only@
+## END silenced Murray ##
+%%%%
+_Natasha_rare_
+
+@The_monster@ @at_foe@ 发出嘶嘶的哈气声。
+
+@The_monster@ @at_foe@ 发出低沉的吼声。
+
+@The_monster@凄婉地喵呜叫着。
+
+VISUAL:@The_monster@伸出了@possessive@利爪。
+%%%%
+friendly Natasha
+
+@The_monster@喵了一声。
+
+@The_monster@发出呼噜呼噜声。
+%%%%
+_Natasha_death_common_
+
+@The_monster@在@subjective@垂死之际发出凄厉的哀嚎！
+
+@The_monster@在@subjective@临终之际愤怒地尖啸！
+
+@The_monster@在@subjective@垂死之际痛苦地惨叫！
+
+@The_monster@在剧痛中发出低吼！
+%%%%
+_Natasha_death_rare_
+
+突然，@the_monster_possessive@魂灵从@possessive@毫无生气的躯体中升起。
+
+@the_monster_possessive@魂灵发出一声哀鸣，倏地钻入地下。
+
+你听到一阵夹杂着怨恨与悲恸的微弱怒吼在四周回荡！
+%%%%
+Natasha permanently killed
+
+你感到@the_monster_possessive@魂灵终于彻底安息了。
+%%%%
+Natasha triumphant
+
+VISUAL:@The_monster@蜷缩成一团，开始发出呼噜呼噜声。
+
+VISUAL:@The_monster@开始舔舐梳理@possessive@毛发。
+%%%%
+_Robin_common_
+
+@The_monster@说道：“跪下，蝼蚁！”
+
+@The_monster@说道：“我的大军所向披靡！”
+
+@The_monster@说道：“觉得孤单了吗？”
+
+@The_monster@说道：“快低头！”
+
+@The_monster@得意洋洋地狂笑起来。
+
+VISUAL:@The_monster_possessive@手镯叮当作响。
+
+VISUAL:@The_monster_possessive@角盔咔嗒晃动。
+
+VISUAL:@The_monster@恶狠狠地绷起臂膀炫耀肌肉。
+
+# YOU ARE VIOLATING AREA SECURITY!
+@The_monster@ @at_foe@ 一指：“给我杀！”
+%%%%
+_Robin_rare_
+
+@The_monster@说道：“像你这样可怜的@player_genus@，永远也别想找到佐特宝珠！”
+
+# You can be the slave of me, the Spider Queen!
+@The_monster@说道：“向我俯首称臣吧，我乃全大地上最强的大地精！”
+
+# ...or food for my pets!
+@The_monster@说道：“我的地精们会把你的骨头啃得干干净净。”
+
+w:2
+@The_monster@说道：“丘陵矮人就是被我们灭族的——下一个就轮到你了！”
+%%%%
+Robin triumphant
+
+@The_monster@发出一声得意的狂笑。
+
+@The_monster@高喊道：“大伙儿庆祝起来！开宴会咯！”
+
+@The_monster@说道：“这才叫老大的风范。”
+%%%%
+_Nellie_common_
+
+@The_monster@说道：“你能在沙滩球上保持平衡吗？我就能！”
+
+@The_monster@说道：“马戏团说到底不过是座牢笼罢了。”
+
+@The_monster@说道：“我绝不会回去，绝不！”
+
+@The_monster@说道：“我再也不要去走什么鬼钢丝了！”
+
+@The_monster@说道：“别操心会被拿去喂狮子了，先操心别被我吞掉吧。”
+
+VISUAL:@The_monster@重重跺着地面。
+
+VISUAL:@The_monster@警惕地上下打量着你。
+
+VISUAL:@The_monster@扇动起@possessive@大耳朵，试图飞起来。
+%%%%
+_Nellie_rare_
+
+w:2
+@The_monster@说道：“你认识洛米吗？那可是我的好朋友！”
+
+@The_monster@说道：“我曾经踩踏过一支商队。”
+
+@The_monster@说道：“不，我才不怕老鼠呢。”
+
+@The_monster@说道：“我想起来了，我好像见过你……”
+%%%%
+Nergalle
+
+@The_monster@说道：“你根本不懂一无所有是什么滋味。我们会让你好好体会的。”
+
+@The_monster@说道：“我活了这么久，像你这样的人倒下了一百个都不止。”
+
+VISUAL:@The_monster@翻看了一卷硕大的羊皮纸，若有所思地点了点头。
+
+VISUAL:@The_monster@对着@objective@身旁的空气兴致勃勃地交谈起来。
+
+@The_monster@说道：“兽人的忠诚，可不会因为区区死亡而终结。”
+
+@The_monster@说道：“听老婆子一句劝：你的死期到了。”
+
+@The_monster@说道：“你也不过是这石地上又一滩血迹罢了。”
+%%%%
+confused Nergalle
+
+@The_monster@喃喃自语道：“呃，我把那支羽毛笔放哪儿去了……”
+
+@The_monster@嘟囔道：“别来烦我，@orc name@。我说过我正忙着呢……”
+
+@The_monster@嘟囔道：“别再唱那该死的歌了，@orc name@。你唱得一向难听死了。”
+
+## END Nergalle ##
+%%%%
+_Nessos_common_
+
+@The_monster@用@possessive@马蹄重重刨击着地面。
+
+@The_monster@紧盯着@foe@，缓缓甩动着@possessive@尾巴。
+
+@The_monster@人立而起，用@possessive@后腿站立了片刻。
+%%%%
+_Nessos_rare_
+
+@The_monster@说道：“去好好研读你的古典史诗吧！”
+
+@The_monster@说道：“我会好好教训你的，早晚教你做人！”
+
+@The_monster@说道：“就算你是匹母马，我也照杀不误！”
+
+@The_monster@咆哮道：“半人！半马！百分之百冷酷无情的杀手！”
+
+w:1
+@The_monster@说道：“稍微站稳别动，行吗？我这儿有一招绝活想拿你试试箭。”
+
+w:1
+@The_monster@说道：“连那位大块头我都摆平过，你更不在话下。”
+
+w:1
+@The_monster@试图向@foe@讲述一个关于九头蛇、@possessive@毒血以及婚姻纠葛的复杂故事。
+## END NESSOS
+%%%%
+Nikola
+
+@The_monster@大喊道：“危险！危险！高压电击！”
+
+@The_monster@说道：“我从你眼中看到了魔法的火花。”
+
+@The_monster@狂乱地吼道：“你感受到了吗？你感受到了吗？你感受到了吗？！”
+
+@The_monster@警告道：“要是看见我的魔像，靠近时千万小心——它们可是会咬人的。”
+
+@The_monster@问道：“你做好绝缘了吗？”
+
+@The_monster@说道：“你看起来可不像是个好绝缘体。”
+
+@The_monster@嘟囔道：“嗯，不知道你导不导电呢。”
+%%%%
+Nobody
+
+@The_monster@嘶哑地说道：“告诉我们……我们……究竟是谁……”
+
+@The_monster@低吼道：“把我们的名字……还给我们！”
+
+@The_monster@嘶哑地说道：“我们……绝不会被遗忘！”
+
+@The_monster@喃喃道：“为什么……我们什么都记不起……？”
+
+@The_monster@嘶哑地说道：“我们曾几何时……有那么多人……”
+
+@The_monster@嘶哑地说道：“火焰……一直在熄灭……”
+
+w:50
+__NONE
+%%%%
+Nobody triumph
+
+@The_monster@嘶哑地说道：“现在……你也成了……无名之辈。”
+%%%%
+Nobody killed
+
+在化为飞灰之际，@The_monster@低语道：“你也会被人遗忘的……”
+%%%%
+nobody_recollection fire
+
+一场可怕的旱灾
+
+活活渴死
+
+熊熊燃烧的田野
+
+浓烟……无处不在
+%%%%
+nobody_recollection cold
+
+永无尽头的寒冬
+
+冻得瑟瑟发抖
+
+我们的手指……冻僵了
+
+血管里流淌着寒冰
+%%%%
+nobody_recollection xxx
+
+血肉被活生生剥离
+
+一场骇人听闻的实验
+
+一桩罪孽深重的暴行
+%%%%
+nobody_recollection undead
+
+冰冷的坟墓
+
+将我们拖入深渊的鬼手
+
+亡者的凄厉哀嚎
+%%%%
+nobody_recollection soldiers
+
+刀剑……交击
+
+如潮水般涌来的大军
+
+铁与烟
+
+血与火
+%%%%
+nobody_recollection rockslide
+
+压在我们身上的山岳之重
+
+如雷霆般倾泻的落石
+
+在巨石下碎裂的骨骸
+%%%%
+nobody_recollection electricity
+
+可怕的麻痹感
+
+心脏骤然停跳
+
+天穹撕裂
+%%%%
+nobody_recollection poison
+
+血肉……正在融化
+
+腐朽疫病的河流
+
+一口……被毒染的井
+%%%%
+nobody_recollection fear
+
+奔逃……跌倒
+
+在恐惧中蜷缩战栗
+%%%%
+nobody_recollection vermin
+
+瘟疫与灾病
+
+被鼠群啃噬
+
+饥荒
+%%%%
+nobody_recollection demons
+
+黑暗魔法
+
+恶魔的狂笑
+
+无尽的折磨与诅咒
+%%%%
+_Norris_common_
+
+@The_monster@嘴里念念有词地诵着真言。
+
+VISUAL:@The_monster@周身笼罩着一片祥和宁静的气息。
+
+VISUAL:@The_monster@ @at_foe@ 报以微笑。
+
+VISUAL:@The_monster@神态悠然自得。
+
+@The_monster@唱道：“此刻安宁，此刻自在！此刻安宁，此刻自在！”
+
+@The_monster@ @to_foe@ @_Norris_verb_@道：“活着不过是受苦罢了，我来帮你解脱。”
+
+@The_monster@ @to_foe@ @_Norris_verb_@道：“重归宇宙的大潮吧！”
+
+@The_monster@ @to_foe@ 说道：“有时候，顺势沉沦反倒比奋力挣扎更好。”
+
+@The_monster@ @to_foe@ 说道：“深呼吸。”
+
+@The_monster@ @to_foe@ @_Norris_verb_@道：“安息吧！我为你带来永恒的宁静！”
+
+@The_monster@ @to_foe@ @_Norris_verb_@道：“随波涛而去吧。”
+
+@The_monster@ @to_foe@ @_Norris_verb_@道：“顺其自然就好。”
+
+@The_monster@ @to_foe@ @_Norris_verb_@道：“何必拖延注定会来的一切呢？”
+
+@The_monster@ @to_foe@ @_Norris_verb_@道：“追逐巨浪之前，先接住眼前的小浪花。”
+%%%%
+_Norris_rare_
+
+VISUAL:@The_monster@看起来心神极为平和。
+
+@The_monster@问道：“你看见我的冲浪板了吗？”
+
+@The_monster@ @_Norris_verb_@道：“我觉得自己真该找机会死上一回试试看。”
+
+@The_monster@ @to_foe@ @_Norris_verb_@道：“难道你对死后究竟会怎样没有半点好奇吗？”
+
+@The_monster@ @to_foe@ @_Norris_verb_@道：“宇宙就像一条大鱼。”
+
+@The_monster@ @_Norris_verb_@道：“所谓智慧，就是懂得何时放手。”
+
+@The_monster@ @to_foe@ @_Norris_verb_@道：“只有愚人才畏惧死亡，我张开双臂拥抱它。”
+
+@The_monster@ @to_foe@ @_Norris_verb_@道：“死后你自会寻得内心的宁静。”
+
+@The_monster@若有所思道：“人能两次踏入同一条河流吗？”
+
+@The_monster@ @to_foe@ 说道：“到头来，万物皆水。”
+
+@The_monster@ @at_foe@ 叹了口气：“大彻大悟可真是沉重的责任啊。”
+
+@The_monster@ @to_foe@ @_Norris_verb_@道：“一起去喂天鲨吧。”
+
+@The_monster@ @to_foe@ @_Norris_verb_@道：“我们皆是由神明所化。”
+%%%%
+_Norris_verb_
+
+轻哼
+
+轻笑
+
+呢喃
+
+柔声说
+
+轻叹
+
+嘟囔
+
+漫不经心地说
+
+低语
+
+## END Norris ##
+%%%%
+Norris triumphant
+
+@The_monster@说道：“哇，我都羡慕起来了！”
+
+@The_monster@说道：“好好享受永恒吧。”
+
+@The_monster@说道：“彼岸再见了，朋友。”
+%%%%
+_Pikel_common_
+
+@The_monster@啪地甩响了@possessive@长鞭。
+
+@The_monster@说道：“地狱其实也没那么糟嘛。”
+
+@The_monster@说道：“你肯定能变成一头不错的劣魔。”@player_only@
+
+@The_monster@ @to_foe@ 说道：“尝尝我这长鞭的滋味吧！”
+
+VISUAL:@The_monster@朝你挥舞着@possessive@长鞭。
+%%%%
+_Pikel_rare_
+
+@The_monster@说道：“你就在塔尔塔罗斯烂掉吧！”@player_only@
+
+@The_monster@说道：“你就在欣嫩谷烧成灰吧！”@player_only@
+
+@The_monster@说道：“你就在科塞图斯冻僵吧！”@player_only@
+
+@The_monster@说道：“你就在迪斯生锈报废吧！”@player_only@
+
+# Greedy Pikel
+VISUAL:@The_monster@翻看了一下@possessive@钱袋，皱起眉头。
+
+@The_monster@ @to_foe@ 说道：“时间就是金钱，你小子害我亏大了！”
+
+@The_monster@说道：“说到底，一切还不都是为了金币。”
+
+@The_monster@说道：“我只想赶紧拿到工钱！”
+
+@The_monster@说道：“反正我相信他们会受到好好对待的啦。”
+
+@The_monster@说道：“我敢肯定兽人矿坑就在这附近哪个地方……”
+
+@The_monster@说道：“早知道我就该带张地图了。”
+
+VISUAL:@The_monster@阴沉着脸，在@possessive@长袍上擦了擦手。
+
+# Vain Pikel
+# (He lies a lot.)
+
+@The_monster@说道：“地狱里的诸位领主全都知道我的大名！”
+
+@The_monster@说道：“恶魔们个个都认识我，而且对我敬重有加。”
+
+@The_monster@说道：“阿斯莫德斯跟我可是铁哥们，这根鞭子就是他送我的。”
+
+@The_monster@说道：“别跟别人说啊，我觉得埃列什基伽勒对我有意思。”
+
+@The_monster@说道：“安泰俄斯亲口说过我是他最喜欢的狗头人。就是我！”
+
+@The_monster@说道：“迪斯帕特尔虽然平时不爱说话，但我知道他其实挺欣赏我的。”
+
+@The_monster@说道：“我曾经亲手摸过革律翁的号角。”
+
+w:1
+@The_monster@说道：“奉劝你一句：莫瑞那个家伙是个彻头彻尾的话痨。”
+%%%%
+Pikel triumphant
+
+@The_monster@说道：“又一个能拿去卖钱的灵魂到手了。”
+
+@The_monster@说道：“地狱里再见吧！”
+%%%%
+_Polyphemus_common_
+
+VISUAL:@The_monster@用@possessive@独眼怒视着@foe@。
+
+VISUAL:@The_monster@瞪着@foe@，@possessive@独眼疯狂转动。
+
+@The_monster@大声@_shouts_@，驱使@possessive@宠物扑上攻击！
+
+@The_monster@ @at_foe@ @_shouts_@道：“你拿来做点心肯定香极了！”
+
+@The_monster@ @_shouts_@道：“上啊，我的宝贝们！给我上！”
+
+@The_monster@ @to_foe@ 说道：“想从我手心逃走简直是@_pointless_@！”
+%%%%
+_Polyphemus_rare_
+
+VISUAL:@The_monster@似乎正在上下打量@foe@，盘算着拿来当@possessive@下一顿美餐。
+
+VISUAL:@The_monster@怒气冲冲地重重跺着@surface@。
+
+VISUAL:@The_monster@环顾四周，想找点沉重的家伙什砸向@foe@。
+
+@The_monster@@to_foe@说道：“你喜欢玩‘抛接游戏’吗？”
+
+#I suppose this line may not fit if the player is of certain species...
+@The_monster@@to_foe@说道：“晚饭吃@Foe_genus@？听起来真香！”
+%%%%
+Polyphemus killed
+
+w:50
+__NONE
+
+w:1
+@The_monster@狂怒地咆哮：“你骗了我！”
+%%%%
+Polyphemus triumphant
+
+@The_monster@说道：“你谁也不是。”
+## END Polyphemus ##
+%%%%
+_Prince_Ribbit_common_
+
+@The_monster@威严地呱叫了一声。
+
+@The_monster@发出一声凄凉的蛙鸣。
+
+VISUAL:@The_monster@笨拙地四处蹦跶。
+
+VISUAL:@The_monster@吐出@possessive@舌头，卷住了一只@_frog_food_@。
+%%%%
+_Prince_Ribbit_rare_
+
+@The_monster@问@foe,@“只要轻轻一吻，行吗？”
+
+@The_monster@@at_foe@叹了口气：“当一只绿皮青蛙可真不容易啊！”
+
+@The_monster@@to_foe@说道：“在我眼里，你不过是另一只苍蝇罢了。”
+
+VISUAL:@The_monster@@at_foe@眨了眨眼，撅起了@possessive@嘴唇。
+%%%%
+_frog_food_
+
+苍蝇
+
+w:5
+蝴蝶
+
+飞蛾
+
+蚊子
+
+w:2
+蜘蛛
+
+蜈蚣
+
+马陆
+
+w:1
+大黄蜂
+
+小鸟
+
+老鼠
+
+幼年蝙蝠
+
+蓝尾石龙子
+## END Prince Ribbit ##
+%%%%
+_Pargi_common_
+
+@The_monster@@at_foe@低吼道：“滚！开！”
+
+VISUAL:@The_monster@紧张地四下张望。
+
+@The_monster@凶狠地发出嘶嘶声。
+
+@The_monster@@at_foe@呲牙低吼：“这是我家！快走！”
+%%%%
+_Pargi_rare_
+
+VISUAL:@The_monster@咬紧了@possessive@牙关。
+
+VISUAL:@The_monster@攥紧了@possessive@利爪。
+
+@The_monster@@at_foe@嘶声喊道：“我会咬人的！”
+
+@The_monster@@to_foe@哀求道：“别打我！”
+
+VISUAL:@The_monster@一时间显得十分伤心。
+%%%%
+_Parghit_common_
+
+@The_monster@@at_foe@吼道：“滚！开！”
+
+VISUAL:@The_monster@警惕地环顾四周。
+
+@The_monster@威胁性地发出嘶嘶声。
+
+@The_monster@@at_foe@低吼道：“我的地牢！滚出去！”
+%%%%
+_Parghit_rare_
+
+VISUAL:@The_monster@咬紧了@possessive@利齿。
+
+VISUAL:@The_monster@握紧了@possessive@利爪。
+
+@The_monster@@at_foe@嘶吼道：“我会咬人的！”
+
+@The_monster@吼道：“俺要把你串成项链挂脖子上！”
+
+@The_monster@警告@foe@：“俺专门吃恶霸！”
+
+@The_monster@咆哮道：“你还能比龙更硬吗？”
+%%%%
+_Roxanne_common_
+
+@The_monster@嘟囔道：“当初我说想长生不老……可没想过要变成这副模样。”
+
+@The_monster@@to_foe@说道：“至少我没落魄到连个说话的人都没有。”
+
+@The_monster@哀嚎道：“不要啊——！”
+
+@The_monster@@to_foe@说道：“再靠近点嘛，亲爱的，我可不是铁石心肠。”
+
+w:20
+__NONE
+%%%%
+_Roxanne_medium_
+
+@The_monster@问@foe,@“亲爱的，能帮我捡起这枚护符吗？”
+
+@The_monster@问@foe,@“喂，能帮我挠挠后背吗？”
+
+@The_monster@叹了口气说：“要不是总有鸟屎拉在身上，其实也没那么糟。”
+%%%%
+_Roxanne_rare_
+
+@The_monster@@at_foe@大喊道：“我要是能走过去，现在就把你踢得屁滚尿流！”
+
+@The_monster@暗自祈祷能有人施展“石化归肉”法术。
+
+@The_monster@喃喃自语：“抹点油兴许管用？大概没戏吧。”
+
+@The_monster@@to_foe@说道：“再过几分钟你就要成蛆虫的美餐了，而我将永存[千年|万古]。”
+
+@The_monster@@to_foe@说道：“你兴许算得上是位强悍的战士，但当石匠可差远了！”
+
+@The_monster@@to_foe@说道：“他们都说我为了这枚新护符简直疯了……结果还真被他们说中了。”
+%%%%
+Roxanne blink_other_closer
+
+w:20
+__NONE
+
+@The_monster@@to_foe@说道：“再走近一点，好吗？”
+
+@The_monster@说道：“亲近你的朋友，但要更亲近你的敌人。”
+
+@The_monster@说道：“求你了，牵起我的手吧。”
+
+w:5
+@The_monster@@to_foe@说道：“别傻站在那儿！你不是能动吗？”
+## END Roxanne ##
+%%%%
+_Rupert_common_
+
+VISUAL:@The_monster@绷紧浑身肌肉，炫耀起健硕的身材。
+
+VISUAL:@The_monster@挥舞双拳捶打着@possessive@胸膛。
+
+VISUAL:汗珠顺着@the_monster_possessive@胸膛滑落。
+
+@The_monster@说道：“力量主宰这个世界！”
+
+@The_monster@@to_foe@说道：“你太弱了。”
+
+@The_monster@说道：“我要像碾死虫子一样捏碎你！”
+
+@The_monster@说道：“我要把你大卸八块！”
+
+@The_monster@@to_foe@说道：“宰了你都让我胃口大开了。”
+%%%%
+_Rupert_rare_
+
+VISUAL:@The_monster@急促地做了几个深呼吸调整状态。
+
+@The_monster@问道：“长着我这副体格，还穿什么衣服？”
+
+@The_monster@发出一阵震耳欲聋的大笑，震得碎石和尘土簌簌坠落。
+
+w:3
+@The_monster@秀出肱二头肌说道：“免费请你欣赏这双铁臂大秀！”
+
+@The_monster@说道：“我靠喝水保持状态……喝的是敌人的鲜血！”
+
+@The_monster@@to_foe@说道：“你看起来真像我……像我还是个瘦弱小不点的时候。”
+
+@The_monster@@to_foe@说道：“你的头盖骨正适合做成一只上好的酒杯。”
+%%%%
+Rupert triumphant
+
+@The_monster@发出胜利的咆哮。
+## END Rupert ##
+%%%%
+Saint Roka
+
+w:7
+@_Saint Roka generic_@
+
+@The_monster@@to_foe@说道：“在这地底，要么当兽人，要么就是个无名蝼蚁。”
+
+@The_monster@@to_foe@说道：“在兽人矿坑里，兽人专杀你这种货色！”
+%%%%
+_Saint Roka generic_
+
+w:2
+@_generic_orc_speech_@
+
+@The_monster@高呼道：“兽人们！跟紧我！”
+
+@The_monster@高呼道：“唯有贝奥格主宰此地！”
+
+@The_monster@@to_foe@说道：“我将惩击你，并将你碾碎。”
+
+@The_monster@发出一声震天的战吼！
+
+@The_monster@高喊：“贝奥格，赐予我力量！”
+
+@The_monster@怒吼道：“以贝奥格之名，受死吧！”
+%%%%
+related Saint Roka
+
+@_Saint Roka generic_@
+
+w:2
+@The_monster@高呼道：“要么归顺我，要么去死！”
+%%%%
+_Saint Roka rival_
+
+@The_monster@@at_foe@大喝道：“你竟敢挑战我作为救世主的地位？”
+
+@The_monster@@at_foe@怒吼道：“救世主只能有一个：那就是我！”
+
+@The_monster@@at_foe@愤慨痛惜道：“这儿竟到处都是伪先知！”
+
+@The_monster@大喊道：“兽人们，都看清楚了：这个骗子不过是个区区{{ return you.race() }}！”
+%%%%
+Saint Roka triumphant
+
+@The_monster@咆哮道：“赞美贝奥格！”
+## END Saint Roka ##
+%%%%
+_Sigmund_common_
+
+w:20
+@The_monster@阴沉地冷笑起来。
+
+VISUAL:@The_monster@怒视着你。
+
+@The_monster@的身影一阵闪烁，仿佛化作了虚影。
+
+@The_monster@@to_foe@说道：“像你这样的家伙以前也来过这儿。我现在明白了……你们是在渴求死亡。”
+
+@The_monster@@to_foe@说道：“刚才你还能看见我，现在可找不着咯……”
+
+@The_monster@@to_foe@说道：“别担心，我会痛快结果你的。”
+
+@The_monster@@to_foe@说道：“你很快就会忘掉一切。”
+
+@The_monster@@to_foe@说道：“看着我的眼睛。”
+
+@The_monster@@to_foe@说道：“我便是你的宿命。”
+
+@The_monster@@at_foe@尖啸道：“受死吧，怪物！”
+
+@The_monster@@at_foe@尖啸道：“别妄图反抗！”
+
+@The_monster@发出诡异的咯咯笑声。“是时候收割你种下的苦果了。”
+
+VISUAL:@The_monster_possessive@双眼开始泛起森冷的红光。
+
+@The_monster@低声念出几个音节。
+VISUAL:@The_monster_possessive@双手开始剧烈闪烁。
+
+VISUAL:@The_monster@周身骤然笼罩起一阵惨淡的@_spell_colour_@光芒。
+%%%%
+_Sigmund_rare_
+
+@The_monster@问@foe,@“你喜欢我吗？”
+
+@The_monster@@at_foe@尖啸道：“你休想……休想！！！”
+
+@The_monster@@at_foe@尖啸道：“我乃佐特的天使！！！”
+
+@The_monster@@at_foe@尖啸道：“唯有死亡才能让你解脱！”
+
+@The_monster@@to_foe@低语道：“你很快就会领略到何为永恒。”
+
+VISUAL:@The_monster@露出令人毛骨悚然的冷笑。
+%%%%
+Sigmund triumphant
+
+VISUAL:@The_monster@开始在@possessive@镰刀上又刻下一道缺口。
+## END Sigmund ##
+%%%%
+_Snorg_common_
+
+VISUAL:@The_monster@拍了拍@possessive@圆滚滚的大肚腩。
+
+VISUAL:@The_monster@轻轻地招了招手。
+
+VISUAL:@The_monster@露出一丝和善的微笑。
+
+VISUAL:一丝怒意飞快地掠过@the_monster_possessive@脸庞。
+
+VISUAL:@The_monster@用@possessive@长爪轻轻划过@possessive@肚皮。
+%%%%
+_Snorg_rare_
+
+@The_monster@@to_foe@说道：“啊，我真是饿得前胸贴后背了！”
+
+@The_monster@@to_foe@说道：“啊，我现在能吞下一整头半人马！”
+## END Snorg
+%%%%
+_Sojobo_common_
+
+VISUAL:@The_monster@摆出一副剑术起手式。
+
+@The_monster@厉声向@possessive@部下发号施令。
+
+VISUAL:@The_monster@露出一抹邪魅的冷笑。
+
+@the_monster@周身的空气骤然发出噼啪爆响。
+
+VISUAL:一蓬电火花倏地从@the_monster_possessive@利爪间迸射而出。
+%%%%
+_Sojobo_rare_
+
+@The_monster@@to_foe@说道：“这一战根本称不上什么挑战！”
+
+@The_monster@@at_foe@厉声斥道：“你的架势简直一塌糊涂！”
+
+@The_monster@@at_foe@嗤笑道：“你的战术简直破绽百出，千疮百孔！”
+
+w:2
+@The_monster@说道：“如九霄惊雷骤降，我将为你降下死劫。”
+%%%%
+_Sojobo_advice_
+
+# Sojobo was said to train warriors, in order to oppose Buddhism and create a more warlike world
+# Paraphrasings from Sun Tzu's 'The Art of War'. Good DCSS advice!
+
+@The_monster@@to_foe@说道：“强而示之弱，弱而示之强。”
+
+@The_monster@@to_foe@说道：“知己知彼。”
+
+@The_monster@@to_foe@说道：“谋划当如夜色般晦暗莫测。”
+
+@The_monster@@to_foe@说道：“兵者，诡道也。”
+
+@The_monster@@to_foe@说道：“智者之战，不打无谓之仗。”
+
+@The_monster@@to_foe@说道：“用兵之妙，全在于惑乱敌心。”
+
+@The_monster@@to_foe@说道：“避实而击虚。”
+
+@The_monster@@to_foe@说道：“进攻乃防守之要诀。”
+
+@The_monster@@to_foe@说道：“善战者，致人而不致于人。”
+
+@The_monster@@to_foe@说道：“现身于敌所不料之处。”
+
+@The_monster@@to_foe@说道：“谋定而后动。”
+%%%%
+Sojobo triumphant
+
+@The_monster@说道：“胜负早已毫无悬念。”
+
+@The_monster@说道：“一切尽在算中。”
+## END Sojobo
+%%%%
+_Sonja_common_
+
+@The_monster@@to_foe@说道：“要知道，我可是学院派出身的。”
+
+@The_monster@@at_foe@喊道：“太慢了！”
+
+VISUAL:@The_monster@旋转起@possessive@披风。
+
+VISUAL:@The_monster@优雅地鞠了一躬。
+
+VISUAL:@The_monster@踮脚扎稳，摆出一个芭蕾屈膝礼。
+
+@The_monster@说道：“来吧，与我共舞一曲死亡之舞。”
+%%%%
+_Sonja_rare_
+
+@The_monster@@at_foe@叫道：“哈！又没打中！”
+
+w:1
+@The_monster@@to_foe@说道：“皇家芭蕾舞团不收狗头人，所以我才转行杀人的。”
+
+@The_monster@@to_foe@说道：“要是布热维特老夫人现在能看到我该多好！”
+
+@The_monster@@at_foe@喊道：“你可真是个差劲的舞伴！”
+
+@The_monster@@to_foe@说道：“有人花钱雇我来杀你，不过我不能透露雇主是谁。”
+%%%%
+Sonja triumphant
+
+VISUAL:@The_monster@优雅谢幕。
+
+VISUAL:@The_monster@为@reflexive@鼓掌喝彩。
+
+@The_monster@说道：“演出落幕。”
+## END Sonja ##
+%%%%
+Sprozz
+
+{{
+  if spells.memorised("launch clockwork bee") then
+    return '@_Sprozz_thief_@'
+  else
+    return '@_Sprozz_common_@'
+  end
+}} @player_only@
+%%%%
+_Sprozz_thief_
+
+@The_monster@大喊道：“盗窃专利的贼！你休想就这么溜了！”
+
+@The_monster@怒吼道：“是我先想出来的！还给我！”
+
+@The_monster@咕哝道：“我敢打赌你的蜜蜂还在用铜齿轮呢！”
+
+@The_monster@大叫道：“是谁在倒卖我的设计图？快说！”
+%%%%
+_Sprozz_common_
+
+@The_monster@说道：“请容我为你展示未来的蜜蜂！”
+
+@The_monster@说道：“它既能酿蜜，*又能*杀虫。简直巧夺天工！”
+
+@The_monster@说道：“发条蜂蜜的含铁量至少高出35%！营养十足。”
+
+@The_monster@说道：“甲壳质很快就要成为历史了！”
+
+@The_monster@咧嘴笑道。“用不了多久，每家养蜂场都会争着向我斯普罗兹订货的！”
+
+@The_monster@说道：“我需要个新毒针的实验对象，就决定是你了。”
+
+@The_monster@说道：“待会告诉我有多疼，行吗？我还需要更多实验数据。”
+
+@The_monster@嘟囔着：“翅膀里或许可以再多掺点锌……”
+
+@The_monster@自言自语道：“下次改用正齿轮，嗡嗡声能小点。”
+
+@The_monster@咕哝道：“采粉效率还是低了41%。必须改进。”
+
+@The_monster@咕哝道：“采蜜效率还是低了37%。必须改进。”
+%%%%
+Sprozz triumphant
+
+{{
+  if spells.memorised("launch clockwork bee") then
+    return '@The_monster@ shouts, "I *knew* mine was better!"'
+  else
+    return '@The_monster@ says, "Progress like this can\'t be stopped by anyone!"'
+  end
+}}
+%%%%
+_Terence_common_
+
+VISUAL:@The_monster@轻蔑地瞥了@foe@一眼。
+
+VISUAL:@The_monster@呲起@possessive@牙齿。
+
+VISUAL:@The_monster@看起来烦躁不已。
+
+@The_monster@@at_foe@怒吼道：“我连强壮的象骑兵都交过手！你根本不算强！”
+
+@The_monster@上下打量着@foe@。“你算什么战士！看我让你见识见识什么才是真正的战士！”
+
+@The_monster@@to_foe@说道：“我曾把成群的铠犀兽送入坟墓，连带着他们的大象一起。”
+
+@The_monster@@at_foe@狂吼道：“我痛恨犰狳人马！他们毫无荣誉可言！”
+
+@The_monster@@to_foe@说道：“我好不容易退隐到这地牢里。你想去冥界退隐吗？”
+
+@The_monster@@at_foe@吼道：“老子已经金盆洗手了！滚开！”
+
+@The_monster@@at_foe@怒吼道：“别来烦我，让我清静清静！”
+%%%%
+_Terence_rare_
+
+@The_monster@@at_foe@怒吼道：“你的{{
+if you.race() == "Armataur" then
+    return "tough hide"
+else
+    return "supposed skill"
+end
+}}可保不住你的小命！” @player_only@
+
+@The_monster@@at_foe@狂吼道：“你的{{
+if you.race() == "Armataur" then
+    return "elephant"
+else
+    return "power"
+end
+}}现在上哪儿去了？！” @player_only@
+
+@The_monster@@at_foe@怒喝道：“站住，懦夫！想打架就拿出点荣誉感来！”
+
+@The_monster@@to_foe@说道：“我已经厌倦了厮杀。但既然你非要见血，那我就成全你！”
+
+@The_monster@@at_foe@吼道：“趁我还没亲自动手轰你之前，赶紧滚出去！”
+
+@The_monster@@at_foe@咆哮道：“我最讨厌擅闯者！”
+
+@The_monster@@at_foe@吼道：“我都挂上‘请勿打扰’的牌子了！你不识字吗？！”
+%%%%
+Terence triumphant
+
+@The_monster@说道：“总算清净下来了。”
+
+@The_monster@说道：“以后少来惹我！”
+
+# Ayla, Chrono Trigger
+@The_monster@说道：“胜者生，败者死。这就是生存法则。”
+
+# Realm of Atland; this is especially appropriate if he's wielding Throatcutter
+@The_monster@说道：“讲求荣誉，可不妨碍我占尽战术上的便宜。”
+## END Terence ###
+%%%%
+_Urug_common_
+
+@_generic_orc_speech_@
+
+VISUAL:@The_monster@露出了邪恶的狞笑。
+
+VISUAL:@The_monster@调整了一下@possessive@眼罩。
+
+VISUAL:@The_monster@用@possessive@独眼死死盯着 @at_foe@。
+
+@The_monster@发出咆哮。
+
+@The_monster@因嗜血而狂嚎。
+
+@The_monster@眯起眼，对着 @to_foe@ 说道：“你是我见过最丑的鹰身女妖。”
+
+@The_monster@眯起眼，对着 @to_foe@ 说道：“我这只独眼兴许不太好使，但看清你这只鹰身女妖还是绰绰有余的。”
+
+@The_monster@眯起眼，朝着 @at_foe@ 尖声吼道：“鹰身女妖？受死吧，你这该死的秃鹫！”
+
+@The_monster@眯起眼，朝着 @at_foe@ 嘶吼道：“是不是鹰身女妖，老子一眼就能认出来！”
+
+@The_monster@眯起眼打量一番，随后耸耸肩嘟囔道：“差不离吧。”
+
+@The_monster@咧嘴一笑，说道：“是时候切火鸡肉喽。”
+
+@The_monster@朝着 @at_foe@ 吼道：“蠢鸟脑袋！”
+
+@The_monster@朝着 @at_foe@ 吼道：“准备被拔毛吧！”
+
+@The_monster@朝着 @at_foe@ 吼道：“我要复仇！”
+
+@The_monster@朝着 @at_foe@ 吼道：“去死吧，鹰身女妖！”
+
+@The_monster@朝着 @at_foe@ 吼道：“你们这些鹰身女妖都得死！”
+
+@The_monster@朝着 @at_foe@ 吼道：“拿命来偿我的眼睛！”
+
+@The_monster@朝着 @at_foe@ 吼道：“诅咒你那双狗眼！”
+
+@The_monster@朝着 @at_foe@ 吼道：“老子要宰了你！就现在！”
+%%%%
+_Urug_rare_
+
+VISUAL:@The_monster@朝着 @at_foe@ 挤了挤眼……或者只是眨了眨眼。
+
+@The_monster@朝着 @at_foe@ 怒吼道：“你那该死的同类夺走了我唯一的好眼。现在受死吧，鹰身女妖！”
+
+@The_monster@对着 @to_foe@ 说道：“他们叫我独眼乌鲁格。等我收拾完你，他们就得叫你无头 @player_name@ 了。” @player_only@
+
+@The_monster@朝着 @at_foe@ 怒吼道：“你已经是个死人了。”
+
+@The_monster@嘟囔道：“有时候我也怀疑，它们是不是全都是鹰身女妖。”
+%%%%
+Urug triumphant
+
+@The_monster@狂吼道：“大仇得报！”
+
+@The_monster@说道：“又少了一只鹰身女妖。”
+## END Urug ##
+%%%%
+_Vashnia_common_
+
+VISUAL:@The_monster@比划了几个晦涩的手势，随后指向 @at_foe@。
+
+VISUAL:@The_monster@瞄准了 @at_foe@。
+
+VISUAL:@the_monster@周身的空间似乎奇异地扭曲起来。
+
+VISUAL:@The_monster@上下打量着 @foe@，仿佛在盘算@possessive@下一轮攻势。
+
+VISUAL:@The_monster@冷冷地扫视@possessive@小队，示意噤声。
+%%%%
+_Vashnia_rare_
+
+@The_monster@对着 @at_foe@ 低语道：“正中眉心……”
+
+@The_monster@对着 @to_foe@ 说道：“你会是个上好的箭靶。”
+
+@The_monster@对着 @to_foe@ 说道：“别乱动，你让我很难瞄准。”
+%%%%
+_Vashnia_naga_
+
+@The_monster@对着 @to_foe@ 说道：“你是我们一族的叛徒！”
+
+@The_monster@朝着 @at_foe@ 冷笑道：“异端！”
+
+@The_monster@对着 @to_foe@ 说道：“向我们的女王宣誓效忠，或许还能饶你一命！”
+%%%%
+_Vashnia_nonnaga_
+
+@The_monster@对着 @to_foe@ 说道：“立刻宰了这个 @foe_genus@！” @player_only@
+
+@The_monster@对着 @to_foe@ 说道：“我们可不欢迎入侵者！”
+
+@The_monster@对@possessive@小队下令道：“别让那个 @foe_genus@ 逃了！”
+%%%%
+Vashnia triumphant
+
+@The_monster@说道：“爆头。”
+
+@The_monster@说道：“入侵者已肃清。”
+
+@The_monster@说道：“此地已清空。去搜查还有没有漏网之鱼。”
+## END Vashnia ##
+%%%%
+_Wiglaf_common_
+
+@The_monster@对着 @to_foe@ 说道：“老子要请你好好泡个岩浆澡。”
+
+@The_monster@朝着 @at_foe@ 吼道：“以我列祖列宗的大胡子起誓，你休想活过明早！”
+
+@The_monster@说道：“俺想要的东西已经到手了，不过谁会错过一场痛快的混战呢？”
+
+@The_monster@说道：“矮人的东西，你也敢抢！”
+
+@The_monster@说道：“使出真本事打过来呀，你个呆头傻瓜！”
+
+@The_monster@说道：“呵，这可是你自找的。”
+
+VISUAL:@The_monster@抚平了@possessive@帽子上的一道褶皱。
+%%%%
+_Wiglaf_rare_
+
+@The_monster@嘟囔道：“区区狗头人，也以为自己懂什么是大炮。”
+
+@The_monster@低吼道：“你扯破我一针线，我就打断你一根骨头。”
+
+@The_monster@嘀咕道：“非要问的话，这可是我奶奶亲手给我缝的。”
+
+@The_monster@哼起了几小节矮人矿工号子。唱得稀烂。
+
+@The_monster@说道：“我好多年没来这层了。他们重新装修过啊。”
+
+@The_monster@说道：“听说这年头兽人烧的菜还挺带劲。”
+%%%%
+_Wiglaf_nondwarf_
+
+w:5
+@The_monster@对着 @to_foe@ 说道：“矮人的重炮可不是你能匹敌的。”
+
+@The_monster@对着 @to_foe@ 说道：“你以前没和矮人交过手吗？”
+## END Wiglaf ##
+%%%%
+Xak'krixis
+
+@The_monster@思索着 @player_genus_plural@ 在当地生态系统中扮演着什么角色。
+
+@The_monster@说道：“我一定把这场战斗写进我的报告里！”
+
+@The_monster@说道：“我们每个人都必须为科学的进步贡献力量。”
+
+@The_monster@对着 @to_foe@ 喊道：“你为我提供了如此绝佳的实验数据！”
+
+VISUAL:@The_monster@腾出一只肢体飞快地记着笔记。
+
+VISUAL:@The_monster_possessive@大颚若有所思地咔嗒作响。
+
+@The_monster@说道：“{{
+    if you.skill("Alchemy") >= 10 then
+      return "Ah, a fellow alchemist! Surely you'll appreciate what I've learned here."
+    else
+      return "Allow me to demonstrate my discoveries."
+    end }}” @player_only@
+
+w:20
+@_Xak'krixis_monster_thoughts_@
+%%%%
+_Xak'krixis_monster_thoughts_
+
+@The_monster@沉吟道：“啊，真想像跳蛛那样自由跃动……”
+
+@The_monster@沉吟道：“啊，真想像幽灵蛾那样诡秘飞翔……”
+
+@The_monster@沉吟道：“啊，真想像太阳蛾那样耀眼生辉……”
+
+@The_monster@沉吟道：“啊，真想像帝王蝎那样坚不可摧……”
+
+@The_monster@沉吟道：“啊，真想像狂怒之蛾那样燃起炽烈斗志……”
+
+@The_monster@抱怨道：“啊，像该死的法老蚁一样毁光我的标本……”
+%%%%
+Xak'krixis triumphant
+
+@The_monster@说道：“等我的论文发表时，我一定会把你列为共同作者！”
+## END Xak'krixis ##
+%%%%
+_Xtahua_common_
+
+@The_monster@发出骇人的咆哮。
+
+VISUAL:@The_monster@怒视着 @foe@。
+
+@The_monster@朝着 @at_foe@ 低吼道：“你真是无趣至极。”
+
+@The_monster@朝着 @at_foe@ 咆哮道：“死吧，渺小的蝼蚁！”
+
+@The_monster@朝着 @at_foe@ 咆哮道：“直面吾之怒火！”
+
+@The_monster@朝着 @at_foe@ 咆哮道：“踏足此地是你这辈子犯下的最后一个错误！”
+
+@The_monster@咆哮道：“吾已屠戮过数百名冒险者！” @player_only@
+%%%%
+_Xtahua_rare_
+
+@The_monster@朝着 @at_foe@ 轰鸣道：“你连塞牙缝都不够。”
+
+@The_monster@朝着 @at_foe@ 轰鸣道：“你看起来可真美味。”
+
+@The_monster@朝着 @at_foe@ 咆哮道：“吾最厌烦被人打扰！”
+
+@The_monster@朝着 @at_foe@ 咆哮道：“希望你尝起来够香！”
+
+@The_monster@咆哮道：“呸！该死的冒险者。” @player_only@
+%%%%
+Xtahua triumphant
+
+@The_monster@发出胜利的咆哮。
+
+VISUAL:@The_monster@得意地喷吐出一道长长的弧形烈焰。
+
+@The_monster@低吼道：“踏足此地是你犯下的最后一个错误。”
+
+@The_monster@轰鸣道：“开餐时刻到了。”
+%%%%
+Xtahua riddle
+
+@The_monster@朝你咆哮道：“小小一块点心，口气倒是不小！”
+## END Xtahua ##
+%%%%
+_Zenata_common_
+
+VISUAL:@The_monster@擦拭着一柄利刃。
+
+当 @the_monster@ 锁定 @foe@ 时，奇异的机关嗡嗡作响。
+
+VISUAL:一柄飞旋的游离利刃划破了 @the_monster_possessive@ 自己的血肉。@Subjective@毫不在意。
+
+# A Deepness in the Sky, more or less
+@The_monster@朝着 @at_foe@ 嚎叫道：“我要把你凌迟削骨，直到片甲不留！”
+
+@The_monster@朝着 @at_foe@ 吼道：“我要把你锤成废渣！”
+
+@The_monster@尖叫道：“我就快参透了……给我滚开！”
+%%%%
+_Zenata_rare_
+
+@The_monster@说道：“看看我对自己做的一切！你以为你能伤我更重吗？”
+
+@The_monster@朝着 @at_foe@ 狂笑道：“以为你比我更锋利吗？”
+
+# SHODAN!
+@The_monster@嗤笑道：“你岂敢挑战一台完美而不朽的机械？”
+
+@The_monster@喃喃自语道：“等我把你剖开，又能发现什么秘密呢？”
+
+@The_monster@低语道：“我能听见她的窃窃私语……但她已经死了。她死了！”
+
+@The_monster@说道：“我会把他们带回来。到那时他们就会向我揭示……一切……”
+%%%%
+Zenata triumphant
+
+@The_monster@说道：“不过是又一捧投进炉火的废渣罢了。”
+
+@The_monster@说道：“让我看看你肚子里到底藏着什么。”
+%%%%
+orb spider charge
+
+@The_monster@纺出一缕纯粹的能量丝线。
+
+@The_monster@体内搏动着诡异的能量。
+
+@The_monster@开始将丝线编织成一团耀眼夺目的光球。
+%%%%
+alderking
+
+VISUAL:@The_monster@在无形之风中摇曳招手。
+
+VISUAL:@The_monster_possessive@枝叶间流光闪烁，涌起幽沫。
+
+@The_monster@说道：“你若不愿[共舞|行礼]，那我便送你一程。” @player_only@
+
+w:20
+__NONE
+%%%%
+alderking triumphant
+
+@The_monster@伴着一声枯叶凋零的满足轻叹消散无踪。
+################## Bennu ###################################
+%%%%
+bennu
+
+VISUAL:@The_monster_possessive@羽翼骤然燃起一簇异界灵焰。
+
+VISUAL:@The_monster@欢欣地振翅盘旋。
+%%%%
+_Bennu_death_
+
+VISUAL:@The_monster@在烈焰迸发中重塑了@reflexive@！
+%%%%
+Bennu permanently killed
+
+VISUAL:@The_monster@灵力耗尽，身影自这片界域悄然淡去。
+%%%%
+brain worm
+
+VISUAL:@The_monster@将窃取来的[繁复|未知]公式滴落在 @surface@ 上。
+
+VISUAL:@The_monster@短暂沉溺于遥远[星海|异域|王朝]的陌生记忆中。
+
+VISUAL:@The_monster@浑身抽搐，显露出窃来的[羽翼|螯钳|鱼鳍]本能。
+%%%%
+Sewer brain worm
+
+w:30
+@brain worm@
+
+VISUAL:@The_monster@在水洼的倒影前[困惑地|呆滞地]凝视着自己。
+%%%%
+bullfrog
+
+@The_monster@鼓胀起圆滚滚的身躯。
+
+@The_monster@发出一声低沉的蛙鸣。
+
+@The_monster@伸出@possessive@长舌，卷住了附近一只 @_frog_food_@。
+%%%%
+chaos spawn
+
+VISUAL:@The_monster@生出数十条眼柄，只为把 @foe@ 看个真切。
+
+VISUAL:@The_monster@炸裂成无数团五光十色的斑驳液滴，随即又重新聚合。
+
+VISUAL:@The_monster@表面短暂浮现出一张与你极其相似、令人毛骨悚然的脸。
+
+@The_monster@用@possessive@无数张嘴发出令人寒毛直竖的凄厉长嚎。
+
+@The_monster@用杂乱刺耳的万千声线含糊呓语。
+%%%%
+catoblepas
+
+@The_monster@低垂着双眼，发出凶猛的咆哮。
+
+@The_monster@重重踏在 @surface@ 上，震响如雷。
+
+VISUAL:@The_monster@用@possessive@蹄足狠狠砸向 @surface@。
+
+VISUAL:@The_monster@用@possessive@头颅沉重地猛撞 @surface@。
+
+@The_monster@深深吸气。
+
+@The_monster@呼哧着鼻息发出挑衅。
+%%%%
+cognitogaunt
+
+VISUAL:@The_monster@闪烁着早已寂灭之夜的炽白辉光。
+
+w:20
+@The_monster@喋喋不休地抱怨着星辰仍未归位。
+
+@The_monster@低声咕哝着凡俗星座的愚妄。
+
+@The_monster@嘟囔着关于当下天穹异象的凶兆流言。
+
+@The_monster@沉吟着血肉生在凡人身上何其暴殄天物。
+
+@The_monster@暗自惊叹于凡人心智竟如此浅薄。
+
+@The_monster@讥讽着下一次星界盟约的议题。
+
+w:1
+@The_monster@因仍未寻得超新星的解法而烦躁扭动。
+
+@The_monster@低吼着群星唯属于群星自身，不属任何生灵。
+
+@The_monster@抱怨着自己竟由腐朽与星光铸成。
+
+# Douglas Adams
+@The_monster@牢骚着生命白白浪费在了活人身上。
+%%%%
+silenced cognitogaunt
+
+VISUAL:@The_monster@闪烁着早已寂灭之夜的炽白辉光。
+%%%%
+crystal guardian
+
+VISUAL:@The_monster@在昏暗的地牢微光中闪烁着永恒而不可违逆的晶芒。
+
+w:5
+VISUAL:你看见自己在 @the_monster@ 表面碎裂的倒影正扭曲蠕动。 @player_only@
+%%%%
+death cob
+
+w:1
+这只死亡玉米棒讲了个老掉牙的“苞米”冷笑话。
+
+w:1999
+__NONE
+%%%%
+dream sheep
+
+@The_monster@凄厉地“咩——”了一声。
+
+@The_monster@睡意朦胧地“咩——”了一声。
+%%%%
+default electric golem
+
+SOUND:@The_monster@发出噼啪嘶鸣的电流声。
+%%%%
+erythrospite
+
+VISUAL:@The_monster@随着你的心跳节律搏动着。
+%%%%
+frilled lizard
+
+@The_monster@展开了@possessive@巨大的颈伞。
+
+@The_monster@朝着 @at_foe@ 嘶嘶吐信。
+%%%%
+default ice statue
+
+VISUAL:@The_monster@在昏暗的地牢微光中闪烁着刺骨寒芒。
+%%%%
+kobold blastminer
+
+VISUAL:@The_monster@挥手驱散笼罩在@possessive@火炮上的缕缕青烟。
+
+VISUAL:@The_monster_possessive@火炮剧烈震颤，绽放出赤红烈芒。
+
+w:20
+__NONE
+%%%%
+_Killer_Klown_common_
+
+@The_monster@发出癫狂的咯咯笑声。
+
+@The_monster@快活地大笑起来。
+
+VISUAL:@The_monster@朝 @foe@ 勾了勾手指。
+
+VISUAL:@The_monster@凌空翻了个跟头。
+
+VISUAL:@The_monster@滚翻了一个筋斗。
+
+VISUAL:@The_monster@对着 @foe@ 露出微笑。
+
+VISUAL:@The_monster@肆意而欢快地咧嘴大笑。
+
+VISUAL:@The_monster@从@possessive@帽子里掏出十根火把玩起了杂耍。
+
+VISUAL:@The_monster@朝着 @at_foe@ 喷了一脸水。
+
+@The_monster@因嗜血而狂嚎！
+%%%%
+_Killer_Klown_rare_
+
+@The_monster@按响了喇叭。
+
+VISUAL:@The_monster@比划起 @foe_possessive@ 处刑哑剧。
+
+VISUAL:@The_monster@伸长了@possessive@舌头做鬼脸。
+
+VISUAL:@The_monster@又长出四个脑袋，摘下来玩起了杂耍！
+
+VISUAL:@The_monster@蹦蹦跳跳地转了一圈。
+
+@The_monster@对着 @to_foe@ 说道：“过来陪我玩嘛！”
+
+@The_monster@说道：“相信我，我是个医生。”
+%%%%
+Killer Klown triumphant
+
+VISUAL:@The_monster@正准备鞠躬谢幕，却踩到香蕉皮滑了一跤。
+
+@The_monster@得意地发出“叭叭”声。
+
+# Yes, of course they could tie together a tree or a wisp.
+VISUAL:@The_monster@开始把你拧成一只气球小动物。
+## END Killer Klown ##
+%%%%
+laughing skull
+
+@The_monster@对着注定湮灭于遗忘的宿命@_laughs_@。
+
+@The_monster@对着在场众人终将被历史抹去的结局@_laughs_@。
+
+@The_monster@对着地牢的毫无慈悲与尊严可言@_laughs_@。
+
+# Kill Six Billion Demons
+@The_monster@对着那无处可逃的暴力本质@_laughs_@。
+
+__NONE
+%%%%
+laughing skull triumphant
+
+@The_monster@因极度的狂喜而碎裂成渣。
+%%%%
+moth of wrath
+
+VISUAL:@The_monster@愤怒地挥舞着@possessive@触角。
+%%%%
+obsidian bat
+
+VISUAL:@The_monster@刹那间掠入地牢的黑暗之中。
+
+w:40
+__NONE
+%%%%
+default obsidian statue
+
+VISUAL:@The_monster@刹那间隐没于地牢的黑暗之中。
+%%%%
+default orange crystal statue
+
+VISUAL:@The_monster@在昏暗的地牢微光中闪烁着黄玉般的光泽。
+%%%%
+default hoarfrost cannon
+
+VISUAL:水珠从@the_monster_possessive@炮管上滴落。
+
+VISUAL:一股寒雾自@the_monster@升腾而起。
+
+@The_monster@发出微弱的摩擦声。
+%%%%
+nekomata
+
+{{
+  if you.race() == "Felid" then
+    return '@The_monster@ grumbles @to_foe@, "Young upstarts should know their place."'
+  else
+    return 'VISUAL:@The_monster@ examines your form and snarls in deep contempt.'
+  end
+}} @player_only@
+
+{{
+  if you.race() == "Felid" then
+    return [[@The_monster@ sighs and remarks, "You haven't even grown your second tail yet."]]
+  elseif you.skill("Spellcasting") >= 5 then
+    return 'VISUAL:@The_monster@ scoffs at your paltry magic.'
+  else
+    return 'VISUAL:@The_monster@ regards your strength with dismissive scorn.'
+  end
+}} @player_only@
+
+{{
+  if you.race() == "Felid" then
+    return '@The_monster@ advises @to_foe@, "Grace and deceit. The only things anyone needs."'
+  else
+    return 'VISUAL:@The_monster@ briefly ignores you to bat at some conjured hitodama.'
+  end
+}} @player_only@
+
+# Terry Pratchett
+w:1
+@The_monster@说道：“并非只有恶魔才会糟蹋自己得不到的一切。”
+%%%%
+protean progenitor
+
+VISUAL:@The_monster_possessive@身躯因极度疲惫而[短暂地|][泛起涟漪|剧烈晃动]。
+
+VISUAL:@The_monster_possessive@[三只嵌套之|六只长牙之|九只冒烟之]眼缓缓眨动。
+
+# A mash-up of several other monster dialogue lines.
+VISUAL:@The_monster@[闪闪发光|噼啪作响]、[长吁短叹|低声咕哝]，并[招手示意|顿足跺脚]。
+
+VISUAL:@The_monster@伸展又压扁了隐藏的[触角|纺丝器|伪足]。
+
+w:20
+__NONE
+%%%%
+raven
+
+w:100
+__NONE
+
+w:2
+@The_monster@嘎嘎叫道：“永不再复！”
+%%%%
+reaper
+
+@The_monster@低语道：“时辰已到，@foe_name@！”
+
+VISUAL:@The_monster@向@foe@招了招手。
+
+VISUAL:@The_monster@露出无唇的诡笑。
+
+@The_monster@@at_foe@高喊：“我来取你性命了，@foe_name@！”
+
+@The_monster@@at_foe@高喊：“死亡正等着你！”
+
+@The_monster@@to_foe@说道：“凡人终有一死，而你的死期就在今朝。”
+
+VISUAL:@The_monster@用手指划过@possessive@咽喉。
+
+@The_monster@@at_foe@怒吼：“你现在就得死！”
+
+@The_monster@@at_foe@怒吼：“去死吧，@foe_name@！”
+%%%%
+silenced silent spectre
+
+VISUAL:@The_monster@向你做手势示意噤声。
+
+VISUAL:@The_monster@如风中残絮般飘摇。
+
+VISUAL:@The_monster@用@possessive@幽灵双眸凝视着你。
+
+VISUAL:@The_monster@的身影在虚实之间明灭不定。
+
+VISUAL:@The_monster@在黑暗中闪烁不定。
+
+VISUAL:@The_monster@对着你缓缓咧嘴一笑。
+%%%%
+thermic dynamo
+
+VISUAL:@The_monster@轰然加速，古怪地旋转起来。
+
+VISUAL:@The_monster@嘶嘶作响，微光闪烁。
+%%%%
+_tormentor_common_
+
+w:15
+@The_monster@@to_foe@说道：“我要把你的骨头一根根碾碎。”
+
+VISUAL:@The_monster@邪恶地咧嘴一笑。
+
+VISUAL:@The_monster@疯狂地咧嘴大笑。
+
+VISUAL:@The_monster@恶毒地阴森一笑。
+
+@The_monster@@to_foe@说道：“我会让你尝尝什么叫痛苦。”
+
+@The_monster@@to_foe@说道：“等我抓到你，你会求生不得求死不能。”
+
+@The_monster@@to_foe@说道：“我早已看透你的宿命——那就是无尽的痛苦。”
+
+@The_monster@@at_foe@尖啸道：“你会死得无比凄惨！”
+%%%%
+_tormentor_rare_
+
+@The_monster@疯狂地大笑。
+
+@The_monster@@to_foe@说道：“我就是你所有化为现实的噩梦。”
+
+@The_monster@@to_foe@说道：“我要把你溺死在你自己的鲜血里。”
+
+@The_monster@@to_foe@说道：“我要生吃了你的肝脏。”
+
+@The_monster@@to_foe@说道：“我有一千零一种办法折磨死你。”
+
+@The_monster@@to_foe@说道：“让你见识见识我的酷刑室！”
+
+@The_monster@@to_foe@说道：“准备好！撕心裂肺的剧痛正等着你。”
+
+@The_monster@@at_foe@高喊：“接招吧，我的千针噬骨之痛！”
+
+@The_monster@@at_foe@高喊：“我要把你撕成碎片！”
+## END _tormentor_ ##
+%%%%
+_weeping_skull_common_
+
+@The_monster@为你那注定逃不过的命运@_weeps_@。 @player_only@
+
+@The_monster@因自身[凄惨|破败]的境遇而@_weeps_@。
+
+# Slime, Swamp, Desolation...
+@The_monster@为无数覆灭的[帝国|文明]而哀恸。
+
+# Itsumaden
+@The_monster@祈求让地牢中不得安息的亡魂得以体面安葬。
+%%%%
+_weeping_skull_rare_
+
+@The_monster@因时光与熵寂那不可阻挡的洪流而@_weeps_@。
+
+# Hollow Knight
+@The_monster@质问这世界还能承受多少昔日亡魂的重负。
+
+w:5
+@The_monster@哀悼兽人迁徙至地牢途中陨落的众多同胞。
+
+# The shrieker shrieks.
+w:1
+@The_monster@悲泣不已。
+%%%%
+weeping skull triumphant
+
+@The_monster@因难以承受的内疚而碎裂成渣。
+%%%%
+_weeps_
+
+呜咽
+
+痛哭
+
+抽泣
+%%%%
+arcanist
+
+w:20
+@_wizard_@
+
+w:1
+@The_monster@[抱怨|咕哝]着那些秘术师。
+
+w:9
+__NONE
+%%%%
+occultist
+
+w:20
+@_wizard_@
+
+w:1
+@The_monster@[抱怨|咕哝]着那些奥术师。
+
+w:9
+__NONE
+%%%%
+yak
+
+@The_monster@打着响鼻，蹄子刨着@surface@。
+%%%%
+_good_god_
+
+津
+
+辉光之神
+
+艾莉维隆
+%%%%
+_holy_being_
+
+w:2
+@The_monster@低声吟诵一段祈祷。
+VISUAL:一股祥和之感涌上你的心头。
+
+w:1
+@The_monster@@to_foe@说道：“在与邪恶的征战中，汝当常怀纯净之心。”
+
+w:1
+@The_monster@@to_foe@说道：“愿@foe_god@的光辉永远照耀着你，@foe_name@！”
+
+w:1
+@The_monster@@to_foe@说道：“愿@foe_god@与你同在，凡人！” @player_only@
+
+# The good gods are assumed to work closely together, so a daeva praising
+# Elyvilon is actually flavour.
+w:1
+@The_monster@@to_foe@说道：“赞美高天之上的@_good_god_@！”
+%%%%
+holy_being_pacification
+
+VISUAL:@The_monster@被你的神圣灵光安抚下来。
+%%%%
+holy_being_pacification_humanoid
+
+w:5
+@holy_being_pacification@
+
+VISUAL:@The_monster@收起了@possessive@战斗架势。
+
+VISUAL:@The_monster@向你致敬。
+%%%%
+holy_being_pacification_speech
+
+@The_monster@向你高呼：“继续你的征途吧，凡人！”
+
+@The_monster@对你说道：“勇往直前吧，艾莉维隆的仆从！”
+
+@The_monster@对你说道：“继续前行吧，凡人。”
+%%%%
+good god '&'
+
+w:20
+@_demon_taunt_@
+
+w:1
+@The_monster@@at_foe@尖啸道：“@Foe_god@护不住你的，@foe_name@！”
+
+w:1
+@The_monster@@at_foe@尖啸道：“@Foe_god@于我不过是区区烦扰罢了，凡人！”
+
+w:1
+@The_monster@@at_foe@尖啸道：“等我剥下你的皮时，@Foe_god@只会徒劳地哭泣！”
+%%%%
+_orc_shouts_
+
+哼叫
+
+@_shouts_@
+
+抱怨
+
+欢呼
+
+嘲弄
+
+咒骂
+%%%%
+_loudly_or_repeatedly_
+
+大声地
+
+w:5
+喧闹地
+
+w:5
+反复地
+%%%%
+_orc_modifier_
+
+。
+
+w:3
+，兽人向来如此。
+
+w:1
+，这正是兽人的传统。
+%%%%
+_generic_orc_speech_
+
+w:50
+@The_monster@@_loudly_or_repeatedly_@@_orc_shouts_@@_orc_modifier_@
+
+w:20
+@The_monster@突然@_orc_shouts_@@_orc_modifier_@
+
+w:5
+@The_monster@漫无目的地@_orc_shouts_@。
+
+w:2
+@The_monster@@_loudly_or_repeatedly_@漫无目的地@_shouts_@着鼓舞士气的话语。
+
+@The_monster@哼唱了几句兽人战歌。
+%%%%
+_orc_heathen_
+
+异教徒
+
+不信者
+
+异端分子
+
+异端
+
+叛教者
+%%%%
+_orc_says_to_foe_
+
+@at_foe@大喊
+
+@to_foe@说道
+
+@at_foe@咕哝道
+
+w:5
+@at_foe@冷笑道
+%%%%
+_orc_says_
+
+大喊
+
+说道
+
+咕哝道
+
+w:5
+冷笑道
+%%%%
+_says_or_shouts_
+
+说道
+
+大喊
+%%%%
+_hostile_orc_beogh_unbeliever_speech_common_
+
+@The_monster@@_orc_says_to_foe_@：“贝奥格可管不着我怎么做！”
+
+@The_monster@@at_foe@@_shouts_@：“你算什么救世主，我才是！”
+%%%%
+_hostile_orc_beogh_believer_speech_common_
+
+@The_monster@@at_foe@嘟囔道：“你才不是兽人的救世主。”
+
+@The_monster@@at_foe@抱怨道：“你甚至算不上是个像样的兽人……”
+
+@The_monster@@_orc_says_to_foe_@：“贝奥格怎么可能选中你？”
+
+@The_monster@低声咕哝了几句难听的话。
+
+@The_monster@@_orc_says_to_foe_@：“贝奥格必会因你的傲慢而惩罚你！”
+
+@The_monster@@at_foe@哼了一声：“就你，救世主？你连那副派头都没有！”
+
+@The_monster@@_orc_says_to_foe_@：“救世主绝不可能是{{ return you.race() }}！”
+
+@The_monster@@_orc_says_to_foe_@：“救世主必将是真正的兽人！”
+
+@The_monster@@at_foe@@_shouts_@：“受死吧，@_orc_heathen_@！”
+
+@The_monster@@_shouts_@：“去死吧，@foe_name@，休想玷污贝奥格的威名！”
+
+VISUAL:@The_monster@露出一副嫌恶的表情。
+%%%%
+_hostile_orc_beogh_unbeliever_speech_rare_
+
+@The_monster@@_orc_says_to_foe_@：“兽人不需要贝奥格！”
+
+@The_monster@@_orc_says_to_foe_@：“贝奥格的救世主不过是个童话罢了。”
+
+@The_monster@@to_foe@说道：“就算真有救世主，也轮不到你。”
+%%%%
+_hostile_orc_beogh_believer_speech_rare_
+
+@The_monster@@at_foe@嘲笑道：“就凭你，我们的救世主！？”
+
+@The_monster@@at_foe@@_shouts_@：“兽人们！@foe_name@在撒谎！”
+
+@The_monster@@_orc_says_to_foe_@：“作为救世主，你看着未免也太[寒碜|可悲|凄惨]了。”
+
+@The_monster@@_orc_says_to_foe_@：“你的[装扮|伪装|伎俩][骗|蒙]不了我。”
+
+@The_monster@@_orc_says_to_foe_@：“我倒想看看，贝奥格会不会把你从死里复活？”
+
+VISUAL:@The_monster@摇了摇@possessive@头。
+
+VISUAL:@The_monster@疑惑地盯着你。 @player_only@
+%%%%
+_friendly_beogh_speech_common_
+
+w:5
+@The_monster@@_loudly_or_repeatedly_@@_shouts_@着鼓舞的话语@_orc_modifier_@
+
+@The_monster@高喊：“兽人为贝奥格而杀，兽人为贝奥格而死！”
+
+@The_monster@说道：“你的现身改变了我的一生！”
+
+@The_monster@@_says_or_shouts_@：“为贝奥格献身让我的人生充满意义。”
+
+@The_monster@@_shouts_@：“以贝奥格之名，血祭！”
+
+@The_monster@高喊：“我们的敌人全都得死！”
+
+@The_monster@@_shouts_@：“把挡路的家伙全都[宰掉|砸烂|烧死|废掉]！”
+
+@The_monster@@_orc_says_@：“有贝奥格相助，我们将推翻所有伪神！”
+
+@The_monster@@_shouts_@：“痛击那些@_orc_heathen_@！”
+
+@The_monster@@_shouts_@：“夺回原本属于我们的一切！”
+
+# messages submitted by Lemuel
+@The_monster@@_says_or_shouts_@：“我以效命为荣；我已做好赴死准备。”
+
+@The_monster@说道：“愿贝奥格向你微笑，@player_name@。”
+
+@The_monster@高喊：“莫怕，@player_name@！贝奥格垂青战死沙场之人！”
+
+@The_monster@以贝奥格之名破口大骂出一连串污言秽语。
+
+@The_monster@@_says_or_shouts_@：“我为@player_name@而战，因贝奥格牧养万物！”
+
+@The_monster@@_says_or_shouts_@：“兽人会把他们杀个片甲不留！”
+
+@The_monster@@_shouts_@：“兽人万岁！”
+
+@The_monster@说道：“我只愿为你效死，@player_name@！”
+
+@The_monster@说道：“你知道的，贝奥格根本不介意这番杀戮。”
+%%%%
+_friendly_beogh_speech_rare_
+
+@The_monster@@_says_or_shouts_@：“贝奥格伟大，@player_name@同样伟大！”
+
+@The_monster@@_says_or_shouts_@：“能遇见你真是太好了。”
+
+@The_monster@@_orc_says_@：“死了的@_orc_heathen_@就再也无法侵扰我的灵魂了。”
+
+@The_monster@说道：“我以前从未见过神谕幻象。”
+
+@The_monster@@_says_or_shouts_@：“我们战死的弟兄绝不会被遗忘。”
+
+VISUAL:@The_monster@紧张地@at_foe/around@看去。
+
+# messages submitted by Lemuel
+@The_monster@@at_foe@看了一眼，说道：“我倒宁愿不为你效死，@player_name@。”
+
+@The_monster@吟诵道：“我无惧任何邪恶，因@player_name@乃我的救世主。”
+
+@The_monster@说道：“我为身为兽人而自豪。”
+
+@The_monster@说道：“我是兽人，你是兽人，这就够了。”
+
+@The_monster@看起来像是@subjective@正准备对你说些什么，却又突然住口。
+
+@The_monster@@_mutters_@：“等这一切都结束了，我要去开一座蘑菇农场。”
+%%%%
+beogh_converted_orc_reaction_sight
+
+@The_monster@惊愕地凝视着你，随即跪了下来。
+
+@The_monster@收起了@possessive@战斗架势，对你露出微笑。
+
+@The_monster@屈起@possessive@双膝跪倒在你面前。
+%%%%
+beogh_converted_orc_speech_sight
+
+@Subjective@高喊：“@player_name@是我们的同胞！”
+
+@Subjective@高喊：“这定是贝奥格派你来的！”
+
+@Subjective@问道：“你就是我们的救世主吗？”
+
+@Subjective@说道：“你现在能来真是太好了。”
+%%%%
+beogh_converted_orc_reaction_battle
+
+@The_monster@投降了。
+
+@The_monster@屈起@possessive@双膝跪倒在地。
+
+@The_monster@举起@possessive@双手投降。
+%%%%
+beogh_converted_orc_speech_battle
+
+@Subjective@高喊道：“我愿追随你！饶我一命！”
+
+@Subjective@说道：“你一定就是弥赛亚，我现在看清了！”
+
+@Subjective@大吼道：“我谨遵贝奥格的圣言，我发誓！”
+%%%%
+beogh_converted_orc_speech_vengeance
+
+@Subjective@大喊道：“你大仇已报！放我一条生路吧！”
+
+@Subjective@喊道：“饶了我吧，你再也不会见到我了！”
+
+@Subjective@说道：“我罪该万死，但贝奥格是仁慈的！”
+%%%%
+beogh_converted_orc_resurrection
+
+@The_monster@高喊道：“你救了我！”
+
+@The_monster@说道：“你果真是救世弥赛亚。”
+
+@The_monster@感激你让@objective@重获新生。
+
+@The_monster@说道：“我就知道可以信赖你。”
+
+@The_monster@说道：“如今我又能活下来继续血战了。”
+%%%%
+orc_priest_apostate
+
+祭司怒吼道：“背信弃义的恶徒，滚出我的视线！”
+
+祭司咆哮道：“滚吧！只有夹着尾巴逃命我才饶你不死！”
+
+祭司咒骂道：“你那虚伪无信的虔诚作态令我作呕！”
+
+祭司冷笑道：“贝奥格或许会宽恕你，但我绝不！”
+
+祭司暴喝道：“你本有过机会的，叛教的渣滓！”
+%%%%
+orc_priest_preaching
+
+@The_monster@高喊道：“纵使是你这等异类，贝奥格亦赐予怜悯。归顺我们，重获新生吧！”
+
+@The_monster@喊道：“万神殿不配得到任何人的效忠。让我们为你指明正道！”
+
+@The_monster@喝道：“向贝奥格臣服，我们便留你一命！”
+
+@The_monster@威胁道：“贝奥格的震怒与其仁慈同样深不可测。自己抉择吧！”
+%%%%
+orc_apostle_yield
+
+@The_monster@高喊道：“我投降！你果然是天选之人！”
+
+@The_monster@喊道：“我投降！胜利属于你！”
+
+@The_monster@屈下@possessive@双膝，跪地臣服。
+%%%%
+orc_apostle_dismissed
+
+@The_monster@说道：“我永远不会忘记你！”
+
+@The_monster@动身前往地表，传扬贝奥格的圣言。
+
+@The_monster@在离去前向你致敬。
+%%%%
+orc_apostle_unbanished
+
+VISUAL:@The_monster@从靴子里拽出一条断掉的触手，沉重地叹了口气。
+
+@The_monster@咧嘴笑道：“就连无形之主也阻挡不了贝奥格的天选之徒！”
+
+@The_monster@得意洋洋地大喊道：“现在轮到谁笑了？”
+
+@The_monster@打了个寒战。“有那么一阵子，我感觉我的脑袋好像长在了手肘上……”
+
+@The_monster@说道：“我这辈子看星星的眼神大概再也回不到从前了。”
+
+@The_monster@咆哮道：“有种再来一次啊！”
+
+w:1
+@The_monster@神情恍惚地喃喃自语：“不过只是一只蝴蝶罢了……”
+
+VISUAL:@The_monster@站立不稳地摇晃着，但还是朝你竖起了大拇指。
+%%%%
+friendly bfb orc
+
+@The_monster@怒吼道：“为死去的同胞复仇！”
+
+@The_monster@高喊道：“血债血偿，鲜血在呼唤鲜血！”
+
+@The_monster@狂呼道：“杀光他们！贝奥格自会认出祂的信徒！”
+
+@The_monster@用@possessive@武器猛击@possessive@胸膛，发出震天咆哮。
+
+@The_monster@呼喊道：“为了我们的手足！为了所有先逝的英灵！”
+
+@The_monster@将朱红血色抹上@possessive@武器，高举过顶。
+
+@The_monster@高喊道：“以眼还眼，以牙还牙，以命偿命！”
+
+@The_monster@怒吼道：“把他们施加的痛苦百倍奉还！”
+%%%%
+cherub
+
+@The_monster@以四部和声吟唱着对辉光之神的颂歌。
+
+@The_monster_possessive@狮首发出震吼！
+
+@The_monster_possessive@鹰首发出厉啸！
+
+@The_monster@高歌赞美津。
+
+@The_monster@高歌赞美艾莉维隆。
+%%%%
+zin angel
+
+w:40
+@The_monster@颂念着@_axioms_of_law_@
+
+@The_monster@@_recite_what_@@_recite_subject_@
+
+@The_monster@宣讲着@_recite_subject_@
+
+@The_monster@@_recites_start_@一场@_lecture_modifier_@训诫，论及@_recite_subject_@
+
+@The_monster@详尽地阐释着@_recite_subject_@
+
+@The_monster@阐明以下要义的重要性——@_important_subject_@
+
+@The_monster@@_recites_start_@一场@_lecture_modifier_@布道，论及@_recite_subject_@
+
+@The_monster@@_recites_start_@一场@_lecture_modifier_@演说，论及@_recite_subject_@
+
+w:5
+@The_monster@谈论着@_recite_subject_@
+%%%%
+_recites_start_
+
+开始
+
+展开
+
+开启
+%%%%
+_recite_what_
+
+吟咏着诗篇，论及
+
+颂念着圣典，论及
+
+宣诵着津之圣言，论及
+
+声如洪钟地颂念着
+
+高声颂念着
+%%%%
+_lecture_modifier_
+
+冗长的
+
+激昂的
+
+义正辞严的
+
+严厉的
+%%%%
+_axioms_of_law_
+
+《津之律法公理》。
+
+《律法公理》。
+
+《律法典籍》。
+
+津的神圣律法。
+%%%%
+_important_subject_
+
+# law
+w:50
+@_axioms_of_law_@
+
+永恒的律法。
+
+对律法的绝对服从。
+
+唯一的正道。
+
+# purity
+身心的纯洁无垢。
+
+保全自身躯体的完整。
+
+保持躯体洁净无瑕。
+
+对肉身与灵魂的妥善守护。
+
+# mutations
+远离一切突变。
+
+对突变坚决说“不”。
+
+# respecting intelligent beings
+合宜的安葬礼仪。
+
+# demons
+切莫与恶魔往来。
+
+拒绝效忠恶魔。
+
+# talismans
+切莫以[护符|奇物]改变躯体形态。
+
+摒弃一切[护符|奇物]。
+%%%%
+_recite_subject_
+
+w:120
+@_important_subject_@
+
+# first, law and order
+w:80
+@_axioms_of_law_@
+
+律法与众先知。
+
+律法的重要性。
+
+# anti-mutation
+突变及其规避之道。
+
+突变药水——此乃恶魔的毒酿！
+
+涅夸克斯与齐克齐尔——愿它们悉数覆灭！
+
+# respecting intelligent beings
+尊重智慧生灵的合宜饮食之道。
+
+# necromancy and evil
+死灵法术的种种罪恶。
+
+# chaotic acts, esp. Nemelex Xobeh
+赌博的无法无天之行。
+
+不死生物及其邪恶本质。
+
+# the gods
+伊雷德莱姆努尔的堕落。
+
+卢戈努被逐出神界的罪行。
+
+津与辉光之神的盟约。
+
+津与艾莉维隆的盟约。
+
+@random_god_chaotic@的无法无天。
+
+@random_god_evil@的邪恶行径。
+
+@random_god_good@的至善美德。
+%%%%
+confused zin angel
+
+@The_monster@语无伦次地胡言乱语着。
+
+@The_monster@对着地面长篇大论地训诫，论及@_important_subject_@
+
+@The_monster@对着@possessive@双脚长篇大论地训诫，论及@_important_subject_@
+
+VISUAL:@The_monster@茫然地盯着虚空发呆了片刻。
+%%%%
+silenced zin angel
+
+VISUAL:@The_monster@朝着@at_foe@焦急地比划着。
+
+VISUAL:@The_monster@怒目望向苍穹。
+
+VISUAL:@The_monster@愤怒地朝四下比划着手势。
+
+VISUAL:@The_monster@满怀义愤地怒目而视。
+%%%%
+deformed humanoid
+
+VISUAL:@The_monster@痛苦地嚎叫着。
+
+VISUAL:@The_monster@凄厉地哀嚎着。
+
+VISUAL:@The_monster@流泪哭泣着。
+
+VISUAL:@The_monster@低声啜泣着。
+
+@The_monster@尖叫道：“好痛，好痛啊！”
+
+VISUAL:@The_monster@开始剧烈咳血。
+
+@The_monster@哀求般大喊：“求求你，快杀了我吧！”
+
+w:1
+VISUAL:@The_monster@开始急促喘息。
+
+VISUAL:@The_monster@痛苦地扭曲着身躯。
+
+VISUAL:@The_monster@空洞地凝视着@possessive@畸形可怖的双手。
+
+@The_monster@问道：“我究竟怎么了？”
+
+@The_monster@问道：“我到底被做成了什么怪物？”
+
+VISUAL:@The_monster@祈求着救赎与援手。
+
+@The_monster@喃喃道：“我好像死过一次了……我想我已经死了……”
+
+w:3
+@The_monster@哀嚎道：“好痒！好痒，好痒，好痒！浑身永远都在发痒！”
+
+VISUAL:@The_monster@喉咙里发出咕噜声，却一个字也吐不出来。
+
+w:1
+@The_monster@嘶吼道：“我一定要向把我害成这样的恶魔复仇！”
+
+@The_monster@含糊地嘟囔道：“把我的皮全剥走了，全没了，全没了……”
+
+@The_monster@说道：“我曾经也是俊美过的。如今看看我这副模样。”
+
+VISUAL:@The_monster@蠕动着@possessive@触手。
+
+VISUAL:@the_monster_possessive@胸膛上陡然睁开了十几只眼睛。
+
+VISUAL:@the_monster_possessive@背脊上钻出了几条诡异的附肢。
+
+VISUAL:@The_monster@猛甩着@possessive@尾巴。
+
+VISUAL:@The_monster@头上骤然长出两支巨角！
+
+w:3
+VISUAL:@the_monster_possessive@血肉渗出浓稠的黏液。
+
+VISUAL:@the_monster_possessive@头上浮现出空洞失明的双目。
+
+VISUAL:@the_monster_possessive@眼睑之下绽开流脓的疮口。
+
+@The_monster@哀求你结束@objective@的性命。
+
+VISUAL:@The_monster@低头看着@possessive@身躯，欲哭无泪。
+
+# Pungent Stench
+@The_monster@尖叫道：“我不过是个病态、怪诞、面目全非的造物！”
+%%%%
+Gozag bribe
+
+@The_monster@紧盯着@at_foe@，随后转过身去，把钱袋晃得叮当作响。
+%%%%
+Gozag permabribe
+
+@The_monster@朝着@at_foe@贪婪地咧嘴一笑，把钱袋晃得叮当作响。
+%%%%
+_spectator_speech_
+
+@The_monster@@_loudly_or_repeatedly_@冲着你起哄嘲弄。
+
+@The_monster@@_loudly_or_repeatedly_@欢呼喝彩。
+
+@The_monster@赞许地@_shouts_@。
+
+@The_monster@对另一名观战者@_mutters_@。
+
+VISUAL:@The_monster@激动地挥舞着手臂。
+
+w:5
+VISUAL:@The_monster@挥舞着印有你名字的三角旗。
+
+w:5
+VISUAL:@The_monster@挥舞着三角旗，为你的敌人呐喊助威！
+
+w:5
+VISUAL:@The_monster_possessive@铠甲在火把光影下熠熠生辉。
+
+w:1
+VISUAL:@The_monster@，这位奥卡瓦鲁的天选之士，周身绽放着神恩的华彩。
+%%%%
+goblin sharper
+
+VISUAL:@The_monster@摆弄着@possessive@便携祭坛。
+
+VISUAL:@The_monster@洗着@possessive@其中一副牌组。
+
+VISUAL:@The_monster@从@possessive@一副牌组中抽出几张牌摊成扇形。
+
+VISUAL:@The_monster_possessive@牌组短暂闪烁起诡异的七彩霓光。
+
+# Kenny Rogers, "The Gambler"
+@The_monster@念叨着：“何时该留牌，何时该弃牌……”
+
+@The_monster@赞美着@possessive_God@。
+
+@The_monster@咧嘴一笑。“好多卡牌！全由@my_God@倾情赞助！”
+
+@The_monster@拒绝买保险。
+
+w:20
+@_deck_of_destruction_line_@
+
+w:20
+@_deck_of_escape_line_@
+
+w:20
+@_deck_of_summoning_line_@
+
+w:10
+@_deck_of_punishment_line_@
+
+w:5
+@The_monster@抽出了@_deck_of_oddities_card_@。“等等，这张牌不该在这副牌里啊！”
+
+w:5
+@The_monster@抽出了@_misplaced_card_@。“等等，这玩意儿哪儿冒出来的？”
+
+w:5
+@The_monster@手一滑掉了一张牌。“哎呀！”
+
+w:1
+@The_monster@说道：“我本来想当一名飞龙骑士的，可惜@my_God@另有安排！”
+%%%%
+_deck_of_oddities_card_
+
+“交易”牌
+
+“诅咒”牌
+
+“饥荒”牌
+
+“专注”牌
+
+“盛宴”牌
+
+“灯神”牌
+
+“螺旋”牌
+
+“佐姆”牌
+%%%%
+_misplaced_card_
+
+“黑桃A”
+
+“小丑牌”
+
+“抽鬼牌”
+
+# Tarot
+“倒吊人”
+
+# Tarot via the Simpsons
+“快乐松鼠”
+
+# Uno
+“+4万能牌”
+%%%%
+_deck_of_destruction_line_
+
+@The_monster@抽出了“退化”牌。“让万物突变的花样可真多！”
+
+@The_monster@抽出了“毁灭法球”牌。“毁灭法球砸在身上可疼了！”
+
+@The_monster@抽出了“剧痛”牌。“死灵法术可真痛啊！”
+
+@The_monster@抽出了“风暴”牌。“电闪雷鸣，无处不在！”
+
+@The_monster@抽出了“强酸”牌。“强酸腐蚀可真疼！”
+
+@The_monster@抽出了“狂野魔法”牌。“魔法失控的花样可真多！”
+%%%%
+_deck_of_escape_line_
+
+@The_monster@抽出了“毒云”牌。“叫敌人连一口新鲜空气都吸不到！”
+
+@The_monster@抽出了“灵药”牌。“又回血又回魔？太棒啦！”
+
+@The_monster@抽出了“放逐”牌。“深渊可不是什么好去处！”
+
+@The_monster@抽出了“坟墓”牌。“我可不想被封在连扇窗户都没有的墓室里！”
+
+# Kenny Rogers, "The Gambler"
+@The_monster@抽出了“疾速”牌。“何时该抽身离去，何时该撒腿狂奔，心里可得有数。”
+%%%%
+_deck_of_summoning_line_
+
+@The_monster@抽出了“剑舞”牌。“但愿这把武器能瞄准点！”
+
+@The_monster@抽出了“元素”牌。“到处都是元素魔兽！”
+
+@The_monster@抽出了“幻象”牌。“我现在有个双胞胎啦！”
+
+@The_monster@抽出了“五芒星”牌。“但愿招出来的恶魔是个热心肠！”
+
+@The_monster@抽出了“游侠”牌。“新结交了一群神射手朋友！”
+
+@The_monster@抽出了“蜂群”牌。“蜜蜂，到处都是蜜蜂！”
+%%%%
+_deck_of_punishment_line_
+
+@The_monster@抽出了“猪猡”牌。“我现在变成一头猪了！”
+
+@The_monster@抽出了“折磨”牌。“半管血瞬间没了？天哪！”
+
+@The_monster@抽出了“怨灵”牌。“生命吸取好痛啊！”
+
+@The_monster@抽出了“神怒”牌。“神明降下惩罚的花样可真多！”
+%%%%

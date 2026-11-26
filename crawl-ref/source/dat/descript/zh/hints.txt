@@ -1,0 +1,670 @@
+%%%%
+welcome
+
+<white>欢迎你来到Dungeon Crawl的游戏世界！</white>
+
+你的任务是扮演<w>{{ return you.race() }} {{ return you.class() }}</w>
+角色深入地城深处，找到传说中的佐特之球并带着它返回地面。不过，在刚开始玩的时候，
+你只要探索地城就好。尽你所能层层推进，不过要小心：死亡的危险无处不在。
+
+目前，你只需要记住以下按键的功能：
+  <white>$cmd[CMD_DISPLAY_COMMANDS]?</white> — 显示物品及命令
+  <white>$cmd[CMD_SAVE_GAME]</white>  — 保存游戏，以便以后继续目前的进度（注意：
+如果死了，就没法重来了）
+  <white>$cmd[CMD_LOOK_AROUND]</white>  — 调查附近的某个物体
+
+提示模式可以帮助你进行游戏而不用阅读游戏说明。如果你还没有玩过教程关卡，
+建议你先尝试通过教程关。当然，如果你想对这个游戏有深入的了解，你可以在docs/
+directory
+文件夹中阅读以下文档以获取更加详细的游戏资料（所有这些资料在游戏内也能阅读）：
+  <lightblue>quickstart.txt</lightblue>     — 简短的游戏入门说明。
+  <lightblue>crawl_manual.txt</lightblue>   — 包括种族、魔法、
+技能等等的详细说明。
+  <lightblue>options_guide.txt</lightblue>  — 游戏设置详解。
+Crawl的界面有很多地方是可以让玩家自由设置的。
+
+祝你游戏愉快！
+%%%%
+death
+
+真遗憾！你角色的英年早逝令人悲伤，不过这在本作中是常有的事。不管怎么说，
+失败是成功之母，你长久积累下来的游戏经验会帮助你以后的角色走得更远。
+
+也许下面的一些建议可以帮助你提高游戏水平：
+%%%%
+death conjurer melee
+
+作为一个塑能师，你的主要武器应是攻击性魔法。施法多多益善！牢记一点：
+在魔力比较低的时候你需要休息来回复魔力。
+%%%%
+death berserker unberserked
+
+当面对特别困难的对手时，别忘记开狂暴。虽然有一定风险，但这会使你变得更快、
+更强壮。
+%%%%
+death ranger melee
+
+你的弓与箭能非常有效地打击远处的敌人，所以应尽量搜集地城中有用的箭矢。
+%%%%
+death random 0
+
+尽量在怪物近身之前使用弹药、魔杖或者法术打击它们。
+%%%%
+death random 1
+
+学会在你搞不定的时候及时脱身——这非常重要！跳过一些难度太大的楼层通常是明智之举。
+不过也不要过度使用这个方法，因为随着地城的深入怪物会越来越强。
+%%%%
+death random 2
+
+在打完一场战斗后要记得休息，而且最好是在一片已经被清扫完毕的区域。
+游戏中搜索和休息是同时进行的。要搜索一回合，按下 <input>s</input>，
+<input>.</input>， <input>delete</input> 或 <input>小键盘5</input>。按下
+<input>5</input> 或 <input>shift+小键盘5</input> <tiles>，或
+<input>点击属性区域</input></tiles> 会让你休息更长时间（你会停下来休息100回合，
+或是直到完全恢复为止）。
+%%%%
+death random 3
+
+记得使用你找到的卷轴、药水和魔杖。通常来说，你不能依赖卷轴来鉴定所有的东西。
+你必须学着应对这种情况；有时候你要通过亲自使用物品来鉴定它们。
+%%%%
+death random 5
+
+除非别无选择，否则永远不要同时面对多个怪物。你应该退回到一个狭长通道，
+这样怪物只能挨个与你战斗。
+%%%%
+finished
+
+恭喜！你成功通过了提示模式——试试别的模式吧。注意，
+现在命令与帮助界面（按<input>$cmd[CMD_DISPLAY_COMMANDS]?</input>呼出）
+界面从现在开始会变得和以前完全不同。这里有最后一条游戏提示：
+%%%%
+finished explored
+
+你可以使用自动探索机能 (<input>$cmd[CMD_EXPLORE]</input>) 来非常方便地探索地城。
+游戏会将你自动移动至有物品的地方以便你拾取你感兴趣的东西。 <tiles>
+
+你也可以在小地图上按下<input>Ctrl</input> + <input>鼠标左键</input> 来自动探索。
+ </tiles>
+%%%%
+finished travel
+
+你可以很方便地在各个楼层间旅行：按下 <input>$cmd[CMD_INTERLEVEL_TRAVEL]</input>
+或 <input>G</input> 然后输入目的地便可。如果你的旅行被打断了，再按下
+<input>$cmd[CMD_INTERLEVEL_TRAVEL] Enter</input> 或 <input>G Enter</input>
+就可以继续。
+%%%%
+finished stashes
+
+按下 <input>$cmd[CMD_SEARCH_STASHES]</input> 命令可以搜索地城中所有存在的物品。
+例如：搜索 <input>$cmd[CMD_SEARCH_STASHES] “小刀”</input> 会显示出所有的小刀。
+你可以选择其中的一个，然后自动移动至那里。你也可以搜索诸如 <w>“商店”</w> 或
+<w>“祭坛”</w> 这样的关键词。
+%%%%
+finished random 0
+
+游戏自动会对你的当前角色进行冒险记录。按下
+<input>$cmd[CMD_DISPLAY_COMMANDS]:</input> 来查阅记录。你可以按下
+<input>$cmd[CMD_MAKE_NOTE]</input> 输入你想记录的信息。一旦你的角色死亡，在
+<w>morgue/</w> 文件夹中会保留两个资料文档，其中那个 .txt
+格式的文件就是该角色的游戏记录。在游戏中你可以按下
+<input>$cmd[CMD_CHARACTER_DUMP]</input> 来输出一个缓存记录。
+%%%%
+finished random 1
+
+本游戏还可以使用宏命令：按下 <input>~m</input> 首先设定一个触发快捷键（例如
+<input>F1</input>），然后输入一个命令序列，例如 <input>za+.</input>。
+此后按<input>F1</input> 键就会对最近的怪物施放 a 键位的法术。你可以输入
+<input>$cmd[CMD_DISPLAY_COMMANDS]~</input> 来查看有关宏命令的详细说明。
+%%%%
+finished random 2
+
+游戏界面的很多元素都可以自由设定。 <w>docs</w> 文件夹下的
+<w>options_guide.txt</w> 文件介绍了详细的设定方法。你可以通过修改
+<w>init.txt</w> 或 <w>.crawlrc</w>文件来更改设置。
+如果找不到这两个文件中的任何一个，游戏就会弹出提示。
+%%%%
+finished random 3
+
+你可以通过IRC（因特网中继聊天）与其他Crawl玩家进行交流：请移步Libera
+(<w>irc.libera.chat</w>) 上的<w>#crawl</w> 频道。
+%%%%
+dissection reminder
+
+如果你不想吃掉尸体，按下 <input>p</input>可以献祭给 {{ return you.god()
+}}<tiles>。你也可以通过点击地上的尸体或者 <input>鼠标左键</input>
+点击背包中的尸体将其剁碎</tiles>。
+在提示模式中你每遇到一具尸体都可以重读一遍本提示。
+%%%%
+HINT_CONVERT Xom
+
+你选择了信仰 <w>扫姆</w>。你可以做出好笑的事情来取悦扫姆；
+千万别让这家伙对你失去兴趣！
+
+如果你一直取悦扫姆，他会把你当成他喜欢的玩具，随他高兴帮助你或者伤害你；
+要不然他会把你当成他一件讨厌的玩具来玩弄你。
+%%%%
+HINT_CONVERT
+
+你刚刚选择了转而信仰 <w>{{ return you.god() }}</w>。
+你的信仰度会随着时间慢慢降低，如果太低， {{ return you.god() }}
+会将你驱逐出教会并惩罚你。不过，只要你一直让 {{ return you.god() }} 高兴，
+这种事就不会发生，而且你还能得到神明赏赐的力量和赐品。不用惊慌：
+你一开始就有一定信仰度，因此在短时间内没有受驱逐的危险。
+
+按下 <input>^</input> <tiles> (或者在你的人物上按下 <input>Shift</input> +
+<input>鼠标右键 </input>)</tiles> 可以查看你信仰的神祗的好恶，
+也可以查看你在神祗眼里的地位和神祗赐给你的神力。
+%%%%
+HINT_SEEN_FIRST_OBJECT
+
+那边<console>那个$1</console>是一个物品，你可以移动过去然后按下
+<input>g</input> 或 <input>,</input> 来拾取它。
+<console>通常物品会以非字母字符如 <w>%?!"=()[</w>来表示。 </console>
+<tiles>你也可以在站在物品上之后按下<input>鼠标左键</input>来拾取。 </tiles>另外，
+一些物品通常会自动被拾取。 <tiles>（图像模式中这类物品周围会有一个绿色的边框。）
+</tiles>
+
+当拾取进包包之后你可以再次用<tiles><input>Shift</input> +
+<input>鼠标左键点击</w >组合键来丢弃这个物品。
+你还可以在一个物品上按<input>鼠标右键</input></tiles><console><input>d键
+</w>来丢弃这个物品。你还可以打开背包界面（<input>i</input>）
+并选择一个物品</console>来查看该物品的详细描述。
+%%%%
+death random 4
+
+若某场遭遇战让你倍感凶险，别忘了尽早动用保命道具。一张传送卷轴或一瓶加速药水，往往能在绝境中救你一命。
+%%%%
+HINT_CONVERT Ashenzari
+
+你刚刚皈依了<w>阿什扎里</w>。与其他神明不同，阿什扎里只在乎诅咒。随着你深入探索地牢，阿什扎里会赐下诅咒，将装备牢牢锁在你的身上。你穿戴的诅咒物品越多，阿什扎里对你的技能增幅与神力庇佑就越发强盛。
+%%%%
+HINT_CONVERT Gozag
+
+你刚刚皈依了<w>戈扎格</w>。与其他神明不同，戈扎格唯独钟情于金币；动用每项神力皆需耗费金币，而你手刃的敌人也将在死后化作金灿灿的钱币。
+%%%%
+HINT_CONVERT Ru
+
+你刚刚皈依了<w>茹</w>。与其他神明不同，茹要求你付出永久性的献祭——例如永久丧失修炼特定技能的资质，甚至断去一只手——以此换取虔诚度（神明恩宠）。你的虔诚度越高，茹赐予你的能力就越多，威力也越发惊人。随着你不断踏入地牢深处，茹还会向你提出更多的献祭抉择。
+%%%%
+HINT_CONVERT Uskayaw
+
+你刚刚皈依了<w>乌斯卡亚</w>。与其他神明不同，你无法在探索地牢或斩杀怪物时缓缓积累乌斯卡亚的恩宠。相反，对乌斯卡亚的虔诚度只能在激战中通过不断造成伤害来飞速累积。你在战斗中缠斗得越久、倾泻的伤害越高，获赐的神力就越发强大。一旦战局落幕，乌斯卡亚的恩宠便会迅速消散，必须留待下一场厮杀重新赢取。
+%%%%
+HINT_CONVERT Yredelemnul
+
+你刚刚皈依了<w>伊雷德莱姆努尔</w>。与其他神明不同，伊雷德莱姆努尔唯独渴求灵魂。你的敌人在死后有几率化作奴仆为你而战，而你亦可消耗这些亡魂来祈求伊雷德莱姆努尔的援手。
+%%%%
+HINT_SEEN_POTION
+
+你拾起了你的第一瓶药水<console>（'<w>$item[potion]</w>'）</console>。
+<localtiles>只需<w>左键点击</w>它，或按</localtiles>
+<nomouse>按</nomouse> <w>$cmd[CMD_QUAFF]</w> 即可饮下。
+
+一旦你通过鉴定卷轴或亲口试饮鉴定出某种药水，便会自动辨识所有同类型的药水；因此，有时为了查明药效而直接喝下一瓶药水也不失为明智之举。
+%%%%
+HINT_SEEN_SCROLL
+
+你拾起了你的第一张卷轴<console>（'<w>$item[scroll]</w>'）</console>。
+<localtiles>只需<w>左键点击</w>它，或按</localtiles>
+<nomouse>按</nomouse> <w>$cmd[CMD_READ]</w> 即可诵读。
+
+一旦你通过鉴定卷轴或直接诵读鉴定出某种卷轴，便会自动辨识所有同类型的卷轴；因此，有时直接诵读卷轴来查明其用途也不失为一种手段。
+%%%%
+HINT_SEEN_WAND
+
+你拾起了你的第一根魔杖<console>（'<w>$item[wand]</w>'）</console>。
+<localtiles>只需<w>左键点击</w>它，或按</localtiles>
+<nomouse>按</nomouse> <w>$cmd[CMD_EVOKE]</w> 即可激发。
+
+若你再找到同类型的魔杖，它们会自动合并入这根魔杖并为其增加充能次数。
+%%%%
+HINT_SEEN_SPBOOK
+
+你拾起了一本典籍<console>（'<w>$item[book]</w>'）</console>。拾取时，书中记载的法术会立即收录进你的法术库。你可以通过 <w>$cmd[CMD_MEMORISE_SPELL]</w> 来记忆其中的法术，并使用 <w>$cmd[CMD_CAST_SPELL]</w> 施放。
+{{
+    if you.god() == "Trog" then
+        return "Trog hates it when you memorise or study magic, though!"
+    end
+}}
+%%%%
+HINT_SEEN_WEAPON
+
+这是你拾起的第一件武器<console>（'<w>$item[weapon]</w>'）</console>。按 <w>$cmd[CMD_WIELD_WEAPON]</w><localtiles> 或<w>左键点击</w>它</localtiles>即可将其握持在手，但请留意这件武器所锤炼的技能可能与你当前所学不同。你可以在物品栏（<w>$cmd[CMD_DISPLAY_INVENTORY]</w>）中<localtiles>或通过<w>右键点击</w>它</localtiles>查看该武器的属性。
+
+{{
+    if crawl.hints_type() == "berserk" then
+        return "You should probably stick with axes. Checking other axes'"
+               .. " enchantments can be worthwhile, though!"
+    end
+}}
+%%%%
+HINT_SEEN_MISSILES
+
+这是你拾起的第一组投掷物<console>（'<w>$item[missile]</w>'）</console>。回旋镖与捕网之类的投掷物可直接徒手掷出，且随着你修习投掷（Throwing）技能而愈发致命。
+在物品栏（<w>$cmd[CMD_DISPLAY_INVENTORY]</w>）中<localtiles><w>右键点击</w></localtiles><nomouse>选中</nomouse>该物品，即可查看更多详情。
+
+{{
+    if crawl.hints_type() == "ranger" then
+        return "As you're already trained in Ranged Weapons, you don't really "
+               .. "need another type of ranged attack."
+    elseif crawl.hints_type() == "magic" then
+        return "However, as a spellslinger, you don't really need another type"
+               .. " of ranged attack."
+    else
+        return ""
+    end
+}}
+%%%%
+HINT_SEEN_ARMOUR
+
+这是你拾起的第一件护甲<console>（'<w>$item[armour]</w>'）</console>。<localtiles>你可以点击它来穿戴，再次点击即可卸下。<w>右键点击</w>它可查看更多详情。
+</localtiles><nomouse>使用 <w>$cmd[CMD_WEAR_ARMOUR]</w> 穿戴，使用 <w>$cmd[CMD_REMOVE_ARMOUR]</w> 卸下。你可以在物品栏（<w>$cmd[CMD_DISPLAY_INVENTORY]</w>）中查看其属性。
+</nomouse>
+
+{{
+    if you.get_base_mutation_level("horns") > 0 then
+        return "Note that because of your horns you will be unable to wear"
+               .. " helmets. (Press <w>$cmd[CMD_DISPLAY_MUTATIONS]</w> to see"
+               .. " a list of your mutations and innate abilities.)"
+    end
+}}
+%%%%
+HINT_SEEN_JEWELLERY
+
+你拾起了一件饰品，或是一枚戒指<console>（'<w>$item[jewellery]</w>'）</console>，或是一条护符<console>（'<w>$item[amulet]</w>'）</console>。
+<nomouse>按 <w>$cmd[CMD_WEAR_JEWELLERY]</w> 佩戴，按 <w>$cmd[CMD_REMOVE_JEWELLERY]</w> 取下。你可以在物品栏（<w>$cmd[CMD_DISPLAY_INVENTORY]</w>）中查看其属性。</nomouse>
+<localtiles>你可以点击它来佩戴，再次点击即可取下。<w>右键点击</w>它可查看其属性。</localtiles>
+%%%%
+HINT_SEEN_MISC
+
+这真是一件奇特的器物。你可以<localtiles>点击它来激发（<w>$cmd[CMD_EVOKE]</w>）</localtiles>
+<nomouse>按 <w>$cmd[CMD_EVOKE]</w> 激发</nomouse>它，试探它究竟有何玄机。照例，在物品栏（<w>$cmd[CMD_DISPLAY_INVENTORY]</w>）中选中它或许能获得更多信息。
+%%%%
+HINT_SEEN_STAFF
+
+你拾起了一根法杖<console>（'<w>$item[magical staff]</w>'）</console>。
+必须将其持握在手（<w>$cmd[CMD_WIELD_WEAPON]</w>）方能生效。施法者借由法杖来增强特定法术学派的威力，它亦可作为近战武器挥舞。<localtiles>你可以通过<w>左键点击</w>来装备法杖。</localtiles>
+%%%%
+HINT_SEEN_GOLD
+
+你拾起了你的第一堆金币<console>（'<yellow>$item[gold]</yellow>'）</console>。按 <w>$cmd[CMD_LIST_GOLD]</w> 可查看你当前持有的金库总额。你在探索途中遇见的商店里需要用到金币。
+%%%%
+HINT_SEEN_STAIRS
+
+这处<console> '$1'</console>是通往下层的阶梯。沿着阶梯向下（<w>$cmd[CMD_GO_DOWNSTAIRS]</w>）即可步入下一（更深）层。若要返回本层，只需站在上行阶梯上并按 <w>$cmd[CMD_GO_UPSTAIRS]</w>。每当你踏上阶梯换层时，面对此前未曾照面的怪物，你必然能抢先行动一回合；此后，怪物便会率先出手。
+
+<localtiles>此外，你也可以直接<w>左键点击</w>脚下的阶梯来上下楼层。</localtiles>
+%%%%
+HINT_SEEN_ESCAPE_HATCH
+
+这处<console> '$1'</console>是一扇逃生暗门。与阶梯一样，你可以分别用 <w>$cmd[CMD_GO_UPSTAIRS]</w> 与 <w>$cmd[CMD_GO_DOWNSTAIRS]</w><localtiles>（或<w>左键点击</w>）</localtiles>借此离开当前楼层；但与阶梯不同的是，暗门乃有去无回的单程通道，向下踏入时务必小心！
+%%%%
+HINT_SEEN_BRANCH
+
+这处<console> '$1'</console>是通往地牢另一分支的入口。每个分支都盘踞着迥异的地形与魔物，其中一些还藏有通往更深分支的门径。你可以通过检视此入口来了解更多信息：<localtiles>将鼠标悬停在其地格上即可</localtiles><nomouse
+按 <w>$cmd[CMD_LOOK_AROUND]</w> 并将光标移至其上即可。"
+
+某些分支远比你当前所在的分支更为安全且丰饶；而另一些则凶险异常，最好等你的角色更为强健时再行涉足。
+%%%%
+HINT_SEEN_PORTAL
+
+这处<console> '$1'</console>是通往可选秘境的传送门，以更高的凶险换取额外的战利品。略过它不会受到任何惩罚，但若迟疑等待，传送门便会消散，因此你必须当机立断，决定是否值得冒险一试。
+%%%%
+HINT_SEEN_BAZAAR_PORTAL
+
+这处<console> '$1'</console>是通往异界集市的传送门，里面遍布着各式商铺。若不尽快踏入，它很快就会消逝，抓紧时间。
+%%%%
+HINT_SEEN_PORTAL_2
+
+步入传送门的方法与上下阶梯别无二致：站在其上并<localtiles><w>点击</w>或</localtiles>按下 <w>$cmd[CMD_GO_DOWNSTAIRS]</w> 即可。若想返回，请寻找<tiles>另一座外观相似的传送门。
+</tiles><console>另一处 $1 ——但切记，绝不是你初入时脚下那座古老石拱门！</console>
+%%%%
+HINT_STAIR_BRAND
+
+<tiles>阶梯地格上的小标记表明该处放有物品，或许值得你前去查看。</tiles>
+<console>若有物品覆于阶梯或逃生暗门之上，系统会高亮显示 <w><<</w> 或 <w>></w> 符号作为提示，而不会用物品字符遮蔽阶梯符号。</console>
+%%%%
+HINT_HEAP_BRAND
+
+<tiles>物品地格上的小标记表明同一堆中至少还压着另一件物品，或许值得你前去翻检。</tiles>
+<console>若同一格内堆叠了两件或更多物品，该格将会被高亮标注，并显示位于最顶层的物品符号。
+</console>
+%%%%
+HINT_TRAP_BRAND
+
+<console>若有物品遮盖了陷阱，系统会高亮显示 <w>^</w> 符号作为警示，而不会用物品字符将陷阱符号遮掩过去。</console>
+%%%%
+HINT_SEEN_TRAP
+
+你刚刚发现了一处陷阱。在地牢行进时，你偶尔会撞见这些阴毒的机关。
+%%%%
+HINT_SEEN_ALTAR
+
+那处<console> $1</console>是一座祭坛。
+<localtiles>用鼠标<w>右键点击</w>它，</localtiles>
+<nomouse>若用 <w>$cmd[CMD_LOOK_AROUND]</w> 瞄准祭坛后再按 <w>$cmd[CMD_TARGET_DESCRIBE]</w>，</nomouse>即可查看一段简短介绍。
+
+站在祭坛格上按 <w>$cmd[CMD_GO_UPSTAIRS]</w> 或 <w>$cmd[CMD_GO_DOWNSTAIRS]</w>，便能宣誓皈依该神明，或阅览关于此神的教义详情。在正式投入信仰之前，系统都会请你再次确认。
+
+{{
+    if you.god() == "No God" and crawl.hints_type() == "magic" then
+        return "The simplest god for an inexperienced conjurer is probably "
+               .. "Vehumet, though many other gods, like Sif Muna, can also "
+               .. "work well."
+    end
+}}
+%%%%
+HINT_SEEN_SHOP
+
+那处<console> $1</console>是一间商店。站在该格上输入 <w>$cmd[CMD_GO_UPSTAIRS]</w> 或 <w>$cmd[CMD_GO_DOWNSTAIRS]</w><tiles>，或<w>左键点击</w>它<tiles>即可入内选购。
+
+若有心仪之物却暂且囊中羞涩，你可以按住 <w>Shift</w> 并按下对应的字母键，将其列入购物清单。待你积攒够足以买下它的金币时，游戏便会适时提醒你。
+%%%%
+HINT_SEEN_DOOR
+
+那处<console> $1</console>是一扇紧闭的门扉。直接朝它走去即可推开。有时把门关上会大有用处，只需<nomouse>站在门旁按下 <w>$cmd[CMD_CLOSE_DOOR]</w> 即可；若身旁有多扇门，系统会提示你选择方向。</nomouse><localtiles>站在门旁点击门扉即可。</localtiles>
+%%%%
+HINT_SEEN_RUNED_DOOR
+
+那处<console> $1</console>是一扇符文封印之门，门后多半蛰伏着异乎寻常的危险。怪物绝不会主动开启它。若你执意推开，符文便会应声碎裂，门扉也将沦为普通的门扉。
+%%%%
+HINT_KILLED_MONSTER
+
+恭喜，你的角色通过斩杀这只怪物获得了经验值！这将提升你的部分技能，令你的手段更加致命。
+{{
+    if you.god() == "Trog" then
+        return "Also, most kills will grant you favour in the eyes of Trog."
+    end
+}}
+%%%%
+HINT_NEW_LEVEL
+
+干得好！迈入新的经验等级总是令人欣喜之事。你的生命值（HP）与魔法值（MP）将随之增长，且每隔数级还会提升你的基础属性：力量、智力与敏捷。
+
+{{
+    if crawl.hints_type() == "magic" then
+        return "Gaining an experience level also lets you learn more difficult"
+               .. " spells. You can memorise a second spell with"
+               .. " <w>$cmd[CMD_MEMORISE_SPELL]</w><tiles> or by"
+               .. " <w>clicking</w> on it in the memorisation tab</tiles>."
+    end
+}}
+%%%%
+HINT_SKILL_RAISE
+
+你的一项技能刚刚迈过了新的里程碑。每当你击杀怪物获得经验值时，你所使用的技能便会自动得到锻炼。默认情况下，经验会流向你主动运用的技能。若要查看或管理技能，请按 <w>$cmd[CMD_DISPLAY_SKILLS]</w><localtiles> 或点击右下方的技能标签页</localtiles>。
+%%%%
+HINT_GAINED_MAGICAL_SKILL
+
+精研某一魔法“学派”能让你更轻松地学习并施放该学派的法术。许多法术同时归属于多个学派；此时，你在这些学派中的平均技能等级将共同决定施法的成功率与威力。
+%%%%
+HINT_GAINED_MELEE_SKILL
+
+精通特定类型的武器能让你在使用同类武器时造成略微更高的伤害，并大幅加快攻击速度。通常最好专精于一种武器类型（一般是你开局携带的那种），不过若中途寻得一件尤为出众的神兵，转修也是明智之举。
+%%%%
+HINT_GAINED_RANGED_SKILL
+
+精通远程武器能让你在使用它们时造成略微更高的伤害，并大幅提高攻击速度。但请牢记，身着重甲会拖慢你使用远程武器的攻速。
+%%%%
+HINT_CHOOSE_STAT
+
+每当你达到 3、9、15 等等级时，都可以选择提升一项核心属性：力量、智力或敏捷。
+
+<w>力量</w>能减轻重甲的负担，并略微提高大多数武器的伤害。
+
+<w>智力</w>能让你的法术更加稳定且更具威力。
+
+<w>敏捷</w>能提升你的闪避（EV）与潜行，并略微提高刀剑类与远程武器的伤害。
+# 同样也会影响盾牌（SH）。
+%%%%
+HINT_MALEVOLENCE
+
+随着你深入地牢、揭开未知的区域，地牢中潜藏的恶意力量可能会随机降下灾祸。遭遇变故时，请先停下脚步审慎思考，并随时准备动用消耗品或特殊能力。为了活下去而战吧！
+%%%%
+HINT_OPPORTUNITY_ATTACK
+
+当你从敌人身旁移开时，对方有较小概率（1/3）抓住破绽发动一次免费攻击。调整站位与撤退往往依然是良策，但务必留神这些额外的袭扰。
+%%%%
+HINT_YOU_ENCHANTED
+
+各种状态附魔都可能暂时降临到你身上。
+它们的简要说明会显示在属性栏的底部。
+按 <w>$cmd[CMD_DISPLAY_CHARACTER_STATUS]</w> 可查看详情。你也可以按 <w>$cmd[CMD_DISPLAY_COMMANDS]/T</w> 搜索所有状态的完整说明。
+%%%%
+HINT_YOU_POISON
+
+毒素会迅速削减你的生命值（HP）。如果情况安全，你可以按 <w>$cmd[CMD_REST]</w> 静候毒性消退；但若正处于战斗中或身中剧毒，最好还是赶紧喝下一瓶治愈药水。
+%%%%
+HINT_MULTI_PICKUP
+
+这里散落着不少物品。你可以在菜单中挑选要拾取的东西：按 <w>$cmd[CMD_PICKUP]</w><localtiles> 或<w>点击</w>角色纸娃娃</localtiles>即可进入拾取菜单。选好后按 <w>Enter</w> 确认并退出菜单。
+%%%%
+HINT_FULL_INVENTORY
+
+遗憾的是，你的背包最多只能容纳 52 件物品，而现在看来行囊已经塞满了。不过这很容易解决：只需按 <w>$cmd[CMD_DROP]</w> 丢弃一些眼下用不着的物件即可。在丢弃菜单中，你可以按下物品对应的栏位字母<localtiles>或直接点击它们</localtiles>，轻松选出要舍弃的物品。
+%%%%
+HINT_SHIFT_RUN
+
+赶路时若想少按几次键，可以按下 <w>Shift-方向键</w> 或 <w>/ 方向键</w>。这会让你一路奔跑，直到怪物进入视野或角色发现值得留意的事物为止。
+%%%%
+HINT_MAP_VIEW
+
+探索整层地牢时很容易迷失方向。按 <w>$cmd[CMD_DISPLAY_MAP]</w> 可调出当前楼层地图，输入 <w>?</w> 则可查看地图界面指令列表。最重要的是，将光标移至某处后按 <w>.</w> 或 <w>Enter</w>，角色便会自动步行前往该地。
+
+<localtiles>此外，在右侧小地图上<w>右键点击</w>可缩放查看对应区域；若<w>左键点击</w>，则可让角色直接前往该处。</localtiles>
+%%%%
+HINT_AUTO_EXPLORE
+
+一格一格地探完整个楼层并沿途拾取有用的物品有时会显得繁琐。为了省去这份辛劳，你可以按 <w>$cmd[CMD_EXPLORE]</w> 开启自动探索——角色会自动前往尚未绘出地图的区域、自动拾取有价值的物品，并在遭遇怪物或特殊地形（如楼梯、祭坛等）时停下脚步。
+%%%%
+HINT_DONE_EXPLORE
+
+看样子这一层能去的地方都探索完了！你可以在楼层地图（<w>$cmd[CMD_DISPLAY_MAP]</w>）中按 <w>></w> 来寻找楼梯。光标会跳转至最近的楼梯，接着按 <w>.</w> 或 <w>Enter</w> 即可让角色自动走过去。《石汤》的每一层都有三处<console>白色的</console>上行楼梯与三处<console>白色的</console>下行楼梯。若当前楼层还有未踏足的孤立区域，通常可以经由相邻楼层绕路抵达。
+%%%%
+HINT_AUTO_EXCLUSION
+
+为了防止自动寻路或自动探索把你带入险境，你可以打开地图视图（<w>$cmd[CMD_DISPLAY_MAP]</w>），在怪物所在位置按 <w>e</w> 来切换警戒禁区范围。为方便起见，列在 <w>auto_exclude</w> 选项中的部分不可移动怪物（例如眼前这只）因威胁极大，系统会自动为其划定禁区。只要你设法击杀该怪物，禁区便会自动解除。你也可以通过 <w>$cmd[CMD_DISPLAY_MAP]ee</w> 手动移除禁区，但除非你将此类怪物从 auto_exclude 列表中移除，否则下一回合禁区仍会被重新设上。
+%%%%
+HINT_HEALING_POTIONS
+
+你的生命值（HP）已跌至危险边缘。此时最好及时撤退，或者喝下一瓶治疗伤势药水或治愈药水。
+%%%%
+HINT_NEED_HEALING
+
+如果生命值（HP）或魔力值（MP）偏低且眼下无须急着行动，你可以稍作休息。理想情况下，休息前应退回已探索且肃清怪物的安全地带，因为在已探明区域的边缘歇息更容易被游荡的怪物惊扰。按 <w>$cmd[CMD_REST]</w> 或 <w>Shift-小键盘5</w><localtiles>，或点击“休息”按钮</localtiles>即可原地休整。
+%%%%
+HINT_NEED_POISON_HEALING
+
+你已身中致命剧毒，现在正是按 <w>$cmd[CMD_QUAFF]</w> 喝下治疗伤势药水的好时机——如果手头有治愈药水就再好不过了。要是这两种药水你至今都未曾见过，不妨赌一把，试试背包里未知的药水。祝你好运！
+%%%%
+HINT_ON_FIRE
+
+粘稠的液态烈焰沾满了你的身躯。消耗回合持续移动可以更快扑灭火焰，或者直接涉入附近的水池将其彻底熄灭。不过要留心，让你沾上液火的元凶可能会在你四处奔逃时继续引燃你。
+%%%%
+HINT_INVISIBLE_DANGER
+
+与看不见的怪物交战凶险异常。如果你没有获得视破隐形的能力，可以试着将隐形怪物引诱到浅水区、浓雾（来自迷雾卷轴）或狭窄走廊中，这样它的行踪就会更容易预判。若是局势失控，赶紧传送脱身，或者干脆撤离这一层！
+%%%%
+HINT_NEED_HEALING_INVIS
+
+你方才察觉到附近潜伏着隐形怪物；除非你已将其击杀或远离现场，否则原地休息并不安全。如果急需恢复生命值（HP）或魔力值（MP），只能靠饮用相应的药水。想要安心休整，必须先脱离险境。
+%%%%
+HINT_CAN_BERSERK
+
+面对格外棘手的强敌时，不妨动用你的狂暴能力（<w>$cmd[CMD_USE_ABILITY]</w>）。在狂暴状态下击杀怪物能够延长狂暴的持续时间。
+%%%%
+HINT_POSTBERSERK
+
+狂暴状态极其耗费心神！狂暴结束后你会陷入迟缓，而且在力竭感彻底消退前，无法再次进入狂暴。
+%%%%
+HINT_RUN_AWAY_1
+
+每当生命值（HP）见底、命悬一线时，务必仔细审视手头的退路与手段。撤退或动用某种道具，往往是比硬拼到底更稳妥的生路。
+%%%%
+HINT_LAST_MINUTE_BERSERK
+
+在特罗格的庇佑下，你可以发动狂暴能力（<w>$cmd[CMD_USE_ABILITY]</w>），暂时获得更高的生命上限与更强横的力量。但切记，在最后关头孤注一掷地狂暴往往伴随巨大风险，且狂暴期间将无法使用任何道具脱身！
+%%%%
+HINT_RUN_AWAY_2
+
+若打算撤往其他楼层，请记住：当你准备上下楼梯时，紧贴在你身旁的怪物可能会随你一同跨层。就算你成功甩开了它们，当你原路折返时它们依然会守在原地，因此重返该层时最好改走另一处楼梯。
+%%%%
+HINT_RETREAT_CASTER
+
+魔力耗尽便无法施展法术。虽说也能勉强近战搏斗，但这并非你的所长，因此若有机会抽身，撤退或许才是更明智的选择。
+%%%%
+HINT_ADVISE_USE_WAND
+
+\n或者，你也可以激发魔杖（<w>$cmd[CMD_EVOKE]</w>）来重创或削弱敌人。
+%%%%
+HINT_YOU_MUTATED
+
+变异有好有坏。饮用变异药水是祛除负面变异最常见的途径，不过它同时也有可能给你带来新的变异。按 <w>$cmd[CMD_DISPLAY_MUTATIONS]</w> 可查看当前身上的所有变异。
+%%%%
+HINT_NEW_ABILITY_GOD_PASSIVE
+
+你刚刚获得了一项神赐能力。按 <w>$cmd[CMD_DISPLAY_RELIGION]</w><localtiles> 或按住 <w>Shift</w> 并<w>右键点击</w>角色图标</localtiles>，即可查看你的信仰与能力详情。
+%%%%
+HINT_NEW_ABILITY_GOD_ACTIVE
+
+你刚刚获得了一项神赐能力。按 <w>$cmd[CMD_USE_ABILITY]</w> 即可查看或发动你的各项能力。
+%%%%
+HINT_NEW_ABILITY_ITEM
+
+你刚刚装备的物品赋予了你一项新能力。按 <w>$cmd[CMD_USE_ABILITY]</w><localtiles>（或在<w>指令面板</w>中<w>点击</w>）</localtiles>即可查看或发动你的各项能力。
+%%%%
+HINT_ITEM_FLIGHT
+
+飞行能力能让你飞越深水或熔岩。赋予飞行能力的装备在穿戴后会自动生效。
+%%%%
+HINT_ITEM_RESISTANCES
+
+装备这件物品会影响你的抗性。请查看角色总览界面（<w>$cmd[CMD_RESISTS_SCREEN]</w><localtiles> 或点击指令面板中的<w>角色总览按钮</w></localtiles>）了解详情。
+%%%%
+HINT_GOD_DISPLEASED
+
+不妙，由于你的虔诚度日渐低落，$1 对你越发不满。这或许是因为你犯下了忤逆教义的异端行径，又或是 $1 觉得你的侍奉不够虔诚，亦或两者兼有。一旦虔诚度跌至零，你便会被逐出教门。赶紧着手提升虔诚度，或者停止惹恼你的神明吧。无论如何，你最好重温一遍该神明的教义说明。按 <w>$cmd[CMD_DISPLAY_RELIGION]</w><localtiles> 或按住 <w>Shift</w> 并<w>右键点击</w>你的角色头像</localtiles>即可查看。
+%%%%
+HINT_WIELD_WEAPON
+
+按 <w>$cmd[CMD_WEAPON_SWAP]</w> 可以轻松切换回栏位 a 中的武器。若想调整物品所在的栏位，请按 <w>$cmd[CMD_ADJUST_INVENTORY]i</w> 并选择对应栏位。
+%%%%
+HINT_FLEEING_MONSTER
+
+那只怪物被你吓破了胆！注意，你大可不必紧追不舍，完全可以放任它逃窜。不过有时向溃逃的生物投掷物件补刀也颇为管用。如果你的背包（<w>$cmd[CMD_DISPLAY_INVENTORY]</w>）里带有石头，不妨查看其中一颗，里面写明了具体的投掷方法。
+%%%%
+HINT_MONSTER_UNUSUAL
+
+那只怪物看起来有些非同寻常。你或许想仔细端详它一番：<localtiles>将鼠标悬停在它的图块上即可查看。</localtiles><nomouse>按 <w>$cmd[CMD_LOOK_AROUND]</w> 并将光标移至它所在的格子即可查看。</nomouse>
+%%%%
+HINT_MONSTER_FRIENDLY
+
+那个生物对你抱有善意，会主动攻击你的敌人。你可以按 <w>$cmd[CMD_SHOUT]</w> 向盟友下达指令。
+%%%%
+HINT_TEMPORARILY_FRIENDLY
+
+然而，这份友善只是<w>暂时的</w>；一旦效期消退，它便会重新化作凶险的敌人。
+%%%%
+HINT_MONSTER_SHOUTED_UNSEEN
+
+糟了，有只怪物发现你了——它可能藏在拐角后，也可能处于隐形状态。更糟的是，它发出的声响会惊动周围的其他怪物，引来它们一探究竟。
+%%%%
+HINT_MONSTER_SHOUTED_SEEN
+
+糟了，那只怪物发现你了！而且它发出的声响还会惊动周遭的其他怪物，引来它们察看动静。
+%%%%
+HINT_MONSTER_NO_SHOUT
+
+糟了，那只怪物发现你了！所幸它并未发出声响；不过许多怪物在发现你时都会呼喝示警，从而惊动附近的其他怪物前来一探究竟。
+%%%%
+HINT_MONSTER_LEFT_LOS
+
+$1 并没有凭空消失，它只是移动到了你当前视线不及的格子里。只要在脱离视野的这短暂片刻里没出什么意外，它就依然潜伏在附近。
+%%%%
+HINT_SEEN_ZERO_EXP_MON
+
+那个<console> $1</console>是$2。虽然<w>严格来说</w>它算作怪物，但其实更像是地牢里的摆设，因为它既无害也不会移动。如果它挡了你的路，你可以像攻击其他怪物那样将其击杀，但这样做不会获得任何经验值。
+%%%%
+HINT_ABYSS
+
+糟了，你误入了深渊！深渊是一处诡异之地，你无法记住走过的路线，也无法绘制地图；这里遍布凶险的怪物，你很可能会丧命于此。
+
+为了在找到出口<console>（一个闪烁的<w>$1</w>）</console>之前提高生存几率，请保持移动，不要与任何怪物交战，也不要去追逐地上的物品。若有怪物逼近，尽量利用道具与能力脱身。
+%%%%
+HINT_SPELL_MISCAST_EFFECTS
+
+施法失败可能会招致恶劣的后果，对于高难度法术而言尤为如此。你的法术技能越高，施法成功率就越高，部分装备也能提升成功率。你可以使用 <w>$cmd[CMD_DISPLAY_SPELLS]</w> 命令<localtiles>或将鼠标悬停在法术图标上</localtiles>来查看当前的施法失败率。
+%%%%
+HINT_YOU_MISCAST
+
+你刚刚施法失败了。
+%%%%
+HINT_MISCAST_ARMOUR
+
+穿戴重型护甲或使用盾牌（尤其是大型盾牌）会严重妨碍你的施法能力。你可以在 <w>$cmd[CMD_CAST_SPELL]\?</w> 界面中对比穿戴该装备前后的法术失败率，以查看其具体影响。
+%%%%
+HINT_MISCAST_CONTAMINATION_AND_MP
+
+如果法术的施法成功率较高（可通过输入 <w>$cmd[CMD_CAST_SPELL]\?</w> 或 <w>$cmd[CMD_DISPLAY_SPELLS]</w> 查看），那么施法失败通常只是法术未能生效，并伴随一些无害的副作用。然而，对于失败率较高的法术，失败时有几率使你遭到魔法能量的污染，并可能额外触发有害的副作用。通常情况下这并无大碍，因为魔法污染会随时间推移逐渐消散；但若你在短时间内反复受到污染，就会发生异变或遭受其他不良后果。
+
+请注意，即使施法失败，依然会消耗与正常施放该法术等量的 MP。
+%%%%
+HINT_GLOWING
+
+你体内积聚了过多的魔法污染，浑身都开始发光了！魔法污染通常来源于使用诸如隐形之类的强力魔法，或是施法失败。
+%%%%
+HINT_CONTAMINATION_MILD
+
+只要该状态仍显示为灰色，它就不会实际引发任何后果；但如果你继续让魔法污染浸染自身，最终就会真正开始发光，从而招致诸如诱发异变或造成直接伤害等恶劣后果。此外，发光还会让你变得极其显眼。
+%%%%
+HINT_CONTAMINATION_SEVERE
+
+通常情况下这算不上什么问题，因为污染会自行缓慢消散；但你似乎在短时间内积聚了过多的污染，这可能会招致诸如诱发异变或造成直接伤害等恶劣后果。此外，发光还会让你变得极其显眼。
+%%%%
+HINT_YOU_RESIST
+
+在《石汤》中，大多数攻击都依靠你的 AC 来抵御。部分攻击（如火焰或吸取攻击）还可通过对应的抗性来进一步减免伤害。至于迟缓或混乱妖术等其他魔法效果，则需要依靠你的意志力来抵抗。你在探索过程中会找到能提升这两类抗性的物品。
+
+若要查看你当前的各项抗性，<localtiles>可以<w>右键点击</w>角色头像，或</localtiles>按下 <w>$cmd[CMD_RESISTS_SCREEN]</w>。
+%%%%
+HINT_CAUGHT_IN_NET
+
+当你被捕网困住时，你将无法自由移动，也无法与怪物交战。相反，你做出的任何移动指令都会被视为试图挣脱捕网的尝试。
+{{
+    if crawl.hints_type() == "magic" then
+        return "Note that casting spells is still very much possible, as is"
+               .. " using wands, scrolls and potions."
+    else
+        return "Note that using wands, scrolls and potions is still very much"
+               .. " possible."
+    end
+}}
+%%%%
+HINT_YOU_SILENCE
+
+当你处于沉默状态时，你无法施放法术、阅读卷轴或使用祈祷神力。处于效果范围内的任何怪物亦是如此。沉默力场（可通过<tiles>特殊外观的边框地格</tiles><console>不同颜色的地板方格</console>来辨识）始终以你为中心并随你一同移动。其作用半径会逐渐缩小，直至仅对你自身生效，随后效果彻底消散。
+%%%%
+HINT_AUTOPICKUP_THROWN
+
+当你踩到自己先前投掷出去的物品时，系统会自动将其拾取。
+%%%%
+HINT_GAINED_SPELLCASTING
+
+随着你施法技能的提升，你将能够记忆更多的法术，MP 上限也会有所增加，同时施放各类法术的成功率都会略微提高。
+
+按下 <w>$cmd[CMD_DISPLAY_SKILLS]</w><localtiles>（或点击指令面板中的<w>技能按钮</w>）</localtiles>即可查看你的各项技能并管理其训练分配。
+%%%%
+HINT_FUMBLING_SHALLOW_WATER
+
+在浅水中战斗时，你有时会因脚下打滑而导致攻击失手。如有可能，请尽量在坚实的地面上迎敌。
+%%%%
+HINT_CLOUD_WARNING
+
+与其贸然踏入这片云雾而伤及自身，你不如先原地等待几回合看看它是否会消散（按 <w>$cmd[CMD_WAIT]</w>），或者干脆绕开它。
+%%%%
+HINT_FOUND_UNKNOWN
+
+你发现了一件新事物（但我也不知道那是什么）！
+%%%%

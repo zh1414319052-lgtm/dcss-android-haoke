@@ -1,0 +1,678 @@
+%%%%
+default peaceful fountain_blue
+
+{{
+  -- Wisps can drink potions, so no need for another message here.
+  if you.transform() == "death" or you.race() == "Mummy" then
+    if crawl.one_chance_in(3) then
+      return "You briefly stare at the drinking fountain and sigh."
+    else
+      return "__NONE"
+    end
+  elseif you.transform() == "storm" then
+    return "The fountain crackles underneath you."
+  else
+    return "You take a small sip from the fountain. Refreshing.";
+  end
+}}
+
+{{
+  if you.transform() == "storm" then
+    return "Small shocks surge through the fountain."
+  elseif you.transform() == "wisp" then
+    return "Your reflection flickers strangely in the water."
+  elseif crawl.coinflip() or you.god() == "Okawaru" then
+    return "You briefly stop to wash @your_hands@."
+  else
+    return "You briefly stop to clean @your_weapon@."
+  end
+}}
+
+w:1
+你看见喷泉上有@any_graffiti@。
+%%%%
+default fountain_blue
+
+你的逼近让喷泉泛起一阵涟漪。
+
+w:1
+你看见喷泉上有@any_graffiti@。
+%%%%
+default peaceful fountain_sparkling
+
+{{
+  if you.transform() == "death" or you.race() == "Mummy" then
+    if crawl.one_chance_in(3) then
+      return "You briefly stare at the sparkling fountain and sigh."
+    else
+      return "__NONE"
+    end
+  elseif you.transform() == "storm" then
+    return "The fountain curiously crackles underneath you."
+  elseif crawl.coinflip() or you.god == "Zin" or you.god == "Cheibriados" then
+    return "The fountain pulses with strange @any_colour_pattern@, and you decide not to drink from it."
+  else
+    return "You take a small sip from the fountain. @sparkling_message@"
+  end
+}}
+
+w:1
+你看见喷泉上有@any_graffiti@。
+%%%%
+sparkling_message
+
+# Flavouring around antique sparkling fountain potion possibilities is
+# reasonable, but keep it very short and unlikely to be confused for any
+# actually meaningful effects. (Also, don't mention blood.)
+你感到一阵转瞬即逝的轻盈。
+
+你感到一股转瞬即逝的勇气涌上心头。
+
+你一阵短暂的恶心。
+
+你的情绪一阵难受地扭曲。
+%%%%
+default fountain_sparkling
+
+闪光喷泉闪烁着淡淡的@any_colour@。
+
+w:1
+你看见喷泉上有@any_graffiti@。
+%%%%
+default fountain_blood
+
+{{
+   if you.can_smell() then
+     return "You smell the mouldering metallic scent of the fountain's ceaseless blood."
+   elseif you.god() == "Trog" then
+     return "You make sure not to track any more blood on yourself."
+   else
+     return "You make sure not to track any blood on yourself."
+   end
+}}
+
+微小的蚊蚋嗜血成狂，成群飞舞在喷泉表面。
+
+w:3
+鲜血喷泉中的倒影在死寂的[审视|惊恐]中回望着你。
+
+w:3
+# Mixing translations of Baudelaire's poem "La Fontaine du sang".
+鲜血喷泉在低声啜泣中搏动。
+
+w:1
+鲜血喷泉涌出鲜血，一如鲜血喷泉向来所做的那样。
+%%%%
+default fountain_eyes
+
+喷泉上的眼睛空洞地穿透了你。
+
+喷泉上的眼睛漫无目的地朝四面八方凝视。
+
+喷泉上的眼睛直勾勾地盯着虚空。
+%%%%
+default peaceful dry_fountain
+
+w:1
+你看见喷泉上有@any_graffiti@。
+%%%%
+default dry_fountain
+
+w:1
+你看见喷泉上有@any_graffiti@。
+%%%%
+Ashenzari peaceful fountain_blue
+
+你试图借喷泉占卜，却遭到地牢魔力的排斥。
+%%%%
+Ashenzari fountain_blue
+
+你在喷泉的倒影中瞥见了地牢往昔的片段幻象。
+%%%%
+Beogh fountain_blue
+
+# XXX: Chance to use species::orc_name? Jokes for being transformed?
+你望向喷泉中的倒影，看见一名傲骨铮铮的兽人。
+%%%%
+Beogh fountain_sparkling
+
+你望向喷泉中[微光荡漾|波光粼粼]的倒影，看见一名傲骨铮铮的兽人。
+%%%%
+Cheibriados fountain_sparkling
+
+你对这喷泉神秘而紊乱失律的水流微微不悦。
+%%%%
+Cheibriados peaceful dry_fountain
+
+你片刻沉思着干涸喷泉那份沉静的虚无。
+%%%%
+Dithmenos fountain_blood
+
+你对这座喷泉矫揉造作的夸张戏码嗤之以鼻。
+%%%%
+Elyvilon peaceful fountain_blue
+
+你赞许这座饮水喷泉的纯净与实用。
+
+@default peaceful fountain_blue@
+%%%%
+Fedhas peaceful fountain_blue
+
+你打量了片刻喷泉边缘的藻类。它们长势颇佳。
+%%%%
+Fedhas peaceful fountain_sparkling
+
+你打量了片刻喷泉边缘的藻类。它们朝你闪烁微光作为回应。
+%%%%
+Fedhas peaceful fountain_blood
+
+你打量了片刻喷泉边缘的霉菌。它们看上去……颇为不妙。
+%%%%
+Fedhas peaceful fountain_eyes
+
+你打量了片刻喷泉边缘的霉菌。它说不定也在暗中打量着你。
+%%%%
+Gozag peaceful fountain_blue
+
+你在喷泉池底搜寻钱币，但里头全是些不值一捡的破烂。
+%%%%
+Gozag fountain_blood
+
+w:2
+一想到维持这座喷泉所需的高昂开销，你不禁倒吸一口凉气。
+
+@default fountain_blood@
+%%%%
+Hepliaklqana fountain_blue
+
+喷泉的涟漪搅动起遥远而易逝的往日记忆。
+%%%%
+Hepliaklqana dry_fountain
+
+你暗暗发誓，绝不让自己的传承像这座喷泉的建造者那样被世人遗忘。
+%%%%
+Hepliaklqana peaceful fountain_blood
+
+你为在这喷泉中流淌着鲜血的不知名者默哀片刻。
+%%%%
+Ignis fountain_blue
+
+喷泉之水在你的气息下微微嘶嘶作响。
+
+w:1
+那缕将熄之火在喷泉的倒影中战栗摇曳。
+%%%%
+Ignis fountain_sparkling
+
+喷泉的闪耀之水在你的气息下微微嘶响并闪烁不定。
+
+w:1
+那缕将熄之火在闪光喷泉的倒影中战栗摇曳。
+%%%%
+Ignis fountain_blood
+
+喷泉中的鲜血在你的气息下沸腾了片刻。
+%%%%
+Jiyva peaceful fountain_blue
+
+你驻足欣赏在喷泉边缘缓缓蔓生的晶莹黏液。
+%%%%
+Jiyva fountain_eyes
+
+你的基因本能地试图与喷泉上的眼睛沟通，却未能成功。
+
+喷泉上的几只眼睛短暂地幻化成困惑的金黄之色。
+%%%%
+Kikubaaqudgha peaceful dry_fountain
+
+你沉思着终有一日，整个世界都将步这座喷泉的后尘。
+%%%%
+Lugonu peaceful fountain_eyes
+
+你沉思着卢戈努的诺言——将整个现实彻底扭曲成这座喷泉这般模样。
+%%%%
+Makhleb peaceful fountain_blood
+
+你驻足赞叹这座喷泉中奔涌不绝的庞大血量。
+
+你脑海中刹那间被在这座喷泉中沐浴的念头吞噬。
+
+你以喷泉中的鲜血为自己行涂油礼。
+
+你带着仪式般的狂热，在喷泉中清洗了片刻@your_weapon@。
+%%%%
+Nemelex Xobeh peaceful fountain_blue
+
+你往喷泉里抛入一枚古币，祈求多一分好运。
+%%%%
+Nemelex Xobeh peaceful fountain_sparkling
+
+你往喷泉里抛入一枚古币，祈求多一分华丽的好运。
+%%%%
+Okawaru peaceful fountain_blue
+
+你以久经操练的严整法度清洗了片刻@your_weapon@。
+%%%%
+Qazlal peaceful fountain_blue
+
+w:5
+你对这种妄图束缚狂暴元素的行径嗤之以鼻。
+
+@Qazlal fountain_blue@
+%%%%
+Qazlal fountain_blue
+
+泉水在风暴中翻腾涌动，冒出阵阵气泡。
+%%%%
+Qazlal fountain_sparkling
+
+泉水在风暴中剧烈翻腾涌动，水花四溅。
+%%%%
+Qazlal fountain_blood
+
+泉中的鲜血在风暴中翻腾涌动，泛起血沫。
+%%%%
+Ru peaceful fountain_blue
+
+泉水映照着世间万物，而世间本身不过是一场虚幻倒影。
+%%%%
+Ru peaceful fountain_eyes
+
+w:2
+泉中的眼眸并不比任何凡俗之物更能看清真相。
+
+@default fountain_eyes@
+%%%%
+Sif Muna peaceful fountain_sparkling
+
+你苦苦辨识着泉水中混杂稀释的种种药水成分。
+%%%%
+Sif Muna peaceful fountain_blood
+
+你竭力辨别这座泉水中汇聚的究竟是何种生灵的鲜血。
+%%%%
+Sif Muna peaceful fountain_eyes
+
+你漫不经心地辨认出泉中至少生长着[五|六]种不同的眼珠。
+%%%%
+Trog peaceful fountain_blue
+
+{{
+if you.transform() == "wisp" then
+  return "Your reflection in the fountain writhes with quiet rage."
+elseif you.transform() == "fungus" then
+  return "You briefly stop and wring some of the blood out of your mycelia."
+else
+  return "You briefly stop and wash some of the blood off your face."
+end
+}}
+%%%%
+Uskayaw peaceful fountain_blue
+
+# TODO: combine with "Xom impromptu dance"?
+你在水中即兴翩然起舞片刻，宛如古老的泉水宁芙。
+%%%%
+Uskayaw fountain_blood
+
+血泉随着生与死的欢快节拍阵阵搏动。
+%%%%
+Vehumet fountain_blood
+
+你感知到这汪泉水之中蛰伏着强大的毁灭之力。
+%%%%
+Wu Jian peaceful fountain_blue
+
+你驻足沉思片刻，体悟着如这泉水般顺势流转的道理。
+
+w:5
+泉水宁静，涓流轻响。在此处，人可得片刻安宁。
+%%%%
+Xom fountain_blue
+
+几尾无害的蝴蝶鱼正从泉水里直勾勾地盯着你。
+
+w:1
+有那么一瞬间，你以为自己看见佐姆在这口泉水里召唤出了一条鳗鱼。
+
+w:1
+有那么骇人的一瞬间，你发誓佐姆在这口泉水里召唤出了一头克拉肯巨妖。
+%%%%
+Xom fountain_sparkling
+
+流光溢彩却毫无害处的蝴蝶鱼正从泉水里对你怒目而视。
+
+w:1
+有那么一瞬间，你发誓佐姆在这里唤出了一只无形水母。
+%%%%
+Xom fountain_blood
+
+几尾无害的吸血蝴蝶鱼正从血泉里阴森森地瞪着你。
+
+w:1
+有那么骇人的一瞬间，你发誓佐姆往这口泉水里塞进了一头吸血克拉肯。
+%%%%
+Yredelemnul fountain_blue
+
+泉沿上一只死去的微小[蚊虫|飞蛾]在你的幽影笼罩下微微抽搐了一下。
+%%%%
+Yredelemnul fountain_blood
+
+你冷眼撇开泉中的鲜血——它对你的收割毫无用处。
+%%%%
+Zin fountain_sparkling
+
+你移开视线，不愿直视泉水闪烁间散逸的魔力。
+%%%%
+Zin fountain_eyes
+
+你移开视线，避开泉水中聚拢的污秽眼珠。
+%%%%
+The Shining One fountain_blood
+
+你默默立誓，必将为那些惨遭放血填满此泉的可怜生灵雪恨。
+########################## Caches of food ######################################
+%%%%
+fruit cache
+
+你俯身尝了尝@_fruit_and_reaction_@
+%%%%
+meat cache
+
+你俯身尝了尝@_meat_and_reaction_@
+%%%%
+baked goods cache
+
+你俯身尝了尝@_baked_good_and_reaction_@
+%%%%
+_fruit_and_reaction_
+
+# Old fruits.
+
+一颗苹果。清脆爽口。
+
+一颗杏子。美味可口。
+
+一根香蕉。美味可口。
+
+一颗佛手瓜。索然无味。
+
+一串葡萄。美味可口。
+
+几颗荔枝。清甜细腻。
+
+一颗橙子。美味可口。
+
+几颗红毛丹。美味可口。
+
+几颗草莓。美味可口。
+
+一根鼻涕瓜。腐臭难当！
+
+# Other fruits.
+
+一颗番茄。鲜香可口。
+
+一颗番荔枝。酸甜爽口！
+
+一颗芒果。香甜极了。
+
+一串酸角。汁水丰盈！
+%%%%
+_meat_and_reaction_
+
+# Try to keep to dungeon animals.
+
+一条烟熏鳗鱼。咸香四溢！
+
+一根牦牛肉肠。美味可口。
+
+一只腌制火腿肘子。咸香耐嚼。
+
+几片蝰蛇肉干。美味可口。
+
+一片魔法保鲜的意式辣香肠披萨。美味可口。
+
+w:6
+几只烟熏蜗牛。美味可口。
+
+w:6
+一份死亡牦牛杂碎布丁。美味可口。
+
+w:6
+几条短吻鳄肉干。美味可口。
+
+w:6
+几片腌制梦境羊肉。入口即逝，宛若幻梦。
+
+w:6
+一片魔法保鲜的万魔殿披萨。妙不可言。
+
+w:2
+一只糖衣蝎子。嘎嘣酥脆。
+
+w:2
+一根腌渍克拉肯触手。惊为天物！
+
+w:2
+一只腌制地狱火腿肘子。辛辣呛人！
+
+w:2
+一份油封伯劳鸟。酸鲜浓烈！
+
+w:2
+一颗九头蛇松花蛋。这滋味得慢慢品味。
+%%%%
+_baked_good_and_reaction_
+
+# Most of these overall are fudging old preferences to keep Crawl in-world
+# flavour a couple hundred years back on average, but there's only so far
+# back many cookbooks go, and most of these are at least a hundred years old.
+# It's probably fine for here for most contexts, though keeping at least
+# some consistency for countries of origin is preferred.
+w:24
+几块树精[条形面包|水果塔|岩石小圆饼|司康饼|脆饼|硬面包干]。美味可口。
+
+# Highly widespread choices to match varied orcish backgrounds.
+w:14
+一块兽人[馅饼|葡式蛋挞|海绵蛋糕]。香浓可口。
+
+w:14
+几块精灵[黄油酥饼|黑麦小面包]。精致典雅。
+
+几块人鱼[蜜糖果仁酥|甜编织面包]。甜腻销魂。
+
+一张娜迦夹馅烙饼。绝妙非凡。
+
+# Would be good to find earlier french names for long bread....
+一根龙人法棍面包。扎实暖胃。
+
+w:6
+几个[矮人|狗头人|狗头人]碱水椒盐卷饼。香脆诱人。
+
+w:6
+几块佛手瓜蛋糕。竟比想象中有味多了！
+
+w:2
+几块[巨魔|巨人|巨人][白麦面包|粗黑麦面包]。醇厚咸香。
+
+w:2
+几个天狗红豆面包。令人愉悦。
+
+w:2
+几片食尸鬼酸面团面包。味道古怪得很。
+
+w:2
+几份宝库守卫的备用干粮。颇为管饱。
+
+w:2
+一块出奇新鲜的马戏团馅饼。透着股欢脱劲儿。
+
+w:2
+几块星花果酱饼干。尝起来令人心神不宁。
+########################## Shared diets ######################################
+%%%%
+carnivore fruit cache
+
+你打量了一番水果堆，无动于衷地耸了耸肩。
+%%%%
+carnivore baked goods cache
+
+# Yes, of course a kobold would make a cake sandwich.
+你翻检了一番食物堆，拿肉夹起@_baked_good_and_reaction_@
+%%%%
+short fruit cache
+
+你翻找一番，尝了尝@_fruit_and_reaction_@
+%%%%
+short meat cache
+
+你翻找一番，尝了尝@_meat_and_reaction_@
+%%%%
+short baked goods cache
+
+你翻找一番，尝了尝@_baked_good_and_reaction_@
+%%%%
+stone fruit cache
+
+你捣碎咽下了@_fruit_and_reaction_@
+%%%%
+stone meat cache
+
+你捣碎咽下了@_meat_and_reaction_@
+%%%%
+stone baked goods cache
+
+你磨碎咽下了@_baked_good_and_reaction_@
+%%%%
+inediate fruit cache
+
+你盯着这堆水果看了片刻，轻轻叹了口气。
+%%%%
+inediate meat cache
+
+你盯着这堆肉食看了片刻，轻轻叹了口气。
+%%%%
+inediate baked goods cache
+
+你盯着这堆面点看了片刻，轻轻叹了口气。
+########################## Species diets ######################################
+%%%%
+draconian fruit cache
+
+你俯身尝了尝@_fruit_and_reaction_@
+
+w:1
+你俯身尝了尝一颗火龙果。莫名感到浑身别扭。
+%%%%
+felid fruit cache
+
+# Cats can't taste sweets and can only eat a few fruits safely.
+你把一颗苹果切丁，小口啃食着。索然无味。
+
+你把一根香蕉切丁，小口啃食着。索然无味。
+
+你挑出几颗浆果，小口啃食着。索然无味。
+%%%%
+felid meat cache
+
+你小口啃食着@_meat_and_reaction_@
+%%%%
+felid baked goods cache
+
+你小口啃食着@_baked_good_and_reaction_@
+%%%%
+oni fruit cache
+
+你俯身抓起@_fruit_and_reaction_@你紧接着又抓了一份。
+%%%%
+oni baked goods cache
+
+你俯身抓起@_baked_good_and_reaction_@你紧接着又抓了一份。
+%%%%
+spriggan meat cache
+
+你四下翻找想找块披萨，却一无所获。
+
+w:4
+你找到一片魔法保鲜的披萨，挑掉了上面的肉。美味可口！
+%%%%
+spriggan baked goods cache
+
+你四处翻找一番，迫不及待地享用起@_baked_good_and_reaction_@
+%%%%
+tengu baked goods cache
+
+你低头俯身，啄食起@_baked_good_and_reaction_@
+%%%%
+amphisbaena fruit cache
+
+你撑开其中一只下颌，一口吞下@_fruit_and_reaction_@
+%%%%
+amphisbaena meat cache
+
+你撑开其中一只下颌，一口吞下@_meat_and_reaction_@
+%%%%
+amphisbaena baked goods cache
+
+你撑开其中一只下颌，一口吞下@_baked_good_and_reaction_@
+%%%%
+bat fruit cache
+
+你一口嘬食起@_fruit_and_reaction_@
+%%%%
+bat baked goods cache
+
+你俯冲而下，小口啃咬起@_baked_good_and_reaction_@
+%%%%
+blade fruit cache
+
+你试图用利刃去叉取果子，却落了空！
+
+w:4
+你把双手当作筷子，小心翼翼地夹起并吃下@_fruit_and_reaction_@
+%%%%
+blade meat cache
+
+你试图用利刃去叉取肉块，却落了空！
+
+你串起并品尝了一口@_meat_and_reaction_@
+%%%%
+dragon fruit cache
+
+你狼吞虎咽地吃下@_fruit_and_reaction_@
+
+w:1
+你一口吞下一颗火龙果。你隐约觉得有些不太自在。
+%%%%
+maw fruit cache
+
+# 芝诺二分法大概没问题，除非我们决定让食物在几条消息后稳定消失……
+你一口吞下果堆的一半！可这还远远不够。
+%%%%
+maw meat cache
+
+你一口吞下肉堆的一半！可这还远远不够。
+%%%%
+maw baked goods cache
+
+你一口吞下烘焙食品堆的一半！可这还远远不够。
+%%%%
+storm fruit cache
+
+你俯身将电流导入，电解了@_fruit_and_reaction_@
+%%%%
+storm meat cache
+
+你俯身将电流导入，电解了@_meat_and_reaction_@
+%%%%
+vampire fruit cache
+
+你翻找了半天，想找一颗血橙，却一无所获。
+
+w:4
+你伸手探寻，摸到了一颗血橙。真是美味。
+%%%%
+vampire baked goods cache
+
+你俯身品尝了一口@_baked_good_and_reaction_@ 可惜啊，根本填不饱肚子。
+%%%%

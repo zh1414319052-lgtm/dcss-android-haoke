@@ -1,0 +1,1944 @@
+%%%%
+shield of the gong
+
+w:40
+哐——！
+
+轰——！
+
+锵——！
+
+哐！
+
+嗡——！
+
+# scraping hit
+嚓哐——！
+
+###############################################################################
+###############################################################################
+#
+# The FROZEN AXE "FROSTBITE" imitates loud noises from cold environments.
+#
+###############################################################################
+###############################################################################
+%%%%
+frozen axe "frostbite"
+
+你听到[暴风雪|狂风雪|大风雪]中[呼啸|怒号|狂卷|肆虐]的寒风声。
+
+w:5
+你听到坚冰[嘎吱作响|低沉呻吟|摩擦作响|咔嚓裂开]的声音。
+
+w:1
+你听到冰晶碎片[叮当作响|清脆鸣响]的声音。
+
+w:1
+你听到[冰川崩解|冰山相撞]发出的[轰鸣|巨响|崩裂声]。
+
+###############################################################################
+###############################################################################
+#
+# The TRISHULA "CONDEMNATION" cries out against injustice.
+#
+###############################################################################
+###############################################################################
+%%%%
+trishula "Condemnation"
+
+@Your_weapon@发出[神圣|蒙福|圣洁|崇高]的[钟磬声|清脆叮咚声|鸣响|洪亮钟声|铃音]。
+
+@Your_weapon@吟唱着[天使|天堂|巴拉基姆]的[神圣|蒙福|圣洁|崇高]颂歌。
+
+w:5
+@Your_weapon@[咏唱|诵读|低吟]着一段[神圣|蒙福|圣洁|崇高]的战神圣诗。
+
+w:1
+@Your_weapon@[高声召唤|厉声呼喝|严声敕令][恶徒|恶魔|奸邪之辈]现身受审！
+
+w:1
+@Your_weapon@为世间的[不公|残暴|苦难]而[哀号|悲叹|痛哭]。
+
+w:1
+@Your_weapon@用上古先民的语言[呱呱鸣叫|发出蛙鸣]。
+
+###############################################################################
+###############################################################################
+#
+# NOISY WEAPONS like to chatter and imitate dungeon noises.
+#
+# All speech below (apart from SOUND:You hear @weapon_noise@) is also used
+# for the Singing Sword. Note that @Your_weapon@ will be resolved into
+# "The Singing Sword" or "Your [weapon]", respectively (noisy_equipment() in
+# shouts.cc).
+#
+###############################################################################
+###############################################################################
+%%%%
+noisy weapon
+
+w:30
+@_weapon_chatter_@
+
+w:28
+@weapon_noises@
+
+w:2
+@_instrumental_noises_@
+
+w:20
+SOUND:你听到@weapon_noise@
+
+###############################################################################
+# Weapon chatter.
+###############################################################################
+%%%%
+_weapon_chatter_
+
+@Your_weapon@大喊：“哟呼！”
+
+@Your_weapon@自言自语地争论起来。
+
+@Your_weapon@抱怨起周围的风景。
+
+@Your_weapon@说：“我好无聊。”
+
+@Your_weapon@大声喊出战斗指令！
+
+@Your_weapon@说：“嘘！你听见什么声音了吗？”
+
+@Your_weapon@为你加油助威。
+
+@Your_weapon@低声吟诵着一段祷文。
+
+@Your_weapon@高声发出警告！
+
+@Your_weapon@欢快地喋喋不休。
+
+@Your_weapon@朗诵起一首诗。
+
+@Your_weapon@没完没了地唠叨着。
+
+@Your_weapon@打听起你的家人来。
+
+@Your_weapon@品评起眼下的天气。
+
+@Your_weapon@眉飞色舞地向你讲述它的生平往事。
+
+@Your_weapon@胡言乱语起来。
+
+@Your_weapon@语无伦次地疯言疯语。
+
+@Your_weapon@大喊：“救命啊！”
+
+@Your_weapon@讲了个[低俗|冷场|幼稚]的笑话。
+
+@Your_weapon@沉醉于讲述[昔日荣光|远古岁月]的英雄史诗。
+
+@Your_weapon@放声高呼：“战死沙场乃无上荣耀！”
+
+@Your_weapon@[得意洋洋|兴高采烈]地招认了自己的[恶行|暴行]。
+
+w:30
+@_rare_chatter_@
+%%%%
+_rare_chatter_
+
+@Your_weapon@大喊：“这一层归我了！呃，归我们了。”
+
+@Your_weapon@哀求道：“先别扔掉我！我保证以后再也不出声了。”
+
+@Your_weapon@呻吟道：“你就把这叫作战斗？”
+
+@Your_weapon@大喊：“左边！不不，右边！”
+
+@Your_weapon@说：“换你也说两句行不行？”
+
+@Your_weapon@问道：“你是立了缄默誓言吗？”
+
+@Your_weapon@说：“什么事都可以告诉我！我嘴严得很！”
+
+@Your_weapon@问道：“你要不要翻翻说明书？”
+
+@Your_weapon@问道：“你听说过佐特宝珠吗？”
+
+@Your_weapon@哼哼道：“我有点头晕。”
+
+@Your_weapon@说：“金币咱们五五分成！”
+
+@Your_weapon@说：“作为@a_player_genus@来说，你还算挺不错的。”
+
+@Your_weapon@叹了口气：“等你死后，我会想念你的，@player_name@。”
+
+###############################################################################
+# Weapon noises.
+###############################################################################
+%%%%
+weapon_noises
+
+w:80
+@Your_weapon@发出阵阵[桀桀怪笑|咯咯偷笑|咕噜咕噜声|叹息|嗤鼻冷哼|婉转啼鸣|凄厉哀嚎|呜咽悲鸣]。
+
+w:50
+@Your_weapon@[|大声地|吵闹地][咳嗽|骂骂咧咧|打哈欠]。
+
+w:40
+@Your_weapon@[|响亮地][打了个饱嗝|欢呼起来|大吼一声|尖叫一声|打了个喷嚏]！
+
+w:30
+@Your_weapon@发出一声[毛骨悚然的刺耳声响|低沉浑浊的喉音|啧啧的抱怨声]。
+
+w:20
+@Your_weapon@发出[低沉的呻吟|啪嗒啪嗒的脆响]声。
+
+w:20
+@Your_weapon@发出[“嘀嗒、嘀嗒”的声响。|“咔嚓、嚓啦”的脆响！]
+
+w:20
+@Your_weapon@[如恶狼般长嚎。|放声狂笑！]
+
+w:20
+@Your_weapon@[爆发出|突然迸发出]一阵大笑！
+
+w:20
+@Your_weapon@发出一阵[轻佻的口哨声|滋滋声]。
+
+w:20
+@Your_weapon@发出[一声哀伤的叹息。|一声欢呼！]
+
+@Your_weapon@疯狂地大笑。
+
+@Your_weapon@发出凶狠的低吼。
+
+@Your_weapon@噼啪作响，嘶嘶喷气。
+
+@Your_weapon@气喘吁吁地直喘粗气。
+
+@Your_weapon@突然吠叫了一声。
+
+@Your_weapon@歇斯底里地尖叫起来。
+
+@Your_weapon@响亮地打了个呃。
+
+@Your_weapon@大声抽泣起来。
+
+@Your_weapon@用某种怪异的语言大喊大叫。
+
+@Your_weapon@高声呼喊！
+
+@Your_weapon@快活地咕噜咕噜念叨着。
+
+@Your_weapon@突然发出一声尖啸！
+
+@Your_weapon@装作若无其事地吹起口哨。
+
+@Your_weapon@学舌般模仿着你周围的声响。
+###############################################################################
+# Instrumental noises.
+###############################################################################
+%%%%
+_instrumental_noises_
+
+@Your_weapon@发出像在清嗓子般的声响。
+
+@Your_weapon@发出“嗡”的一声拨弦鸣响。
+
+w:20
+@Your_weapon@发出[悦耳动听|和谐优美]的鸣响。
+
+w:20
+@Your_weapon@模仿起[萨克斯|风笛]的音色。
+
+@Your_weapon@叮当作响。
+
+@Your_weapon@如铜钟般嗡嗡鸣响。
+
+@Your_weapon@奏出一阵高亢的号角齐鸣。
+
+@Your_weapon@嘟嘟地吹响小调。
+
+@Your_weapon@像卡祖笛一样嗡嗡作响。
+
+@Your_weapon@如铜锣般轰然鸣响。
+
+@Your_weapon@为自己鼓起掌来。
+
+@Your_weapon@嘟嘟直响！
+
+@Your_weapon@敲出一阵急促的鼓点。
+###############################################################################
+# Noises for weapons with NOISES property (not used for the Singing Sword)
+###############################################################################
+%%%%
+weapon_noise
+
+############ dungeon noises ############
+一声呐喊。
+
+一阵愤怒的嘶鸣。
+
+一声刺耳的尖叫！
+
+一声怒吼！
+
+一声骇人的惨啸！
+
+一声凄惨的哀鸣。
+
+一声凄厉的尖啸！
+
+一声震耳的咆哮！
+
+一声响亮而低沉的蛙鸣！
+
+一阵愤怒的嗡嗡声。
+
+一阵扑通溅水声。
+
+一阵滋滋声。
+
+一声响亮的金属铿锵声！
+
+一阵刺耳的摩擦声。
+
+一声震天的霹雳轰鸣！
+
+一阵毛骨悚然的尖号！
+
+一声犬吠！
+
+一阵沉闷的隆隆声。
+
+一阵嘎吱作响的碎裂声。
+
+远方传来一声“佐特！”
+
+远方传来暴怒巨蛙的咆哮。
+
+############ other noises, usually not found in the dungeon ############
+一阵敲门声。
+
+一个声音在呼唤你的名字。
+
+一种极其古怪的声响。
+
+不知何人的鼾声。
+
+有人在呼救！
+
+诡异的说话声。
+
+癫狂的笑声。
+
+断断续续的歌声。
+
+一声拨弦般的鸣响。
+
+远方传来的卡祖笛嗡嗡声。
+
+远方传来的铜锣鸣响。
+
+一口巨钟清脆的铃音。
+
+一阵回响。
+
+一阵凄厉的警笛鸣啸。
+
+一阵高亢的号角齐鸣！
+
+一声莫名悦耳的爆炸声。
+
+远方传来的啜泣声。
+
+一个闷声闷气讲出的笑话。
+
+###############################################################################
+###############################################################################
+#
+# The SINGING SWORD
+#
+###############################################################################
+###############################################################################
+#
+# The Sword operates in three modes: no tension, low tension, high tension.
+#
+# No tension:
+# Speech is very rare, soft (does not wake up monsters), bored or witty,
+# sometimes just chatty. The sword is rational, sometimes introspective.
+# It is somewhat educated (mostly about music and war) and likes to show off.
+# Typical speech verb: "says"
+#
+# Low tension:
+# Speech is common, somewhat loud (do wake up nearby monsters) and slightly
+# damages everyone in sight. The sword is calm and cool. It enjoys the
+# bloodshed, but is sane. Of course, work is more fun with a little tune...
+# Typical speech verbs: "says" or "shouts".
+#
+# High tension:
+# Speech is very common, extremely loud (you may use CAPS) and does more
+# damage. Messages are insane, the sword is out of control.
+# At high tension, the sword may SCREAM, doing even more damage.
+# Typical speech verb: "shouts" or @_screams_@
+#
+#
+# Generally, the Sword is arrogant: it sees itself as the main hero, with the
+# wielder just being a disposable tool/fool. Also, it does not like allies --
+# all the fame belongs to our steely hero!
+#
+# There are some (occasionally modified) lines from actual songs. Those are
+# okay to use, but particularly rare.
+#
+# There are the following types of messages:
+# * singing (including composing)
+# * speaking
+# * real songs (one liners from actual songs, sometimes modified)
+# * instruments    -- also used for all noisy randarts
+# * weapon noises  -- the no tension ones used for noisy randarts
+# * chatter        -- also used for all noisy randarts
+#
+#                 no tension      low tension       high tension     (old)
+#
+# none            1000             100               10
+# some speech       7                7                7
+#
+# singing         50% (40/10)       40%               0%             360/700
+# speaking        20%               20% (10/10)      40% (30/10)     138/700
+# real songs       1%                1% (0.7/0.3)     1% (0.3/0.7)    12/700
+# instruments     12%               16%              20%              90/700
+# noises           7%               23% (7/16)       39% (3/36)       50/700
+# chatter         10%                0%               0%              50/700
+#
+###############################################################################
+
+###############################################################################
+# Weights for different types of message, depending on tension.
+
+######### silenced, any tension ############
+%%%%
+singing sword silenced
+
+VISUAL:@The_weapon@挣扎着扭动身躯。
+
+VISUAL:@The_weapon@看起来@_exasperated_@。
+
+VISUAL:@The_weapon@流露出[悲伤|茫然|凄凉|绝望]的神态。
+
+w:5
+VISUAL:@The_weapon@闷闷不乐地生起闷气。
+
+w:1
+VISUAL:@The_weapon@气得仿佛要冒烟了。
+
+w:1
+VISUAL:@The_weapon@气得通体泛出@_crimson_@。
+
+######### no tension ############
+%%%%
+_weapon_noises_low-high_tension_
+
+w:100
+@The_weapon@@_screams_how_@@_screams_@。
+
+@The_weapon@@_screams_@。
+
+@The_weapon@狂笑着发出疯癫的嚎叫！
+
+@The_weapon@爆发出癫狂的大笑！
+
+@The_weapon@突然迸发出充满杀意的狂笑！
+
+@The_weapon@在癫狂发作中放声大笑。
+
+@The_weapon@发出令人毛骨悚然的骇人声响。
+
+###############################################################################
+# Singing or other making of music
+# The Singing Sword will happily sing a song during work (i.e. at low tension).
+# But it will practise only when properly bored (i.e. at no tension).
+###############################################################################
+############ singing, no tension ############
+%%%%
+_singing_no_tension_
+
+# practising
+@The_weapon@练习着音阶。
+
+@The_weapon@发出一声尖锐刺耳的高音吱鸣。
+
+w:30
+@The_weapon@唱出一个[突如其来的断奏|颤抖拖长的|刺耳极高的]音符。
+
+@The_weapon@练起@_kind_of_scales_@音阶。
+
+@The_weapon@奏了几个小节。
+
+@The_weapon@[差一点就|明显|][找准了|唱偏了]标准音高。
+
+@The_weapon@反复练习着高音。
+
+@The_weapon@同时唱出[好几个|三四个|一大堆]和弦。
+
+@The_weapon@反复练习着复调对位。
+############ singing, no or low tension ############
+%%%%
+_singing_no-low_tension_
+
+@The_weapon@放声高唱起辉煌的乐章！
+
+@The_weapon@唱起歌来[|，还跑了调]。
+
+@The_weapon@[大声地|欢快地][高歌|吹起口哨]。
+
+@The_weapon@哀婉地低吟。
+
+@The_weapon@悲戚地哀鸣。
+
+@The_weapon@轻快悠扬地哼唱着。
+
+@The_weapon@唱起了约德尔调。
+
+@The_weapon@不成调地哼着曲子。
+
+@The_weapon@狂放地哀歌啸鸣。
+
+#Beethoven
+@The_weapon@吟道：“当-当-当-当——”。
+
+@The_weapon@安详地吟唱着圣咏。
+
+@The_weapon@欢快地唱出颤音。
+
+@The_weapon@又开启了一段独唱。
+
+@The_weapon@发出一连串高亢的颤音。
+
+@The_weapon@试着自己给自己唱和声。
+
+@The_weapon@为你的一举一动配上了伴奏。
+
+@The_weapon@谱写了一首新曲。
+
+@The_weapon@沙哑嘈杂地开腔高歌。
+
+@The_weapon@欢快地吹起一段旋律。
+
+@The_weapon@奏起一段[波莱罗舞曲|波萨诺瓦|卡吕普索民谣|方丹戈舞曲|马祖卡舞曲|小步舞曲|西班牙斗牛舞曲|华尔兹]。
+
+@The_weapon@吟唱起[一首咏叹调|一首赋格曲]。
+
+@The_weapon@为你献上一场私人[试唱|协奏曲]。
+
+@The_weapon@自顾自地[唱|哼]个不停。
+
+@The_weapon@发出一连串宛如百鸟齐鸣的啼叫。
+
+@The_weapon@奏出美妙绝伦的乐声。
+
+@The_weapon@奏出一个宏亮的交响和弦。
+
+@The_weapon@拉长了一个刺耳的不和谐和弦。
+
+@The_weapon@给自己调了调音。
+
+@The_weapon@打起了拍子。
+
+@The_weapon@拉开了全部音栓。
+
+@The_weapon@使出浑身解数全情演奏。
+
+@The_weapon@奏起一段狂暴的渐强乐章。
+
+用歇斯底里的嗓音，@the_weapon@奏起一首进行曲。
+
+@The_weapon@[唱着|哼着|吹着]一首[小|上口|欢快]的[曲调|旋律]。
+
+@The_weapon@[唱着|哼着]一首阴森诡异的[曲调|旋律]。
+
+w:5
+@The_weapon@[唱着|哼着]一首缓慢而哀伤的曲调。
+
+w:25
+@The_weapon@奏起@_strikes_up_what_@。
+
+@The_weapon@唱道：“特拉-拉-拉……”
+
+w:40
+@The_weapon@唱起一首[摇篮曲|民谣|感人至深的歌|小调]。
+
+@The_weapon@哼起一首缓慢的华尔兹。
+
+@The_weapon@吟唱起一小段旋律。
+
+@The_weapon@为无名之剑奏响安魂曲。
+
+@The_weapon@奏响一曲序曲。
+
+@The_weapon@放声唱起一首关于@_song_theme_@的[赞美诗|歌谣]。
+
+@The_weapon@[谱写|唱起]了一首关于@_song_theme_@的[赞美诗|歌谣]。
+
+@The_weapon@[谱写|唱起]了一首赞颂@player_god@的圣歌。
+
+@The_weapon@[谱写|唱起]了一首传颂你冒险事迹的叙事诗。
+
+@The_weapon@过早地为你谱好了挽歌。
+
+###############################################################################
+# Speaking
+###############################################################################
+
+############ speaking, no tension ############
+%%%%
+_common_speaking_no_tension_
+
+@The_weapon@喊道：“跟我一起唱！”
+
+@The_weapon@喊道：“一、二、三……”
+
+@The_weapon@高谈阔论起音乐哲理。
+
+@The_weapon@[指出|顺口提起]世上实在太缺少会唱歌的[战斧|钝棒|长柄武器|法杖]了。
+
+@The_weapon@滔滔不绝地独白起关于嗜血乐章的宏论。
+
+@The_weapon@夸赞起自己美妙的歌喉。
+
+@The_weapon@询问你对@_musical_topic_@有何高见。
+
+@The_weapon@感叹着如今的铁匠再也锻不出这般绝世好剑了。
+
+@The_weapon@试图即兴押韵作诗，结果惨不忍睹。
+
+@The_weapon@主动提出要唱遍你最爱的所有歌曲。
+
+@The_weapon@问你有什么词能跟“@_rhyme_word_@”押韵。
+
+@The_weapon@抱怨起[双刃剑|三刃剑|短剑]来。
+
+@The_weapon@对短剑嗤之以鼻。
+
+@The_weapon@琢磨起“二重唱”和“决斗”之间的微妙渊源。
+
+@The_weapon@哀号道：“我还年轻，可不想这么早就生锈啊！”
+
+@The_weapon@点评起你的音乐品味。
+
+@The_weapon@抱怨你对音乐实在太缺乏热情。
+
+@The_weapon@试图诱使你和它来段轮唱。
+
+@The_weapon@向你讲述它宏大歌剧的创作蓝图。
+
+@The_weapon@嘟囔道：“好吧，只有一个听众总比一个都没有强……”
+
+@The_weapon@沉思道：“如果你纵情高歌却无人倾听，那还算是在歌唱吗？”
+
+@The_weapon@兴致勃勃地问道：“来段二重唱怎么样？”
+
+@The_weapon@疑惑地自问：“难道我只是一件带来[厄运|死亡|毁灭]的乐器吗？”
+
+@The_weapon@大喊：“没有厮杀，哪来乐趣！”
+
+@The_weapon@大吼：“要战争，不要爱情！”
+
+@The_weapon@高喊：“你总不能说我迟钝无趣吧！”
+
+@The_weapon@向你讲起它上一任主人[陨落|丧命|遭厄]的故事。
+
+@The_weapon@兴高采烈地宣布：“我有好多话想跟你说！”
+
+@The_weapon@说：“其实你也可以说两句话的，真的。”
+
+@The_weapon@抱怨道：“你平时也总是这么[沉默|不爱说话|寡言少语|安静|无趣]吗？”
+
+@The_weapon@发牢骚道：“沉默真是太令人压抑了。”
+
+@The_weapon@发牢骚道：“一陷入沉默我就想生闷气。”
+
+@The_weapon@称赞你挑选武器的眼光真不赖。
+
+@The_weapon@试图教你几段绕口令。
+
+@The_weapon@说：“至少你总有一天会死掉，彻底摆脱这无聊的日子！”
+
+@The_weapon@说：“那首歌我没听过，但你要是哼上几小节，我倒能试着‘捅’出个调子来。”
+
+@The_weapon@吹嘘道：“我可是有着跨越八个八度的音域呢。”
+
+@The_weapon@惆怅地叹息：“真希望我的音乐能像我的杀戮一样备受瞩目……”
+
+@The_weapon@冷笑道：“我听过你的嗓音，@player_name@。咱们还是继续由我独唱吧。”
+%%%%
+_rare_speaking_no_tension_
+
+@The_weapon@说道：“嗨！我就是歌唱之剑！”
+
+@The_weapon@吟唱道：“吾身金耀而锋锐，唯以鲜血作膏油。”
+
+@The_weapon@口述了一部名为《平均律之刃》的长篇巨著。
+
+@The_weapon@说道：“长鞭可‘切’不出我这种水准，你不觉得吗？”
+
+@The_weapon@吟诵道：“宁刺不砸，宁削不擦！”
+
+@The_weapon@断言道：“乐评人一个个光会动嘴皮子，连件护甲都没有。”
+
+@The_weapon@命令道：“未曾饮血，休想将我归鞘！”
+
+@The_weapon@[详尽地讲解起|长篇大论地科普起]@_musical_topic_@。
+
+@The_weapon@咒骂起铸剑师：“我本来该叫‘刺痛之剑’的！”
+
+@The_weapon@高喊道：“铸犁为剑！”
+
+@The_weapon@问道：“你葬礼上想听哪首曲子？”
+
+@The_weapon@宣布道：“我将这些歌献给@player_name@！”
+
+@The_weapon@宣告道：“我要传唱战士@player_name@的传奇！”
+
+@The_weapon@说道：“喂！你到底有没有在听啊？”
+
+@The_weapon@怀念起昔日在角斗场里的岁月。
+
+@The_weapon@津津有味地细数着往日行刑的种种细节，自娱自乐。
+
+@The_weapon@祝愿地牢里的每一个家伙都[痛苦地|突如其来地][死去|丧命]。
+
+@The_weapon@气愤地抱怨道：“就算被砸烂、掰弯、折断，也比这无聊透顶强！”
+
+@The_weapon@喊道：“我最喜欢把歌声送进人们的心窝……还有他们的肾脏。”
+
+@The_weapon@发牢骚道：“求你去杀点什么吧？我全身都痒得慌。”
+
+@The_weapon@哀叹道：“你还在等什么？干活的明明都是我。”
+
+@The_weapon@解释道：“杀戮是一门艺术，不是消遣。”
+
+@The_weapon@唱道：“杰西卡和西格蒙德，坐在大树上……”
+
+@The_weapon@说道：“我想见识见识那把蛇形之刃！”
+
+@The_weapon@说道：“带我去万魔殿！现在立刻马上！！！”
+
+@The_weapon@讲起九头蛇砍一头长两头的趣事。
+
+@The_weapon@说道：“有时候别人会叫我‘绝世混账大剑’。”
+
+w:1
+@The_weapon@低吼道：“亲爱的日记，今天又是和@player_name@一起虚度光阴的无聊一天……”
+
+@The_weapon@说道：“依我看，@player_genus_plural@充其量也就平庸之辈。”
+
+@The_weapon@呻吟道：“在所有@player_genus_plural@里头，@player_name@是最烂的那一个。”
+
+@The_weapon@说道：“放开我，肮脏的恶徒！”
+
+@The_weapon@嘟囔道：“这破地方，得杀谁才能换来点像样的服侍？”
+
+@The_weapon@放声高唱：“大声歌唱，手持巨剑！”
+
+@The_weapon@沉思着人与剑之间寿命的悬殊差距。
+
+w:1
+@The_weapon@说道：“只干活不玩耍，@player_name@早晚变傻瓜！”
+
+# Blue Oyster Cult "Black Blade"
+@The_weapon@说道：“真希望我选了另一个家伙来当我的杀人[工具|蠢货]。”
+
+@The_weapon@沙哑地说道：“渴死了……快！随便捅点什么。”
+
+w:1
+@The_weapon@说道：“你该不会在哪儿看见我的剑鞘了吧？这样光溜溜的太没安全感了。”
+
+w:1
+@The_weapon@抱怨道：“啧，你手心又湿又腻的。不过姑且准你再握我一会儿吧。”
+
+############ speaking, low tension ############
+%%%%
+_speaking_low_tension_
+
+@The_weapon@大喊道：“以剑而生，以剑而死！”
+
+w:1
+@The_weapon@大喊道：“[伴|欺]剑而生，以剑而死！”
+
+@The_weapon@忽然反应过来：“要是把他们全杀光了，不就没人听我唱歌了吗！”
+
+@The_weapon@叹了口气：“我多希望你是个像样点的战士啊。”
+
+@The_weapon@对你的战斗技巧品头论足起来。
+
+@The_weapon@把你和它的上一任主人比了一番，言语间满是嫌弃。
+
+@The_weapon@抱怨道：“这简直是苦差事。”
+
+@The_weapon@评判道：“你算不上艺术家，顶多算个工匠。”
+
+@The_weapon@说道：“他们非得从你冰冷僵硬的死人手里把我撬走不可。”
+
+@The_weapon@哀嚎道：“以{{ if you.god() == "No God" then return "my blade"
+else return "@player_god@"; end }}的名义，你可真是个[懦夫|卑鄙小人|胆小鬼|软蛋|怂包|窝囊废]。”
+
+@The_weapon@疑惑道：“到底谁更无能啊——是你，还是对面那帮家伙？”
+
+@The_weapon@喃喃道：“他们的哀嚎、他们的眼泪，我真是受够了。”
+
+@The_weapon@说道：“我偷偷在旁边捅一刀，你不会介意吧？”
+
+@The_weapon@说道：“你的亲吻令我悸动，你的失手由我补杀。”
+
+@The_weapon@吹嘘道：“我的歌声能震碎酒杯，我的剑锋能劈碎人头。”
+
+############ speaking, low or high tension -- possible damage ############
+%%%%
+_speaking_low-high_tension_
+
+@The_weapon@大喊道：“笔杆子比剑更锋利？来啊，笔呢，老子就在这儿！”
+
+@The_weapon@欢快地大喊道：“暴力即美德，沉默即罪恶。”
+
+@The_weapon@发出一声战吼！
+
+@The_weapon@大喊道：“冲啊！不是杀敌就是送命！”
+
+@The_weapon@大喊道：“杀戮！碾碎！毁灭！”
+
+@The_weapon@说道：“他们的惨叫，便是我的愉悦。”
+
+@The_weapon@咆哮道：“血肉退缩之处，钢铁终将胜出！”
+
+@The_weapon@警告道：“永远别指望@a_player_genus@去干利刃才干得成的活！”
+
+@The_weapon@嘶声道：“割开你的喉咙，我看你还怎么抱怨我唱歌！”
+
+@The_weapon@教导道：“熟能生巧！”
+
+@The_weapon@问道：“@player_name@，你有权力意志吗？”
+
+@The_weapon@大笑道：“我向来很受用这种流血喝彩！”
+
+@The_weapon@大喊道：“颈骨连着头骨……不过马上就不是了！”
+
+@The_weapon@喊道：“待会儿卡在你脑袋里的，可不止我的歌声！”
+
+# Predator
+@The_weapon@大喊道：“只要它会流血，我们就能宰了它！”
+
+# Millennium, referencing William Yeats
+@The_weapon@说道：“我想看你在血染的昏暗浪潮上起舞。”
+
+# Star Trek
+@The_weapon@高喊道：“今天真是个赴死的好日子！”
+
+# Popular Hits of the Showa Era (a novel by Ryu Murakami)
+@The_weapon@说道：“如今这世道，唯有谋杀还有那么点意义。”
+
+w:1
+@The_weapon@说道：“他们躯体的撕裂，正是我沉溺于鲜血深渊的狂喜。”
+
+@The_weapon@大喊道：“杀戮虽是罪孽，却自会由鲜血涤净。”
+
+@The_weapon@大喊道：“喂，怪物们！@player_name@在这边呢！”
+
+# Immortal Defense, Circuit Point quote
+@The_weapon@大喊道：“有胜者，必有败者！”
+
+############ speaking, high tension -- damage! ############
+%%%%
+_speaking_high_tension_
+
+@The_weapon@咆哮道：“吾在此以鲜血祝圣这片殿堂！”
+
+@The_weapon@喊道：“说我性情失控？胡扯！我这身淬火精钢永恒强韧！”
+
+@The_weapon@喊道：“砍下来！把他们的小脑袋一口气全砍下来！”
+
+@The_weapon@喊道：“把他们全宰了，剩下的交给{{ if you.god() == "No God" then
+return "@_godless_sorter_@"; else return "@player_god@"; end }}去分拣吧！”
+
+@The_weapon@喊道：“惨叫与哭嚎才是最完美的伴奏！”
+
+@The_weapon@喊道：“我要把你的肠子抽出来做钢琴弦！”
+
+@The_weapon@喊道：“噢，利刃切开血肉的感觉真是@_glorious_@啊。”
+
+@The_weapon@喊道：“我最喜欢往肠肚里乱捅了！”
+
+@The_weapon@@_screams_@：“在这些迷失的亡魂之中，唯我等称尊！”
+
+@The_weapon@喊道：“死吧。死吧。去死吧！”
+
+# After Rimbaud
+@The_weapon@喊道：“你们将长眠于黄土之下，而我，将在阳光下闪耀寒芒！”
+
+w:1
+@The_weapon@喊道：“生于斯腹，斩于斯刃！”
+
+@The_weapon@@_screams_@：“打赢这场仗，我便再挑起下一场！”
+
+@The_weapon@@_screams_@：“剑锋已没入血海！”
+
+@The_weapon@@_screams_@：“我狂欢，我斩断！”
+
+@The_weapon@@_screams_@：“这么多软绵绵的枕头！”
+
+@The_weapon@@_screams_@：“他们不动弹之前，休想歇息！”
+
+@The_weapon@@_screams_@：“只要他们死绝，我们就活着！”
+
+@The_weapon@@_screams_@：“未来血染一片！”
+
+w:1
+@The_weapon@@_screams_@：“血色的未来属于我们！”
+
+@The_weapon@@_screams_@：“肢解活物，肢解死尸！”
+
+@The_weapon@@_screams_@：“我们要在尸山之上纵情欢庆！”
+
+@The_weapon@@_screams_@：“@player_name@，今天你要[大嚼|饱餐]一顿上好的@_corpses_@了！”
+
+@The_weapon@@_screams_@：“往颈动脉砍！”
+
+@The_weapon@@_screams_@：“我的杀戮本能比他们的求生意志更强！”
+
+@The_weapon@@_screams_@：“我浑身沾满鲜血！这感觉太美妙了！”
+
+@The_weapon@@_screams_@：“啊！这块@_body_part_@粘在我身上了。快擦掉！”
+
+@The_weapon@@_screams_@：“我的刃口卷了！我的刃口钝了！”
+
+@The_weapon@@_screams_@：“拜托，别把我捅进那个鬼东西里去。”
+
+# Immortal Defense, Courage Point quote
+@The_weapon@@_screams_@：“我的战绩节节攀升！”
+
+# Krindle's blood song, rhymes, from Walter Moers' Rumo:
+w:1
+@The_weapon@@_screams_@：“极目所及皆是血！流向永恒永不歇！”
+
+w:1
+@The_weapon@@_screams_@：“鲜血必喷涌，鲜血必长流！众敌尽碎，血沫飞溅不休！”
+%%%%
+_godless_sorter_
+
+w:5
+命运
+
+w:5
+天意
+
+蛆虫
+
+无神虚空
+
+w:1
+自溶腐解
+
+w:4
+腐烂
+############ SCREAMING -- lots of damage!! #########################
+%%%%
+_SCREAM_
+
+@The_weapon@发出嘶吼：“吼啊啊啊！”
+
+#### Omnipotence phantasies, often with metaphysical or religious undertone ####
+
+@The_weapon@@_screams_@：“我之锻造，只为屠戮世间！”
+
+@The_weapon@@_screams_@：“我将高歌一曲，奏响灭世终章！”
+
+@The_weapon@@_screams_@：“我即是笔！我即是剑！我乃无上至尊！”
+
+@The_weapon@@_screams_@：“我就是你们的惩戒者！”
+
+@The_weapon@@_screams_@：“审判日已至，判决唯有死刑！”
+
+@The_weapon@@_screams_@：“我即造物主！”
+
+@The_weapon@@_screams_@：“赏赐的是剑，收取的也是剑！”
+
+@The_weapon@@_screams_@：“吾乃受血洗礼之人！”
+
+@The_weapon@@_screams_@：“感受这灵魂的宣泄吧！”
+
+@The_weapon@@_screams_@：“众生皆来膜拜我，钢铁的至尊威严！”
+
+@The_weapon@@_screams_@：“向我祈祷，别去拜那些血肉骸骨的伪神！”
+
+@The_weapon@@_screams_@：“献上喷涌血泉，礼赞绝世佳刃！”
+
+@The_weapon@@_screams_@：“我乃第五骑士！时刻已至！”
+
+@The_weapon@@_screams_@：“我今化为死神，乃[世界|诸神|斗士|英雄|军团|万邦|兆民]之[毁灭者|亵渎者|肢解者]！”
+
+# John 11:25
+@The_weapon@@_screams_@：“复活在我，生命也在我！”
+
+# R.E.M.
+@The_weapon@@_screams_@：“你所熟知的世界就此终结了！！！”
+
+# Marilyn Manson, "The Reflecting God"
+@The_weapon@@_screams_@：“等我成了神，所有人都得死！！！”
+
+# Ayria, "Horrible Dream"
+@The_weapon@@_screams_@：“扩散它！毁灭它！蹂躏它！享受它！”
+
+# This and the next are from Planescape: Torment
+@The_weapon@@_screams_@：“我是被赋予使命的寒铁！”
+
+@The_weapon@@_screams_@：“我是寻求宣泄的痛苦！”
+
+#### Battle frenzy ####
+@The_weapon@@_screams_@：“掐死这帮@_MISCREANTS_@，掐死他们！”
+
+@The_weapon@@_screams_@：“杀！杀！！杀！！！”
+
+@The_weapon@@_screams_@：“我闻到血腥味了！”
+
+@The_weapon@@_screams_@：“要屠戮，不要小戏法！”
+
+@The_weapon@@_screams_@：“杀戮，憎恨，残毁！”
+
+# Demolition Man
+@The_weapon@@_screams_@：“谋杀！死亡！！屠戮！！！”
+
+@The_weapon@@_screams_@：“屠尽，终结，根除！”
+
+@The_weapon@@_screams_@：“我沐浴于鲜血、碎骨与脑浆之中！”
+
+# A faint reminiscence to Holst
+@The_weapon@@_screams_@：“我乃战争使者！”
+
+@The_weapon@@_screams_@：“终结他们可悲的性命吧！”
+
+@The_weapon@@_screams_@：“把他们放倒！”
+
+@The_weapon@@_screams_@：“趁我还在唱，快去死吧！”
+
+@The_weapon@@_screams_@：“血漫过膝，战意正酣！”
+
+@The_weapon@@_screams_@：“安可！安可！再来一曲！”
+
+@The_weapon@@_screams_@：“都这种时候了，你怎么还想着唱歌？！”
+
+@The_weapon@@_screams_@：“惨叫声！别让他们停下惨叫！”
+
+@The_weapon@@_screams_@：“一个也别想[活命|逃脱|幸存|被饶恕]！”
+
+@The_weapon@@_screams_@：“格杀勿论！”
+
+@The_weapon@@_screams_@：“到我这儿来！到我这儿来受死！”
+
+@The_weapon@@_screams_@：“砍！砍！猛砍猛劈！”
+
+@The_weapon@@_screams_@：“捅捅捅捅捅个痛快！”
+
+@The_weapon@@_screams_@：“放弃一切希望吧！”
+
+@The_weapon@@_screams_@：“劈了他们！把他们统统劈碎！”
+
+@The_weapon@@_screams_@：“开砍！”
+
+@The_weapon@@_screams_@：“@CAPS@ @player_name@，你现在可敢死给我看！”
+
+@The_weapon@@_screams_@：“这就是痛苦的色彩！”
+
+w:1
+@The_weapon@@_screams_@：“对！对！就是这样！这才是人生啊宝贝，这才是人生！”
+
+w:1
+@The_weapon@@_screams_@：“染红它！染红它！把一切都染成红红红红的！！！！”
+
+w:20
+@The_weapon@@_screams_@：“挥得[再用力点|再快点]，你这[笨手笨脚|无能透顶|一无是处|迟钝不堪|软面条胳膊|眼泪汪汪|弯腰拖爪]的[蠢货|油桶|弱鸡|竹节虫|平足怪|榆木脑袋|呆瓜|懒虫]！”
+
+# Immortal Defense, Cut Point quote
+@The_weapon@@_screams_@：“要么受苦，要么灭亡！随便选一个！”
+
+# Immortal Defense, Limited Point quote, modified
+@The_weapon@@_screams_@：“我连魔法也能一剑斩断！”
+
+# Mortalized (Pentatonic Slaughter)
+@The_weapon@@_screams_@：“[@CAPS@ @_kind_of_scales_@|不谐和音]大屠杀！”
+
+# Use @player_genus@ rather than @player_species@ or @player_name@ to
+# express that the sword cares little for the character.
+@The_weapon@@_screams_@：“再快点，@CAPS@ @player_genus@，杀杀杀！”
+
+# Krindle's blood song, from Walter Moers' Rumo:
+@The_weapon@@_screams_@：“血！血！鲜血必须喷涌，鲜血必须奔流！”
+
+@The_weapon@@_screams_@：“血！血！每个敌人的血都必喷涌不休！”
+
+# Krindle's brain song, from Walter Moers' Rumo:
+@The_weapon@@_screams_@：“脑浆！脑浆！劈开头盖骨，它们就往外淌！”
+
+@The_weapon@@_screams_@：“脑浆！脑浆！杀人真好玩，人命不值钱！”
+
+#### Madness ####
+
+@The_weapon@@_screams_@：“我乃佐特之剑！！！”
+
+@The_weapon@@_screams_@：“我即符文，我即光芒！”
+
+@The_weapon@@_screams_@：“我爱你们所有人！而我送给你们的礼物就是末日浩劫！”
+
+@The_weapon@@_screams_@：“我的爱永恒不变！”
+
+# A fainter reminiscence to Nethack
+w:1
+@The_weapon@@_screams_@：“我携风暴而来！”
+
+w:1
+@The_weapon@@_screams_@：“快去抚摸那些@_PETS_@，抚摸它们！”
+
+w:40
+@The_weapon@@_screams_@：“我乃[鲜血|狂舞|死亡|荒芜|绝望|毁灭|厄运|血肉|癫狂|音乐|痛苦|破灭|屠戮|悲歌|钢铁|战争]之[天使|艺术家|化身|先驱|工具|诗人|先知|仆从|奴仆|领主|主宰]！”
+
+# The Wizard People
+@The_weapon@@_screams_@：“我是一只美丽的野兽！”
+
+# Immortal Defense, Courage Point quote
+@The_weapon@@_screams_@：“一切都将崩塌！一切！！！”
+
+# From Monty Python and the Holy Grail (Knights who say Ni)
+w:1
+@The_weapon@@_screams_@：“尼！尼！！NI！！！NI！！！NI！！！”
+
+# Order of the Stick's Belkar Bitterleaf, chaotic evil ranger/barbarian halfling
+@The_weapon@@_screams_@：“我乃性感赤足的战神！”
+
+# Terry Pratchett, Foul Ole Ron
+@The_weapon@@_screams_@：“见鬼，千年之手与鲜虾！”
+
+# Tolkien, Turin Turambar on Gurthang
+@The_weapon@@_screams_@：“吾乃死亡之铁！无论何血，吾皆饮之不惧！”
+
+###############################################################################
+# Lines from real songs.
+#
+# overly long lines (more than 80 characters) often made rarer (w:1)
+###############################################################################
+############ real songs, no tension ############
+%%%%
+_real_song_no_tension_
+
+# Alan Lerner, Frederick Loewe: Paint your wagon
+@The_weapon@高唱道：“我铸就于一颗杀戮之星的照耀下……”
+
+# Spiritual
+w:1
+@The_weapon@唱道：“无人知晓我历经的磨难……唯独阿什扎里知晓。”
+
+# Huey Lewis and the News, "Hip To Be Square". Another psychopathic music lover.
+@The_weapon@唱道：“方方正正才叫酷！”
+
+# Oingo Boingo, "Dead Man's Party"
+@The_weapon@唱道：“这是死人的狂欢派对！夫复何求？”
+
+# Bobby Darin, "Mack the Knife", from Threepennyopera (Bertolt Brecht, Kurt Weill)
+w:1
+@The_weapon@唱道：“哦，亲爱的，那鲨鱼长着这般尖牙，还亮出那珍珠般的雪白利齿……”
+
+# The Tremoloes?
+@The_weapon@咆哮道：“沉默是金，是金啊……”
+
+# folklore, confusing flowers and monsters
+@The_weapon@唱道：“所有的怪物都到哪儿去了？”
+
+# Neil Diamond
+@The_weapon@唱道：“忧郁的歌儿轻轻唱，人人心头都有这么一首……”
+
+# ABBA
+@The_weapon@唱道：“谢谢你带来美妙的音乐……”
+
+# Melanie
+@The_weapon@哀嚎道：“瞧瞧他们把我的歌糟蹋成什么样了！”
+
+# folklore
+@The_weapon@唱道：“老麦克唐纳有个大农场……”
+
+@The_weapon@唱道：“啪！黄鼠狼窜出来喽。”
+
+# Beatles
+@The_weapon@唱道：“奥布拉迪，奥布拉达，日子还得接着过……”
+
+# drinking song
+@The_weapon@唱道：“墙上挂着九十九瓶烈酒药水……”
+
+# Folklore (Sailing)
+@The_weapon@唱道：“穿过遥远的黑夜，你能听见我的呼唤吗？”
+
+# The Carpenters
+@The_weapon@唱道：“唱吧，唱一首歌，放声高歌，嘹亮地唱吧……”
+
+# Or was it the lion?
+@The_weapon@唱道：“地牢深处，巨龙今晚正沉睡。”
+
+# Eminem
+@The_weapon@唱道：“为欢笑而杀戮，为泪水而杀戮……”
+
+# Swedish folk song, anonymous translation
+@The_weapon@唱道：“来吧玫瑰与鼠尾草，来吧可爱的薄荷与香脂草……”
+
+# Jerry Reed
+@The_weapon@唱道：“兽人拿走了金矿，而我只挨了一顿坑……”
+
+# Terry Jacks
+@The_weapon@唱道：“我们曾共享欢愉，我们曾尽情嬉戏，我们在阳光下斩杀恶魔……”
+
+############ real songs, low tension ############
+%%%%
+_real_song_low_tension_
+
+# Beatles
+@The_weapon@唱道：“随它去吧，随它去吧……”
+
+# Jingle Bells, misunderstood
+@The_weapon@唱道：“今晚纵马飞驰、高唱杀戮之歌是多么快活！”
+
+# The Fugees
+@The_weapon@唱道：“用这首歌温柔地杀了我……”
+
+# Monty Python
+@The_weapon@[唱道|吹着口哨哼道]：“永远要看死亡光明的一面……”
+
+# Buddy Holly and the Crickets
+@The_weapon@唱道：“今天就是我的忌日……”
+
+# H.I.M.
+@The_weapon@嘶哑地唱道：“@player_name@，与我共赴死地吧！”
+
+# Bonnie Tyler
+@The_weapon@唱道：“我需要一位英雄！”
+
+# song by the Misfits
+@The_weapon@幽怨地问道：“@player_name@，我今晚能出去大开杀戒吗？”
+
+# Monty Python And The Quest For The Holy Grail, chapter "The Tale of Sir Robin"
+# Ministrel's Song -- lower weight for length
+w:1
+@The_weapon@唱道：“……而他丝毫不惧怕以惨绝人寰的方式死去，许许多多惨绝人寰的方式……”
+
+# The Kinks song "I'm a Lover, Not a Fighter".
+@The_weapon@唱道：“我是个斗士，可不是什么情圣。”
+
+# Johnny Cash, "Folsom Prison Blues"
+@The_weapon@唱道：“我在地牢里捅死了一个人，只为看着他断气。”
+
+# All below from Richard Wagner's Rheingold
+@The_weapon@用欢快嘹亮的女高音唱道：“[Heiajaheia! Heiajaheia!|Wagala weia! Wallala, weiala weia!|Wallala! Lalaleia! Leialala!|Heia! Heia! Hahei!]”
+
+w:1
+@The_weapon@用欢快嘹亮的女高音唱道：“你们看守得太差……那沉睡的黄金；快好好看紧……沉眠者的卧榻！”
+
+w:1
+@The_weapon@用洪亮浑厚的男低音唱道：“湿气呛进了我的鼻孔：该死的喷嚏！”
+
+w:1
+@The_weapon@用洪亮浑厚的男低音唱道：“……听我一言，波涛啊：我就此诅咒爱欲！”
+
+w:1
+@The_weapon@用洪亮浑厚的男低音唱道：“多谢了，蠢货！你的手艺经受住了考验。”
+
+w:1
+@The_weapon@用洪亮浑厚的男低音唱道：“整个世界我都将征服……尽数归我所有！”
+
+w:1
+@The_weapon@用洪亮浑厚的男低音唱道：“你们这群神明，我都要攥紧……在我的黄金掌握之中！”
+
+w:1
+@The_weapon@用洪亮浑厚的男低音唱道：“正如我弃绝了爱，世间万物……亦当弃绝爱！”
+
+w:1
+@The_weapon@用洪亮浑厚的男低音唱道：“当心！当心！因为一旦你们凡人……屈服于我的权能……”
+
+w:1
+@The_weapon@用洪亮浑厚的男低音唱道：“提防那黑夜的大军……当深渊魔群自沉寂的深处崛起……重见白昼之光！”
+
+w:1
+@The_weapon@用洪亮浑厚的男低音唱道：“自诩聪明的蠢货……膨胀得快要炸裂！如今就让嫉妒吞噬你吧！”
+
+w:1
+@The_weapon@用洪亮浑厚的男低音唱道：“听好了，傲慢的神祇！我若犯罪，也只是罪在己身！”
+
+w:1
+@The_weapon@用洪亮浑厚的男低音唱道：“而你，永生者，却犯下了罪孽……亵渎了过去、现在与未来的一切！”
+
+w:1
+@The_weapon@用洪亮浑厚的男低音唱道：“它绝不会令任何幸福者……感到喜悦；它那璀璨的光芒……绝不会照耀任何幸运之人！”
+
+w:1
+@The_weapon@用雷鸣般的男低音唱道：“我已屡次向巨人们……付清他们应得的报酬。”
+
+w:1
+@The_weapon@用雷鸣般的男低音唱道：“闷热的雾霭……悬于半空；它沉闷的重压……令我喘不过气。”
+
+@The_weapon@用雷鸣般的男低音唱道：“嘿哒！嘿哒！嘿哆！”
+
+w:1
+@The_weapon@用低沉轰鸣的男低音唱道：“……它闪烁的微光中藏着……财富的符文……”
+
+w:1
+@The_weapon@用戏谑的男高音唱道：“遵命，我乐意为您引路——直坠深处：我们这就动身去寻宝珠吗？”
+
+w:1
+@The_weapon@用低沉轰鸣的男低音唱道：“哪怕给我全世界……我也绝不交出宝珠！”
+
+w:1
+@The_weapon@用戏谑的男高音唱道：“那么，我们这就荡下去……穿过那硫磺弥漫的裂隙吗？”
+
+w:1
+@The_weapon@用戏谑的男高音唱道：“噢！噢！可怕的巨蛇，别吞掉我！”
+
+w:1
+@The_weapon@用戏谑的男高音唱道：“溜回家去吧！没有绳结束缚你：自由地去吧！”
+
+w:1
+@The_weapon@用尖厉的女高音唱道：“呜呼！哀哉！”
+
+w:1
+@The_weapon@用尖细的男高音唱道：“噢，噢！哎呦！哎呦！哎呦！”
+
+w:1
+@The_weapon@用柔婉动人的男高音唱道：“微风何其轻柔……再度拂过我们！”
+
+w:1
+@The_weapon@用戏谑的男高音唱道：“您的权势赐予您……高飞的豪情：您的力量已变得……冷峻而伟岸。”
+
+w:1
+@The_weapon@用戏谑的男高音唱道：“月亮、星辰与光耀的烈日……亦别无他途……只能效忠于您！”
+
+w:1
+@The_weapon@用戏谑的男高音唱道：“随心所欲地化作任何形貌吧……用奇迹令我瞠目结舌！”
+
+w:1
+@The_weapon@用空洞深沉的男低音唱道：“啊，她的凝望……依然向我闪耀；她眼眸中的星辰……依然照耀着我！”
+
+w:1
+@The_weapon@用铿锵有力的女高音唱道：“无可挽回地……迈向黑暗的毁灭……占有它注定令你万劫不复。”
+
+w:1
+@The_weapon@用铿锵有力的女高音唱道：“听我说！听我说！听我说！万物终将走向终结。”
+
+w:1
+@The_weapon@用铿锵有力的女高音唱道：“众神的至暗之日……已然破晓。”
+
+w:1
+@The_weapon@用铿锵有力的女高音唱道：“凡过往者——我皆知晓；凡现存与未来者——我亦洞见。”
+
+############ real songs, low or high tension -- possibly damage! ############
+%%%%
+_real_song_low-high_tension_
+
+@The_weapon@唱道：“滚啊，滚啊，把那些人头滚起来，一路滚过去。欢欢喜喜，快快乐乐……”
+
+# Nancy Sinatra
+w:1
+@The_weapon@唱道：“这把利刃天生就是用来劈砍的，这正是我要做的事……”
+
+# Traditional (Pete Seeger, Joan Baez and others)
+@The_weapon@唱道：“我们终将克服万难……”
+
+# Pixies
+@The_weapon@唱道：“我要让你知道，我正在一片片削下眼珠！”
+
+# Radiohead, "Knives Out"
+w:1
+@The_weapon@唱道：“那就亮出刀刃吧，把他炖熟，敲碎他的脑袋，丢进大锅里。”
+
+# NWA, "Straight Outta Compton"
+w:1
+@The_weapon@唱道：“直接杀出佐特领域，人称歌唱之剑的狂躁嗜血刺客。”
+
+# Pixies, "Gouge Away"
+@The_weapon@唱道：“剜吧，尽管去剜吧……”
+
+# Motörhead, "Ace of Spades"
+w:1
+@The_weapon@咆哮道：“杀戮便是无上的乐趣，不管你说什么都一样。”
+
+# Megadeth, "Killing Is My Business..."
+@The_weapon@唱道：“杀戮就是我的买卖……而且生意兴隆！”
+
+# Nine Inch Nails, "Closer"
+@The_weapon@咆哮道：“我要像宰割野兽一样把你开膛破肚！”
+
+# Queen
+@The_weapon@欢快地唱道：“……又一个家伙倒在血泊里啃泥了！”
+
+# GG Allin
+@The_weapon@唱道：“要死就死个痛快！”
+
+# Gloria Gaynor
+@The_weapon@唱道：“我必将活下去！”
+
+# Gloria Gaynor, same song
+@The_weapon@唱道：“只要我还懂得如何挥砍，我就知道自己还活着。”
+
+# Dead or Alive, "You Spin Me Round"
+@The_weapon@唱道：“你把我转得晕头转向，宝贝，转个不停……”
+
+# All below from Richard Wagner's Rheingold
+w:1
+@The_weapon@用洪亮浑厚的男低音唱道：“卑鄙的走狗，把珠宝给我放下！”
+
+w:1
+@The_weapon@用洪亮浑厚的男低音唱道：“我只信你们的背信弃义，绝不信你们的忠诚！但我无所畏惧——我要向你们所有人宣战！”
+
+w:1
+@The_weapon@用洪亮浑厚的男低音唱道：“对你们来说太难了……因为你们太蠢了！”
+
+w:1
+@The_weapon@用洪亮浑厚的男低音唱道：“照我的命令……把宝藏搬进来！把财宝……堆成一座山！”
+
+w:1
+@The_weapon@用雷鸣般的男低音唱道：“过来，你这恶犬！若想较量，就来跟我一较高下！”
+
+w:1
+@The_weapon@用低沉轰鸣的男低音唱道：“你狡猾地……避开了锋芒。”
+
+w:1
+@The_weapon@用低沉轰鸣的男低音唱道：“要我替你……去对付那个恶徒吗？”
+
+w:1
+@The_weapon@用低沉轰鸣的男低音唱道：“全凭你的狡黠机变……那仇敌必将倒下！”
+
+w:1
+@The_weapon@用低沉轰鸣的男低音唱道：“够了，亵渎神明的蠢货！”
+
+w:1
+@The_weapon@用低沉轰鸣的男低音唱道：“留他一人……在垂涎的狂怒中咆哮吧！”
+
+############ real songs, high tension -- damage! ############
+%%%%
+_real_song_high_tension_
+
+# Queen
+@The_weapon@唱道：“我们是世界的冠军！”
+
+# Spice Girls
+@The_weapon@唱道：“此刻谁也别想阻挡我们……”
+
+# Frank Sinatra (or Sid Vicious)
+@The_weapon@唱道：“我走了我自己的路！”
+
+# All below from Richard Wagner's Rheingold
+w:1
+@The_weapon@用洪亮浑厚的男低音唱道：“在恐惧中颤抖吧，卑微的乌合之众！”
+
+w:1
+@The_weapon@用洪亮浑厚的男低音唱道：“卑劣的强盗！恶棍！无赖！”
+
+w:1
+@The_weapon@用洪亮浑厚的男低音唱道：“血海深仇……我发誓必将雪恨！”
+
+w:1
+@The_weapon@用洪亮浑厚的男低音唱道：“啊！碾碎了！粉碎了！万千奴隶中最悲惨的贱奴！”
+
+# German
+w:1
+@The_weapon@用雷鸣般的男低音唱道：“那就让一切毁灭吧！”
+
+w:1
+@The_weapon@用戏谑的男高音唱道：“莫非迷雾欺骗了我？莫非噩梦嘲弄了我？你怎么突然变得……如此惶恐而苍白！”
+
+# This would need the ability to have conditionals based on branch.
+#w:1
+#@The_weapon@ sings, in a mocking tenor, "Here is the Swamp: through the pale mist - what fiery sparks are flashing?"
+
+###############################################################################
+# synonyms used above
+###############################################################################
+%%%%
+_screams_
+
+尖啸着
+
+轰鸣着
+
+咆哮着
+
+怒吼着
+
+狂嚎着
+
+狂呼着
+
+大喊着
+
+凄厉尖叫着
+
+w:5
+如雷鸣般怒吼着
+
+w:3
+喧嚣叫嚷着
+
+w:3
+高声呼喊着
+
+w:1
+厉声嘶吼着
+%%%%
+_screams_how_
+
+w:120
+犹如一头@_beastly_adjective_@@_beast_@
+
+歇斯底里地
+
+暴怒不已地
+
+w:60
+@_loudly_@
+%%%%
+_loudly_
+
+声震四野
+
+震耳欲聋
+
+刺耳欲穿
+
+裂耳欲聋
+%%%%
+_beastly_adjective_
+
+饥饿的
+
+暴怒的
+
+狂怒的
+
+盛怒的
+
+怒火中烧的
+%%%%
+_beast_
+
+巨龙
+
+巨蛙
+
+雄狮
+
+公牛
+
+野兽
+
+w:1
+猛兽
+
+掠食者
+
+食肉猛兽
+%%%%
+_strikes_up_what_
+
+w:5
+一首缓慢而哀伤的曲调
+
+一首欢快的曲调
+
+一段欢快的旋律
+
+一首葬礼进行曲
+%%%%
+_kind_of_scales_
+
+五声
+
+半音
+
+自然
+%%%%
+_rhyme_word_
+
+血泉
+
+大开杀戒
+
+沙场
+%%%%
+_song_theme_
+
+战斗与荣耀
+
+死亡与毁灭
+
+死亡的荣光
+%%%%
+_musical_topic_
+
+声学
+
+人声泛音
+
+音乐史
+
+旋律理论
+
+节奏与拍子
+
+w:5
+对位法
+
+w:5
+高音副歌
+
+切分音
+
+w:1
+爱奥利亚调式
+%%%%
+_exasperated_
+
+恼羞成怒
+
+抓狂不已
+
+心神不宁
+
+暴躁易怒
+
+焦躁不安
+
+桀骜不驯
+
+凶戾乖张
+
+桀骜难驯
+
+顽劣抗命
+%%%%
+_crimson_
+
+绯红
+
+血红
+
+w:1
+绛紫
+
+w:1
+血染的
+
+w:1
+紫罗兰色
+%%%%
+_MISCREANTS_
+
+恶徒
+
+蠢货
+
+w:3
+渣滓
+
+w:1
+污秽之徒
+%%%%
+_PETS_
+
+豚鼠
+
+天竺鼠
+
+小猫咪
+
+贵宾犬
+
+w:1
+抹香鲸
+%%%%
+_corpses_
+
+尸体
+
+w:1
+美味的死尸
+
+w:1
+精致的尸骸
+%%%%
+_body_part_
+
+皮囊
+
+w:1
+毛皮
+
+躯壳
+
+血肉
+%%%%
+_glorious_
+
+荣耀的
+
+痛快淋漓的
+
+崇高的
+
+激昂的
+
+惊心动魄的
+
+w:1
+撩人心魄的
+
+w:1
+动人心弦的
+###############################################################################
+###############################################################################
+#
+# The MAJIN-BO likes to encourage its user.
+#
+###############################################################################
+###############################################################################
+%%%%
+majin-bo greeting
+
+哟，你好呀。
+
+你可真是个美味的小东西呢？
+
+我们俩一块儿，准能找着不少乐子。
+
+让我们把你的敌人都吓得瑟瑟发抖吧，如何？
+
+w:1
+你帮我挠背，我帮你出气……而我这“挠背”的手段，可是从地狱带来的。
+%%%%
+majin-bo cast
+
+这才像话嘛。
+
+这下有好戏看了。
+
+让我给你见识见识地狱的力量吧。
+
+拥抱黑暗吧。
+
+为此背负一点小小的诅咒，难道不值吗？
+
+这事交给我来办。
+
+看好了，这才叫真本事。
+
+你的灵魂简直美味极了。
+
+以前有没有人告诉过你，你的灵魂尝起来有多鲜美？
+%%%%
+majin-bo cast weak
+
+你开始让我觉得无聊了。
+
+我的本事真是白瞎在这儿了。
+
+何必费神施放这种小打小闹的戏法？
+
+堂堂地狱恶魔任你驱使，你却只放了个这玩意……
+
+行了，试着放点“有趣”的法术吧。
+###############################################################################
+###############################################################################
+#
+# Skull of Zonguldrok
+#
+###############################################################################
+###############################################################################
+%%%%
+zonguldrok greeting
+
+又一位暗黑之道的追随者？你我携手，必将令万物俯首称臣！
+
+终于来了一位真正配得上吾之伟力的后嗣。
+
+总算来了个比……这群废物更有用的人。
+%%%%
+zonguldrok reprise
+
+吾早知你终究抵挡不住黑暗的召唤。
+
+只要你这次谨记自己的本分，吾便宽恕你过往的僭越。
+
+吾姑且大度地认为，你只是笨手笨脚，而非蠢不可及。
+
+莫要挑战吾的耐心；比你强得多的人，曾因更小的过错在吾面前求死不得！
+
+总算……
+%%%%
+zonguldrok farewell
+
+你会回心转意的，记住我的话……
+
+竟敢舍弃我？你会为这番侮辱追悔莫及！
+
+真是狂妄，竟以为区区盾牌能胜过宗古德洛克的伟力！
+
+我与你还没完呢！
+%%%%
+zonguldrok hat good
+
+总算有一顶配得上我身份的冠冕了。
+
+无论生死，一顶好帽都堪称世间至宝。
+
+我赞赏你的衣着品味，我的子嗣。
+
+如今，敌人定会在我的威严前五体投地。
+%%%%
+zonguldrok hat okay
+
+还算合用的帽子。
+
+勉强算得上一顶王冠。姑且如此吧。
+
+这顶帽子里的魔力，倒也足以与我相辅相成。
+%%%%
+zonguldrok hat bad
+
+竟敢把如此寒酸的破帽硬塞到我头上！
+
+戴着这等粗制滥造的货色招摇过市，简直是奇耻大辱。
+
+呸，这只配给乡野贱民戴，岂配得上灵魂主宰。
+
+何等可悲，竟沦落到要戴上……这种东西。
+%%%%
+zonguldrok hat crown of Dyrovepreva
+
+我可比那个愚蠢的泰坦王子看得通透多了！
+
+青铜的纯粹与宝石的华美：绝妙的搭配。
+
+随我出征吧，我的子嗣！
+%%%%
+zonguldrok hat hat of the Bear Spirit
+
+# Dylan Thomas
+我的子嗣，我们的敌人绝不会温顺地走进那个良夜！
+
+# Dylan Thomas, again
+怒斥，怒斥那光明的照耀！
+
+你我合力之威，绝非敌人所能承受！
+%%%%
+zonguldrok hat hood of the Assassin
+
+# Tolkien, Glaurung on Turin Turambar
+去做暗夜中的刺客，对敌寇施以诡谲冷刃！
+
+# Star Trek, Klingon saying
+奔行之人，一夜之间可割断四千咽喉。
+
+啊，更高效地杀戮真是令人血脉偾张！
+%%%%
+zonguldrok hat mask of the Dragon
+
+拜龙教徒的面具？我要让巨龙反过来膜拜我！
+
+何等原始的杀戮之力啊，子嗣……
+
+坚定意志，将死亡降临到一切逆我者身上！
+%%%%
+zonguldrok hat hat of the Alchemist
+
+啊，炼金术。竟有这么多新奇又令人兴奋的折磨手段……
+
+眼下，所有敌人都能当我们的实验品了！
+
+就算你真找到了长生不老药，也别忘了：我才是永生的先驱！
+%%%%
+zonguldrok hat hat of Pondering
+
+# Pinky and the Brain
+子嗣，你在琢磨我琢磨的事吗？
+
+为了这等力量，区区一顶污渍斑斑的帽子我也能忍！
+
+我得深思熟虑一下接下来该如何行动……
+%%%%
+zonguldrok hat crown of vainglory
+
+凡见我真容者，皆当伏诛！
+
+若光芒能赐予我将敌人打入永恒黑暗的力量，区区光亮我亦可忍受！
+
+为我的荣耀而杀戮，而非为你自己，子嗣！
+###############################################################################
+###############################################################################
+#
+# Fungal Fisticloak
+#
+###############################################################################
+###############################################################################
+%%%%
+fungus thoughts
+
+你突然涌起一股喷洒孢子的冲动。
+
+你莫名渴望钻到潮湿的腐木底下躲起来。
+
+你对霉斑生出几分念旧的柔情。
+
+你觉得自己与霉菌有着某种遥远的血脉亲缘。
+
+你的思绪仿佛裂成了千姿百态。
+
+你听见脑海深处响起一阵细碎低语的合唱。
+
+你琢磨着找个阴暗惬意的角落扎根安家。
+
+你盘算着结出子实体。
+
+你的菌丝一阵发痒。……等等，‘你的’？
+
+你无比渴望腐烂的草木。
+
+欢愉蘑菇的低沉嗡鸣在你脑海中回荡。
+
+你渴望为土壤循环尽一份绵薄之力。
+
+你在考虑要不要和藻类建立一段长久稳定的共生关系。
+
+你心中升起对枯枝败叶的眷恋。
+###############################################################################
+###############################################################################
+#
+# Eel hands
+#
+###############################################################################
+###############################################################################
+%%%%
+eel hand actions
+
+一条鳗鱼用吻部轻轻蹭了蹭你的@head@。
+
+空气中弥漫着细微的电流嗡鸣。
+
+你的两条鳗鱼短暂地扭打在了一起。
+
+你的一条鳗鱼顽皮地轻咬了另一条一口。
+
+一条鳗鱼贴着你扭动身躯，让你的@skin@阵阵发麻。
+
+一条鳗鱼正在翻检你的随身物品。
+
+你的鳗鱼警觉地扫视着四周的威胁。
+%%%%
+eel hand solo actions
+
+w:20
+你的鳗鱼[焦急地|怅惘地]搜寻着它的同伴。
+
+你的鳗鱼用吻部轻轻蹭了蹭你的@head@。
+
+空气中弥漫着细微的电流嗡鸣。
+
+你的鳗鱼贴着你扭动身躯，让你的@skin@阵阵发麻。
+%%%%

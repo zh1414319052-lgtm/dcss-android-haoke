@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Dungeon Crawl Stone Soup</string>
+    <string name="launcher_subtitle">2.5D DARK-FANTASY ROGUELIKE</string>
+    <string name="start_game">ENTER THE DUNGEON</string>
+    <string name="advanced_settings_closed">Preferences &amp; Keyboard  ▾</string>
+    <string name="advanced_settings_open">Preferences &amp; Keyboard  ▴</string>
+    <string name="edit_rc">Edit Init File</string>
+    <string name="morgue">Morgue Files</string>
+    <string name="mods">Mods</string>
+    <string name="about">About</string>
+    <string name="about_title">About Dungeon Crawl Stone Soup</string>
+    <string name="about_message">Haoke optimized Android build based on Dungeon Crawl Stone Soup (DCSS).\n\nVersion: %1$s\nUpstream: Linley Henzell, the DCSS Dev Team &amp; Contributors\nLicense: GPL-2.0-or-later (bundled CJK fallback font: Noto Sans SC, SIL OFL 1.1)\n\nFeatures in this build:\n• Full Simplified Chinese / English switching following system primary language\n• 2.5D dark-fantasy HD visuals, dynamic lighting, particles &amp; original dungeon SFX\n• Compact dark-gold touch HUD with automatic zero-occlusion modal layout\n• Built-in Noto Sans SC subset font (0 missing glyphs) &amp; UTF-8 editor reliability</string>
+    <string name="about_upstream_link">Upstream Source</string>
+    <string name="about_haoke_link">Haoke Tools</string>
+    <string name="browser_open_error">Unable to open external browser</string>
+    <string name="rc_hint">Enter your custom configuration here.</string>
+    <string name="help">Options Guide</string>
+    <string name="open_error">Error opening file</string>
+    <string name="save">Save</string>
+    <string name="save_error">Error saving file</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="back">Back</string>
+    <string name="sort_by">Sort By</string>
+    <string name="download">Download</string>
+    <string name="download_ok">Download complete</string>
+    <string name="download_error">Download failed</string>
+    <string name="upload">Upload</string>
+    <string name="upload_confirm">Do you want to overwrite %s?</string>
+    <string name="upload_ok">Upload complete</string>
+    <string name="upload_error">Upload failed</string>
+    <string name="delete">Delete</string>
+    <string name="delete_confirm">Do you want to delete %s?</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    <string name="delete_ok">File deleted</string>
+    <string name="delete_error">Error deleting file</string>
+    <string name="virtual_keyboard">Virtual keyboard</string>
+    <string name="extra_keyboard">Extra directional pad</string>
+    <string name="keyboard_size">Keyboard size (dp)</string>
+    <string name="full_screen">Full screen</string>
+    <string name="mods_hint">Here you can override game data resources. Extra fonts need to be enabled in the init file.</string>
+    <string name="tv_warning">WARNING\n\nYou need a keyboard, a mouse or a touch screen in order to play Crawl.\n\nIf only a mouse or touch screen are available, it is recommended to enable the virtual keyboard on the next screen.</string>
+    <string-array name="sort_options">
+        <item>Name asc.</item>
+        <item>Name desc.</item>
+        <item>Date asc.</item>
+        <item>Date desc.</item>
+    </string-array>
+    <string-array name="keyboard_options">
+        <item>Disabled</item>
+        <item>Classic keyboard</item>
+        <item>Transparent keyboard</item>
+        <item>Android keyboard</item>
+    </string-array>
+    <string-array name="extra_keyboard_options">
+        <item>Disabled</item>
+        <item>Top left</item>
+        <item>Top right</item>
+        <item>Bottom left</item>
+        <item>Bottom right</item>
+    </string-array>
+</resources>

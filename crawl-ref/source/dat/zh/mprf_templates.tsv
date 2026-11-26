@@ -1,0 +1,2444 @@
+Sorry, you're not good enough to have a special ability.	抱歉，你的造诣还不足以拥有特殊能力。
+Lua error: %s	Lua 错误：{1}
+You can't do that.	你无法那样做。
+Your legs are too worn out to hop.	你的双腿太过疲惫，跳不动了。
+You're already rising!	你已经在升腾了！
+You can't rise from this level without the Orb!	没有携带佐特宝珠，你无法从这一层升腾离去！
+You can't rise from this level!	你无法从这一层升腾离去！
+You cannot call out to %s while %s.	在{2}时，你无法向{1}呼唤。
+You cannot speak a word of chaos while %s.	在{1}时，你无法念出混沌之言。
+That deck is empty!	那副牌堆已经空了！
+There's no appreciative audience!	周围没有懂得欣赏的观众！
+You are not zealous enough to affect this audience!	你的热忱还不足以打动这群观众！
+There's already a sanctuary in place on this level.	这一层已经存在一处圣域了。
+You have nothing to donate!	你身上没有任何可捐赠之物！
+You are already engaged in single combat!	你已经在进行一对一的决斗了！
+Any gift you received here would fall and be lost!	你在此处获赐的任何礼物都会坠落遗失！
+You can't heal while in death's door.	处于死门状态下时你无法恢复生命。
+Nothing ails you!	你身上没有任何伤痛！
+You have already been granted divine vigour!	你已经获赐神圣活力了！
+You are already calling forth ooze!	你已经在召唤软泥了！
+You aren't in the Abyss!	你并不在深渊之中！
+You're already here!	你已经在这里了！
+There isn't enough space to grow briars here.	这里没有足够的空间生长荆棘。
+You're too exhausted to draw out your power.	你太过疲惫，无法引出自身之力。
+You have no need to draw out power.	你现在无需引出力量。
+You're too exhausted to power leap.	你精疲力竭，无法使出蓄力飞跃。
+You're too exhausted to unleash your apocalyptic power.	你太过疲惫，无法释放毁天灭地之力。
+You can't see any clouds you can empower.	你的视野内没有任何可以强化的云雾。
+You have exhausted your breath weapon. Slay more foes!	你的吐息之力已经耗尽。去斩杀更多敌人吧！
+You don't have enough innate magic capacity.	你的先天魔力容量不足。
+In %d experience levels, you will have learned enough to assemble a masterpiece.	再升 {1} 个经验等级，你便能学成足够技艺，组装出一件杰作。
+You are already making a cacophony!	你已经在制造刺耳狂音了！
+You must recover your energy before unleashing another cacophony.	你必须先恢复精力，才能再次释放刺耳狂音。
+You aren't haunting any armour at the moment!	你此刻并未附灵任何护甲！
+You must recover your energy before scattering into bats again.	你必须先恢复精力，才能再次化作蝙蝠群散开。
+You are already burning your memories away!	你已经在焚烧自己的记忆了！
+You don't have any memories left to burn.	你已经没有任何记忆可供焚烧了。
+You must recover your energy before doing this again.	你必须先恢复精力，才能再次这样做。
+There is no water in range!	范围内没有水域！
+You are already invisible!	你已经处于隐身状态了！
+You don't have enough experience to sacrifice.	你没有足够的经验值可供献祭。
+%s is still trapped in memory!	{1}仍被困在记忆之中！
+You are already lashing out.	你已经在猛烈挥击了。
+You are too exhausted to lash out.	你太过疲惫，无法猛烈挥击。
+You are already engulfed in a heavenly storm!	你已经被天界风暴吞没了！
+You are too terrified to wall jump!	你惊恐万分，无法蹬墙跃起！
+You cannot wall jump while caught in a %s.	被困在{1}中时，你无法蹬墙跃起。
+There is nothing to wall jump against here.	这里没有可供借力蹬墙的东西。
+The black torch is already ablaze!	黑火炬已经熊熊燃烧了！
+The black torch is unlit!	黑火炬尚未点燃！
+You must stoke the torch's fire more first.	你必须先让火炬的烈焰烧得更旺些。
+You are already invoking Yredulemnul's grip!	你已经在呼唤伊雷德莱姆努尔之握了！
+You already have the maximum number of followers. Dismiss one first.	你的追随者数量已达上限。请先遣散一名。
+You have already called for blood!	你已经发出嗜血号召了！
+Your apostles are all alive!	你的使徒全都还活着！
+You must be standing atop the corpse of a fallen apostle!	你必须站在一具阵亡使徒的尸体之上！
+Night has already fallen.	黑夜已经降临。
+Makhleb denies you. Endure the Crucible first!	马科列布拒绝了你。先熬过血肉熔炉的试炼吧！
+You are already a vessel of slaughter!	你已经是杀戮的容器了！
+A dragon answers your prayer!	一头巨龙回应了你的祈祷！
+You fail to use your ability.	你未能成功发动能力。
+You feel the orb feeding on your energy!	你感觉到宝珠正在汲取你的能量！
+You feel stolen life flooding into you!	你感到窃取而来的生命力正涌入体内！
+You feel stolen life flooding into you from an unseen source!	你感到来自无形之源的窃取生命力正涌入体内！
+You send your armour flying and begin to make an unholy cacophony!	你将护甲抛飞半空，开始制造出亵渎神明的刺耳狂音！
+Your magical essence is drained by the effort!	此举耗尽了你的魔法精华！
+You extend your mandibles.	你伸出了大颚。
+You retract your mandibles.	你收起了大颚。
+%s forbids using such a weapon!	{1}禁止使用此类武器！
+You scatter into a swarm of vampire bats!	你化作一群吸血蝙蝠四散飞去！
+Your flames flare with remembrance!	你的烈焰因追忆而骤然炽盛！
+You clear your throat and prepare to recite.	你清了清嗓子，准备开始诵念。
+You invoke the name of Kikubaaqudgha!	你呼唤基库巴库德加之名！
+You call down Yredelemnul's inexorable grip.	你招降了伊雷德莱姆努尔那无可逃脱的巨握。
+You attempt to bind %s soul, but %s is merely a clone!	你试图束缚{1}灵魂，但{2}不过是个克隆体！
+You wrap your dark will around %s soul!	你将黑暗意志缠绕在{1}灵魂之上！
+You feel more confident with your borrowed prowess.	凭借借来的武艺，你感到更加自信了。
+You gain the combat prowess of a mighty hero.	你获得了传奇英雄般的战斗武艺。
+You can now deal lightning-fast blows.	你现在可以打出迅如闪电的打击了。
+You can't see any nearby targets.	你看不到附近有任何目标。
+You channel some magical energy.	你引导了一股魔力。
+You are healed.	你得到了治疗。
+You cannot banish yourself!	你不能放逐自己！
+A thick mucus forms on %s.	{1}上凝结出一层浓稠的黏液。
+Your muscles tense, ready for explosive movement...	你的肌肉紧绷起来，蓄势待发……
+You begin to rise into the air.	你开始缓缓升入空中。
+Now building '%s'	正在构建“{1}”
+Sorry, you can't do that.	抱歉，你无法这么做。
+Your memory of the abyssal rune fades away.	你对深渊符文的记忆消逝了。
+The abyss shimmers again as the detected abyssal rune vanishes from your memory%s.	当探测到的深渊符文从你的记忆中消失时，深渊再次微光闪烁{1}。
+The abyssal matter surrounding you shimmers strangely.	你周围的深渊物质泛起诡异的微光。
+You detect the abyssal rune!	你探测到了深渊符文！
+You are banished to a different region of the Abyss.	你被放逐到了深渊的另一片区域。
+You are cast into the Abyss!	你被投入了深渊！
+You are cast deeper into the Abyss!	你被投入了更深的深渊！
+The Abyss bends around you!	你周围的深渊扭曲变形了！
+You are suddenly pulled into a different region of the Abyss!	你突然被拉入了深渊的另一片区域！
+This place is already infused with evil and corruption.	这片区域早已被邪恶与腐化浸透。
+The substance of the Abyss twists violently, and a gateway leading %s appears!	深渊的实质剧烈扭曲，一道通往{1}的门扉出现了！
+The demon of the infinite void smiles upon you.	无尽虚空中的恶魔对你露出了笑意。
+You assemble %s and install it in your exoskeleton!	你组装了{1}，并将它安装到你的外骨骼上！
+You don't have room to hold a gizmo! Drop something first.	你身上没有空位放奇巧装置了！先丢弃些东西吧。
+Your brain swirls with designs for %s. You just need some more time...	你脑海中翻涌着{1}的设计蓝图。你只需要再多一点时间……
+%s %s free of %s!	{1}{2}挣脱了{3}！
+%s %s %s grip on %s.	{1}{2}{3}对{4}的束缚。
+%s %s constricted%s%s	{1}{2}被缠住了{3}{4}
+%s %s with %s%s	{1}与{3}{2}{4}
+%s %s into %s%s	{1}{2}撞入{3}{4}
+%s violently %s moving%s	{1}猛烈地{2}移动{3}
+%s %s knocked back%s%s.	{1}{2}被击退{3}{4}。
+%s sends you backwards.	{1}将你震退了。
+%s is knocked back by %s.	{1}被{2}击退了。
+Adjust (g)ear, (s)pells, (a)bilities, (p)otions, sc(r)olls or e(v)ocables? 	调整(g)装备、(s)法术、(a)技能、(p)药水、(r)卷轴还是(v)魔具？ 
+Adjust which spell? 	要调整哪个法术？ 
+You don't know that spell.	你并未学会那个法术。
+Adjust to which letter? 	要调整到哪个字母？ 
+You don't currently have any abilities.	你当前没有任何可用技能。
+Adjust which ability? 	要调整哪个技能？ 
+No such ability.	没有这个技能。
+Adjust to which letter?	要调整到哪个字母？
+The sanctuary starts shrinking.	圣域开始收缩了。
+The sanctuary disappears.	圣域消失了。
+By Zin's power, the foul cloud within the sanctuary is swept away.	在津的神力之下，圣域内的污浊云雾被一扫而空。
+By Zin's power, all foul fumes within the sanctuary are swept away.	在津的神力之下，圣域内的一切污浊毒气被一扫而空。
+By Zin's power, all blood is cleared from the sanctuary.	在津的神力之下，圣域内的所有血迹都被涤净了。
+The monsters scatter in all directions!	怪物们向四面八方逃散了！
+Book-keeping says faction_a has negative active members.	账目记录显示 faction_a 的存活成员数为负。
+Book-keeping says faction_b has negative active members.	账目记录显示 faction_b 的存活成员数为负。
+Book-keeping error in faction member count: %d:%d instead of %d:%d	阵营成员计数记录出错：{1}:{2}，实际应为 {3}:{4}
+Both factions alive but one declared the winner.	双方阵营均有存活成员，却已判定其中一方获胜。
+ERROR: Both sides have spawners, but the active member count of one side has been reduced to zero!	错误：双方均有刷怪器，但其中一方的存活成员数已归零！
+---- Turn #%d ----	---- 第 {1} 回合 ----
+Cancelling contest at user request	应用户要求取消对决
+Tie declared, but faction_a won.	判定为平局，但实际是 faction_a 获胜。
+Tie declared, but faction_b won.	判定为平局，但实际是 faction_b 获胜。
+*BOTH* factions won?!	*双方*阵营都赢了？！
+Faction_a real winner.	Faction_a 才是真正的胜者。
+Faction_b real winner.	Faction_b 才是真正的胜者。
+Both sides dead.	双方全灭。
+Last arena monster was dismissed.	竞技场最后一只怪物已被遣散。
+Ignoring fixed artefact property %s with value %d that's incompatible with the item %s.	正在忽略与物品 {3} 不兼容的固定神器属性 {1}（数值 {2}）。
+%s %s %s vigour!	{1}{2}{3}的活力！
+You catch %s completely off-guard!	你令{1}完全措手不及！
+You %s %s from behind!	你从背后{1}{2}！
+You pounce on the unaware %s!	你猛扑向毫无察觉的{1}！
+%s fails to defend %s.	{1}未能护住{2}。
+%s draws strength from your wounds!	{1}从你的伤痛中汲取了力量！
+%s is healed.	{1}得到了治疗。
+%s is completely immune to your confusing touch!	{1}完全免疫你的混乱之触！
+%s becomes entangled by vines.	{1}被藤蔓缠住了。
+You feel devious.	你感到一阵狡黠。
+Your autodazzler retaliates!	你的自动炫目器进行了反击！
+Your paragon deflects %s attack away from you.	你的典范战偶替你偏斜了{1}攻击。
+%s stares at you suspiciously for a moment, then relaxes.	{1}警惕地盯了你片刻，随后放松了下来。
+%s trembles before you.	{1}在你面前瑟瑟发抖。
+%s appears from out of thin air!	{1}凭空出现了！
+You hear a grinding noise.	你听到一阵摩擦的响声。
+The damaged grate falls apart.	破损的铁栅栏坍塌解体了。
+%s %s shatters into small pieces.	{1}{2}碎裂成了无数碎片。
+%s appears from out of your range of vision.	{1}从你的视野之外现身。
+The mercury splashes!	水银四溅！
+The bolas passes through %s!	飞锤穿过了{1}！
+The bolas warps around %s and binds %s in place!	飞锤缠绕住{1}，将{2}死死束缚在原地！
+You have difficulty breathing.	你感到呼吸困难。
+%s life force is offered up.	{1}生命力被献祭了。
+%s %s healed.	{1}{2}得到了治疗。
+%s %s life force from %s%s	{1}从{3}身上{2}生命力{4}
+You feel life coursing into your body%s	你感到生机涌入你的体内{1}
+Your projectile teleports!	你的投射物发生了传送！
+The wave splashes down.	波涛拍落下来。
+You hear a splash.	你听见一声溅水声。
+The mud splashes down.	泥浆四溅而下。
+You hear a sizzling sound!	你听见一阵嘶嘶声！
+Your %s blocks the %s... and reflects it back!	你的{1}格挡了{2}……并将其反弹了回去！
+You block the %s... and reflect it back!	你格挡了{1}……并将其反弹了回去！
+You block the %s.	你格挡了{1}。
+The %s is repelled.	{1}被弹开了。
+The %s misses you.	{1}没有击中你。
+Something tries to affect you, but you %s.	某种力量试图影响你，但你{1}。
+You%s	你{1}
+Your will lashes out at %s%s	你的意志猛击向{1}{2}
+Strange energies course through your body.	奇异的能量流遍你的全身。
+Your will is overpowered!	你的意志被压制了！
+This spell isn't strong enough to banish yourself.	这个法术的威力不足以放逐你自己。
+Pain shoots through your body!	剧痛贯穿了你的全身！
+You convulse!	你浑身抽搐起来！
+Your mind is blasted!	你的心智遭到轰击！
+You feel a momentary urge to oink.	你瞬间有种想学猪叫的冲动。
+You feel %sfirmly anchored in space.	你感到自己{1}被牢牢锚定在空间中。
+Your teleport is interrupted.	你的传送被打断了。
+You feel yourself grow more vulnerable to poison.	你感到自己对毒素变得更加脆弱。
+Your magic feels %stainted.	你感到自己的魔力被{1}玷污了。
+You feel an ill-omen....	你感到一股不祥之兆……
+Your body is warped painfully!	你的躯体被痛苦地扭曲了！
+Software bugs nibble your toes!	程序漏洞啃咬着你的脚趾！
+You feel your light-headedness will last longer.	你感到你的头晕目眩还会持续更久。
+You feel light-headed.	你感到头晕目眩。
+You feel your inability to drink will last longer.	你感到自己无法饮用东西的状态还会持续更久。
+You feel unable to drink.	你感到自己无法饮用东西。
+You feel your silence will last longer.	你感到自己所处的寂静还会持续更久。
+An unnatural silence engulfs you.	一股诡异的寂静吞没了你。
+You feel your vulnerability to fire will last longer.	你感到自己对火焰的易伤状态还会持续更久。
+Cherry-coloured flames burn away your fire resistance!	樱红色的烈焰烧毁了你的火焰抗性！
+The %s %s %s!	{1}{2}{3}！
+The %s %s %s%s%s%s	{1}{2}{3}{4}{5}{6}
+You are skewered in place!	你被钉在了原地！
+You are encased in ice.	你被封冻在了寒冰之中。
+A part of your body evaporates into steam!	你身体的一部分蒸发成了蒸汽！
+%s fire resistance burns away.	{1}火焰抗性被烧毁了。
+%s %s yanked forward by the %s.	{1}{2}被{3}猛地向前拽去。
+%s blocks the %s with %s %s... and reflects it back!	{1}用{3}{4}格挡了{2}……并将其反弹了回去！
+The %s reflects off an invisible shield around %s!	{1}从{2}周围的一道无形护盾上反弹了回去！
+The %s bounces off of thin air!	{1}从半空中弹了回来！
+%s blocks the %s.	{1}格挡了{2}。
+%s absorbs the %s as it strikes your slime.	{1}在{2}击中你的黏液时将其吸收了。
+The %s passes through %s.	{1}穿过了{2}。
+The %s %s %s.	{1}{2}{3}。
+%s is dispelled%s	{1}被驱散了{2}
+%s writhes in agony%s	{1}痛苦地扭动着{2}
+%s is blasted smooth%s	{1}被轰击得表面光滑{2}
+%s mind%s blasted%s	{1}心智{2}遭到轰击{3}
+%s seems less certain of %s magic.	{1}似乎对{2}魔法没那么有把握了。
+The magic binding %s to this plane unravels!	将{1}束缚在此位面的魔法瓦解了！
+A stygian plague fills %s body.	一股冥河瘟疫充斥了{1}躯体。
+By Zin's power, the %s is contained.	借由津的神力，{1}被遏制镇压了。
+You are mesmerised by %s!	你被{1}迷惑了心神！
+You can no longer hear %s singing!	你再也听不见{1}歌唱了！
+The silence clears your mind.	寂静令你的思绪恢复清明。
+%s stops singing.	{1}停止了歌唱。
+%s loses %s grip on your mind.	{1}失去了{2}对你心智的掌控。
+You are no longer mesmerised.	你不再被迷惑了。
+Char dumped successfully.	角色档案导出成功。
+Char dumped to '%s'.	角色档案已导出至 '{1}'。
+Error opening file '%s'	打开文件 '{1}' 时出错
+The forest fire spreads!	森林大火蔓延开来！
+The rain has left you waist-deep in water!	暴雨使你陷入了齐腰深的积水中！
+You choke on the stench!	你被这股恶臭呛得喘不过气！
+The mutagenic energy flows into you.	致变能量涌入了你的体内。
+You feel dizzy.	你感到一阵晕眩。
+%s %s in the rain.	{1}在雨中{2}。
+%s %s in %s.	{1}在{3}中{2}。
+The air resumes its normal movements.	空气恢复了正常的流动。
+Couldn't open %s for writing!	无法打开 {1} 以进行写入！
+No questions found in FAQ! Please submit a bug report!	在 FAQ 中未找到任何问题！请提交错误报告！
+Pikel's spell is broken, but his former %s can only feel hate for you!	皮克尔的法术已被打破，但他曾经的{1}对你只有仇恨！
+With Pikel's spell broken, his former %s freedom.	随着皮克尔的法术被打破，他曾经的{1}自由。
+The hog vanishes!	那头猪消失了！
+Regenerating db: %s [%s]	正在重新生成数据库：{1} [{2}]
+Regenerating db: %s	正在重新生成数据库：{1}
+%s goes to deal, but finds you have enough %s cards.	{1}正要发牌，却发现你已经有足够的{2}牌了。
+You %s a card...	你{1}了一张牌……
+You are out of cards!	你的牌用光了！
+There's only one card left!	只剩下一张牌了！
+You draw... (choose one card, ? for their descriptions)	你抽牌……（选择一张牌，按 ? 查看描述）
+You radiate a wave of entropy!	你释放出一道熵之波动！
+You reveal a symbol of torment!	你揭示了一枚折磨印记！
+You begin rapidly regenerating health and magic.	你开始迅速恢复生命与法力。
+You somehow manage to escape divine attention...	你不知怎地躲过了神明的注视……
+You see a puff of smoke.	你看到一缕青烟。
+You sense the presence of something unfriendly.	你感觉到了某种不友善之物的存在。
+Clouds appear around your foes!	你的敌人周围涌现出云雾！
+You %s %s%s peal%s of thunder!	你{1}{2}{3}雷鸣{4}！
+You feel a surge of magic.	你感到一股魔力涌动。
+You have %s %s.	你{1}了{2}。
+You have %s a buggy card!	你{1}了一张有 Bug 的牌！
+Your memorisation is interrupted.	你的记忆法术被打断了。
+You stop dropping stuff.	你停止了丢弃物品。
+You stop %s your %s.	你停止了{1}你的{2}。
+You stop ascending the stairs.	你停止了上楼梯。
+You stop descending the stairs.	你停止了下楼梯。
+Your meditation is interrupted.	你的冥想被打断了。
+You stop digging.	你停止了挖掘。
+You stop transforming.	你停止了变形。
+You stop imbuing your servitor.	你停止了向你的仆从灌注。
+Your concentration is interrupted.	你的专注被打断了。
+Done waiting.	等待结束。
+You start %s your %s.	你开始{1}你的{2}。
+You start memorising the spell.	你开始记忆该法术。
+You begin to meditate on the wall.	你开始对着墙壁冥想。
+You begin to dig a shaft.	你开始挖掘竖井。
+You begin to imbue your servitor with knowledge of %s.	你开始向你的仆从灌注{1}的知识。
+You begin to imprint %s upon your paragon.	你开始将{1}铭印到你的典范之上。
+You begin untransforming.	你开始解除变形。
+You begin transforming.	你开始变形。
+You're confused, stopping %s.	你陷入混乱，停止了{1}。
+You continue untransforming.	你继续解除变形。
+You continue transforming.	你继续变形。
+You finish %s %s.	你完成了{1}{2}。
+You finish memorising.	你完成了记忆。
+You finish merging with the rock.	你完全融入了岩石之中。
+...yet there is something new on the other side. You quickly turn back.	……然而另一侧出现了新动静。你迅速退了回来。
+...and sense your way blocked. You quickly turn back.	……却感到前路受阻。你迅速退了回来。
+You finish imbuing your servitor.	你完成了对你的仆从的灌注。
+You finish imprinting the physical structure of %s upon your paragon.	你完成了将{1}的物理结构铭印到你的典范之上。
+CLua bindings not available on this build!	此构建版本未启用 CLua 绑定！
+Deactivating autopickup; reactivate with <w>%s</w>.	正在停用自动拾取；使用 <w>{1}</w> 可重新启用。
+Reactivating autopickup.	正在重新启用自动拾取。
+You sense a monster nearby.	你感知到附近有怪物。
+%s is now too close for your liking.	{1}现在离你太近，令你不安。
+%s comes into view.	{1}进入了视野。
+HP restored.	HP 已恢复。
+Magic restored.	MP 已恢复。
+Ancestor HP restored.	先祖 HP 已恢复。
+You are not religious.	你没有信仰任何神明。
+Couldn't read %s: %s	无法读取 {1}：{2}
+Failed to lock %s: %s	锁定 {1} 失败：{2}
+Your messages:	你的消息：
+Unable to write lock %s: %s	无法对 {1} 加写锁：{2}
+Beep! Your pager goes off! Use _ to check your messages.	嘀！你的寻呼机响了！按 _ 查看你的消息。
+Sorry, you haven't seen any altar yet.	抱歉，你还没有见过任何祭坛。
+Sorry, you haven't seen any shop yet.	抱歉，你还没有见过任何商店。
+Annotate which branch? (. - %s, ? - help, ! - show branch list)	为哪个分支添加批注？（. - {1}，? - 帮助，! - 显示分支列表）
+There is no level above you.	你的上方没有楼层了。
+There is no level below you in this branch.	此分支中你的下方没有楼层了。
+That's not a valid depth.	那不是一个有效的深度。
+Current level annotation: <lightgrey>%s</lightgrey>	当前楼层批注：<lightgrey>{1}</lightgrey>
+Cleared annotation.	已清除批注。
+The tide is released from %s call.	潮汐脱离了{1}呼唤。
+Not in Shoals or no heightmap; tide not available.	不在浅滩或缺少高度图；潮汐不可用。
+Tide inertia: %d. New value (smaller = faster tide) or use +/- to change tide: 	潮汐惯性：{1}。请输入新值（越小潮汐越快）或使用 +/- 调整潮汐：
+No monsters, items or features are visible.	视野内没有可见的怪物、物品或地形。
+There's something in the way.	有什么东西挡住了去路。
+You can't see that place.	你看不见那个地方。
+That would be overly suicidal.	此举无异于自寻死路。
+That would be pointless.	那样做毫无意义。
+Sorry, you can't target yourself.	抱歉，你不能以自己为目标。
+You can't see any item there.	你在那里看不到任何物品。
+Marked for pickup.	已标记为拾取目标。
+Targeting interrupted by HUP signal.	瞄准被 HUP 信号中断。
+This spell doesn't need a beam path.	这个法术不需要射线路径。
+Brought monster down to 1 HP.	已将该怪物的生命值降至 1 HP。
+There are no valid targets to list.	没有可供列出的有效目标。
+You cannot set exclusions on this level.	你无法在此楼层设置禁区。
+Placed new exclusion.	已设置新的禁区。
+Removed exclusion.	已移除禁区。
+Reduced exclusion size to a single square.	已将禁区范围缩小至单个方格。
+%s%s here.	{1}{2}在此处。
+Beware, the minotaur awaits!	当心，牛头怪正等待着你！
+Builder paused after veto; use &ctrl-r to resume.	地图生成器在否决后已暂停；请使用 &ctrl-r 继续。
+Failed to load map, reloading all maps (%s).	加载地图失败，正在重新加载所有地图（{1}）。
+Aborting &P builder on fatal lua error	因致命 Lua 错误中止 &P 地图生成器
+Builder <white>VETO</white> on fatal lua error: %s	地图生成器因致命 Lua 错误触发 <white>否决</white>：{1}
+Unable to generate level for '%s'!	无法为“{1}”生成楼层！
+branch epilogue for %s failed: %s	{1} 的分支尾声处理失败：{2}
+Multiple locations with transporter destination name %s.	存在多个名为“{1}”的传送门终点位置。
+Transporter with name %s has no corresponding destination marker.	名为“{1}”的传送门没有对应的终点标记。
+Unused transporter destination with name %s.	存在未使用的名为“{1}”的传送门终点。
+Item %s buggily placed in feature %s at (%d, %d).	物品 {1} 因程序错误被放置在位于 ({3}, {4}) 的地形 {2} 中。
+Item buggily placed out of bounds at (%d, %d).	物品因程序错误被放置在越界坐标 ({1}, {2}) 处。
+Multiple branch exits on %s	{1} 上存在多个分支出口
+Couldn't find overflow temple map '%s'!	找不到溢出神殿地图“{1}”！
+Couldn't find overflow temple tag '%s'!	找不到溢出神殿标签“{1}”！
+Overriding seed-determined temple map.	正在覆盖由种子决定的神殿地图。
+Unable to find Temple vault '%s'	无法找到神殿密室“{1}”
+Whoops, nicked a vault in slime connectivity fixup	糟糕，在修复史莱姆坑连通性时意外切到了密室
+Unable to find exit from %s	无法找到离开 {1} 的出口
+Failed to load map %s in dgn_safe_place_map, reloading all maps	在 dgn_safe_place_map 中加载地图 {1} 失败，正在重新加载所有地图
+ERROR: %s already generated somewhere else; please file a bug report.	错误：{1} 已在其他地方生成过；请提交漏洞报告。
+Ran out of altars for temple!	神殿的祭坛数量已耗尽！
+%s%s tried to place a shaft at a branch end.	{1}{2} 试图在分支尽头放置竖井。
+Char dump unsuccessful! Sorry about that.	角色档案导出失败！对此深表歉意。
+You produce a hideous howling noise!	你发出一阵毛骨悚然的凄厉嚎叫！
+Nothing answers your call.	没有任何存在回应你的呼唤。
+You can't zap that!	你无法用魔杖激发那个！
+You conserve a charge of your wand.	你节省了一次魔杖的充能。
+The now-empty wand crumbles to dust.	能量耗尽的魔杖化作了尘埃。
+You open the lid...	你打开了盒盖……
+...but nothing happens.	……但什么也没有发生。
+...and %s %s out!	……接着{1}从中{2}了出来！
+You reach into the sack...	你把手伸进袋子里……
+...and things crawl out!	……接着有东西爬了出来！
+...but only cobwebs fall out.	……但只有蛛网掉了出来。
+You can't place a gateway to a ziggurat here.	你无法在此处开启通往通天塔的传送门。
+Finish your current ziggurat first!	请先完成你当前所在的通天塔！
+You set the figurine down, and a mystic portal to a ziggurat forms.	你放下小雕像，一道通往通天塔的神秘传送门随之成型。
+A mighty gale blasts forth from the card!	一阵狂猛的飓风从卡牌中呼啸而出！
+A fierce wind blows from the card.	一阵猛烈的疾风从卡牌中吹出。
+You can't use the mirror on yourself.	你不能对自己使用镜子。
+You can't see anything there to clone.	你在那里看不到任何可供复制的目标。
+The mirror can't reflect that.	这面镜子无法映照那个目标。
+You reflect %s with the mirror!	你用镜子映照出了{1}！
+The tremorstone explodes into fragments!	震颤石炸裂成无数碎片！
+Clouds condense from the air!	空气中凝结出大片云雾！
+You crush the flux bauble in your %s and feel its energy flooding your body.	你在{1}中捏碎了流变宝珠，感受到其中的能量涌遍全身。
+The box is emptied!	盒子已经空了！
+The sack is emptied!	袋子已经空了！
+The lightning rod overheats!	闪电杖过热了！
+QUAD DAMAGE!	四倍伤害！
+The mirror clouds!	镜面变得朦胧不清！
+The tin is emptied!	锡罐已经空了！
+The condenser dries out!	凝云器枯竭了！
+Marking area around %s as unsafe for travelling.	正在将{1}周围区域标记为自动寻路危险区。
+exclusion not up-to-date: e (%d,%d) p (%d,%d)	禁区状态未更新：e ({1},{2}) p ({3},{4})
+You are terrified of %s!	你对{1}感到无比恐惧！
+You are no longer terrified.	你不再感到恐惧了。
+Incomplete or corrupted data directory '%s'	数据目录“{1}”不完整或已损坏
+Data directory '%s' found.	已找到数据目录“{1}”。
+Your summoned %s left behind.	你召唤的{1}被留在了后方。
+Your mindless puppet%s behind%s.	你那毫无心智的傀儡{1}留在了后方{2}。
+Error: you smelly wizard, how dare you enter the same level (%s) twice! It will be trampled upon return.\nThe stack has: %s.	错误：你这臭巫师，竟敢两次进入同一层（{1}）！返回时该层将被覆盖。\n堆栈内容：{2}。
+Second portal entrance for %s!	{1}出现了第二个传送门入口！
+Portal %s already exists!	传送门 {1} 已存在！
+Emergency fixup: removing player from wall at %d,%d. Please report this as a bug!	紧急修复：将玩家从位于 {1},{2} 的墙体中移出。请将此问题作为 Bug 上报！
+&P with '%s' failed; clearing force props and trying with random generation next.	使用“{1}”执行 &P 失败；正在清除强制属性，接下来将尝试随机生成。
+Level annotation: %s	楼层批注：{1}
+Fixing up corrupted PlaceInfo for %s (levels_seen is %d)	正在修复 {1} 损坏的 PlaceInfo（levels_seen 为 {2}）
+%s slides away from you right after you %s it!	{1}在你{2}后立刻从你身旁滑开了！
+%s settles down.	{1}平息了下来。
+Bones file exists but can't be opened: %s	遗骨文件存在但无法打开：{1}
+Unable to open bones file %s for writing	无法打开遗骨文件 {1} 进行写入
+Error installing bones file to %s	将遗骨文件安装至 {1} 时出错
+Failed to unlink probably corrupt bones file: %s	删除可能已损坏的遗骨文件失败：{1}
+Bones file to back up doesn't exist: %s	要备份的遗骨文件不存在：{1}
+Unable to open bones backup file %s for writing	无法打开遗骨备份文件 {1} 进行写入
+Error backing up bones file to %s	将遗骨文件备份至 {1} 时出错
+Ghost file "%s" seems to be invalid (short read); deleting it.	幽灵文件“{1}”似乎无效（读取不完整）；正在将其删除。
+Mismatch between bones backup filename '%s' and version %d.%d!	遗骨备份文件名“{1}”与版本 {2}.{3} 不匹配！
+Failed to unlink bones file: %s	删除遗骨文件失败：{1}
+Placed ghost is not alive.	放置的幽灵并非存活状态。
+Placed ghost is not MONS_PLAYER_GHOST, but %s	放置的幽灵并非 MONS_PLAYER_GHOST，而是 {1}
+ERROR: Could not lock file %s	错误：无法锁定文件 {1}
+%s reflects your damage back at you!	{1}将你的伤害反弹给了你！
+Your damage is reflected back at you!	你的伤害被反弹给了你自己！
+%s shudders%s.	{1}颤抖起来{2}。
+%s spits out another jelly.	{1}吐出了另一只果冻怪。
+%s spits out %s more jellies.	{1}又吐出了 {2} 只果冻怪。
+One of the Royal Jelly's fragments survives.	皇家果冻的其中一块碎片存活了下来。
+The dying Royal Jelly spits out %s more jellies.	垂死的皇家果冻又吐出了 {1} 只果冻怪。
+%s %s discharges%s, shocking %s%s	{1}{2}释放出电流{3}，电击了{4}{5}
+The air sparks with electricity, shocking %s%s	空气中迸发出电火花，电击了{1}{2}
+%s %s knocked back by the blast.	{1}{2}被冲击波震退。
+The injured %s weaves a defensive illusion!	受伤的{1}编织出一道防御幻象！
+%s bursts from %s!	{1}从{2}中迸发而出！
+You feel extremely nervous for a moment...	你一瞬间感到极度紧张……
+A malignant aura surrounds %s.	一股恶毒的灵气笼罩了{1}。
+A flurry of magic pours from %s injured body!	一阵狂乱的魔力从{1}受伤的躯体中倾泻而出！
+%s orb unleashes a flurry of shooting stars!	{1}宝珠释放出一阵流星雨！
+Your orb flickers with a hungry flame!	你的宝珠闪烁着贪婪的火焰！
+You consecrate your suffering and invoke the rites of blood!	你将苦痛化作圣祭，唤起血之仪典！
+Texture %s is bigger than maximum driver texture size (%d,%d vs. %d). Sprites from this texture will not display properly.	纹理 {1} 超出了驱动支持的最大纹理尺寸（{2},{3}，上限为 {4}）。来自该纹理的精灵图将无法正常显示。
+OpenGL error %s	OpenGL 错误 {1}
+Mipmap Setup: Failed to load OpenGL version.	Mipmap 初始化：加载 OpenGL 版本失败。
+Mipmap Setup: Disabled because OpenGL version: %s does not provide glGenerateMipmap.	Mipmap 初始化：已禁用，因为 OpenGL 版本 {1} 未提供 glGenerateMipmap。
+Mipmap Setup: Disabled because SDL_GL_LoadLibrary failed.	Mipmap 初始化：已禁用，因为 SDL_GL_LoadLibrary 调用失败。
+Mipmap Setup: Failed to load glGenerateMipmap function.	Mipmap 初始化：加载 glGenerateMipmap 函数失败。
+Mipmap Setup: success, loaded with OpenGL version: %s	Mipmap 初始化：成功，已随 OpenGL 版本 {1} 加载
+Mipmap Setup: skipped, not supported in this build configuration.	Mipmap 初始化：已跳过，当前构建配置不支持。
+Your %s shines brightly!	你的{1}熠熠生辉！
+You feel that you will soon be absolved of all your sins.	你感到自己很快就能洗清所有罪孽。
+You feel that your burden of sins will soon be lighter.	你感到身上的罪孽重担很快就会减轻。
+Finish your current sermon first, please.	请先完成你当前的布道。
+You're not ready to recite again yet.	你尚未准备好再次诵经。
+Your divine stamina fades away.	你的神圣耐力消退了。
+You can see no monster there to imprison!	你在那里看不到任何可监禁的怪物！
+You cannot imprison that!	你无法监禁那个！
+You cannot imprison a law-abiding creature!	你无法监禁守法生物！
+You hear a choir sing!	你听见了圣咏合唱团的歌声！
+You are suddenly bathed in radiance!	你突然沐浴在圣洁的光辉之中！
+A divine shield manifests in front of you!	一面神圣护盾在你身前显现！
+Your divine shield is renewed.	你的神圣护盾重焕光芒。
+Your divine shield fades away.	你的神圣护盾消散了。
+You feel purified!	你感到自己被净化了！
+%s grants you divine vigour.	{1}赐予你神圣活力。
+Your divine vigour fades away.	你的神圣活力消退了。
+You feel strong-willed.	你感到意志坚定。
+Your skin stops crawling.	你的皮肤不再起栗。
+You feel less strong-willed.	你感到意志不如方才坚定。
+You lift the black torch aloft and begin your conquest of %s in Yredelemnul's name!	你高举黑色火炬，以伊雷德莱姆努尔之名开启对{1}的征服！
+Yredelemnul sends servants to aid you!	伊雷德莱姆努尔派遣仆从前来助你一臂之力！
+The black torch howls with new intensity!	黑色火炬以更猛烈的威势啸鸣起来！
+%s soul %s.	{1}灵魂{2}。
+The flow of time bends around you.	时间的流动在你周围弯折。
+You can feel time thicken for a moment.	你有一瞬间感到时间变得凝滞厚重。
+You warp the flow of time around you!	你扭曲了周围的时间之流！
+You step out of the flow of time.	你踏出了时间之流。
+You return to the normal time flow.	你回到了正常的时间流中。
+Ashenzari invites you to partake of a vision and a curse%s.	阿什扎里邀你领受一道异象与一道诅咒{1}。
+Your %s glows black for a moment.	你的{1}泛起了一瞬漆黑的幽光。
+You cannot curse that!	你无法诅咒那个！
+You cannot uncurse and destroy that!	你无法解除诅咒并摧毁那件物品！
+You cannot shatter the curse on %s while it is melded with your body!	当{1}与你的身体融为一体时，你无法震碎其上的诅咒！
+You shatter the curse binding %s!	你震碎了束缚{1}的诅咒！
+%s falls away from you.	{1}从你身上脱落下来。
+(press <w>%c</w> on the <w>%s</w>bility menu to convert to Beogh)	（在<w>{2}</w>能力菜单中按 <w>{1}</w> 键以皈依贝奥格）
+The priest grants you succour and welcomes you into the fold.	祭司向你施以援手，并欢迎你加入圣教。
+The other orcs roar their approval!	其余兽人发出赞许的咆哮！
+You place your %s atop %s's lifeless body and utter a vengeful prayer.	你将你的{1}置于{2}冰冷的尸身上，低声诵念复仇的祷言。
+You reach the end of your prayer and your brethren are recalled.	你的祷告结束，同胞已被召回身边。
+%s %s%sinvigorated by your prowess.	{1} {2}{3}因你的英勇而备受鼓舞。
+Beogh appreciates your bravery.	贝奥格赞赏你的英勇。
+Your orcish features manifest fully.	你的兽人特征彻底显现。
+You swap places with your shadow and weave the vestiges of your form into it.	你与自己的暗影互换位置，并将身形的余迹织入其中。
+%s turns %s attention towards your shadow.	{1}将{2}注意力转向了你的暗影。
+The world around you is engulfed in lightless night!	你周遭的世界瞬间被无光之夜吞没！
+You grasp %s shadow with your own and put on a performance!	你用自己的影子攫住{1}暗影，上演了一场演出！
+Your performance comes to an abrupt end.	你的演出骤然落幕。
+%s shadow slips away and your performance ends.	{1}暗影悄然滑脱，你的演出就此终结。
+You need at least %d gold to purchase potions right now!	你现在至少需要 {1} 金币才能购买药水！
+Purchase which effect?	要购买哪种效果？
+You don't have enough gold for that!	你的金币不足，无法支付！
+You currently need %d gold to open negotiations with a merchant.	你目前需要 {1} 金币才能与商人展开交涉。
+No merchants are willing to come to this location.	没有商人愿意来到此地。
+You need to be standing on open floor to call a merchant.	你必须站在空旷的地面上才能召唤商人。
+Fund which merchant?	要资助哪位商人？
+You don't have enough gold to fund that merchant!	你的金币不足，无法资助那位商人！
+%s invites you to visit %s %s%s%s.	{1}邀请你光顾{2}{3}{4}{5}。
+Your bribe of %s has been exhausted.	你对{1}的贿赂已经耗尽。
+You need at least %d gold to offer a bribe.	你至少需要 {1} 金币才能行贿。
+You can't bribe %s or %s.	你无法贿赂{1}或{2}。
+You can't bribe %s.	你无法贿赂{1}。
+There is %s there.	那里有{1}。
+Clouds arounds you coalesce and take form!	你周围的云雾聚拢并凝结成形！
+There isn't enough space here!	这里的空间不够！
+Nature churns violently around you!	自然之力在你周遭狂暴翻涌！
+Ru asks you to %s.	茹要求你{1}。
+You focus your inner power and drain %s's magic in retribution!	你凝聚内在之力作为报应，吸干了{1}的魔力！
+You focus your inner power and paralyse %s in retribution!	你凝聚内在之力作为报应，麻痹了{1}！
+You focus your inner power and slow %s in retribution!	你凝聚内在之力作为报应，减速了{1}！
+You focus your inner power and blind %s in retribution!	你凝聚内在之力作为报应，致盲了{1}！
+You focus your inner power and illuminate %s in retribution!	你凝聚内在之力作为报应，照亮了{1}！
+You are restored by drawing out deep reserves of power within.	你汲取体内深藏的力量储备，恢复了状态。
+You burst free from the webs!	你挣破蛛网脱身而出！
+You burst free from the net!	你挣破大网脱身而出！
+You are too terrified to leap around!	你恐惧得动弹不得，无法跃起！
+Cancelling leap due to HUP.	因连接中断（HUP），已取消飞跃。
+You cannot leap away from %s!	你无法跃离{1}！
+You cannot leap closer to %s!	你无法跃向{1}！
+You can't leap on top of the monster!	你不能跃到怪物头顶上！
+You can't leap into the sea!	你不能跃入海中！
+You can't leap into the sea of lava!	你不能跃入熔岩之海！
+Something unexpectedly blocks you, preventing you from leaping!	某种意料之外的阻碍挡住了去路，使你无法飞跃！
+You reveal the great annihilating truth to your foes!	你向众敌揭示了那毁灭一切的宏大真理！
+You stomp with the beat, sending a shockwave through the revellers around you!	你踏着节拍重重跺脚，向周遭的狂欢者震出冲击波！
+Cancelling line pass due to HUP.	因连接中断（HUP），已取消穿行。
+You cannot move away from %s!	你无法远离{1}！
+You cannot move closer to %s!	你无法靠近{1}！
+You can't stand on top of the monster!	你不能站到怪物头上！
+You can't line pass into the sea!	你不能穿行入海！
+You can't line pass into the sea of lava!	你不能穿行进入熔岩之海！
+You can't walk through walls!	你不能穿墙而过！
+Something unexpectedly blocks you, preventing you from passing!	某种意料之外的阻碍挡住了去路，使你无法穿过！
+Cancelling grand finale due to HUP.	因连接中断（HUP），已取消终幕华章。
+You can't perceive a target there!	你无法察觉那里有目标！
+You cannot occupy %s.	你无法占据{1}。
+%s explodes violently into a cloud of jellies%s	{1}猛烈炸裂，化作一群凝胶{2}
+%s explodes violently%s	{1}猛烈爆裂{2}
+You spring back to your original position.	你弹回到了原本的位置。
+You can't make this choice while your ancestor is elsewhere.	当你的先祖身处他处时，你无法做出此选择。
+You have no ancestor to preserve!	你没有可以保留的先祖！
+%s is not nearby!	{1}不在附近！
+You can't transfer your ancestor with %s.	你无法将你的先祖与{1}换位。
+You can't transfer that.	你无法调换那个目标。
+%s can't be transferred there.	{1}无法被移换到那里。
+%s swap%s with %s!	{1}{2}与{3}互换了位置！
+Yes, %s is definitely a better name.	没错，{1}确实是个更好的名字。
+Was %s a) male, b) female, or c) neither? (Currently %s.)	{1}生前是 a) 男性，b) 女性，还是 c) 皆非？（当前为 {2}。）
+%s was always %s, you're pretty sure.	你很确定，{1}向来都是{2}。
+Cancelling wall jump due to HUP.	因连接中断（HUP），已取消踏壁飞跃。
+The air is filled with shimmering golden clouds!	空气中弥漫着闪烁的金色云雾！
+You can see no monster there to duel!	你看不到那里有可供决斗的怪物！
+You cannot duel that!	你无法与之决斗！
+You challenge %s to single combat, but %s is merely a clone!	你向{1}发起单挑，但{2}不过是个分身！
+You enter into single combat with %s!	你与{1}展开了一对一的决斗！
+You feel invigorated by the roar of the crowd!	观众的呐喊让你倍感振奋！
+You feel like a meek peon again.	你觉得自己又变回了一个卑微的小卒。
+There are no walls around you to affect.	你周围没有可供影响的墙壁。
+Slime begins to ooze from the nearby walls!	附近的墙壁开始渗出粘液！
+Your accumulated destruction dissipates without a target.	你积蓄的毁灭之力因失去目标而消散了。
+Your destruction surges wildly!	你的毁灭之力狂野地奔涌！
+%s appears in a burst of %s!	{1}在{2}的爆发中现身了！
+%s answers its master's command!	{1}响应了主人的号令！
+%s answers the call of your %s!	{1}响应了你的{2}的召唤！
+A traitorous %s dares provoke your wrath!	叛逆的{1}竟敢招惹你的怒火！
+A jealous %s pursues it!	一个心怀嫉妒的{1}追了上去！
+A rebellious %s escapes with it!	一个叛逃的{1}带着它逃走了！
+You utter a prayer to Makhleb and carve the %s into yourself.	你向马科列布低声祷告，将{1}刻入自己体内。
+You are already unleashing the legions of chaos!	你已经在释放混沌军团了！
+You carve a gateway into yourself and beckon forth the legions of chaos!	你在自己体内刻下传送门，召唤出混沌军团！
+You offer yourself as an instrument of Makhleb's will and feel overwhelming power flowing through you!	你献出自身作为马科列布意志的器具，感受到排山倒海般的力量涌流全身！
+(Slaughtering mortal victims (and sometimes even demons) will eventually satisfy Makhleb and create an exit.)	（屠戮凡人祭品——有时甚至包括恶魔——终将使马科列布满意并开辟出路。）
+%s is freed.	{1}获得了自由。
+You have no companions.	你没有任何同伴。
+Removing corrupted ex-follower from level: %s.	正在从当前楼层移除堕落的前信徒：{1}。
+Beogh sends your followers elsewhere.	贝奥格将你的追随者送往了别处。
+Beogh is disappointed with your cowardice.	贝奥格对你的怯懦感到失望。
+"Reflect upon your actions, mortal!"	“反省你的所作所为吧，凡人！”
+You release %s from your service.	你解除了{1}对你的效忠。
+You swear to avenge %s death!	你发誓要为{1}之死复仇！
+You feel as though your fallen companions have been avenged.	你感觉阵亡的同伴总算沉冤得雪。
+Your apostles return to your side.	你的使徒们回到了你身边。
+<white>%s is honoured by your kill.</white>	<white>{1}因你的杀戮而备受鼓舞。</white>
+With your torch unlit, %s soul goes wasted...	由于你的火炬未点燃，{1}的灵魂白白消散了……
+%s %ssoul becomes fuel for the torch.	{1}{2}灵魂化作了火炬的燃料。
+You hear a distant slurping noise.	你听到远处传来一阵吮吸声。
+Your resistance to fire fades away.	你的火焰抗性消退了。
+Your resistance to cold fades away.	你的冰冷抗性消退了。
+Your resistance to electricity fades away.	你的闪电抗性消退了。
+Your resistance to physical damage fades away.	你对物理伤害的抗性消退了。
+You feel %sprotected from %s.	你感到自己{1}受到针对{2}的庇护。
+Your supernatural speed expires.	你那超自然的速度消逝了。
+The heavenly storm settles.	天界风暴平息了。
+You lunge%s at %s%s.	你向{2}突刺{1}{3}。
+You spin and attack %s%s%s.	你旋身攻击了{1}{2}{3}。
+You %sattack %s from above%s.	你{1}从上方突袭{2}{3}。
+A whirlwind of blades manifests around you!	一阵刀刃旋风在你周身成形！
+This altar belongs to %s, but you can't tell which.\nPress the corresponding letter to learn more about a god, or press enter to convert or escape to cancel.	这座祭坛属于{1}，但你无法分辨具体是哪一位。\n按对应字母了解神明详情，按 Enter 键改宗，或按 Esc 键取消。
+%s accepts your prayer!	{1}接纳了你的祈祷！
+A being of your status worships no god.	以你如今的地位，不会侍奉任何神明。
+You offer a %sprayer to %s.	你向{2}献上一份{1}祈祷。
+You pay a tithe of %d gold.	你缴纳了{1}枚金币的什一税。
+You lose track of time!	你失去了时间感！
+The world leaves you behind!	世界将你抛在了身后！
+Your doom draws closer.	你的末日越来越近了。
+You feel lethargic.	你感到浑身乏力。
+Your %s grows more durable.	你的{1}变得更加坚固了。
+%s %s shrouded in protective flame, covering ground quickly, and attacking fiercely!	{1}{2}被护体烈焰笼罩，疾驰突进，攻势凶猛！
+The divine experience confuses you!	这场神圣的体验令你陷入混乱！
+The divine experience drains your vigour!	这场神圣的体验耗尽了你的精力！
+Error, no hint for '%s'.	错误：找不到 '{1}' 的提示。
+See you next game!	下局再见！
+Error, no message for '%s'.	错误：找不到 '{1}' 的消息。
+ERROR: failure writing to the logfile.	错误：写入日志文件失败。
+Options error: Bad monster_list_colour: '%s'	选项错误：无效的 monster_list_colour 配置：'{1}'
+Bad monster_list_colour key: %s\n	无效的 monster_list_colour 键值：{1}\n
+Options error: Bad custom_text_colours key: '%s'	选项错误：无效的 custom_text_colours 键值：'{1}'
+Bad custom_text_colours: %s\n	无效的 custom_text_colours 配置：{1}\n
+Unknown species choice: %s\n	未知的种族选择：{1}\n
+Unknown background choice: %s\n	未知的背景出身选择：{1}\n
+Invalid glyph override: %X	无效的字形覆盖（glyph override）：{1}
+User lua is disabled in this build! `%s`	此构建版本已禁用用户 Lua！`{1}`
+User lua is disabled in this build! (file: %s)	此构建版本已禁用用户 Lua！（文件：{1}）
+Options error: Missing colour in message_colour setting: '%s'	选项错误：message_colour 设置中缺少颜色：'{1}'
+Options error: Bad colour '%s' in message_colour setting: '%s'	选项错误：message_colour 设置中的颜色 '{1}' 无效：'{2}'
+Options error: Missing tag/color in colour mapping: '%s'	选项错误：颜色映射中缺少标签或颜色：'{1}'
+Options error: Unknown color in colour mapping: '%s'	选项错误：颜色映射中的颜色未知：'{1}'
+Options error: invalid sound mapping '%s'	选项错误：无效的音效映射 '{1}'
+Options warning: `sound` will have no effect on this build.	选项警告：`sound` 在此构建版本中无效。
+Error parsing slot mapping: '%s'\n	解析栏位映射时出错：'{1}'\n
+Error parsing consumable mapping: '%s'\n	解析消耗品映射时出错：'{1}'\n
+Setting crawl_dir to `%s`.	将 crawl_dir 设置为 `{1}`。
+Bad bindkey bracketing in '%s'	“{1}”中的 bindkey 括号格式错误
+No key in bindkey directive '%s'	bindkey 指令“{1}”中缺少按键
+Invalid keyseq '%s' in bindkey directive '%s'	bindkey 指令“{2}”中的按键序列“{1}”无效
+Invalid key '%s' in bindkey directive '%s'	bindkey 指令“{2}”中的按键“{1}”无效
+No command name for bindkey directive '%s'	bindkey 指令“{1}”中缺少命令名
+No command named '%s'	不存在名为“{1}”的命令
+lua_file failed: clua not enabled on this build!	lua_file 失败：当前构建未启用 clua！
+Options error: %s (%s:%d)	选项错误：{1}（{2}:{3}）
+%s (<w>?</w> for menu, <w>Esc</w> to quit)	{1}（按 <w>?</w> 打开菜单，按 <w>Esc</w> 退出）
+You don't have any such object.	你没有这样的物品。
+That's the wrong kind of item!	物品类型不对！
+Bad name for item name cache: %s	物品名称缓存的名称无效：{1}
+You learned that %s %s actually %s.	你得知{1}{2}其实是{3}。
+You can't wear anything.	你无法穿戴任何东西。
+You can't remove your %s, sorry.	抱歉，你无法卸下你的{1}。
+You can't %s anything in your present form.	你当前的形态无法{1}任何物品。
+You can't %s jewellery%s.	你无法{1}饰品{2}。
+You can't carry that many items.	你拿不下这么多物品。
+To do this, you must remove one of the following items:	要执行此操作，你必须先卸下以下物品之一：
+(<w>?</w> for menu, <w>Esc</w> to cancel)	（按 <w>?</w> 打开菜单，按 <w>Esc</w> 取消）
+Removing %s right now would cause you to %s!	现在卸下{1}会让你{2}！
+A cursed item is preventing you from removing %s.	一件被诅咒的物品阻止了你卸下{1}。
+You %s %s.	你{1}了{2}。
+%s is melded into your body!	{1}已融进你的身体里！
+%s is stuck to your body!	{1}牢牢粘在了你的身上！
+Your thirst for blood prevents you from unwielding your weapon!	你的嗜血渴望阻止你放下手中的武器！
+It would be unfitting for someone so glorious to remove their crown in front of an audience.	如此荣光显赫之人，怎能在众目睽睽之下摘下王冠。
+You don't have anything to inscribe.	你没有任何可以铭刻注释的物品。
+You take a swig of the potion and twirl %s.	你痛饮一口药水，顺势挽了个花挥转{1}。
+You take a swig of the potion and flex your muscles.	你痛饮一口药水，紧绷起全身肌肉。
+Your mutated metabolism churns, savouring the %s.	你异变的新陈代谢翻涌不息，细细汲取着{1}。
+The energy of discovery flows from your fingertips!	洞察万物的魔力自你指尖流淌而出！
+%s becomes incredibly heavy!	{1}变得沉重无比！
+%s projects an invisible shield of force!	{1}投射出一道无形的力场护盾！
+%s is engulfed in flames!	{1}被烈焰吞噬！
+%s is covered with a thin layer of ice!	{1}表面覆上了一层薄冰！
+%s craves living souls!	{1}渴求着鲜活的灵魂！
+%s thirsts for the lives of mortals!	{1}渴饮着凡人的性命！
+%s drips with poison.	{1}不断渗出剧毒。
+%s crackles with electricity.	{1}噼啪作响，电弧闪烁。
+%s erupts in a glittering mayhem of colour.	{1}迸发出流光溢彩的斑斓乱象。
+%s oozes corrosive slime.	{1}渗出强酸黏液。
+%s acquires a faint afterimage.	{1}浮现出一道淡薄的残影。
+%s quivers with indignation.	{1}因愤怒而震颤不止。
+%s thrums with vital power.	{1}嗡鸣着澎湃的生命之力。
+%s erupts in a tangle of vines.	{1}猛然蔓生出纠缠的藤蔓。
+%s becomes viciously sharp.	{1}变得无比锋利，寒光凛冽。
+%s begins to exert an overwhelming pressure.	{1}开始散发出令人窒息的压迫感。
+%s glints wickedly in the shadows.	{1}在阴影中闪烁着阴狠的寒光。
+%s glows red for a %s.	{1}泛起红光，持续了{2}。
+%s %s green for a %s.	{1}{2}出绿光，持续了{3}。
+A wave of despondency washes over your surroundings.	一股绝望颓丧的气息席卷了你周围的空间。
+This is a scroll of acquirement!	这是一卷获物卷轴！
+Anything you acquired here would fall and be lost!	在此处获得的任何物品都会坠落并彻底遗失！
+You assume a fearsome visage.	你的面容变得狰狞可怖。
+The creatures around you are filled with an inner flame!	你周围的生物体内充盈着炽烈心火！
+The air around you briefly surges with heat, but it dissipates.	你周围的空气短暂泛起一股热浪，随即便消散无踪。
+It is a scroll of enchant weapon.	这是一卷武器强化卷轴。
+It is a scroll of brand weapon.	这是一卷武器附魔卷轴。
+It is a scroll of identify.	这是一卷鉴定卷轴。
+It is a scroll of enchant armour.	这是一卷护甲强化卷轴。
+This item has been removed, sorry!	抱歉，该物品已被移除！
+It is a scroll of amnesia.	这是一卷遗忘卷轴。
+You feel forgetful for a moment.	你一瞬间感到记忆模糊。
+Read a buggy scroll, please report this.	读到了存在 Bug 的卷轴，请向开发者反馈此问题。
+It %s %s.	它{1}{2}。
+%s responds to your shapeshifting skill and transforms into a %s!	{1}响应你的变形技艺，化作了一件{2}！
+You can't pick that up.	你无法拾取那个物品。
+Too many items on level, removing some.	本层物品过多，正在移除部分物品。
+Item %s claims to be held by monster %s, but it isn't in the monster's inventory.	物品 {1} 声称由怪物 {2} 持有，但并不在该怪物的物品栏中。
+BUG WARNING: Problems unlinking item '%s', (%d, %d)!!!	BUG 警告：解除物品“{1}”的链接时出错，坐标 ({2}, {3})！！！
+BUG WARNING: Item didn't seem to be linked at all.	BUG 警告：该物品似乎根本未被链接。
+Items here: %s.	此处的物品：{1}。
+Things that are here:	此处的物品有：
+There are no items here.	这里没有任何物品。
+There are no objects that can be picked up here.	这里没有可以拾取的物品。
+There are several objects here.	这里有几件物品。
+You now have %d gold piece%s%s.	你现在拥有 {1} 枚金币{2}{3}。
+%s burns to shimmering ash in your grasp.	{1}在你手中燃尽，化作一捧微光闪烁的飞灰。
+You pick up %s and begin reading...	你拾起{1}，开始研读……
+Unfortunately, you learned nothing new or useful.	遗憾的是，你并未学到任何新颖或有用的知识。
+You pick up %s. Unfortunately, it's quite useless to you.	你拾起{1}。遗憾的是，它对你而言毫无用处。
+You pick up %s, but it has nothing more to teach you.	你拾起{1}，但它已无更多知识可教予你。
+You pick up another %s and continue studying.	你拾起又一本{1}，继续研习。
+You pick up %s and begin studying.	你拾起{1}，开始研习。
+You pick up the %s rune and feel its power.	你拾起{1}符文，感受到其中蕴含的力量。
+You have collected all the runes! Now go and win!	你已集齐所有符文！现在去夺取胜利吧！
+%d runes! That's enough to enter the realm of Zot.	{1} 枚符文！这已足以踏入佐特领域。
+You've emptied out Pandemonium! Nothing left here but demons.	你已搜空万魔殿！此处除恶魔外再无一物。
+You now have %d runes.	你现在拥有 {1} 枚符文。
+Press } to see all the runes you have collected.	按 } 查看你已收集的所有符文。
+You feel the abyssal rune guiding you out of this place.	你感到深渊符文正在指引你离开此地。
+You pick up %s and feel its impossibly delicate weight in your %s.	你拾起{1}，在你的{2}中感受到它精巧得不可思议的重量。
+You've found all the gems! Together, they sparkle an otherworldly %s!	你已找齐所有宝石！它们交相辉映，闪烁着超凡脱俗的{1}光芒！
+Press } and ! to see all the gems you have collected.	按 } 再按 ! 查看你已收集的所有宝石。
+You pick up the Orb of Zot!	你拾起了佐特宝珠！
+Zot can harm you no longer.	佐特再也无法伤害你了。
+%s%s (gained %d)	{1}{2}（新增 {3}）
+%s cannot be improved any further.	{1}已无法进一步强化。
+%s (improved by +1).	{1}（强化 +1）。
+%s (gained %d charge%s)	{1}（获得 {2} 次充能{3}）
+You see here %s.	你看到这里有{1}。
+That is permanently installed in your exoskeleton.	它已永久安装在你的外骨骼中。
+You will have to take that off first.	你必须先将其卸下。
+Too many items on this level, not dropping the item.	本层物品过多，无法丢弃该物品。
+You drop %s.	你丢下了{1}。
+No item to drop.	没有可丢弃的物品。
+Autopickup disabled for %s.	已禁用{1}的自动拾取。
+Autopickup disabled for %d items.	已禁用 {1} 件物品的自动拾取。
+ch_force_autopickup failed: %s	ch_force_autopickup 失败：{1}
+weird detected item	异常的已探测物品
+undefined item	未定义物品
+weird item subtype and no info	异常物品子类型且无相关信息
+huge item subtype	过大的物品子类型
+unided item of a type that can't be	不应存在未鉴定状态的物品类型
+item color invalid	物品颜色无效
+item has uninitialized rnd	物品的 rnd 字段未初始化
+Which rune (ESC to exit)? 	选择哪枚符文（按 ESC 退出）？ 
+Sorry, no books on that skill today.	抱歉，今日没有关于该技能的典籍。
+That parchment doesn't seem to exist.	那卷羊皮纸似乎并不存在。
+You have identified the last %s.	你已鉴定了最后一种{1}。
+You welcome %s%s into your grasp.	你将{1}{2}迎入掌中。
+You whisper farewell to %s.	你低声向{1}道别。
+call_dlua: cannot pass non-scalars yet (TODO)	call_dlua：暂不支持传递非标量参数（TODO）
+Bad unique tracking: %s placed=%d was_set=%d is_set=%d	独特怪物追踪异常：{1} placed={2} was_set={3} is_set={4}
+dgn.set_random_mon_list() : colour for %s being ignored.	dgn.set_random_mon_list()：已忽略 {1} 的颜色设置。
+dgn.set_random_mon_list() : items for %s being ignored.	dgn.set_random_mon_list()：已忽略 {1} 的物品设置。
+Turn is over	回合已结束
+Bad item	无效物品
+Item is not equipped	该物品未装备
+That species isn't available.	该种族不可用。
+Can't change to invalid xl %d	无法切换至无效的等级(XL) {1}
+(Key replay ran out of keys)	（按键回放已耗尽按键）
+Flushing non-empty key buffer (Buffer is '%s')	正在清空非空按键缓冲区（缓冲区内容为“{1}”）
+Flushing non-empty key buffer	正在清空非空按键缓冲区
+key_to_command(): command '%s' (%d:%d) wrong for desired context %d	key_to_command()：指令“{1}”({2}:{3}) 不适用于目标上下文 {4}
+Cannot bind command #%d to a key.	无法将指令 #{1} 绑定到按键。
+Cannot bind command '%s' to a key.	无法将指令“{1}”绑定到按键。
+Ignoring menu bindkey of %s for webtiles client	已为 WebTiles 客户端忽略 {1} 的菜单按键绑定
+Cannot bind user function keys to a command.	无法将用户功能键绑定到指令。
+Cannot bind synthetic keys to a command.	无法将合成按键绑定到指令。
+Key %d in context %d cannot be rebound.	上下文 {2} 中的按键 {1} 无法重新绑定。
+Press <w>?</w> for a list of commands and other information.	按 <w>?</w> 查看指令列表及其他信息。
+You begin with %s%s%s.	你初始携带了{1}{2}{3}。
+You can't repeat informational commands.	你无法重复信息查询类指令。
+You can't repeat multi-turn commands.	你无法重复多回合指令。
+You can't repeat that command.	你无法重复该指令。
+You can't repeat map commands.	你无法重复地图指令。
+You can't repeat mouse clicks or movements.	你无法重复鼠标点击或移动操作。
+You can't repeat the repeat command!	你不能重复“重复”指令！
+Why would you want to repeat a run command?	你为何要重复奔跑指令呢？
+No previous command to repeat.	没有可重复的上一条指令。
+Unknown command, not repeating.	未知指令，不予重复。
+Infinite lua loop detected, aborting.	检测到 Lua 死循环，正在中止。
+Banning ready() after %d throttles	在 {1} 次节流限制后禁用 ready()
+You can't repeat %s actions.	你无法重复{1}行动。
+It simply wouldn't do to leave so soon after announcing yourself.	刚自报家门便如此匆忙离去，未免太失礼数。
+There is nothing on the other side of the stone arch.	石拱门的另一侧空无一物。
+This shop appears to be closed.	这家商店似乎已经打烊了。
+A magical barricade bars your way!	一道魔法屏障挡住了你的去路！
+You can't go down here!	你不能从这里下去！
+You can't go up here!	你不能从这里上去！
+You need a rune to leave the Vaults.	你需要一枚符文才能离开宝库。
+You need at least %d runes to enter the Realm of Zot.	你需要至少 {1} 枚符文才能进入佐特领域。
+The stairs are too slimy for you to climb back up!	楼梯太过黏滑，你无法爬回去！
+This transporter is marked as excluded!	这个传送阵已被标记为禁区！
+Alright, then stay!	好吧，那就留在这儿！
+The transporter is blocked on the other side!	传送阵的另一端被堵住了！
+The transporter is blocked by a creature on the other side!	传送阵的另一端被一个生物堵住了！
+You enter the transporter and appear at another place.	你踏入传送阵，现身于另一处所在。
+You are a level %d %s %s.	你是 {1} 级的{2}{3}。
+You are %d%% of the way to level %d.	你距离升到 {2} 级已完成 {1}%。
+I'm sorry, level %d is as high as you can go.	抱歉，{1} 级已经是你能达到的最高等级了。
+With the way you've been playing, I'm surprised you got this far.	就凭你这一路的打法，你能走到这一步真令人惊讶。
+You'll get an extra life in %d.%02d levels' worth of XP.	再获得相当于 {1}.{2} 级的经验值，你将得到一条额外生命。
+If you died right now, you'd get an extra life in %d.%02d levels' worth of XP.	如果你现在死去，再获得相当于 {1}.{2} 级的经验值便可得到一条额外生命。
+Cannot rest while time is frozen.	时间静止时无法休息。
+You start waiting.	你开始等待。
+You start resting.	你开始休息。
+Move the cursor to view the level map, or type <w>?</w> for a list of commands.	移动光标以查看当前层地图，或输入 <w>?</w> 查看指令列表。
+Returning to the game...	正在返回游戏……
+No %squiver actions available for cycling.%s	没有可供轮换的{1}快捷动作。{2}
+You have %d gold piece%s.	你拥有 {1} 枚金币{2}。
+You also have %d voucher%s.	你还有 {1} 张代金券{2}。
+You should not fight recklessly!	你不该鲁莽迎战！
+Nothing quivered!	未设置任何快捷动作！
+Autopickup is now %s.	自动拾取现已{1}。
+Sound effects are now %s.	音效现已{1}。
+Saving game... please wait.	正在保存游戏……请稍候。
+Unknown command. (For a list of commands type <w>?\\?</w>.)	未知指令。（输入 <w>?\\?</w> 查看指令列表。）
+Unknown command.	未知指令。
+You have a vision of a gate.	你脑海中浮现出一道传送门的幻象。
+You have a vision of multiple gates.	你脑海中浮现出多道传送门的幻象。
+Your passage of Golubria closes with a snap!	你的戈卢布里亚通道啪地一声闭合了！
+You hear a snapping sound.	你听到啪的一声脆响。
+Outside, the world ends.	外面已是世界的尽头。
+Sorry, but your quest for the Orb is now rather pointless. You quit...	抱歉，你对佐特宝珠的追寻如今已毫无意义。你放弃了冒险……
+You feel a strong urge to attack something.	你感到一股强烈的冲动，渴望向什么东西发起攻击。
+You feel your anger nearly subside.	你感到自己的怒火几近平息。
+Your blood rage is quickly leaving you.	你的嗜血狂怒正在迅速消退。
+(Key replay stole keys)	（按键回放占用了按键）
+You must enter the number of times for the command to repeat.	你必须输入指令要重复执行的次数。
+Enter command to be repeated: 	请输入要重复的指令：
+Can't re-do previous command from within a macro.	无法在宏命令内部重做上一条指令。
+Trying to re-do re-do command, aborting.	试图重做“重做”指令，正在中止。
+<cyan>Lucky! %s was actually %s</cyan>!	<cyan>好险！{1}其实是{2}</cyan>！
+Running generate_weapon_item tests.	正在运行 generate_weapon_item 测试。
+Running generate_armour_item tests.	正在运行 generate_armour_item 测试。
+Running acquirement tests.	正在运行获取（acquirement）测试。
+Clearing travel trail.	正在清除寻路轨迹。
+Clearing monster memory.	正在清除怪物记忆。
+You feel aware of your surroundings.	你感觉对周围环境了如指掌。
+adding %s on index %d (%d)	正在将 {1} 添加至索引 {2}（{3}）
+dgn_set_map failed for '%s': %s	dgn_set_map 对“{1}”执行失败：{2}
+dgn_set_map failed: %s	dgn_set_map 执行失败：{1}
+Lua error copying hook (%s) from '%s' to '%s': %s	将钩子（{1}）从“{2}”复制到“{3}”时发生 Lua 错误：{4}
+Lua error running hook '%s' on map '%s': %s	在地图“{2}”上运行钩子“{1}”时发生 Lua 错误：{3}
+lua_marker exec error: %s	lua_marker 执行错误：{1}
+lua_marker load error: %s	lua_marker 加载错误：{1}
+lua_marker_mapless exec error: %s	lua_marker_mapless 执行错误：{1}
+lua_marker: Expected table, didn't get it.	lua_marker：预期为 table，但未获取到。
+Couldn't find table.	找不到 table。
+mlua error: %s	mlua 错误：{1}
+notify_dgn_event: Lua error: %s	notify_dgn_event：Lua 错误：{1}
+Lua marker property (%s) error: %s	Lua 标记属性（{1}）错误：{2}
+Fatal lua error%s: %s	致命 Lua 错误{1}：{2}
+Regenerating des: %s	正在重新生成 des：{1}
+Lua error (map %s)%s: %s	Lua 错误（地图 {1}）{2}：{3}
+%s strikes at %s from the darkness!	{1}从黑暗中向{2}发动突袭！
+The grapnel guides your strike.	钩爪引导着你的攻击。
+%s turn%s aside %s attack!	{1}{2}格开了{3}攻击！
+%s %s %s attack.	{1}{2}了{3}攻击。
+%s is struck blind by the light of your shield.	{1}被你盾牌绽放的光芒刺瞎了双眼。
+%s%s misses %s.	{1}{2}未能击中{3}。
+You furiously retaliate!	你狂怒地展开反击！
+You knock %s out of %s grip!	你将{1}从{2}手中击落！
+You sink your fangs into %s and drink %s %s.	你将獠牙刺入{1}，吸饮{2}{3}。
+You sink your fangs into %s and drain %s dry!	你将獠牙刺入{1}，把{2}吸干殆尽！
+%s crush%s %s against the %s%s	{1}{2}将{3}重重撞向{4}{5}
+The last of your unstable energy dissipates and you return to your previous form.	你体内最后一丝不稳定的能量消散了，你恢复了原本的形态。
+You feel the transmutational energy in your body is nearly expended.	你感到体内的蜕变能量已近枯竭。
+%s orb emits a pulse of dizzying energy.	{1}宝珠释放出一道令人眩晕的能量脉冲。
+Mushrooms sprout behind %s.	{1}身后冒出了蘑菇。
+%s %s %s but %s no damage.	{1}{2}{3}，但{4}未造成伤害。
+%s and strikes %s%s	{1}并击中了{2}{3}
+%s is engulfed in spores.	{1}被孢子吞没了。
+your slimy shroud breaks as it bends %s attack away%s	你的黏液裹尸布偏折了{1}攻击，自身也随之碎裂{2}
+You devour %s%s!	你吞噬了{1}{2}！
+It tastes like %s.	它尝起来像{1}。
+Spicy!	真辣！
+You spit out %s as %s %s & %s in your maw!	随着{2}在你大嘴中{3}又{4}，你把{1}吐了出来！
+You revel in your kill!	你陶醉于这次杀戮！
+You raise your head to howl, but no sound comes out.	你仰头欲嚎，却发不出任何声音。
+You let out a blood-chilling howl!	你发出一声令人毛骨悚然的嚎叫！
+%s freezes in fear!	{1}吓得僵在原地！
+You attempt to attack %s, but flinch away in fear!	你试图攻击{1}，却因恐惧而退缩了！
+%s %s flashes viciously!	{1}{2}闪烁着凶狠的寒光！
+Your %s misses %s.	你的{1}未能击中{2}。
+You %s %s%s.	你{1}{2}{3}。
+You sap %s willpower!	你削弱了{1}意志力！
+You drain %s %s.	你吸取了{1}{2}。
+You feel invigorated.	你感到精力充沛。
+You%s miss %s%s.	你{1}未击中{2}{3}。
+%s fire resistance is stripped away!	{1}火焰抗性被剥夺了！
+The flame cauterises the wound!	火焰灼烧封闭了伤口！
+%s %s %s last head off!	{1}{2}下了{3}最后一颗头颅！
+%s %s one of %s heads off!	{1}{2}下了{3}一颗头颅！
+You draw in some of the released energy.	你吸收了部分释放出的能量。
+You %s %s%s%s%s%s%s	你{1}{2}{3}{4}{5}{6}{7}
+%s poisons %s!	{1}使{2}中毒了！
+%s %s engulfed in flames%s	{1}{2}被烈焰吞没{3}
+%s %s vitality from %s injuries!	{1}从{3}伤势中{2}了生机！
+%s %s engulfed in a cloud of dizzying spores!	{1}{2}被一团令人眩晕的孢子云吞没！
+%s %s afflicted by dizzying energies!	{1}{2}受到眩晕能量的侵袭！
+%s %s skewered by barbed spikes.	{1}{2}被倒刺尖桩刺穿。
+Your divine stamina protects you from poison!	你的神圣耐力使你免受毒素侵害！
+%s drains %s %s.	{1}吸取了{2}{3}。
+A spider bursts forth from the wound!	一只蜘蛛从伤口中破体而出！
+Faint brimstone surges around %s!	微弱的硫磺气息在{1}周围涌动！
+%s %s engulfed in a cloud of soporific spores!	{1}{2}被一团催眠孢子云吞没！
+You %s!	你{1}！
+%s vents fumes.	{1}喷吐出烟气。
+The eyeballs on your body gaze at %s.	你身上的眼球凝视着{1}。
+Your tendrils lash around %s %s and pull it to the ground!	你的触须缠住{1}{2}，将其拽倒在地！
+%s %s struck by %s %s.	{1}{2}被{3}{4}击中。
+%s is seared by the foul flame within you%s	{1}被你体内的污秽烈焰灼伤{2}
+You emit a cloud of foul miasma!	你释放出一团恶臭瘴气！
+%s riposte%s.	{1}发动反击{2}。
+%s %s held in place!	{1}{2}被定在原地！
+%s %s %s ground!	{1}{2}{3}地面！
+%s %s backwards!	{1}向后{2}！
+%s drags %s backwards!	{1}将{2}向后拖去！
+Your spellmotor activates!	你的法术引擎启动了！
+You rip the existence from %s to re-knit yourself!	你从{1}身上撕裂存在之力以重塑自身！
+oops, hit overflow	糟糕，命中溢出
+Something appears %s!	{1}出现了某种东西！
+Nothing appears to happen.	似乎什么也没发生。
+You are unaffected.	你未受影响。
+You resist.	你抵抗住了。
+You partially resist.	你部分抵抗住了。
+You are too berserk!	你太狂暴了！
+You are too confused!	你神志太混乱了！
+You can't do that in your present form.	你当前的形态无法这么做。
+You aren't carrying anything.	你身上没有携带任何物品。
+You can't do that yet.	你还不能这么做。
+Okay, then.	那好吧。
+Why would you want to do that?	你为什么要这么做？
+There's nothing there!	那里什么都没有！
+There's nothing close enough!	附近没有足够近的目标！
+The spell fizzles.	法术哑火了。
+Huh?	嗯？
+Your mouth is %s empty.	你的嘴{1}空无一物。
+You are %s empty-clawed.	你的利爪{1}空无一物。
+You are %s empty-tentacled.	你的触手{1}空无一物。
+You are %s empty-handed.	你{1}两手空空。
+You blink.	你闪烁了一下。
+You feel a strange sense of stasis.	你感到一种奇异的停滞感。
+You don't know any spells.	你尚未习得任何法术。
+You feel your magic capacity increase.	你感到自己的魔力上限提升了。
+You feel your magic capacity decrease.	你感到自己的魔力上限下降了。
+You feel momentarily disoriented.	你感到一阵短暂的晕眩。
+You detect nothing.	你什么也没有探测到。
+You cannot move.	你无法移动。
+You die...	你死了……
+You see a ghostly outline there, and the spell fizzles.	你在那里看到一道幽灵般的轮廓，法术随即哑火了。
+Your health is already full.	你的生命值已经满了。
+Your reserves of magic are already full.	你的魔力储备已经满了。
+You feel better.	你感觉好些了。
+You feel your power returning.	你感到力量正在恢复。
+You feel momentarily drained.	你感到一阵短暂的精气枯竭。
+You suddenly feel drained of magical energy!	你突然感到体内魔力被抽空了！
+Your god isn't willing to do this for you now.	你的神明现在不愿为你做这件事。
+There is no available space!	没有可用的空间了！
+Your stasis prevents you from teleporting.	你的滞留状态使你无法传送。
+You spin around.	你转了一圈。
+You swap places with %s.	你与{1}交换了位置。
+%s separates from %s.	{1}从{2}身上分离了出来。
+%s splits.	{1}分裂了。
+Two slime creatures merge to form %s.	两只史莱姆生物融合成了{1}。
+Something merges into %s, and it vanishes!	有什么东西融入了{1}，随后消失了！
+%s merges with something you can't see.	{1}与某个你看不见的东西融合了。
+A slime creature is ejected from %s body as it begins to warp and change.	一只史莱姆生物从{1}开始扭曲异变的身体里被弹射了出来。
+%d slime creatures are ejected from %s body as it begins to warp and change.	{1}只史莱姆生物从{2}开始扭曲异变的身体里被弹射了出来。
+%s sacrifices itself to reknit %s!	{1}牺牲了自己来重塑{2}！
+%s assumes the form of %s%s!	{1}化作了{2}{3}的形态！
+Jet-black ravens fly out from beneath %s foliage!	漆黑的渡鸦从{1}枝叶下振翅飞出！
+Angry insects surge out from beneath %s foliage!	狂躁的虫群从{1}枝叶下蜂拥而出！
+%s absorbs %d nearby slime creatures and %s.	{1}吞噬了附近的{2}只史莱姆生物，并{3}。
+%s absorbs a nearby slime creature and %s.	{1}吞噬了附近的一只史莱姆生物，并{2}。
+%s ignites a memory of %s%s.	{1}点燃了一段关于{2}{3}的记忆。
+The solar flare engulfs %s%s.	烈阳耀斑吞没了{1}{2}。
+You feel the power of Zot begin to gather its forces!	你感到佐特之力正开始集结它的爪牙！
+You redirect %s's attack!	你偏转了{1}的攻击！
+%s swoops through the air toward %s!	{1}凌空扑向了{2}！
+%s slips past %s!	{1}闪身掠过了{2}！
+%s slams into %s and falls apart!	{1}狠狠撞上{2}并碎裂解体！
+%s crushes %s against %s and falls apart!	{1}将{2}猛撞在{3}上，随后碎裂解体！
+%s crumbles against %s.	{1}撞在{2}上碎裂了。
+%s is abraded by the %s and falls apart.	{1}被{2}磨蚀并碎裂解体。
+You hear a zap.	你听到一道法术激射的声响。
+Monster %s became detached from env.mgrid in handle_monster_move() loop	怪物 {1} 在 handle_monster_move() 循环中脱离了 env.mgrid
+You hear a loud crackle.	你听到一阵响亮的噼啪声。
+Something you can't see is thrashing in a web.	有个你看不见的东西正在蛛网中剧烈挣扎。
+Something wriggles in the net.	有什么东西正在网中扭动挣扎。
+The net rips apart, and %s comes free!	捕网撕裂开来，{1}挣脱了束缚！
+All of a sudden the net rips apart!	捕网骤然撕裂开来！
+You feel yourself growing ill in the presence of %s.	在{1}面前，你感到身体愈发不适。
+%s watery aura covers %s.	{1}水漾灵光笼罩了{2}。
+%s leaves your sight.	{1}离开了你的视线。
+You hear a squelching noise.	你听到一阵黏腻的扑哧声。
+You hear a%s slurping noise.	你听到一阵{1}吸吮声。
+Something unseen %s	某种无形之物{1}
+The door bursts into shrapnel!	门轰然炸成碎片！
+The door mysteriously vanishes.	那扇门神秘地消失了。
+%s rages.	{1}陷入狂怒。
+%s knocks down a tree!	{1}撞倒了一棵树！
+You hear a sizzling sound.	你听到一阵滋滋的灼烧声。
+Being near %s leaves you feeling lethargic.	靠近{1}让你感到浑身倦怠。
+%s gaze reveals you to all!	{1}凝视将你的行踪暴露于众目睽睽之下！
+AI debug: mon %d behv=%d foe=%d pos=%d %d target=%d %d	AI 调试：mon {1} behv={2} foe={3} pos={4} {5} target={6} {7}
+It's been too long! Stop travelling.	耗时过久！停止自动行进。
+%s attack snaps %s out of %s fear.	{1}攻击使{2}摆脱了{3}恐惧。
+%s snaps out of %s daze.	{1}从{2}迷茫中清醒了过来。
+The shaft crumbles and collapses.	竖井崩塌陷落了。
+%s liquefies the ground around %s!	{1}将{2}周围的地面液化了！
+Mutagenic energy flows into you.	致变能量涌入了你的体内。
+Failed to place prism at (%d, %d)	未能在 ({1}, {2}) 处放置棱镜
+%s is pinned to %s own shadow.	{1}被钉在了{2}自己的影子上。
+%s draws nearby shadows into %s.	{1}将周围的阴影吸入{2}体内。
+%s shreds %s%s	{1}撕碎了{2}{3}
+You feel a dangerous fate closing in on you...	你感到凶险的宿命正步步逼近……
+You feel very mighty all of a sudden.	你突然感到力量澎湃。
+You fade into invisibility!	你的身影渐渐隐去，陷入了隐形！
+You fade further into invisibility.	你的身影进一步淡化，愈发难以察觉。
+%s smites you!	{1}对你降下惩戒！
+Something gnaws heavily on your mind!	有什么东西正狠狠啃噬着你的心智！
+Something gnaws on your mind!	有什么东西正在啃噬你的心智！
+You feel your power leaking away.	你感到自己的力量正在流失。
+A beckoning whirlwind drags %s forward!	一道牵引旋风将{1}拽向前方！
+A beckoning whirlwind swirls around %s.	一股牵引旋风在{1}周围盘旋。
+Stolen life floods into %s!	被窃取的生命力涌入{1}体内！
+Stolen life floods into an unseen void!	被窃取的生命力涌入无形的虚空！
+%s goes into a battle-frenzy!	{1}陷入了战斗狂热！
+%s picks up the pace!	{1}加快了步伐！
+%s %s go into a battle-frenzy!	{1}{2}陷入了战斗狂热！
+%s %s pick up the pace!	{1}{2}加快了步伐！
+Chaos surges forth from %s of flesh, awakening new unlife!	混沌从{1}血肉中喷涌而出，唤醒了新的死灵！
+%s corrupts the dungeon around %s!	{1}腐化了{2}周围的地牢！
+%s activates a sealing rune.	{1}激活了一枚封印符文。
+The doors slam shut!	大门轰然紧闭！
+A door slams shut!	一扇门轰然紧闭！
+You are pushed out of the doorway!	你被推出了门口！
+%s calls on %s to defend %s!	{1}号召{2}来保卫{3}！
+%s goads %s on!	{1}驱策着{2}！
+%s is recalled away.	{1}被召回传送走了。
+Sorry, this spell isn't supported for dummies!	抱歉，测试假人不支持此法术！
+Vines fly forth from the trees!	藤蔓从树丛中飞射而出！
+Thorny briars emerge from the ground!	带刺的荆棘破土而出！
+%s spells are empowered by the prayer of brilliance!	{1}法术得到了辉光祷言的强化！
+%s animating energy erupts into ghostly fire!	{1}驱体能量爆发成幽灵鬼火！
+%s collapses into a mass of ice!	{1}坍塌成一团寒冰！
+Zin's power protects your fellow warrior from evil magic!	津的神力庇护了你的战友，使其免受邪恶魔法侵害！
+Send 'em back where they came from!	把它们打回老家去！
+%s %s frozen%s	{1}{2}被冻住了{3}
+%s trance deepens.	{1}恍惚得更深了。
+%s is mesmerised by %s!	{1}被{2}迷魂蛊惑了！
+%s attempts to bespell %s!	{1}试图对{2}施放迷魂妖术！
+%s draws you further into %s thrall.	{1}将你更深地拖入{2}掌控之中。
+An aura of fear fills the air!	恐惧的光环弥漫在空气中！
+Terrible wounds spread across more of %s body!	可怕的创伤蔓延至{1}身体更多部位！
+Terrible wounds open up all over %s body!	可怕的伤口在{1}全身裂开！
+A blast of power from the earth%s strikes %s!	一阵来自大地{1}的力量冲击击中了{2}！
+Motes of dream dust float from an unseen source.%s	梦境尘埃的微粒自无形之源飘落。{1}
+Motes of dream dust float from an unseen source.	梦境尘埃的微粒自无形之源飘落。
+%s is unaffected.	{1}未受影响。
+As motes of dream dust float from an unseen source, %s falls asleep.	随着梦境尘埃的微粒自无形之源飘落，{1}陷入了沉睡。
+As the sheep sparkle%s and sway%s, %s falls asleep.	随着绵羊闪烁{1}并摇曳{2}，{3}陷入了沉睡。
+The dream sheep attempt%s to lull %s to sleep.	梦羊试图{1}哄诱{2}入睡。
+A freezing vortex appears %s%s%s!	一道冰霜漩涡出现在{1}{2}{3}！
+A freezing vortex appears out of thin air!	一道冰霜漩涡凭空出现！
+%s arms its allies with %s.	{1}用{2}武装了它的盟友。
+The water %s and strikes %s%s	水流{1}并击中了{2}{3}
+%s and strikes %s%s%s	{1}并击中了{2}{3}{4}
+The long-dead rise up around you.	长眠已久的亡者在你的周围苏醒。
+The long-dead rise up around %s.	长眠已久的亡者在{1}周围苏醒。
+You feel haunted.	你感到阴魂缠身。
+You sense an evil presence.	你察觉到一股邪恶的气息。
+%s shimmers and seems to become %s!	{1}身形闪烁，仿佛变成了{2}！
+%s commands the forest to attack, but nothing happens.	{1}命令森林发动攻击，但什么也没有发生。
+An electric hum fills the air.	空气中弥漫着电流的嗡鸣。
+A wave of cold passes over you.	一阵寒潮掠过你的全身。
+%s throws %s %s!	{1}投出了{2}{3}！
+%s unleashes a %s howl, %s	{1}发出一声{2}嚎叫，{3}
+You hear %s.	你听到了{1}。
+%s seems to step out of %s!	{1}似乎从{2}中走了出来！
+%s seems to draw %s out of %s!	{1}似乎从{3}中拉出了{2}！
+Suddenly you stand beside yourself.	突然间，你站在了另一个自己身旁。
+There is a horrible, sudden wrenching feeling in your soul!	你的灵魂突然传来一阵撕心裂肺的剧痛！
+Error, exp for monster with no damage: %s	错误，未造成伤害的怪物获得了经验值：{1}
+You feel a bit more experienced.	你感觉经验稍微丰富了一些。
+%s %s intact enough to wear.	{1}{2}尚算完好，可以穿戴。
+%s bone magically twists into %s.	{1}骨头在魔法作用下扭曲变成了{2}。
+%s rises to serve you!	{1}起身为你效力！
+%s attempts to avoid another deathblow, but is too exhausted to transform.	{1}试图再次躲避致命一击，但已精疲力竭无法变形。
+%s avoids the killing blow by scattering into a rainbow of bats!	{1}化作漫天五彩蝙蝠四散飞开，躲过了这致命一击！
+With its final breath, %s offers up its power to the beasts of the wild!	咽下最后一口气时，{1}将自己的力量献祭给了荒野百兽！
+For just a moment, %s begins to look like %s, then it explodes!	仅仅一瞬，{1}开始变得像{2}，随即猛然炸裂！
+%s wails in agony as it relives its own death.	{1}重历自身死亡的痛苦，发出凄厉的哀嚎。
+You feel as though you may have cheated fate.	你隐约觉得自己或许欺骗了命运。
+You feel an ambush drawing close....	你感觉到一场伏击正在逼近……
+Lua death function for monster '%s' didn't load: %s	怪物“{1}”的 Lua 死亡函数未能加载：{2}
+You siphon power from %s's fading %s.	你从{1}消逝的{2}中汲取了力量。
+You feel the power of %s in you as your rage grows.	随着怒火高涨，你感受到{1}的力量正在体内涌动。
+The necklace of Bloodlust glows a violent red.	嗜血项链泛起暴戾的猩红光芒。
+You feel the ancient rage of your axe.	你感受到了战斧之中蕴藏的远古狂怒。
+The wailing of the fallen reaches a fever pitch!	阵亡者的哀嚎声骤然攀至顶点！
+%s allies are healed!	{1}盟友获得了治疗！
+You feel your strength returning.	你感到力量正在恢复。
+%s falls apart, revealing its core!	{1}轰然解体，露出了它的核心！
+You feel your sun fade away.	你感到属于你的烈日逐渐消逝。
+Your magic returns to you!	你的魔力重归自身！
+%s broadcasts a psychic alarm as it %s.	{1}在{2}时发出了心灵警报。
+You feel something broadcast a psychic alarm.	你感到有某种存在发出了心灵警报。
+Tendrils of ice devour %s body!	冰霜触须吞噬了{1}身躯！
+%s is %s!	{1}{2}！
+You %s %s!	你{1}{2}！
+That felt strangely unrewarding.	那感觉莫名地毫无回报。
+A nearby %s perishes wretchedly.	附近的{1}凄惨地死去了。
+A nearby %s withers and dies.	附近的{1}枯萎死去了。
+A wave of disorienting energy ripples outward as you feel the reach of Zot diminish.	一股令人晕眩的能量波动向外扩散，你感到佐特的威压减弱了。
+%s is cast back into %s original reality.	{1}被逐回了{2}原本的现实。
+The kraken's tentacles disappear.	克拉肯的触手消失了。
+The starspawn's tentacles wither and die.	星之眷族的触手枯萎死去了。
+Plague seeps from the dead %s.	瘟疫从死去的{1}身上渗出。
+%s has departed this plane of existence.	{1}已离开了这一存在位面。
+The terrible wounds on %s body vanish.	{1}身上的可怕伤痕消失了。
+%s falls into the %s!	{1}坠入了{2}！
+You %sdetect the %s %s.	你{1}侦测到了{2}{3}。
+As %s %s, the sound returns.	随着{1}{2}，声音恢复了。
+%s appears from thin air!	{1}凭空出现了！
+%s is no longer %s.	{1}不再{2}了。
+You can %s detect %s.	你{1}能侦测到{2}。
+%s stops glowing and disappears.	{1}停止发光并消失了。
+You lose your grip on %s soul.	你失去了对{1}灵魂的控制。
+%s toxic aura wanes.	{1}剧毒光环消退了。
+%s soul is no longer bound.	{1}灵魂不再受束缚了。
+The zombie hands holding %s return to the earth.	抓住{1}的僵尸之手缩回了地下。
+The roots around %s sink back into the ground.	缠绕{1}的根须缩回了地下。
+%s finishes expelling the %s from %s %s.	{1}将{2}从{3}{4}中彻底驱离。
+%s shapes itself into a furious %s!	{1}化形为一头狂暴的{2}！
+%s is freed from %s curse.	{1}从{2}诅咒中解脱了。
+%s turns %s attention back to you.	{1}将{2}注意力转回到了你身上。
+The grapnel comes loose from %s.	抓钩从{1}身上脱落了。
+The ward upon %s fades away.	{1}身上的结界消散了。
+The pull of %s song draws you forwards.	{1}歌声的牵引将你拉向前方。
+The shadowy forms in the deep grow still as others approach.	深水中的黑影在他人靠近时归于沉寂。
+Shadowy forms rise from the deep at %s song!	随{1}歌声响起，黑影从深水中升起！
+The flames covering %s go out.	覆盖在{1}身上的火焰熄灭了。
+The portal closes; %s is severed.	传送门关闭了；{1}被切断了。
+You hear a distant and violent thrashing sound.	你听到远处传来剧烈的拍打翻腾声。
+The winds around %s start to calm down.	{1}周围的狂风开始平息下来。
+%s chant is interrupted.	{1}吟唱被打断了。
+%s stops winding %s clockwork bee.	{1}停止给{2}发条蜜蜂上弦。
+%s continues winding %s clockwork bee....	{1}继续给{2}发条蜜蜂上弦……
+The winds around %s calm down.	{1}周围的狂风平息了。
+%s song is interrupted.	{1}歌声被打断了。
+%s searing ray is interrupted.	{1}炽热射线被打断了。
+Your grip on %s soul is slipping...	你对{1}灵魂的控制正在松脱……
+No path found!	未找到路径！
+%s: Target out of reach! What now?	{1}：目标超出范围！现在怎么办？
+Need to calculate a path... (dist = %d)	需要计算路径……（距离 = {1}）
+Distance too great, don't attempt pathfinding! (%s)	距离过远，放弃寻路！（{1}）
+Need a path for %s from (%d, %d) to (%d, %d), max. dist = %d	需要为{1}寻找从 ({2}, {3}) 到 ({4}, {5}) 的路径，最大距离 = {6}
+merfolk avatar target is (%d, %d), dist = %d	人鱼化身的目标为 ({1}, {2})，距离 = {3}
+Found a path to (%d, %d) with %d surrounding water squares	已找到通往 ({1}, {2}) 的路径，周围有 {3} 格水域
+Monster %s reached target (%d, %d)	怪物 {1} 已抵达目标 ({2}, {3})
+Arrived at first waypoint.	已抵达第一个路径点。
+We reached the end of our path: stop travelling.	已抵达路径终点：停止移动。
+Next waypoint: (%d, %d)	下一个路径点：({1}, {2})
+Can't see waypoint grid.	无法看到路径点方格。
+Need to erase %d of %d waypoints.	需要清除 {2} 个路径点中的 {1} 个。
+Monster %s (pp: %d, %d) is now patrolling to (%d, %d)	怪物 {1}（巡逻点：{2}, {3}）正在巡逻前往 ({4}, {5})
+The monster is already there!	该怪物已经在那里了！
+Couldn't find a path from (%d,%d) to (%d,%d).	无法找到从 ({1},{2}) 到 ({3},{4}) 的路径。
+Looking at neighbour (%d,%d)	正在检查相邻格 ({1},{2})
+old dist: %d, new dist: %d, infinite: %d	旧距离：{1}，新距离：{2}，无穷大值：{3}
+Adding (%d,%d) to hash (total dist = %d)	将 ({1},{2}) 加入哈希表（总距离 = {3}）
+Improving (%d,%d) to total dist %d	将 ({1},{2}) 的总距离优化为 {3}
+Arrived at target.	已抵达目标。
+Returning (%d, %d) as best pos with total dist %d.	返回 ({1}, {2}) 作为最佳位置，总距离为 {3}。
+No positions for path length %d.	路径长度 {1} 没有可用位置。
+Backtracking...	正在回溯……
+prev: (%d, %d), pos: (%d, %d)	前驱：({1}, {2})，当前：({3}, {4})
+\nWaypoints:	\n路径点：
+waypoint: (%d, %d)	路径点：({1}, {2})
+Monster %s is patrolling around (%d, %d).	怪物 {1} 正在 ({2}, {3}) 附近巡逻。
+Warning: monster '%s' is not yet fully coded.	警告：怪物“{1}”尚未完全编写完成。
+%s feels only hate for you!	{1}对你只怀有仇恨！
+%s appears out of thin air!	{1}凭空出现了！
+Failed to spawn projectile.	生成投射物失败。
+%s hits %s.	{1}击中了{2}。
+The orb fizzles.	法球嘶响着消散了。
+The orbs collide in a blinding explosion!	法球相撞，引发了刺目的爆炸！
+You hear a loud magical explosion!	你听到一声猛烈的魔法爆炸！
+You block %s.	你格挡了{1}。
+Your %s blocks %s... and reflects it back!	你的{1}格挡了{2}……并将其反弹了回去！
+You block %s... and reflect it back!	你格挡了{1}……并将其反弹了回去！
+%s blocks %s with %s %s... and reflects it back!	{1}用{3}{4}格挡了{2}……并将其反弹了回去！
+%s reflects off an invisible shield around %s!	{1}从{2}周身的无形护盾上弹开了！
+%s bounces off of thin air!	{1}凭空弹开了！
+Error! failed to place monster in tentacle connect change	错误！在触手连接变更中放置怪物失败
+connector placement failed at %d %d	连接段放置在 {1} {2} 处失败
+link information corruption!!! tentacle in chain doesn't match mindex	链接信息损坏！！！链中的触手与 mindex 不匹配
+The vine drags %s backwards!	藤蔓将{1}向后拖去！
+tentacle connect failed! What the heck!  severed status %d	触手连接失败！见鬼！切断状态 {1}
+pathed to %d %d from %d %d mid %d count %d	从 {3} {4} 寻路至 {1} {2}，mid {5} count {6}
+The tentacle pulls %s backwards!	触手将{1}向后拉去！
+A tentacle reaches out from the kraken!	一条触手从克拉肯身上伸了出来！
+Tentacles reach out from the kraken!	数条触手从克拉肯身上伸了出来！
+A tentacle flies out from the starspawn's body!	一条触手从星之眷族体内飞射而出！
+Tentacles burst from the starspawn's body!	数条触手从星之眷族体内猛然爆出！
+%s abandons %s pursuit.	{1}放弃了{2}追击。
+The %s mimic %svanishes%s!	那只{1}拟态怪{2}消失了{3}！
+%s %s a mimic!	{1}{2}一只拟态怪！
+%s is hit by a flying piece of %s!	{1}被一块飞溅的{2}碎片击中！
+%s regains %s memory of %s.	{1}恢复了{2}关于{3}的记忆。
+%s avoids your attack.	{1}躲开了你的攻击。
+Your demonic guardian avoids your attack.	你的恶魔守卫躲开了你的攻击。
+It bursts into flame!	它骤然燃起烈焰！
+It is covered in frost.	它覆上了一层寒霜。
+It glows with a cold blue light!	它泛起幽冷的蓝光！
+It softly glows with a divine radiance!	它柔和地散发出神圣的光辉！
+It glows horrifically with a foul blackness!	它骇人地泛起污秽的黑芒！
+You hear the crackle of electricity.	你听到电流噼啪作响的声音。
+It begins to drip with poison!	它开始滴落毒液！
+You sense an unholy aura.	你感受到一股亵渎的气息。
+Its appearance distorts for a moment.	它的外观扭曲了一瞬。
+It is briefly surrounded by a scintillating aura of random colours.	它周身短暂环绕起一道闪烁变幻的杂色光环。
+%s %s briefly %s through it before %s %s to get a firm grip on it.	{1}{2}短暂地{3}穿过它，随后{4}{5}才将其牢牢握住。
+It is briefly surrounded by shifting shadows.	它周身短暂地被游移的暗影笼罩。
+It begins to drip corrosive slime!	它开始滴落腐蚀性粘液！
+It stops flaming.	它不再燃烧。
+It stops glowing.	它不再发光。
+It stops crackling.	它停止了噼啪作响。
+It stops dripping with poison.	它停止滴落毒液。
+%s picks up %s.	{1}拾起了{2}。
+%s drops %s.	{1}丢下了{2}。
+You hear a splashing noise.	你听到一阵水花溅起的声音。
+%s is drained!	{1}被吸取了生命力！
+%s corrodes %s!	{1}腐蚀了{2}！
+%s seems to be corroded for longer.	{1}的腐蚀状态似乎延长了。
+%s is splashed with acid%s	{1}被强酸溅了一身{2}
+%s begins to crumble.	{1}开始崩碎。
+%s begins to collapse.	{1}开始坍塌。
+%s begins to die.	{1}开始走向死亡。
+%s looks sick.	{1}显得病恹恹的。
+Doom befalls %s.	厄运降临到了{1}身上。
+%s dives back into the %s!	{1}一头扎回了{2}中！
+The bloodstain on %s disappears!	{1}身上的血迹消失了！
+%s spells grow weaker.	{1}法术威力减弱了。
+%s spells grow weaker yet longer.	{1}法术威力减弱了，但持续时间变长了。
+%s willpower is stripped away!	{1}意志力被剥离了！
+%s magic leaks into the air.	{1}魔力渗散到了空气中。
+%s looks even more glass-like.	{1}看起来更加如同玻璃般脆弱。
+%s becomes as fragile as glass!	{1}变得如玻璃般脆弱！
+%s floods into %s %s!	{1}涌入了{2}{3}！
+Your spectral weapon shares its damage with you!	你的幽魂武器将所受伤害分摊给了你！
+Flame seeps out of %s.	火焰从{1}中渗出。
+As %s mount dies, %s plunges down into %s!	随着{1}坐骑死去，{2}一头坠入了{3}！
+%s falls from %s now dead mount.	{1}从{2}已死的坐骑上跌落下来。
+%s roars in fury and transforms into a fierce dragon!	{1}狂怒咆哮，化作了一头凶猛的巨龙！
+%s steals %d gold piece%s!	{1}偷走了 {2} 枚金币{3}！
+You now have %d gold piece%s.	你现在拥有 {1} 枚金币{2}。
+%s steals %d of %s!	{1}偷走了 {2} 个{3}！
+%s steals %s!	{1}偷走了{2}！
+You push %s out of the way.	你将{1}推到了一旁。
+The barbed spikes dig painfully into your body as you move.	你移动时，带倒刺的尖刺痛楚地扎进了你的身体。
+Your icy armour cracks and falls away as you move.	你移动时，你的寒冰护甲碎裂脱落了。
+The frozen ramparts melt away as you move.	你移动时，冰封壁垒随之融化消散。
+There's nothing to open nearby.	附近没有可打开的东西。
+The door is shut tight!	这扇门紧闭着！
+It's already open!	它已经开着了！
+That door is sealed shut!	那扇门被封死了！
+There isn't anything that you can open there!	那里没有任何你可以打开的东西！
+You can't close doors while %s.	你在{1}时无法关门。
+It's broken and can't be closed.	它已经损坏，无法关上。
+There's nothing to close nearby.	附近没有可关上的东西。
+It's already closed!	它已经关着了！
+It's broken and can't be closed!	它已经损坏，无法关上！
+There isn't anything that you can close there!	那里没有任何你可以关上的东西！
+The ferocious winds and tides of the open sea thwart your progress.	茫茫大海上的狂风恶浪阻断了你的去路。
+The endless sea of lava is not a nice place.	无尽的熔岩之海可不是什么宜人之地。
+You cannot dig through the dense trees.	你无法挖穿这片茂密的树林。
+You cannot walk through the dense trees.	你无法穿过这片茂密的树林。
+The malign portal rejects you as you step towards it.	当你迈步靠近时，那座恶毒的传送门将你拒之门外。
+This wall is too hard to dig through.	这面墙太过坚硬，无法挖穿。
+Trying to dig through that would dissolve your mandibles.	试图挖穿那东西会腐蚀你的大颚。
+You can't dig through that.	你无法挖穿那个。
+You feel something solid in that direction.	你感觉到那个方向有坚实的物体。
+You cannot move. (Use ctrl+direction or * direction to attack while stationary and confused.)	你无法移动。（在原地且处于混乱状态时，请使用 ctrl+方向键 或 * 方向键 进行攻击。）
+You're too confused to move!	你太过混乱，无法移动！
+You bump into %s.	你撞上了{1}。
+You nearly stumble into %s!	你险些一头撞上{1}！
+You're too terrified to move while being watched!	在注视之下，你惊恐得动弹不得！
+You dig through %s.	你挖穿了{1}。
+You %s carefully through the %s.	你小心翼翼地{1}穿过{2}。
+You weave more energy into your solar ember.	你将更多能量编织进你的太阳余烬中。
+You %s towards %s!	你向着{2}{1}！
+You can no longer %s %s!	你再也无法{1}{2}了！
+%s is forced from your body%s!	{1}被强行从你体内逼出{2}！
+%s falls away%s!	{1}脱落了{2}！
+You feel odd for a moment.	你一时间感到有些古怪。
+Your body decomposes!	你的躯体开始腐烂分解！
+Your %s mutation feels more permanent.	你的{1}变异感觉更加固化了。
+You feel %s.	你感到{1}。
+You feel rather odd for a moment.	你一时间感到相当古怪。
+Found no temp mutations, clearing.	未发现临时变异，正在清除。
+You feel the corruption within you wane %s.	你感到体内的腐化{1}消退了。
+A demonic guardian appears!	一名恶魔守卫现身了！
+You are already as afflicted as possible.	你已承受了尽可能多的苦痛折磨。
+You are stricken with the %s.	你染上了{1}。
+Your %s grows stronger.	你的{1}变得更强了。
+The %s upon you is lifted.	加诸你身上的{1}解除了。
+You are too frail to live.	你虚弱得已无法活下去了。
+You rejoin the land of the living...	你重返了生者之地……
+Malformed temple tag '%s' in map %s	地图 {2} 中的神殿标签“{1}”格式有误
+Map %s has temple_overflow_god tags but no count tag	地图 {1} 包含 temple_overflow_god 标签，但缺少计数标签
+Buggy note passed: unknown note type	传入了异常笔记：未知的笔记类型
+The Orb lets out an agonising shriek!	宝珠发出一声凄厉的尖啸！
+The Orb lets out a furious burst of light!	宝珠迸发出一道狂暴的强光！
+The lords of Pandemonium are not amused. Beware!	万魔殿的领主们对此可不怎么高兴。当心！
+Your icy defences dissipate!	你的寒冰防御消散了！
+Your condensation shield dissipates!	你的凝结之盾消散了！
+You shrug off the wave.	你轻松顶住了这股波浪。
+The steam scalds you terribly!	蒸汽将你严重烫伤！
+The fire burns you terribly!	烈焰将你严重灼伤！
+The cold chills you terribly!	严寒令你刺骨生寒！
+The ice freezes you terribly!	坚冰将你严重冻伤！
+The lava burns you terribly!	熔岩将你严重灼伤！
+You writhe in agony!	你在剧痛中扭曲挣扎！
+The bolas passes through you!	飞石索穿过了你的身体！
+You slip free of the bolas.	你从飞石索的缠绕中挣脱了。
+The heat overwhelms you.	酷热将你彻底吞没。
+The cold chills your senses.	严寒冻僵了你的感官。
+The electricity makes your body seize.	电流让你的身体僵直抽搐。
+The flames go out!	火焰熄灭了！
+Your body starts to freeze solid!	你的身体开始冻成冰块！
+You are now level %d!	你现在达到了 {1} 级！
+You feel %sdrained.	你感到{1}精力枯竭。
+%s scurries out from under your cloak.	{1}从你的斗篷下窜了出来。
+Your atemporal blood churns to no real effect.	你的无时之血翻涌起来，却未产生任何实际效果。
+The spilling of your atemporal blood hastes your allies!	流淌而出的无时之血使你的盟友陷入了加速状态！
+A shower of butterflies erupts from you!	一群蝴蝶如雨般从你身上涌出！
+You shudder from the %s and a %s!	你因{1}和一阵{2}而战栗！
+You focus on the pain.	你将注意力集中在痛苦之上。
+You emit a cloud of colourful smoke!	你喷出一团色彩斑斓的烟雾！
+You splash onto the ground.	你溅落在了地面上。
+Angry insects swarm out of your body to defend their hive!	愤怒的昆虫成群结队地从你体内涌出，保卫它们的巢穴！
+Your pain echoes through the poison around you!	你的痛苦在周围的毒雾中回荡！
+Your spilled blood starts moving with violent intent!	你溅落的鲜血开始带着暴戾的杀意涌动起来！
+Your shape twists and changes as you die.	你在临死之际身形扭曲变幻。
+Your body crumbles into a pile of gold.	你的身躯崩碎成一堆黄金。
+Ouch! That really hurt!	呃！这一击真是剧痛难当！
+Thought so.	果然如此。
+Your unstable footing causes you to fumble your attack.	你立足不稳，导致攻击失手。
+A red film seems to cover your vision as you go berserk!	狂暴骤起，一层血红的翳影似乎遮蔽了你的视野！
+Your finesse ends abruptly.	你的灵巧疾战骤然结束。
+Your anger overwhelms your terror!	你的怒火压倒了心中的恐惧！
+You feel yourself moving faster!	你感到自己的动作变得更快了！
+You feel mighty!	你感到浑身充满了力量！
+Your %s meld%s into your body.	你的{1}{2}融入了你的躯体。
+Your %s unmeld%s from your body.	你的{1}{2}从你的躯体中解除融合。
+You feel rather light.	你感到身体有些轻飘飘的。
+You feel a build-up of mutagenic energy.	你感到体内正在积聚诱变能量。
+You feel a malign power afflict you.	你感到一股恶毒的力量正侵蚀着你。
+You feel ready to rampage towards enemies.	你感到随时可以向敌人发起狂冲。
+You feel strangely lacking in power.	你感到体内的力量莫名匮乏。
+You feel powerful.	你感到力量充盈。
+Mutagenic energies flood into your body!	诱变能量如潮水般涌入你的躯体！
+You no longer feel able to rampage towards enemies.	你不再感到能够向敌人发起狂冲了。
+You feel strangely numb.	你感到身体莫名麻木。
+%s crumbles to dust!	{1}化作了飞灰！
+You really shouldn't be using a holy item like this.	你实在不该使用这样的圣洁物品。
+You really shouldn't be using an evil item like this.	你实在不该使用这样的邪恶物品。
+You really shouldn't be using an unclean item like this.	你实在不该使用这样的不洁物品。
+You really shouldn't be using a chaotic item like this.	你实在不该使用这样的混沌物品。
+You really shouldn't be using a hasty item like this.	你实在不该使用这样的疾速物品。
+You really shouldn't be using a wizardly item like this.	你实在不该使用这样的巫术物品。
+%s bursts into flame!	{1}骤然燃起烈焰！
+%s sits dull and lifeless in your grasp.	{1}在你手中显得黯淡无光、死气沉沉。
+%s softly glows with a divine radiance!	{1}柔和地散发出神圣的光辉！
+%s glows horrifically with a foul blackness!	{1}令人毛骨悚然地泛起污浊的墨黑幽光！
+You see sparks fly.	你看到电火花四下飞溅。
+%s begins to drip with poison!	{1}开始滴落毒液！
+%s hums with potential!	{1}嗡嗡震颤，蓄满潜能！
+You feel a sense of dread.	你感到一阵毛骨悚然的恐惧。
+Trog suppresses %s necromantic effect.	特罗格压制了{1}的死灵法术效果。
+You have a feeling of ineptitude.	你感到自己笨拙无力。
+Pain shudders through your %s!	一阵剧痛传遍你的{1}！
+A searing pain shoots up your %s!	一股灼骨般的剧痛直刺你的{1}！
+%s is briefly surrounded by a scintillating aura of random colours.	{1}短暂地被一圈闪烁着杂乱色彩的灵光所环绕。
+Your %s briefly %s through it before you manage to get a firm grip on it.	你的{1}短暂地{2}穿过了它，随后你才设法将其握紧。
+%s is briefly surrounded by shifting shadows.	{1}短暂地被流转的暗影所笼罩。
+You feel a force failing to suppress your magic.	你感到一股力量正试图压制你的魔法，却未能得逞。
+You feel magic leave you.	你感到魔力正从你体内流逝。
+Space warps around you for a moment!	你周围的空间瞬间发生了一阵扭曲！
+%s begins to ooze corrosive slime!	{1}开始渗出强腐蚀性的黏液！
+You feel a bond with %s.	你感到自己与{1}产生了一丝羁绊。
+%s quivers in your %s.	{1}在你的{2}中微微震颤。
+Your weapon gleams with eagerness.	你的武器闪烁着迫不及待的寒芒。
+%s feels dull in your %s.	{1}在你的{2}中显得沉滞钝重。
+Vines begin sprouting from %s.	藤蔓开始从{1}上蔓延生长而出。
+%s gleams with a vicious edge.	{1}的刃锋闪烁着凶戾的寒光。
+%s radiates an overwhelming force.	{1}散发出一股令人窒息的强横威压。
+You feel a baleful cunning.	你感到一股恶毒的狡黠涌上心头。
+%s stops flaming.	{1}熄灭了火焰。
+%s stops glowing.	{1}停止了发光。
+%s stops crackling.	{1}停止了噼啪作响。
+%s stops dripping with poison.	{1}停止了滴落毒液。
+%s goes still.	{1}归于沉寂。
+You feel the dreadful sensation subside.	你感到那股骇人的恐惧感渐渐消退。
+You feel magic returning to you.	你感到魔力正重返你的体内。
+%s stops oozing corrosive slime.	{1}停止了渗出腐蚀性黏液。
+%s stops quivering.	{1}停止了震颤。
+You feel very meek.	你感到自己变得温顺怯弱。
+The vines retreat back into %s.	藤蔓缩回了{1}之中。
+%s goes dull.	{1}变得黯淡无光。
+%s stops radiating force.	{1}停止了散发威压。
+You feel guileless.	你感到心中再无半点狡诈。
+You feel your power drawn to a protective spirit.	你感到自己的魔力正被一只守护之灵牵引。
+Now linked to your health, your magic stops regenerating.	如今魔力已与你的生命绑定，你的魔力停止了自动回复。
+You feel the presence of a powerless spirit.	你感到一只虚弱无力的灵体正在身旁。
+You feel spirits watching over you.	你感到有灵体正在暗中守护着你。
+You feel resistant to fire.	你感到自己对火焰产生了抗性。
+You feel resistant to cold.	你感到自己对寒冷产生了抗性。
+You feel resistant to poison.	你感到自己对毒素产生了抗性。
+You feel perceptive.	你感到自己的感知变得敏锐起来。
+You become transparent for a moment.	你的身形在刹那间变得透明。
+You feel rather ponderous.	你感到身躯有些沉重迟缓。
+You feel protected.	你感到自己受到了保护。
+You feel stealthy.	你感到自己身形隐蔽。
+You feel resistant to extremes of temperature.	你感到自己能抵御极端温度。
+You feel more protected from negative energy.	你感到自己更能抵御负能量了。
+You feel that your aim is more steady.	你感到自己的准头更稳了。
+You are surrounded by a repulsion field.	你被一层斥力场包围了。
+It gets dark.	四周暗了下来。
+You feel magic pooling in your %s.	你感到魔力汇聚在你的{1}中。
+Your %s feel%s oddly empty.	你的{1}显得异常空虚{2}。
+You feel less resistant to fire.	你感到自己对火焰的抗性减弱了。
+You feel less resistant to cold.	你感到自己对寒冷的抗性减弱了。
+You no longer feel resistant to poison.	你不再觉得自己能抵御毒素了。
+You feel less perceptive.	你感到自己的感知力下降了。
+That put a bit of spring back into your %s.	这让你的{1}恢复了几分轻快。
+You feel less protected.	你感到自己受到的保护减弱了。
+You feel less stealthy.	你感到自己没那么隐蔽了。
+You feel hot and cold all over.	你感到浑身一阵燥热一阵冰凉。
+You feel less protected from negative energy.	你感到自己对负能量的防护减弱了。
+You feel strangely alone.	你莫名感到一阵孤寂。
+Your magic begins regenerating once more.	你的魔力再度开始回复了。
+Your aim is not that steady anymore.	你的准头不再那么稳了。
+The haze of the repulsion field disappears.	斥力场的微光雾霭消散了。
+The dungeon's light returns to normal.	地牢的光线恢复了正常。
+You feel magic leave your %s.	你感到魔力离开了你的{1}。
+You feel less pious.	你感到自己没那么虔诚了。
+The %s feel%s cold and inert.	这{1}显得冰冷而沉寂{2}。
+The %s throb%s to your%s body.	那{1}随你{3}的躯体而搏动{2}。
+The %s cannot attune %s to your%s body.	那{1}无法将{2}调谐至你{3}的躯体。
+You feel a shielding aura gather around you.	你感到一层护盾灵光聚集在周身。
+You repel a surge of foreign magic.	你弹开了一股外来魔力的冲击。
+You feel a surge of self-confidence.	你感到一阵自信涌上心头。
+You already have all the faith you need.	你的信仰已然足够坚定。
+You feel a %ssurge of divine interest.	你感到一股{1}神圣关注的涌动。
+You feel no more acrobatic than usual.	你感到自己的身手并不比平时更敏捷。
+You feel ready to tumble and roll out of harm's way.	你感到自己随时能翻滚闪避、化险为夷。
+You feel a wild power.	你感受到一股狂野的力量。
+You feel a deeper understanding of alchemy.	你对炼金术的理解加深了。
+You feel as though your troubles will go away faster.	你觉得自己的烦恼与厄运似乎会更快消散。
+Space warps into you!	空间向你扭曲坍缩！
+<green>Wyrmbane glows as a worthy foe approaches.</green>	<green>灭龙刃因强敌逼近而泛起微光。</green>
+Gozag incites %s against you.	戈扎格煽动{1}来攻击你。
+Careful! %s	小心！{1}
+You turn to %s%s.	你转向{1}{2}。
+Your limbs are stiffening.	你的四肢正在变得僵硬。
+You feel less attractive to monsters.	你感到自己对怪物的吸引力减弱了。
+You can act again.	你能再次行动了。
+The heat melts your icy armour.	炽热融化了你的寒冰护甲。
+Monsters! Monsters everywhere! You have to get out of here!	怪物！到处都是怪物！你必须赶紧逃离这里！
+You reel with horror at the sight of these foes!	看到这些敌人，你惊骇得摇摇欲坠！
+You feel a twist of horror at the sight of this foe.	看到这个敌人，你心头涌起一阵扭曲的恐惧。
+The roots around you sink back into the ground.	缠绕在你周围的根须缩回了地下。
+The zombie hands holding you return to the earth.	死死抓住你的僵尸之手沉回了泥土之中。
+Your orb has finished recharging its magic.	你的宝珠已完成魔力充能。
+Your recitation is interrupted.	你的诵念被打断了。
+You finish reciting %s	你诵念完了{1}
+%s emerges from the mists of memory!	{1}从记忆的迷雾中浮现出来！
+You feel your existence waver again.	你感到自己的存在再度动摇起来。
+Your fortress blast dissipates harmlessly.	你的堡垒爆破无害地消散了。
+You finish coughing all the %s out of your lungs.	你终于把肺里的{1}全都咳了出来。
+Your lungs strain for air.	你的肺部拼命渴求着空气。
+As the last of your armour is driven back to you, your cacophony ends.	随着最后一丝护甲被逼回你身上，你的刺耳轰鸣也随之平息。
+You are ready to perform a blood rite again.	你已准备好再次施行血之仪典。
+Your time-warped blood is ready to ripple again.	你那受时空扭曲的血液已准备好再次涌动。
+The buzzing within you returns to its normal rhythm.	你体内的嗡鸣声恢复了正常的节律。
+You feel your defenses recover.	你感到自己的防御恢复了。
+Your %s have fully recharged.	你的{1}已完全充能完毕。
+Your %s attune%s to your body, and you begin to %s.	你的{1}与你的躯体完成调谐{2}，你开始{3}。
+The wailing of tortured souls fills the air!	受折磨灵魂的哀嚎充斥着空气！
+Your base attributes are Str %d, Int %d, Dex %d.	你的基础属性为：力量 {1}，智力 {2}，敏捷 {3}。
+Increase (S)trength, (I)ntelligence, or (D)exterity? 	提升 (S)力量、(I)智力，还是 (D)敏捷？
+Increase (s)trength, (i)ntelligence, or (d)exterity? 	提升 (s)力量、(i)智力，还是 (d)敏捷？
+Uppercase letters only, please.	请仅输入大写字母。
+Bad stat: %d	无效属性：{1}
+You have lost all your %s. It will be difficult to act quickly in this state!	你已失去所有{1}。在此状态下将难以迅速行动！
+You have recovered your %s.	你已恢复了{1}。
+The curse of the Prune overcomes you.	梅干之咒压倒了你。
+%s slides away as you move %s it!	当你从{1}{2}移动时，它滑开了！
+You cannot enter water in your current form.	你当前的形态无法进入水中。
+It's unwise to walk into this.	走进这里实属不明智之举。
+There is no room for %s to move out of your way! (Try telling them to retreat with <w>%sr</w> instead.)	{1}没有空间给你让路！（请尝试用 <w>{2}r</w> 命令他们撤退。）
+You %s the toxic bog.	你{1}剧毒沼泽。
+You %s the %s water.	你{1}{2}水域。
+Moving in this stuff is going to be slow.	在这种东西里移动会非常缓慢。
+...and don't expect to remain undetected.	……而且别指望还能不被察觉。
+Don't expect to remain undetected while in the water.	身处水中时别指望能不被察觉。
+%s is dragged along with you!	{1}随你一同被拖走了！
+Acid dripping from the walls corrodes you.	墙壁上滴落的强酸腐蚀了你。
+Your life force feels restored.	你感到生命力得到了恢复。
+You feel power welling in your lungs.	你感到力量在肺腑间涌动。
+You feel ready to make another cacophony.	你感到自己又能再次发出刺耳喧嚣了。
+You feel ready to scatter into bats once more.	你感到自己又能再次化为蝠群四散了。
+You feel ready to drown your foes once more.	你感到自己又能再次溺毙敌人了。
+You feel the doom around you dissipate.	你感到笼罩周身的厄运消散了。
+Extra life!	额外生命！
+Your capacity for spells is full, and you lose access to an earlier spell.	你的法术容量已满，你失去了先前掌握的一个法术。
+The power to cast %s wells up from within.	施放{1}的力量从体内涌现。
+You remember only oblivion.	你只记得一片虚无。
+You remember %s.	你想起了{1}。
+(You can now cast %s.)	（你现在可以施放{1}了。）
+Welcome back to level %d!	欢迎回到等级 {1}！
+You have reached level 27, the final one!	你已达到等级 27，这是最终的等级！
+You have reached level %d, the highest you will ever reach!	你已达到等级 {1}，这是你所能企及的最高等级！
+You have reached level %d!	你已达到等级 {1}！
+Your skin feels tougher.	你感觉皮肤变得更坚韧了。
+Your scales start taking on %s colour.	你的鳞片开始显现出{1}的色泽。
+You learn %s %s%s.	你习得了{1}{2}{3}。
+You feel monstrous as your demonic heritage exerts itself.	随着体内恶魔血统的觉醒，你感到自己变得愈发可怖。
+Your demonic ancestry asserts itself...	你体内的恶魔血统开始显现……
+You feel a burst of inspiration! You are finally ready to make a one-of-a-kind gizmo!	灵光乍现！你终于准备好打造一件独一无二的奇巧机关了！
+(press <w>%c</w> on the <w>%s</w>bility menu to create your gizmo)	（在能力菜单（<w>{2}</w>）中按 <w>{1}</w> 即可打造你的奇巧机关）
+Your scales feel tougher.	你感觉鳞片变得更坚硬了。
+Your attack delay is about %.1f%s%s.	你的攻击延迟约为 {1}{2}{3}。
+Your damage rating with %s is about %s	你使用{1}的伤害评级约为 {2}
+You are illuminated by a large divine halo.	一道巨大的神圣光环照耀着你。
+You are illuminated by a divine halo.	一道神圣光环照耀着你。
+You are illuminated by a small divine halo.	一道微小的神圣光环照耀着你。
+An external divine halo illuminates you.	一道来自外界的神圣光环照耀着你。
+* * * LOW MAGIC WARNING * * *	* * * MP 过低警告 * * *
+* * * LOW HITPOINT WARNING * * *	* * * HP 过低警告 * * *
+You cannot pay life while functionally dead.	你已形同死亡，无法支付生命值。
+You don't have enough health at the moment.	你当前的生命值不足。
+You don't have enough magic capacity.	你的魔力上限不足。
+You don't have enough magic at the moment.	你当前的魔力不足。
+Your magical contamination has faded to a safe level.	你身上的魔法污染已消退至安全水平。
+You fade completely from view now that you are no longer glowing from magical contamination.	由于不再因魔法污染而发光，你的身影已完全隐匿。
+Your magical contamination has completely faded away.	你身上的魔法污染已完全消退。
+You feel momentarily confused.	你感到一阵短暂的混乱。
+Your divine stamina protects you from confusion!	你的神圣活力护佑你免受混乱侵袭！
+You are %sconfused.	你{1}混乱了。
+You are lethally poisoned!	你中了致命剧毒！
+You are %spoisoned.	你{1}中毒了。
+You feel %ssick.	你感到{1}病重不适。
+You are no longer poisoned.	你不再中毒了。
+Your divine stamina protects you from the miasma!	你的神圣活力护佑你免受瘴气侵袭！
+You are even more covered in %sliquid fire!	你浑身沾满了更多{1}液态烈焰！
+You are covered in %sliquid fire! Move or burn!	你浑身沾满了{1}液态烈焰！快移动，否则将被焚毁！
+You dip into the water, and the flames go out!	你浸入水中，火焰随之熄灭！
+The liquid fire burns you%s!	液态烈焰{1}灼烧着你！
+The liquid fire finally exhausts itself.	液态烈焰终于燃尽了。
+You shake off the liquid fire.	你抖落了身上的液态烈焰。
+You shake off some of the fire as you move.	你在移动中抖落了一部分火焰。
+Your stasis prevents you from being slowed.	你的滞留状态阻止了你被减速。
+You already are as slow as you could be.	你已经慢到不能再慢了。
+You feel yourself slow down.	你感到自己变慢了。
+You feel as though you will be slow longer.	你感到自己还要慢上更长一段时间。
+You feel yourself speed up.	你感到自己变快了。
+Barbed spikes become lodged in your body.	带倒刺的尖棘刺入了你的身体。
+More barbed spikes become lodged in your body.	更多带倒刺的尖棘刺入了你的身体。
+You are blinded for an even longer time.	你的失明持续时间更长了。
+You are blinded!	你失明了！
+You recover from your berserk rage.	你从狂暴状态中恢复了过来。
+Your stasis prevents you from being hasted.	你的滞留状态阻止了你被加速。
+You already have as much speed as you can handle.	你的速度已经达到了所能承受的极限。
+You feel as though your hastened speed will last longer.	你感到你的加速状态将会持续更久。
+Your extra speed is starting to run out.	你的额外速度开始消退了。
+You feel less invigorated.	你感到体内的活力有所消退。
+The frozen ramparts melt away.	寒冰壁垒融化消散了。
+Your tail turns into legs as you fly out of the water.	当你飞出水面时，你的鱼尾化作了双腿。
+You swoop lightly up into the air.	你轻盈地腾跃升空。
+You fly up into the air.	你飞身升入半空。
+You feel %s buoyant.	你感到身体{1}轻盈起来。
+You can't survive in this terrain! You fly above the %s, but the process is draining.	你无法在这种地形中立足！你飞到了{1}上方，但此举十分耗费精力。
+You float gracefully downwards.	你优雅地缓缓飘落。
+You resist the pull of the Abyss.	你抵御住了深渊的牵引。
+You wobble for a moment.	你摇晃了一下。
+Your boots keep you from %s.	你的靴子稳住了你，让你免于{1}。
+You are splashed with acid%s%s	酸液溅到了你身上{1}{2}
+Your stasis prevents you from being paralysed.	你的稳态护佑使你免于麻痹。
+You shrug off the repeated attempt to disable you.	你轻易化解了再度令你丧失行动力的企图。
+You suddenly lose the ability to move!	你突然动弹不得！
+Your divine stamina protects you from petrification!	你的神圣耐力护佑你免遭石化！
+You are slowing down.	你的动作正逐渐迟缓下来。
+You have turned to stone.	你化作了石头。
+Your clarity of mind shields you.	你澄明的心智庇护了你。
+You %s	你{1}
+You feel overwhelmed by frustration!	你感到一阵强烈的挫败感涌上心头！
+Your divine stamina protects you from disease!	你的神圣耐力护佑你免受疫病侵袭！
+You feel ill.	你感到身体不适。
+You glow brighter.	你身上的光芒愈发明亮。
+You are outlined in light.	你的周身被光芒勾勒出轮廓。
+You feel strangely conspicuous.	你莫名觉得自己格外显眼。
+Doom befalls you....	厄运降临到了你的头上……
+You shrug off repeated attempt to disable you.	你抵御住了接连令你丧失行动力的企图。
+You can't fall asleep in your current state!	以你当前的状态无法入睡！
+You fall asleep.	你陷入了沉睡。
+You wake up.	你醒了过来。
+You snap out of your daze.	你从恍惚中清醒过来。
+Your tunneler's instincts keep you from falling into a shaft!	你身为掘地者的本能阻止了你坠入竖井！
+Yredelemnul refuses to let your conquest be stopped by a trick of the earth!	伊雷德莱姆努尔绝不允许你的征伐被区区大地诡计所阻！
+You can't shaft yourself in your current form.	你在当前形态下无法掘井下坠。
+You can't shaft yourself while %s.	你在{1}时无法掘井下坠。
+You can't shaft yourself while unable to move.	你在无法移动时不能掘井下坠。
+You can't shaft yourself on this level.	你无法在这一层掘井下坠。
+You can't shaft yourself on this terrain.	你无法在这种地形上掘井下坠。
+A shaft appears beneath you!	一道竖井在你脚下显现！
+You escape %s grasp.	你挣脱了{1}的抓握。
+%s grasp on you weakens, but your attempt to escape fails.	{1}对你的钳制有所松动，但你仍未能挣脱。
+The mark upon you grows brighter.	你身上的印记变得愈发明亮。
+A sentinel's mark forms upon you.	一道哨兵印记在你身上凝成。
+You feel your attacks grow feeble.	你感到自己的攻击变得软弱无力。
+You feel as though you will be weak longer.	你感到这种虚弱状态还将持续更久。
+You feel your spells grow feeble.	你感到自己的法术变得软弱无力。
+You feel as though your spells will be weakened for longer.	你感到自己的法术虚弱状态还将持续更久。
+Your willpower is stripped away!	你的意志力被剥夺一空！
+Your body becomes as fragile as glass!	你的躯体变得如玻璃般脆弱！
+You feel your fragility will last longer.	你感到这份脆弱还将持续更久。
+%s floods into your lungs!	{1}涌入了你的肺部！
+%s enhances the healing.	{1}增强了治疗效果。
+You savour every drop.	你细细品味着每一滴。
+The healing is enhanced.	治疗效果得到了增强。
+Your system rejects the healing.	你的躯体排斥了这次治疗。
+Your system partially rejects the healing.	你的躯体部分排斥了这次治疗。
+The %s%s flies open!	{1}{2}猛然弹开！
+The %s%s flies open with a bang!	{1}{2}砰然弹开！
+As you open the %s%s, it creaks loudly!	当你推开{1}{2}时，它发出了刺耳的吱呀声！
+Something is blocking the %s!	有东西挡住了{1}！
+There's a creature in the %s!	{1}处有生物挡着！
+There's something jamming the %s.	有什么东西卡住了{1}。
+There's a thick-headed creature in the %s!	{1}处挡着一个冥顽不灵的家伙！
+You slam the %s%s shut%s!	你猛地关上了{1}{2}{3}！
+You slam the %s%s shut with a bang%s!	你砰的一声狠狠摔上了{1}{2}{3}！
+As you close the %s%s%s, it creaks loudly!	当你关上{1}{2}{3}时，它发出了刺耳的吱呀声！
+You reach down and close the %s%s%s.	你弯下身子关上了{1}{2}{3}。
+You close the %s%s%s.	你关上了{1}{2}{3}。
+You are exhausted.	你精疲力竭了。
+Your blood congeals into armour.	你的鲜血凝结成了护甲。
+Your weapon exudes an aura of protection.	你的武器散发出守护灵气。
+You feel bolstered by spreading misfortune.	散播厄运令你倍感振奋。
+You devour the vestiges of %s's existence in your flames.	你用烈焰吞噬了{1}存在的残痕。
+You feel %sagile all of a sudden.	你突然觉得自己{1}敏捷。
+You feel queasy.	你感到一阵反胃。
+That felt strangely inert.	那感觉莫名地毫无反应。
+That seemed strangely inert.	那东西似乎莫名地毫无反应。
+You feel much better.	你感觉好多了。
+You feel %s all of a sudden.	你突然感到{1}。
+You feel %sclever all of a sudden.	你突然觉得自己{1}聪慧。
+You feel %sattractive to monsters.	你感到自己对怪物{1}有吸引力。
+You feel magically purged.	你感到体内的魔力已被净化。
+You feel slightly less contaminated with magical energies.	你感到体内魔能的污染略有减轻。
+You feel%s invigorated.	你感到{1}精神振奋。
+You feel briefly invigorated.	你感到短暂地精神一振。
+You become %stransparent, but the glow from %s %s prevents you from becoming completely invisible.	你变得{1}透明了，但来自{2}{3}的光芒使你无法完全隐形。
+You feel more experienced!	你感到经验更加丰富了！
+A flood of memories washes over you.	如潮的记忆向你涌来。
+Magic washes over you without effect.	魔法掠过你的身体，但毫无效果。
+%s enhances the restoration.	{1}增强了恢复效果。
+Magic courses through your body.	魔力流淌过你的全身。
+You feel slightly irritated.	你感到有些烦躁。
+You're too dead to put down roots!	你已经死透了，根本无法生根！
+You feel woody for a moment.	你有一瞬间感到身体变得像木头一样。
+You feel extremely strange.	你感到极其怪异。
+You feel tipsy.	你感到有些微醺。
+Your fungus emits %s spores!	你的真菌释放出了{1}孢子！
+It was %s.	那原来是{1}。
+You extract magical energy from the potion.	你从药水中汲取了魔法能量。
+%s (Confirm with "%s".) 	{1}（按“{2}”确认。） 
+You are too injured to fight recklessly!	你伤势过重，无法鲁莽战斗！
+You are out of magic!	你的魔力已耗尽！
+You are too depleted to draw on your %s recklessly!	你已力竭，无法鲁莽地汲取你的{1}！
+You deconstruct %s.	你解构了{1}。
+You nearly hit yourself!	你差点打中自己！
+You're too confused to aim your attacks!	你陷入混乱，无法瞄准目标进行攻击！
+You're too confused to attack without stumbling around!	你陷入混乱，攻击时踉跄不稳！
+You cannot attack while %s.	你在{1}时无法攻击。
+Your weapon can't reach that far!	你的武器够不到那么远！
+You attack %s.	你攻击了{1}。
+You fail to reach past %s.	你未能越过{1}攻击到目标。
+You reach to attack!	你探身发起攻击！
+%s is in the way.	{1}挡在了路上。
+You swing at nothing.	你挥空了。
+You attack empty space.	你攻击了空气。
+You can't see any hostile targets in range.	你在射程内看不到任何敌对目标。
+No targets found!	未发现目标！
+Clearing quiver.	正在清空箭袋。
+You have nothing to quiver.	你没有任何可装入箭袋的物品。
+Could not create fixed level randart spellbook: %s	无法生成固定等级的随机神器法术书：{1}
+More spells requested for fixed level (%d) randart spellbook than there are valid spells.	为固定等级（{1}）的随机神器法术书请求的法术数量超过了可用法术总数。
+Discarded %d spells due to being uncastable and %d spells due to being disliked by %s.	因无法施放而丢弃了 {1} 个法术，因不被{3}所喜而丢弃了 {2} 个法术。
+%s %s the %s%s	{1}{2}{3}{4}
+The %s%s misses %s.	{1}{2}未能击中{3}。
+Your attached jelly eats the %s!	依附在你身上的果冻吞噬了{1}！
+The %s %s %s%s but does no damage.	{1}{2}{3}{4}，但未造成伤害。
+You become untethered in space!	你在空间中失去了锚定！
+Your divine halo returns!	你的神圣光环重新显现！
+Your aura of darkness returns!	你的黑暗灵气重新显现！
+Your vision regains its divine sight.	你的双目重获神圣视界。
+A storm instantly forms around you!	一场风暴瞬间在你周围凝聚成形！
+Your full life essence returns.	你完整的生命精华已然恢复。
+Your water-walking will last only until you reach solid ground.	你的踏水能力仅能维持到你踏上坚实地面为止。
+Your divine halo fades away.	你的神圣光环逐渐消散。
+Your aura of darkness fades away.	你的黑暗灵气逐渐消散。
+The storm surrounding you dissipates.	环绕你的风暴消散了。
+You now have %s.	你现在拥有了{1}。
+...but nothing appears.	……但什么也没有出现。
+You feel as though nothing has changed.	你觉得仿佛什么都没有改变。
+%s regains the memory of %s %s.	{1}重拾了关于{2}{3}的记忆。
+%s remembers more of %s old skill.	{1}记起了更多{2}往昔的技艺。
+%s remembers %s %s %s.	{1}记起了{2}{3}{4}。
+You feel%sguilty.	你感到{1}愧疚。
+A divine halo surrounds you!	一道神圣光环笼罩了你！
+You are shrouded in an aura of darkness!	你被一层黑暗灵气所笼罩！
+Your curses shatter.	你的诅咒碎裂了。
+You have lost your religion!	你失去了你的信仰！
+You sense decay.	你感知到了腐朽的气息。
+All of your followers decide to abandon you.	你所有的追随者都决定抛弃你。
+Your access to %s's decks is revoked.	你使用{1}牌组的权限已被撤销。
+All of your fellow slimes turn on you.	你所有的史莱姆同伴都反叛了你。
+The plants of the dungeon turn on you.	地牢中的植物与你为敌了。
+Your funded stores close, unable to pay their debts without your funds.	由于失去了你的资金支持，你资助的商店无力偿还债务而倒闭了。
+Your storm instantly dissipates.	你的风暴瞬间消散了。
+Your cloak of flame burns out.	你的烈焰斗篷燃尽了。
+Your rising flame fizzles out.	你升腾的火焰熄灭了。
+Your amulet flashes!	你的护符闪耀起来！
+%s warns you to remove %s.	{1}警告你摘下{2}。
+%s removes the imprint of %s from your paragon.	{1}从你的典范身上抹去了{2}的印记。
+You pay a service fee of %d gold.	你支付了 {1} 金币的服务费。
+Your summoned allies are dismissed!	你召唤的盟友已被遣散！
+Zin cleanses your body of Beogh's taint.	津净化了你体内贝奥格的污秽。
+Your %s burns with power once more.	你的{1}再次因力量而灼烧起来。
+The plants of the dungeon cease their hostilities.	地牢中的植物停止了对你的敌意。
+%s goes dull and lifeless in your grasp.	{1}在你手中变得黯淡无光、毫无生气。
+You bow before the missionary of Beogh.	你向贝奥格的传教士鞠躬致意。
+You %s the altar of %s.	你{1}了{2}的祭坛。
+The service fee for joining is currently %d gold; you have none.	当前入教服务费为 {1} 金币；你身无分文。
+The service fee for joining is currently %d gold; you only have %d.	当前入教服务费为 {1} 金币；你只有 {2} 金币。
+You feel a momentary loss of self-confidence.	你感到自信心瞬间动摇了一下。
+...but the rich have no need for faith.	……但富人无需信仰。
+...but you know Xom will still be watching.	……但你知道佐姆仍会在暗中注视着你。
+...but the divine are already as distant as possible.	……但神明与你的距离已疏远到了极点。
+You feel the divine grow more distant.	你感到神明离你愈发遥远。
+You feel the divine notice you fully once more.	你感到神明再次将全部目光投向了你。
+Help! Non-existent shop.	救命！不存在的商店。
+%s appears to be closed.	{1}似乎打烊了。
+Thank you for shopping at %s!	感谢光临{1}！
+You can access your shopping list by pressing '$'.	你可以按 '$' 查看购物清单。
+Shopping list: removing %s	购物清单：正在移除{1}
+Your shopping list is now empty.	你的购物清单现已清空。
+What are your orders?	要下达什么指令？
+Orders for allies: a - Attack new target.	盟友指令：a - 攻击新目标。
+                   r - Retreat!             s - Stop attacking.	          r - 撤退！         s - 停止攻击。
+                   g - Guard the area.      f - Follow me.	          g - 守卫此地。     f - 跟随我。
+ Anything else - Cancel.	 其他任意键 - 取消。
+Follow me!	跟我来！
+Stop fighting!	停止战斗！
+Guard this area!	守卫这片区域！
+%s is invisible, and you have no allies that can see %s.	{1}处于隐形状态，且你没有任何能看见{2}的盟友。
+Fall back!	撤退！
+%s is invisible, and %s can't see %s.	{1}处于隐形状态，而{2}看不见{3}。
+You're too berserk to give orders, and you can't shout!	你正处于狂暴状态，无法下达指令，也喊不出声！
+Attack!	进攻！
+You feel %s rip itself from your throat, but you make no sound!	你感到{1}从喉间撕裂而出，却未发出半点声音！
+You feel a strong urge to %s, but you are unable to make a sound!	你强烈地想要{1}，却发不出任何声音！
+You are unable to make a sound!	你发不出任何声音！
+You %s%s at %s!	你对着{3}{1}{2}！
+You %s%s%s!	你{1}{2}{3}！
+Writing noise grid with %d noise sources	正在写入包含 {1} 个声源的噪声网格
+monster %s (%d) at (%d, %d) was improperly placed. Updating env.mgrid.	位于 ({3}, {4}) 的怪物 {1} ({2}) 放置异常，正在更新 env.mgrid。
+You feel omnipotent.	你感到自己无所不能。
+You have mastered %s!	你已精通{1}！
+Your %s%s skill %s to level %d!	你的{1}{2}技能{3}至 {4} 级！
+Your %s%s skill %s %d levels and is now at level %d!	你的{1}{2}技能{3}了 {4} 级，当前为 {5} 级！
+You cannot train any new skills!	你无法再修炼任何新技能！
+You need to enable at least one skill for training.	你至少需要开启一项技能的修炼。
+%sraining target %d.%d for %s reached!	已达成{4}的{1}修炼目标 {2}.{3}！
+You have finished your manual of %s and %stoss it away.	你读完了《{1}》手册，随后{2}将其丢弃。
+Your training target must be 27 or below!	你的修炼目标不能超过 27 级！
+You can't set training targets!	你无法设置修炼目标！
+Clearing the skill training target for %s.	正在清除{1}的技能修炼目标。
+Setting a skill training target for %s at %d.%d.	正在将{1}的技能修炼目标设为 {2}.{3}。
+%s falls away.	{1}脱落了。
+You need no library to learn spells.	你无需法术书库即可学习法术。
+Your library has no spells.	你的法术库中没有法术。
+You add the spell%s %s to your library.	你将法术{1} {2} 收录进了你的法术库。
+Sorry, the spell '%s' is gone!	抱歉，法术“{1}”已经消失了！
+You already know that spell!	你已经学会那个法术了！
+Your mind is already too full of spells!	你的脑海中已记满法术，再也容不下了！
+You're too inexperienced to learn that spell!	你资历尚浅，还无法学习那个法术！
+You can't memorise that many levels of magic yet!	你还无法记忆如此高阶位的法术容量！
+You haven't found that spell!	你尚未寻得那个法术！
+This spell is impossible to cast!	这个法术根本无法施放！
+This spell is %s to cast%s	施放这个法术{1}{2}
+You don't know of any spells!	你尚未掌握任何法术！
+You don't know any spells that your servitor could cast!	你没有掌握任何可供法术仆从施放的法术！
+You feel %s %s	你感到{1}{2}
+You feel a %ssurge of power%s	你感到一股{1}涌动的力量{2}
+You are unable to access your magic!	你无法调动体内的魔力！
+Something interferes with your magic!	某种力量干扰了你的施法！
+You're too confused to cast spells.	你神志过于混乱，无法施放法术。
+You cannot cast spells while %s!	你在{1}时无法施放法术！
+Magical energy flows into your mind!	魔法能量涌入了你的脑海！
+Magical energy flows from %s into your mind!	魔法能量从{1}涌入了你的脑海！
+Cast which spell? (? or * to list) 	要施放哪个法术？（按 ? 或 * 列出）
+Casting: <w>%s</w> <lightgrey>(%s)</lightgrey>	正在施放：<w>{1}</w> <lightgrey>({2})</lightgrey>
+Confirm with . or Enter, or press ? or * to list all spells.	按 . 或 Enter 确认，或按 ? 或 * 列出全部法术。
+You can't see any susceptible monsters within range! (Use <w>Z</w> to cast anyway.)	视野射程内没有可受影响的怪物！（使用 <w>Z</w> 仍可强行施放。）
+You lose access to your magic!	你失去了调动魔力的能力！
+Couldn't try casting monster spell because you're on top of a monster.	你正处于怪物所在格上，无法尝试施放怪物法术。
+Couldn't try casting monster spell because there is no empty monster slot.	没有空的怪物槽位，无法尝试施放怪物法术。
+Invalid player spell, attempting to cast it as monster spell.	无效的玩家法术，正尝试将其作为怪物法术施放。
+It is impossible to cast this spell (100%% risk of failure)!	无法施放该法术（失败风险 100%）！
+Sorry, this spell works on others only.	抱歉，该法术只能对其他目标施放。
+You miscast %s.	你施放{1}失败了。
+Spell '%s' is not a player castable spell.	法术“{1}”并非玩家可施放的法术。
+Invalid spell!	无效的法术！
+Malevolent energies surge around you.	恶毒的能量在你周身涌动。
+Without enough magic to sustain it, your %s dissipates.	由于魔力不足以维持，你的{1}消散了。
+Attempting to channel buggy spell: %s	试图引导存在漏洞的法术：{1}
+You stop channelling waves of flame.	你停止引导烈焰浪潮。
+You stop channelling your searing ray.	你停止引导灼热射线。
+The insufficient charge dissipates harmlessly.	不足的蓄能无害地消散了。
+You stop assembling your clockwork bee.	你停止组装发条蜂。
+Rot billows forth from %s wounds!	腐朽瘴气从{1}伤口喷涌而出！
+There's already a cloud here!	这里已经有一团云雾了！
+A cloud of volatile blastmotes flares up around you! Run!	一团不稳定的爆裂微尘在你周围骤然燃起！快跑！
+Blessed fire suddenly surrounds you!	祝圣之火骤然将你包围！
+The air fills with toxic fumes!	空气中弥漫起剧毒烟雾！
+There's no open space to fill with poison.	没有空余之处可让毒雾弥漫。
+That is beyond the maximum range.	那超出了最大射程。
+You can't place the storm on %s.	你无法将风暴置于{1}之上。
+You call forth a pillar of damnation!	你唤出一道天谴火柱！
+Lightning arcs from %s %s!	闪电从{1}{2}跃出！
+The %s grounds out.	{1}导入地下消散了。
+A swirling arc of seething chaos appears!	一道翻腾混沌的旋转电弧凭空显现！
+The %s arcs out of your line of sight!	{1}电弧飞出了你的视野！
+The %s suddenly appears!	{1}骤然显现！
+You freeze %s%s%s	你冻住了{1}{2}{3}
+The momentum dissipates harmlessly.	这股冲势无害地消散了。
+Bitter cold erupts, blasting rock from the ceiling!	刺骨严寒骤然爆发，将穹顶的岩石震落！
+You can't deconstruct that!	你无法解构那个！
+The %s shatters!	{1}碎裂了！
+You shatter%s	你碎裂了{1}
+%s shatters%s	{1}碎裂了{2}
+A door shatters!	一扇门碎裂了！
+An iron grate is ripped into pieces!	一道铁栅栏被撕成碎片！
+The dungeon shakes!	整座地牢剧烈震颤！
+The dungeon rumbles!	地牢发出低沉轰鸣！
+Ka-crash!	轰隆巨响！
+You shudder from the earth-shattering force%s	你在震天动地的巨力中剧烈战栗{1}
+You shudder%s	你剧烈战栗{1}
+The dungeon shakes around %s!	{1}周围的地牢剧烈震颤！
+The dungeon rumbles around %s!	{1}周围的地牢发出低沉轰鸣！
+There is a shattering impact!	传来一声震碎万物的猛烈撞击！
+Flames lash %s%s.	烈焰抽打着{1}{2}。
+Your fire resistance burns away!	你的火焰抗性被焚烧殆尽！
+%s %s blasted with magical radiation%s	{1}{2}遭到了魔法辐射的猛烈冲击{3}
+You erupt in a fountain of uncontrolled magic!	你体内喷涌出失控魔力的狂泉！
+%s seems to burn from within%s	{1}仿佛从体内燃烧起来{2}
+You feel like your blood is boiling!	你感觉浑身血液仿佛沸腾了一般！
+The poison in your system burns terribly!	你体内的毒素剧烈灼烧起来！
+The poison in your system burns!	你体内的毒素灼烧起来！
+%s %s the poison in %s surroundings!	{1}{2}了{3}周围的毒雾！
+The air bursts into flame!	空气骤然爆燃成烈焰！
+You are struck by an arc of lightning%s	你被一道电弧击中{1}
+%s is struck by an arc of lightning%s	{1}被一道电弧击中{2}
+The lightning grounds out.	闪电导入地下消散了。
+The air crackles with electrical energy.	空气中劈啪作响，充斥着电能。
+%s blue arc%s ground%s harmlessly.	{1}蓝色电弧{2}{3}无害地导入地下消散了。
+You are struck by an electric surge%s	你被一阵电涌击中{1}
+%s is struck by an electric surge%s	{1}被一阵电涌击中{2}
+Electricity surges outward!	电流向外奔涌！
+Your %s violently discharge electricity!	你的{1}猛烈释放出电流！
+You reach out to the water around you and turn it against your foes!	你牵引周围的水流，将其化作攻击敌人的利器！
+You exhale a blast of multi-hued devastation!	你吐出一道绚丽却毁灭性的吐息！
+You begin to radiate toxic energy.	你开始向外辐射剧毒能量。
+Your toxic radiance grows in intensity.	你的剧毒辐射愈发强烈。
+%s %s no magical effects to unravel.	{1}{2}没有可供解离的魔法效果。
+Poisonous fumes billow around %s!	剧毒烟雾在{1}周围翻涌！
+Poisonous fumes billow in the air!	剧毒烟雾在空中翻涌！
+Your wave of flame reaches its maximum intensity and dissipates.	你的烈焰浪潮达到极盛，随后消散了。
+You focus your ray upon %s.	你将射线聚焦于{1}。
+You finish channelling your searing ray.	你完成了灼热射线的引导。
+%s %s a mighty blast of ice!	{1}{2}一道凛冽寒冰冲击！
+A giggling sprite leaps out and %s	一只咯咯笑的精灵跃出并{1}
+A cannonade of hail descends around you!	一阵冰雹狂轰滥炸般降临在你周围！
+You erupt in a blast of force!	你周身爆发出一阵强力冲击！
+You fester in the toxic bog%s	你在剧毒泥沼中溃烂{1}
+%s festers in the toxic bog%s	{1}在剧毒泥沼中溃烂{2}
+The walls around you are covered in ice.	你周围的墙壁被冰霜覆盖。
+You can't see anything to vaporise!	你视野内没有任何可蒸发的目标！
+You begin accumulating electric charge.	你开始蓄积电荷。
+Your charge dissipates without a target.	你的蓄电因没有目标而消散了。
+A cloud of jellies burst out of %s as the current ripples through it%s	电流穿过{1}时，一群果冻怪从其体内迸发而出{2}
+The electricity discharges through %s%s	电流贯穿了{1}{2}
+You feel charge building up...	你感到电荷正在积聚……
+There are no places for you to create a bog.	周围没有可以制造沼泽的地方。
+You spew toxic sludge!	你喷吐出剧毒淤泥！
+%s barrels into %s%s	{1}猛烈撞向{2}{3}
+Magnetic shrapnel attaches itself to %s.	磁性弹片附着在了{1}身上。
+Electricity arcs towards the magnetite!	电弧向磁铁矿跃动而去！
+You conjure up an array of volatile reagents!	你唤出了一批不稳定试剂！
+Your magical reserves are too exhausted to conjure more reagents.	你的魔力储备已耗尽，无法唤出更多试剂。
+Flasks of reagents rain from above!	装满试剂的烧瓶如雨般从天而降！
+Your rain of reagents ends.	你的试剂之雨停歇了。
+You unleash the spiteful dead!	你释放出了怨毒的亡灵！
+The last of your harvested death is exhausted.	你收割的最后一份死气已消耗殆尽。
+You have harvested as much death for Grave Claw as you can hold at once.	你为坟墓之爪收割的死气已达同时容纳的上限。
+You have harvested enough death to cast Grave Claw an additional time.	你收割了足够的死气，可以额外施放一次坟墓之爪。
+You steady yourself in place and focus your resilience into a mighty blast.	你稳住身形，将自身韧性凝聚为一道强劲冲击。
+You unleash %s concussive blast!	你释放出{1}震荡冲击！
+%s would be completely unfazed by your meagre offer of peace.	{1}对你微薄的和平提议完全无动于衷。
+The light of Elyvilon fails to reach %s.	艾莉维隆的光芒未能触及{1}。
+The light of Elyvilon almost touches upon %s.	艾莉维隆的光芒险些触及{1}。
+You heal %s.	你治疗了{1}。
+Your magical effects refuse to unravel!	你身上的魔法效果抗拒了消解！
+You feel strangely stable.	你感到一种奇异的稳固。
+You feel limber!	你感到身姿轻盈灵动！
+You are no longer on fire.	你身上的火焰熄灭了。
+Your magical effects are unravelling.	你身上的魔法效果正在瓦解。
+You briefly glimpse something next to %s.	你隐约瞥见{1}身旁有什么东西。
+You need more space to imprison %s.	你需要更多空间才能囚禁{1}。
+Zin imprisons %s with walls of pure silver!	津以纯银高墙囚禁了{1}！
+Walls emerge from the floor!	地面轰然升起高墙！
+Beogh will not strike down an ally of the cause.	贝奥格不会击倒同道盟友。
+You smite %s%s	你惩击了{1}{2}
+You are blasted by holy energy!	你遭到了神圣能量的轰击！
+%s %s a Word of immense power!	{1}{2}一句蕴含无上威能的真言！
+You feel a surge of unholy energy.	你感受到一股邪恶能量的涌动。
+Your body is wracked with pain!	剧痛撕扯着你的身躯！
+Something is bathed in an unholy light!	某种存在沐浴在了邪光之中！
+Your necklace shatters, unleashing a wave of protective dreams!	你的项链碎裂，释放出一波守护梦境之力！
+You radiate an aura of cold.	你周身散发着刺骨寒气。
+You are enfeebled!	你陷入了虚弱！
+Shards of ice erupt from %s body!	冰晶碎片从{1}体内迸射而出！
+The sign of ruin forms upon you!	毁灭印记在你身上凝成！
+The sign of ruin forms upon %s!	毁灭印记在{1}身上凝成！
+A magical hammer augments %s in a flurry of sparks and slag.	一柄魔法之锤在火星与矿渣飞溅中强化了{1}。
+%s glares at %s!	{1}怒视着{2}！
+You can't draw power from your own body while in death's door.	处于濒死之门状态时，你无法从自身汲取力量。
+Your body is bloodless.	你的身躯已无鲜血可汲。
+Your attempt to draw power from your own body fails.	你试图从自身汲取力量，却失败了。
+You draw magical energy from your own body!	你从自身汲取了魔法能量！
+Malign forces permeate your being, awaiting release.	恶毒之力渗透了你的存在，蓄势待发。
+You dismiss your zombies and call upon the dead to rise afresh.	你遣散了僵尸，再次唤起亡者复生。
+You call upon the dead to rise.	你呼唤亡者苏醒。
+Nothing appears to have answered your call.	似乎没有任何存在回应你的呼唤。
+You attempt to intoxicate your foes!	你试图令敌人陷入醉态！
+The world spins around you!	周围的世界天旋地转！
+There was nowhere nearby to inscribe sigils!	附近没有地方可以铭刻印记！
+You inscribe a pair of binding sigils.	你铭刻了一对束缚印记。
+You inscribe a binding sigil.	你铭刻了一道束缚印记。
+You slip past the binding sigil.	你灵巧地滑过了束缚印记。
+%s cannot be bound by the sigil due to %s high momentum!	{1}因{2}冲势过猛而无法被印记束缚！
+You move over the binding sigil and are bound in place!	你踏上束缚印记，被死死定在原地！
+You shape a spike launcher from a nearby wall.	你从附近的墙壁塑成了一座尖刺发射器。
+Your spike launcher falls apart as you grow too distant to maintain it.	由于距离过远无法维持，你的尖刺发射器崩解了。
+Your spike launcher falls apart.	你的尖刺发射器崩解了。
+You stand defiantly in death's doorway!	你傲然矗立于死亡门槛之前！
+You seem to hear sand running through an hourglass...	你仿佛听见沙漏中细沙流逝的声音……
+Your icy armour melts away.	你的寒冰护甲融化消散了。
+Your icy armour thickens.	你的寒冰护甲增厚了。
+A film of ice covers your body!	一层冰膜覆盖了你的身躯！
+Your cloak of flame flares fiercely!	你的烈焰斗篷猛烈燃烧起来！
+A sizzling cloak of flame settles atop your icy armour.	一件炽热的烈焰斗篷披覆在你的寒冰护甲之上，发出嘶嘶声响。
+A protective cloak of flame settles atop you.	一件护体烈焰斗篷披覆在你身上。
+Your body is healed in an amazingly painful way.	你的身躯以一种无比痛苦的方式得到了治愈。
+Your life is in your own hands once again.	你的性命再次掌握在自己手中。
+You release your grip on the fallen and begin the cycle anew!	你松开对亡者的束缚，开启新的轮回！
+You call out to the remnants of the fallen!	你向阵亡者的残骸发出呼唤！
+The fallen lash out in pain!	亡者在痛苦中猛烈反扑！
+A profound silence engulfs you.	一阵深沉的死寂将你吞噬。
+The ground around you becomes liquefied!	你周围的地面液化了！
+There is nobody nearby that the sprites are interested in.	附近没有任何让精魄感兴趣的目标。
+You beckon %s vexing sprites to accompany your attacks.	你唤来{1}只恼人的精魄随你一同攻击。
+You ready an explosive catalyst.	你备好了一枚爆裂触媒。
+%s appears in a puff of smoke.	{1}在一团烟雾中现身了。
+Your familiar is too far away to imbue with magic.	你的魔宠距离太远，无法向其灌注魔力。
+You call for your canine familiar and it appears with a howl!	你呼唤自己的犬形魔宠，它伴着一声嚎叫现身了！
+You imbue your familiar with magical energy and its fangs glint viciously.	你向魔宠灌注魔力，它的獠牙泛起凶狠的寒光。
+A prickly colossus appears in a rush of desert wind.	一尊满身尖刺的巨像伴着沙漠疾风现身了。
+You aren't wearing any armour!	你身上没有穿任何护甲！
+You draw out an echo of %s.	你引出了一道{1}的回响。
+A chill wind blows around you.	一阵阴冷的寒风在你周身吹拂。
+A pair of sphinxes answers %s call!	一对斯芬克斯回应了{1}的呼唤！
+%s answers %s call!	{1}回应了{2}的呼唤！
+%s appears.	{1}现身了。
+You call out to the draconic realm, and the dragon horde roars back!	你向巨龙之境发出呼唤，群龙齐声咆哮回应！
+A dragon tries to answer your call, but you don't have enough magical power!	一头巨龙试图回应你的呼唤，但你的魔力不足！
+A dragon arrives to answer your call!	一头巨龙应召降临！
+A dragon appears.	一头巨龙现身了。
+A mana viper appears with a sibilant hiss.	一条魔力蝰蛇伴着嘶嘶声现身了。
+You are momentarily dazzled by a brilliant light.	一道刺目的强光令你瞬间目眩。
+You can't see a target there!	你在那里看不到任何目标！
+%s vibrate%s crazily for a second.	{1}{2}疯狂地震颤了一瞬。
+%s twitches for a moment.	{1}抽搐了片刻。
+%s dances into the air!	{1}凌空起舞！
+You create some ball lightning!	你制造出几团球状闪电！
+You bind the heart of a blast furnace in slag iron.	你将熔炉之心束缚于矿渣铸铁之中。
+A tiny devil pulls itself out of the air.	一只小恶魔凭空钻了出来。
+Somewhere, a butterfly flaps its wings.	在某处，一只蝴蝶扇动了翅膀。
+You hear the flapping of tiny wings.	你听见微小翅膀扇动的声音。
+Wisps of shadow whirl around you...	缕缕幽影在你周身盘旋……
+The shadows disperse without effect.	阴影无声无息地散去了。
+The dungeon shakes, a horrible noise fills the air, and a portal to some otherworldly place is opened!	地牢剧烈震颤，骇人的轰鸣充斥四周，一道通往异界之地的传送门就此开启！
+You open a gateway and unleash terrible monstrosities upon the world.	你开启一道门扉，将可怖的畸变怪物释放到世间。
+A forested plane collides here with a resounding crunch!	一片密林位面伴着震耳的碎裂声在此碰撞交汇！
+An evil force gathers, but it quickly dissipates.	一股邪恶的力量汇聚起来，但很快便消散了。
+You cannot haunt those who bear you no hostility.	你无法纠缠对你毫无敌意之人。
+Insubstantial figures form in the air.	虚幻的身影在空中凝聚成形。
+You sense hostile presences.	你感知到了充满敌意的存在。
+An insubstantial figure forms in the air.	一道虚幻的身影在空中凝聚成形。
+You sense a hostile presence.	你感知到了一股充满敌意的存在。
+You call forth a shade to shield your allies.	你唤出一道幽影庇护你的盟友。
+%s calls forth a shade to shield themselves.	{1}唤出一道幽影护卫自身。
+%s %s a servant imbued with %s destructive magic!	{1}{2}了一名注满{3}毁灭魔法的仆从！
+You recall your battlesphere and imbue it with additional charge.	你召回自己的战球，并为其补充了更多魔力充能。
+You imbue your battlesphere with additional charge.	你为自己的战球灌注了额外的魔力充能。
+You conjure a globe of magical energy.	你唤出了一颗魔力涌动的球体。
+Your battlesphere expends the last of its energy and dissipates.	你的战球耗尽了最后一点能量，消散在空中。
+Your battlesphere wavers and loses cohesion.	你的战球剧烈摇曳，逐渐失去凝聚。
+You feel your bond with your battlesphere wane.	你感到自己与战球之间的联结正在减弱。
+%s fires at %s!	{1}向{2}开火了！
+That's too far away.	那太远了。
+You can't conjure that within a solid object!	你无法在实心物体内部召唤它！
+You can't place the prism on a creature.	你无法将棱镜放置在生物身上。
+%s %s a prism of %s energy!	{1}{2}了一座蕴含{3}能量的棱镜！
+A prism of %s energy appears from nowhere!	一座蕴含{1}能量的棱镜凭空现身！
+You call forth a plague of scarabs!	你唤来了一场圣甲虫灾厄！
+A briar patch grows up from the ground.	一丛荆棘从地面生长而出。
+Something you can't see blocks your briars from growing!	某种你看不见的东西阻碍了荆棘的生长！
+Something unseen blocks growth in %s.	某种无形之物阻碍了{1}处的生长。
+%s is torn apart as %s grows in its place.	{2}在原地破土而出，将{1}撕成碎片。
+%s falls apart, but nothing grows.	{1}碎裂消散，但什么也没有长出来。
+You can't grow a ballistomycete there.	你无法在那里培育弹射真菌。
+That space is already occupied.	那个位置已经被占据了。
+Something you can't see occupies that space!	某种你看不见的东西正占据着那个位置！
+A ballistomycete grows from the ground.	一株弹射真菌从地面生长而出。
+You can't grow an oklob plant there.	你无法在那里培育奥克洛布花。
+Something you can't see is occupying that space!	某种你看不见的东西正占据着那个位置！
+An oklob plant grows from the ground.	一株奥克洛布花从地面生长而出。
+There is not enough space to conjure foxfire!	没有足够的空间来召唤狐火！
+%s conjure%s some %s!	{1}{2}唤出了一些{3}！
+Flames leap up around you!	烈焰在你周身腾起！
+There's no space to create foxfire here.	这里没有空间来生成狐火。
+Another %s is drawn to the feast!	又一只{1}被这场盛宴吸引了过来！
+Something unseen is already there!	某种无形之物已经在那里了！
+%s send%s a boulder barrelling forward!	{1}{2}掷出一块巨石向前狂奔滚去！
+You can't make simulacra of that!	你无法制造它的拟像！
+You sublimate a sliver of %s essence and reconstitute it in ice.	你升华了一缕{1}的精华，并以坚冰将其重塑。
+%s sculpt%s a pair of cannons out of ice!	{1}{2}用坚冰雕琢出一对寒冰火炮！
+%s sculpt%s a cannon out of ice!	{1}{2}用坚冰雕琢出一门寒冰火炮！
+%s is in the way!	{1}挡在路上了！
+There's no room!	没有空间了！
+Something prevents your mortar from forming!	有某种力量阻止了你的迫击炮成形！
+With a deafening crack, the ground splits apart in the path of %s chthonic artillery!	伴着一声震耳欲聋的裂响，地面在{1}幽冥重炮所经之处轰然撕裂！
+A fragment of %s is already outside their body!	{1}的一缕碎片已然游离于躯体之外！
+A fragment of %s soul is dislodged from %s body.	一缕{1}灵魂碎片从{2}躯体中被剥离了出来。
+There's no room for the soul wisp to form!	没有足够空间让魂灵微光成形！
+You continue winding your clockwork bee...	你继续为你的发条蜂上紧发条……
+Without a target, your clockwork bee falls to the ground.	因失去目标，你的发条蜂坠落在了地上。
+Without a target and with nowhere to land, your clockwork bee falls apart in a shower of cogs and coils.	因失去目标且无处落脚，你的发条蜂在四散迸落的齿轮与游丝中解体了。
+With a metallic buzz, %s clockwork bee launches itself at %s.	伴着一阵金属嗡鸣，{1}发条蜂猛然扑向{2}。
+Your bee fails to deploy!	你的发条蜂部署失败！
+You see nothing there to target.	你在那里看不到任何可锁定的目标。
+Your bee can only target hostiles.	你的发条蜂只能以敌对目标为对象。
+You lock target on %s and prepare to deploy your bee.	你锁定了{1}，准备放出你的发条蜂。
+Your existing bee falls apart.	你原有的发条蜂散架了。
+%s clockwork bee winds down and falls to the ground.	{1}发条蜂发条耗尽，坠落在地。
+If you tried to rewind gears in your present state, you'd only break them.	以你现在的状态去重上齿轮发条，只会把它们弄坏。
+You need a visible target to rewind your bee! (Use ctrl+direction or * direction to deconstruct it instead.)	你需要一个可见的目标才能重上发条蜂！（若要拆解它，请改用 Ctrl+方向键 或 *+方向键。）
+You lack sufficient magical power to recharge your bee.	你的魔力不足，无法为你的发条蜂重新充能。
+%s wind%s %s clockwork bee back up and it locks its sights upon %s!	{1}{2}重新上紧了{3}发条蜂的发条，它随即锁定了{4}！
+%s clockwork bee locks its sights upon %s.	{1}发条蜂锁定了{2}。
+You try to forge sawblades, but something it already there!	你试图铸造锯刃，但那里已经占着东西了！
+You forge a whirling saw of razor-sharp crystal.	你铸造出一片高速旋转的锋锐水晶锯刃。
+You forge whirling saws of razor-sharp crystal.	你铸造出数片高速旋转的锋锐水晶锯刃。
+Something unseen prevents your spell from working!	某种无形之力阻止了你的法术生效！
+A crocodile bursts forth beneath %s and grabs %s in its jaws!	一条鳄鱼从{1}脚下猛然蹿出，一口咬住了{2}！
+%s dismount%s %s crocodile.	{1}{2}从{3}鳄鱼背上下来了。
+Your paragon expends all of its energy in an overwhelming flurry of blows!	你的典范魔像倾尽全部能量，爆发出排山倒海般的连击！
+You craft a gleaming metal champion and it leaps into the fray!	你铸造出一尊闪耀的金属英灵卫士，它随即便跃入战阵！
+Your paragon attacks with you!	你的典范魔像与你并肩攻敌！
+Your paragon has reached its maximum power!	你的典范魔像已充能至巅峰威力！
+Your paragon is now ready to unleash a masterful attack.	你的典范魔像已蓄势待发，准备施展一记绝妙重击。
+A lumbering aparatus takes shape within a cloud of fumes.	一具笨重轰鸣的机关造物在一团浓烟中渐渐成形。
+The potion freezes solid before it can reach you!	药水还没送到你手中就冻成了硬冰！
+You sigh wistfully at the memory of the taste.	回想起那滋味，你不禁怅然轻叹。
+Mmmm... tastes like %s.	嗯……尝起来像是{1}的味道。
+You extract %smagical energy from the potion.	你从药水中汲取出了{1}魔力。
+But you're too far away!	但你离得太远了！
+%s construct%s an explosive harbinger and set it loose.	{1}{2}造出一具爆裂先驱并将其放出。
+%s deploys a bomblet.	{1}放出了一枚小型炸弹。
+%s command%s %s explosives to detonate!	{1}{2}下令引爆了{3}炸药！
+You construct a shell of ice in front of yourself.	你在自己身前筑起了一层寒冰外壳。
+A rock-encrusted egg appears nearby and begins to stir.	一颗覆满岩石的卵出现在附近，并开始微微蠢动。
+You forge a skittering defender to stand by your side.	你锻造出一具敏捷爬行的护卫机关，守候在你身旁。
+%s forges a skittering defender to stand by %s side.	{1}锻造出一具敏捷爬行的护卫机关，守候在{2}身旁。
+You condense your magic into a crackling blade!	你将魔力凝结成一柄噼啪作响的电光之刃！
+You feel jittery for a moment.	你感到一阵短暂的躁动颤栗。
+You jump in place.	你在原地跳了一下。
+You jump through the air!	你腾空跃起！
+Cancelling %s due to HUP.	由于收到 HUP 信号，正在取消{1}。
+You cannot %s away from %s!	你无法{1}远离{2}！
+You cannot %s closer to %s!	你无法{1}靠近{2}！
+You can't %s into that!	你无法{1}到那里面去！
+You can't %s onto %s!	你无法{1}到{2}上面去！
+Please don't blink into the map border.	请不要闪现到地图边界里去。
+Please don't try to blink into monsters.	请不要试图闪现到怪物身上去。
+That's out of range!	超出范围了！
+You tried to hop, but there was no room to land!	你试图纵身跃去，却没有可供落脚的空间！
+Boing!	嘣！
+You are hurled out of the way!	你被猛地抛飞到一旁！
+%s is immovably fixed there.	{1}被牢牢固定在那里，纹丝不动。
+You charge forward in eerie silence!	你在诡异的寂静中疾冲向前！
+You charge forward with an electric crackle!	你伴着一阵噼啪电鸣疾冲向前！
+...but somehow remain%s in the same place.	……但不知为何{1}依然留在原地。
+You feel the Orb interfering with your translocation!	你感到佐特宝珠正在干扰你的空间传送！
+Oops! There was something there already!	糟糕！那里原本就已经占着东西了！
+You feel space start to destabilise around you!	你感到周围的空间开始变得不稳定！
+You feel a distressing malevolence running through your instability!	你感到一股令人不安的恶意正贯穿你体内的空间动荡！
+You feel strangely unstable.	你感到一种奇异的不稳定感。
+You feel the power of the Abyss delaying your translocation!	你感到深渊的力量正在延迟你的空间传送！
+You feel the Orb delaying your translocation!	你感到佐特宝珠正在延迟你的空间传送！
+Your surroundings flicker for a moment.	你周围的景象闪烁了一瞬。
+Your surroundings seem slightly different.	你周围的环境似乎略有变化。
+Your surroundings suddenly seem different.	你周围的环境骤然大变。
+Controlled teleport interrupted by HUP signal, cancelling teleport.	受控传送被 HUP 信号中断，正在取消传送。
+Even you can't go there right now. Sorry!	眼下就连你也去不了那里。抱歉！
+You are hurled through space towards %s monster%s!	你被抛射穿过空间，直冲向{1}怪物{2}！
+%s tunnels through space-time and arrives with you!	{1}穿凿时空隧道，随你一同抵达！
+You create a dimensional link between your ranged weaponry and %s.	你在自己的远程武器与{1}之间建立了一道次元链接。
+You can't see anything to attack.	你看不到任何可攻击的目标。
+You can't see anything you can safely attack.	你看不到任何可安全攻击的目标。
+Space folds impossibly around %s blade!	空间在{1}利刃周围不可思议地折叠！
+Space momentarily warps into an impossible shape!	空间瞬间扭曲成了违背常理的形态！
+You don't see anything to apport there.	你在那里看不到任何可隔空摄取的东西。
+You cannot apport that!	你无法隔空摄取那个东西！
+Not with that terrain in the way!	前面有地形挡着，办不到！
+Yoink! You pull the item%s towards yourself.	咻！你将物品{1}拉向了自己。
+A magic seal in the Gauntlet prevents you from opening a passage!	试炼场中的魔法封印阻止了你开启通道！
+You can't create a passage there!	你无法在那里开启通道！
+You cannot create a passage on the other side of the transparent wall.	你无法在透明墙壁的另一侧开启通道。
+Creating a passage of Golubria requires sufficient empty space.	开启戈卢布里亚通道需要足够的空地。
+Something buggy happened.	发生了某种程序异常。
+The air shimmers briefly around you.	你周围的空气短暂地闪烁了一下。
+You rattle the tambourine.	你摇响了铃鼓。
+Waves of gravity draw inward%s%s.	引力波向内聚拢{1}{2}。
+%s is pinned by gravity.	{1}被重力牢牢按住了。
+%s %s suddenly forward!	{1}突然向前{2}！
+%s is attracted toward you.	{1}被吸向了你。
+You speak a word of chaos!	你念出了一句混沌真言！
+You see nothing there to target!	你在那里看不到任何可瞄准的目标！
+You cannot blinkbolt away from %s!	你无法闪现远离{1}！
+You cannot blinkbolt closer to %s!	你无法闪现靠近{1}！
+Space begins to contract around you, but something blocks your path.	你周围的空间开始收缩，但有什么东西挡住了你的去路。
+Space contracts around you and %s and then re-expands violently!	空间在你与{1}周围骤然坍缩，随后又猛烈扩张！
+Gravity reorients to the %s!	重力向{1}方重新定向！
+You pounce on %s with bestial fury!	你带着野兽般的狂怒扑向了{1}！
+Spell assigned to '%c'.	法术已分配至键位“{1}”。
+(You may use Imbue Servitor from the <w>%s</w>bility menu to change which spell your servitor casts.)	（你可以通过能力菜单（<w>{1}</w>）中的“灌注侍从”来更改你的侍从所施放的法术。）
+(You may use Imprint Weapon from the <w>%s</w>bility menu to change which weapon your Paragon wields.)	（你可以通过能力菜单（<w>{1}</w>）中的“烙印武器”来更改你的白金典范所持的武器。）
+Your memory of %s unravels.	你关于{1}的记忆散落消逝了。
+A great freezing vortex %s.	一场巨大的极寒漩涡{1}。
+A tree falls to the furious winds!	一棵树木在狂暴的罡风中倒下了！
+The freezing vortex lifts you up.	极寒漩涡将你托了起来。
+Careful! You are now flying above %s.	小心！你正飞在{1}上方。
+%s moves away as you attempt to %s it!	当你试图{2}{1}时，它移动开了！
+The world spins around you as you enter the gateway.	当你踏入传送门时，周遭的世界开始天旋地转。
+A mysterious force pulls you upwards.	一股神秘的力量将你向上拉去。
+You %s downwards.	你向下{1}。
+The hatch slams shut behind you.	活板门在你身后猛地关上了。
+You %s %s through the gate.	你{1}{2}穿过了大门。
+You ooze up the stairs.	你蠕动着爬上了楼梯。
+You slide down the stairs, becoming coated in regenerative ooze.	你滑下楼梯，浑身裹上了一层再生黏液。
+You %s %swards.	你向{2}{1}。
+You have passed through the Ziggurat. Zot will hunt you nevermore.	你已通关阶梯神庙。佐特将不再追猎你。
+This shop has been abandoned, nothing of value remains.	这家商店已被废弃，里面没有留下任何有价值的东西。
+In your confused state, you trip and fall %s%s.	在神志不清的状态下，你绊了一跤并摔倒{1}{2}。
+You insert the %s rune into the lock.	你将{1}符文嵌入了锁孔。
+The lock glows eerily!	锁孔泛起一阵诡异的光芒！
+Heavy smoke blows from the lock!	浓烟从锁孔中喷涌而出！
+The gate opens wide!	大门轰然敞开！
+With a soft hiss the gate opens wide!	伴随一阵轻柔的嘶鸣，大门轰然敞开！
+The nature of this place prevents you from teleporting.	此地的法则阻止你进行传送。
+You feel stable on this floor.	你感到这层地牢的气息稳定了下来。
+You announce your regal presence to all who would look upon you.	你向所有注视着你的人宣告了你王权般的威严降临。
+The shaft disappears in a puff of logic!	竖井在一阵逻辑的轻烟中凭空消失了！
+Strange, the shaft seems to lead back to this level.	奇怪，这个竖井似乎又通回了这一层。
+The strain on the space-time continuum destroys the shaft!	时空连续体承受的巨大张力摧毁了这个竖井！
+You %s into a shaft and drop %d floor%s!	你{1}进了一个竖井，跌落了 {2} 层{3}！
+With a burst of heat and light, you rocket upward!	伴随一阵炽热与光芒的爆发，你如火箭般直冲而上！
+In a burst of heat and light, you rocket briefly upward... but you can't rise from here.	在一阵炽热与光芒的爆发中，你短暂地向上蹿升……但你无法从这里升上去。
+Your cacophony subsides as you depart the area.	随着你离开此地，你的喧嚣声逐渐平息。
+You have escaped!	你成功逃脱了！
+Thank you for visiting Hell. Please come again soon.	感谢光临地狱，欢迎下次再来。
+You pass through the gate.	你穿过了大门。
+You plunge deeper into the Abyss.	你坠入了深渊更深处。
+The abyssal rune of Zot can be found at this depth.	佐特的深渊符文可以在这一深度找到。
+You enter the Abyss!	你踏入了深渊！
+To return, you must find a gate leading back.	若想归来，你必须找到一扇通往外界的大门。
+Killing monsters will force the Abyss to allow you passage.	击杀怪物将迫使深渊为你敞开通路。
+You feel %s slowing down the madness of this place.	你感觉到{1}正在减缓此地的疯狂。
+You pass into a different region of Pandemonium.	你进入了万魔殿的另一片区域。
+Welcome back to %s!	欢迎回到{1}！
+Welcome to %s!	欢迎来到{1}！
+Zot already knows this place too well. Descend or flee this branch!	佐特对此地已了如指掌。快往下层深入或逃离这一分支！
+Zot's attention fixes on you again. Descend or flee this branch!	佐特的目光再度锁定了你。快往下层深入或逃离这一分支！
+Zot has no power in the Abyss.	佐特在深渊中毫无权能。
+You feel Zot lose track of you.	你感到佐特失去了你的踪迹。
+The door slams shut behind you.	门在你身后猛地关上了。
+Beware, you cannot shaft yourself on this level.	当心，你无法在这一层通过竖井坠落。
+Error: no Hell exit level, how in the Vestibule did you get here? Let's go to D:1.	错误：不存在地狱出口层，你到底是怎么来到地狱前厅的？前往D:1吧。
+Error: no return path. You did create the exit manually, didn't you? Let's go to D:1.	错误：没有返回路径。这个出口是你手动创建的吧？前往D:1吧。
+Your search expression is invalid.	你的搜索表达式无效。
+Can't find anything matching that.	找不到任何匹配项。
+Too many matches; use a more specific search.	匹配项过多，请使用更精确的搜索条件。
+Placing missing branch entry: %s.	正在放置缺失的分支入口：{1}。
+Placing missing branch exit: %s.	正在放置缺失的分支出口：{1}。
+Error: monster %s in %s at (%d,%d)	错误：怪物{1}位于{2}的({3},{4})处
+Placing emergency exit: %s.	正在放置紧急出口：{1}。
+Failed to save Lua data: %s	保存Lua数据失败：{1}
+Dead monster %s in transit list in saved game, ignoring.	存档中转移列表内存在已死亡怪物{1}，已忽略。
+Mutation #%d out of sync, fixing up.	突变 #{1} 不同步，正在修复。
+Timer %d next trigger in the past [%d < %d]	计时器 {1} 的下次触发时间早于当前时间 [{2} < {3}]
+Failed to load Lua persist table: %s	加载Lua持久化表失败：{1}
+Fixing up incorrect heavenly storm key	正在修复错误的天国风暴键值
+Fixed bad positions for inventory slots %s	已修复物品栏位 {1} 的错误位置
+Save file has uninitialized PlaceInfo for branch %s	存档中分支 {1} 的 PlaceInfo 未初始化
+Marshalled monster #%d %s	已序列化怪物 #{1} {2}
+Marshalled monster #%d %s out of bounds at (%d, %d)	已序列化的怪物 #{1} {2} 越界，位于({3}, {4})
+Writing '%s' into save.	正在将“{1}”写入存档。
+apostle "%s" had incorrect damage tracking: %d > %d	使徒“{1}”的伤害统计异常：{2} > {3}
+elsewhere companion has duplicate mid %d: %s	异地同伴存在重复的 mid {1}：{2}
+Unmarshalled monster #%d %s	已反序列化怪物 #{1} {2}
+Unmarshalled monster #%d %s out of bounds at (%d, %d)	已反序列化的怪物 #{1} {2} 越界，位于({3}, {4})
+(%d, %d) for %s already occupied by %s	({1}, {2}) 原本分配给{3}，但已被{4}占据
+Reading tile_names[%d] = %s	正在读取 tile_names[{1}] = {2}
+Index out of bounds: idx = %d - 1, size(tile_names) = %d	索引越界：idx = {1} - 1, size(tile_names) = {2}
+tilename %s (index %d) not found	未找到图块名称 {1}（索引 {2}）
+tilename %s (index %d) resolves to tile %d	图块名称 {1}（索引 {2}）解析为图块 {3}
+Which direction?	朝哪个方向？
+The walls %s %s!	墙壁{1}{2}！
+The wall %ss %s!	墙壁{1}{2}！
+You hear a sizzling splash.	你听到一阵嗤嗤作响的泼溅声。
+swap_features(): No boring squares on level?	swap_features()：当前楼层没有普通地面格子？
+You fall into the %s!	你掉进了{1}！
+The wall freezes %s%s%s	墙壁冻结了{1}{2}{3}
+The frigid air chills %s%s%s	刺骨的寒气冻僵了{1}{2}{3}
+The exit collapses.	出口坍塌了。
+You have nothing you can fire or use right now.	你现在没有任何可以发射或使用的东西。
+You cannot throw/fire anything while %s.	你在{1}时无法投掷或发射任何东西。
+You cannot shoot with your %s while %s.	你在{2}时无法用你的{1}射击。
+ magically	以魔法
+throws	投掷
+shoots	发射
+You cannot train this skill.	你无法训练这项技能。
+You can't change your training allocations!	你无法更改技能训练分配！
+There's no point to toggling this skill anymore.	现在再切换这项技能已经没有意义了。
+Couldn't find font '%s', falling back on '%s'	找不到字体“{1}”，回退使用“{2}”
+Zooming to %.2f	缩放至 {1}
+Your body shudders with the violent release of wild energies!	狂野能量骤然爆发，你的身躯随之剧烈战栗！
+Your body momentarily shudders from a surge of wild energies until Zin's power calms it.	一阵狂野能量涌动令你的身躯微微一震，旋即被津的神力平息。
+You hear %s splatter%s.	你听到{1}溅碎的声响{2}。
+You feel a genetic drift.	你感到一阵基因漂变。
+Death has come for you....	死亡已向你降临……
+%s shimmers and splits apart.	{1}闪烁微光，分裂开来。
+The walls disappear%s!	墙壁消失了{1}！
+Zin %s %s %s.	津{1}{2}{3}。
+You hear a deep rumble.	你听到一声低沉的隆隆巨响。
+You feel the ground shudder.	你感到大地一阵震颤。
+Your binding sigils disappear.	你的束缚魔印消散了。
+Your binding sigil disappears.	你的束缚魔印消散了。
+Your flames quiet as the last of your memories are burnt away.	随着最后一丝记忆被焚烧殆尽，你身上的火焰也归于寂静。
+The runic seals fade away.	符文封印逐渐消褪。
+The runic seal fades away.	符文封印逐渐消褪。
+%s right now would cause you to %s!	此刻{1}会让你{2}！
+%s right now would shatter %s!	此刻{1}会粉碎{2}！
+Transforming right now would cause you to %s!	此刻变形会让你{1}！
+Your roots penetrate the ground.	你的根须扎入大地之中。
+Gozag's golden gift will leave your new mouth with nothing to eat.	戈扎格的黄金恩赐将让你的新口器无物可食。
+Your mandibles meld away.	你的大颚融化消退了。
+Your tiny sun winks out.	你的微型太阳骤然熄灭。
+Your legs become a tail as you dive into the water.	潜入水中时，你的双腿化作了鱼尾。
+...but don't expect to remain undetected.	……但别指望自己能一直不被发现。
+A tiny sun coalesces beside you.	一颗微型太阳在你身旁凝聚成形。
+You reconstitute your solar ember.	你重塑了自己的日炎余烬。
+Your maw growls hungrily at the sight of %s.	一见到{1}，你的巨口便发出饥渴的低吼。
+Your maw growls hungrily at the sight of %s, but you resist your urges.	一见到{1}，你的巨口便发出饥渴的低吼，但你克制住了冲动。
+%s loses %s in your eye%s.	{1}在你的眼眸{3}中迷失了{2}。
+%s is briefly mesmerised by your gaze.	{1}被你的凝视短暂魅惑了。
+A huge vortex of air appears!	一道巨大的气旋凭空出现！
+The power of Zot is invoked against you!	佐特之力被唤起，向你袭来！
+You enter the passage of Golubria.	你踏入了戈卢布里亚通道。
+This passage %s!	这条通道{1}！
+You enter %s!	你踏入了{1}！
+%s enters %s!	{1}踏入了{2}！
+%s disappears.	{1}消失了。
+You enter a tyrant's trap.	你踏入了暴君陷阱。
+Your strength is siphoned away, and you feel your attacks grow feeble!	你的力量被抽走，你感到自己的攻击变得无力！
+Your strength is siphoned away as %s grow%s stronger!	你的力量被抽走，与此同时{1}{2}变得更强了！
+You enter an archmage's trap.	你踏入了大法师陷阱。
+Your power is siphoned away!	你的魔力被抽走了！
+The spells of %s are empowered!	{1}的法术得到了强化！
+Your power is siphoned away as the spells of %s are empowered!	你的魔力被抽走，与此同时{1}的法术得到了强化！
+You enter a harlequin's trap.	你踏入了丑角陷阱。
+%s the attacks of %s are laced with chaos!	{1}{2}的攻击缠绕上了混沌之力！
+You feel a twinge of divine disapproval.	你感到神明传来一丝不满。
+%s enters a harlequin's trap.	{1}踏入了丑角陷阱。
+You enter a devourer's trap.	你踏入了吞噬者陷阱。
+%s enters a devourer's trap.	{1}踏入了吞噬者陷阱。
+You set off the alarm!	你触发了警报！
+%s %s the alarm!	{1}{2}了警报！
+%s vibrates slightly, failing to make a sound.	{1}微微震动了一下，却没能发出声音。
+Something launches a net on you.	有什么东西向你射出了一张网。
+You trigger a net trap.	你触发了捕网陷阱。
+You avoid being caught in a net.	你避开了捕网，没有被网住。
+You pick your way through the web.	你小心翼翼地穿过了蛛网。
+A web moves frantically as something is caught in it!	一张蛛网剧烈晃动起来，有什么东西被困在里面了！
+You enter the Zot trap.	你踏入了佐特陷阱。
+You hear a loud "Zot"!	你听到一声响亮的“佐特”！
+%s shaft crumbles and collapses.	{1}竖井碎裂并坍塌了。
+The trap seems to be inoperative.	这个陷阱似乎已经失效了。
+With a horrendous wail, an alarm goes off!	伴随着一声骇人的凄鸣，警报响了起来！
+You are caught in a web!	你被蛛网困住了！
+You become entangled in the net!	你被捕网缠住了！
+The net passes right through %s!	捕网径直穿过了{1}！
+%s effortlessly oozes through the net!	{1}毫不费力地从网眼里渗了过去！
+Something gets caught in the net!	有什么东西被捕网缠住了！
+You struggle to detach yourself from the web.	你挣扎着想把自己从蛛网上挣脱出来。
+You disentangle yourself.	你挣脱了束缚。
+You %s the net and break free!	你{1}了捕网，挣脱了出来！
+You tear a large gash into the net.	你在捕网上撕开了一道大口子。
+You struggle against the net.	你在捕网中拼命挣扎。
+Done exploring.	探索完毕。
+Partly explored, %s.	部分探索完成，{1}。
+Key pressed, stopping %s.	检测到按键，已停止{1}。
+You're in a travel-excluded area, stopping %s.	你正处于自动寻路排除区域内，已停止{1}。
+You appear to be waiting for the end of something which may never occur. Examine your explore_auto_rest_status option.	你似乎一直在等待某件可能永远不会结束的事。请检查你的 explore_auto_rest_status 选项。
+Stopping explore at target %d,%d	已在目标位置 {1},{2} 停止探索
+Stopping explore; everything in los of %d,%d is mapped	停止探索；{1},{2} 视野范围内的全部区域均已绘制完毕
+What level of %s? (default %s, ? - help) 	前往{1}的第几层？（默认 {2}，? - 帮助） 
+You're already at the bottom of this branch!	你已经到达该分支的最底层了！
+Sorry, you can't auto-travel out of here.	抱歉，你无法使用自动寻路离开这里。
+Sorry, I don't know how to get there.	抱歉，我不知道该如何前往那里。
+Level memory is imperfect, aborting.	楼层记忆不完整，操作已中止。
+Sorry, I don't know how to traverse that place.	抱歉，我不知道该如何穿过那个地方。
+Calm down first, please.	请先冷静下来。
+Existing waypoints:	现有路径点：
+Delete which waypoint? (* - delete all, Esc - exit) 	要删除哪个路径点？（* - 全部删除，Esc - 退出） 
+All waypoints deleted. Have a nice day!	所有路径点已删除。祝你探索愉快！
+Waypoints on this level may disappear at any time.	本层的路径点随时可能会消失。
+Waypoints will disappear once you leave this level.	一旦离开本层，路径点就会消失。
+Assign waypoint to what number? (0-9%s) 	将路径点分配到哪个编号？（0-9{1}） 
+Waypoint %d re-assigned to %s.	路径点 {1} 已重新分配至{2}。
+Waypoint %d re-assigned from %s to %s.	路径点 {1} 已从{2}重新分配至{3}。
+Waypoint %d assigned to %s.	路径点 {1} 已分配至{2}。
+Stopped running for exclusion.	因遇到排除区域而停止奔跑。
+Found %s %s.	发现了{1}{2}。
+Found %s	发现了{1}
+Press 'a' to toggle all layers. Press any other key to exit.	按 'a' 键切换所有图层。按任意其他键退出。
+Restoring view layers.	正在恢复视图图层。
+Level map wiped.	楼层地图已清空。
+Level map cleared.	楼层地图已清除。
+Remembered map restored.	已恢复记忆中的地图。
+No remembered map.	没有记忆中的地图。
+You can't annotate this level.	你无法为本层添加批注。
+Unable to find window icon '%s'	无法找到窗口图标“{1}”
+Unknown species: %s	未知种族：{1}
+Unknown job: %s	未知职业：{1}
+unknown item: %s	未知物品：{1}
+You detect items, but no nearby creatures.	你侦测到了物品，但附近没有生物。
+You detect items and creatures!	你侦测到了物品和生物！
+You detect creatures, but no further items.	你侦测到了生物，但没有更多物品。
+%s %s erupts in a glittering mayhem of colour.	{1}{2}迸发出绚丽夺目的色彩狂潮。
+Not even Xom can make wizards leave Sprint. Aborting Xom's Bazaar banishment.	就连佐姆也无法让法师离开竞速模式。已中止佐姆的集市放逐。
+Some monsters swap places.	几只怪物互换了位置。
+%s reforms as %s.	{1}重塑为{2}。
+%s %s into flame!	{1}{2}化作烈焰！
+%s %s dances into the air!	{1}{2}舞向空中！
+Demonic plants sprout up around you!	恶魔植物在你四周破土而出！
+Toadstools sprout up around you!	毒蕈在你四周破土而出！
+The dungeon shakes... harmlessly?	地牢震动起来……似乎并无大碍？
+The dungeon rumbles... harmlessly?	地牢隆隆作响……似乎并无大碍？
+Some rocks are dislodged from the ceiling.	几块岩石从天花板上松落下来。
+Your body is suffused with distortional energy.	扭曲能量充盈了你的身躯。
+%s suddenly %s %s!	{1}突然{2}{3}！
+%s suddenly %sand looks braver for a moment!	{1}突然{2}，一时间显得更加勇敢了！
+Skeletons, inanimate yet cursed, drop down from the ceiling.	受到诅咒却毫无生机的骷髅从天花板上坠落下来。
+A draining tide of despair and horror washes over you and your surroundings!	一股令人筋疲力尽的绝望与恐惧浪潮席卷了你和周围的一切！
+You feel %s and %sconfused.	你感到{1}，并且{2}困惑。
+Couldn't find ray between player and stairs.	无法在玩家与楼梯之间找到射线。
+Ray didn't cross stairs.	射线未穿过楼梯。
+%s slides %s you!	{1}{2}你滑去！
+_move_stair(): failed to move %s	_move_stair()：未能移动{1}
+Nothing appears to happen... Ominous!	似乎什么都没有发生……不祥之兆！
+You feel nearly all of your power leaking away!	你感到几乎所有的力量都在向外流失！
+%s is forced to slowly start %s a word of recall!	{1}被迫缓缓开始{2}召回真言！
+%s %s sharp%s	{1}{2}变得敏锐{3}
+You feel more stealthy.	你觉得自己更加隐匿了。
+Can't write 'xom_debug.stat'. Aborting.	无法写入 'xom_debug.stat'。已中止。
+Results written into 'xom_debug.stat'.	结果已写入 'xom_debug.stat'。
+As you die, Zot loses track of you.	随着你的死亡，佐特失去了对你的追踪。
+As you enter the new level, Zot loses track of you.	当你踏入新楼层时，佐特失去了对你的追踪。
+Zot's power touches on you...	佐特的力量触及了你……
+You have lingered too long. Zot senses you. Dive deeper or flee this branch before you suffer!	你在此逗留太久了。佐特已经察觉到你。赶快深入或逃离此分支，免遭劫难！
+Zot draws nearer. Dive deeper or flee this branch before you suffer!	佐特正在逼近。赶快深入或逃离此分支，免遭劫难！
+Zot has nearly found you. Suffering is imminent. Descend or flee this branch!	佐特几乎已经找到你了。劫难迫在眉睫。立即下楼或逃离此分支！
+The power of Zot manifests... and reveals the %s gem was a mimic! It cackles and vanishes.	佐特之力显现……揭露出那颗{1}宝石竟是拟态怪！它咯咯狂笑着消失了。
+With a frightful flash, the power of Zot shatters the %s gem into ten thousand fragments!	伴随一道骇人的闪光，佐特之力将那颗{1}宝石震成了万千碎片！
+If you linger in this branch much longer, the power of Zot will shatter your %s gem.	如果你在这个分支继续逗留太久，佐特之力将会震碎你的{1}宝石。
+Zot senses the otherworldly energies of your %s gem, and will surely shatter it if you linger in this branch any longer!	佐特察觉到了你那颗{1}宝石中蕴含的异界能量；若你继续在此分支逗留，它必将其震碎！
+With a frightful flash, the power of Zot shatters your %s gem into ten thousand fragments!	伴随一道骇人的闪光，佐特之力将你的{1}宝石震成了万千碎片！
+at your feet	在你脚下
+before you	在你面前
+already	已经
+now	现在

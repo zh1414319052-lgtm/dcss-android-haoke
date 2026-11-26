@@ -1,0 +1,587 @@
+%%%%
+pick-up
+
+                   <h>拾取与丢弃物品</h>
+
+<h>浏览与选择物品</h>
+使用常规导航键（<w>方向</w>键、<w>pgdn</w>/<w>pgup</w>、<w>home</w>、<w>end</w>）选中物品，
+按 <w>Space</w>/<w>.</w> 切换所选物品的拾取或丢弃状态。按下物品对应的字母键
+同样可以切换其拾取/丢弃状态。装备、药水、卷轴与可激发物品位于不同分页，
+可使用 <w>左方向键</w> 与 <w>右方向键</w>，或 <w>Tab</w> 与 <w>Shift-Tab</w> 进行切换。
+按 <w>Return</w> 确认当前选中的物品列表。
+
+在按字母选择物品前输入数字，可以仅对堆叠物品中的指定数量进行切换。
+
+<h>正则表达式</h>
+按 <w>Ctrl-F</w> 可输入单词（或正则表达式），所有匹配的物品都会被选中。
+
+<h>分类快捷键</h>
+你可以按下以下按键，按物品类型快速选择：
+<w>!</w>   药水         <w>(</w>   武器           <w>)</w>   弹药            <w>[</w>   护甲
+<w>/</w>   魔杖         <w>|</w>   法杖           <w>?</w>   卷轴            <w>:</w>   魔法书
+<w>"</w>   护符         <w>=</w>   戒指           <w>}</w>   杂项物品
+全局选择：       <w>,</w>   全选           <w>*</w>   反选            <w>-</w>   取消全选
+                 <w>;</w>   选择上次卸下的装备
+请注意，在丢弃物品时，<w>,</w> 命令会遵循 <w>drop_filter</w> 选项来缩小（取消）
+选中的物品范围。其默认范围为所有无用物品。
+%%%%
+known-menu
+
+                   <h>已识别物品菜单</h>
+
+<h>浏览与选择物品</h>
+使用常规导航键（<w>方向</w>键、<w>pgdn</w>/<w>pgup</w>、<w>home</w>、<w>end</w>）选中物品，
+按 <w>Space</w>/<w>.</w> 切换所选物品类型的自动拾取模式。按下物品类型对应的
+字母键同样可以切换其自动拾取状态。
+
+<h>选择物品类型</h>
+显示为灰色的物品类型将遵循配置文件中设置的默认自动拾取选项。（对你的角色
+毫无用处的物品会显示为<darkgrey>深灰色</darkgrey>。）选中某一物品类型将会覆盖这些默认选项
+（以<w>白色</w>文字标示），并在以下状态间切换：
+ <w>+</w>  此类物品将被自动拾取。
+ <w>-</w>  此类物品将不会被自动拾取。
+你也可以对指定分类下的所有未识别物品统一开关自动拾取。
+
+<h>分类快捷键</h>
+你可以按下以下按键，快速选中指定分类下的所有物品类型：
+<w>!</w>   药水         <w>?</w>   卷轴         <w>(</w>   弹药              <w>"</w>   护符
+<w>=</w>   戒指         <w>/</w>   魔杖         <w>|</w>   法杖
+全局选择：       <w>*</w>   反选         <w>^</w>   全部重置为默认
+
+<h>查看未识别与已识别物品</h>
+按 <w>\</w> 与 <w>-</w> 可在已识别与未识别物品菜单之间切换。注意：上述各项功能
+在未识别物品菜单中均不可用。
+
+<h>恢复自动拾取默认设置</h>
+先按 <w>Ctrl-D</w>，再按物品字母或分类快捷键，即可取消覆盖设置，将所选的
+单项或多项物品恢复为默认配置。
+
+<h>正则表达式</h>
+按 <w>Ctrl-F</w> 可输入单词（或正则表达式），所有匹配的物品都会被选中。
+%%%%
+stash-search.prompt
+
+<h>搜索储物追踪器（Stash-Tracker）</h>
+
+你可以通过名称（或名称中的一部分）搜索物品与地牢地物。在搜索结果列表中，
+按下对应结果的快捷键即可自动寻路前往该处。
+
+常见搜索词示例：
+<w>mutation</w>      查找所有突变药水（potion of mutation），包括商店内的商品。
+<w>throwing net</w>  查找所有单独或成堆的投网（throwing net）。
+<w>shop</w>          列出所有商店。按 <w>!</w> 再按商店字母可查看库存。
+<w>Lair:2</w>        查找已知位于巢穴（Lair）第 2 层的所有物品。
+<w>/D:[2-4]</w>      查找地牢（Dungeon）第 2 至 4 层的所有物品。支持正则表达式！
+              注意 /D:[3-10] 不会按预期生效，因为 [x-y] 在正则中表示字符范围。
+<w>rPois</w>         查找所有提供抗毒（rPois）抗性的物品。
+<w>rC++</w>          查找所有提供双倍抗寒（rC++）抗性的物品。
+<w>+3</w>            查找所有附魔值为 +3 的物品。
+<w>/Lair.*axe</w> 与 <w>axe && Lair</w> 都会显示巢穴中的所有斧类武器。
+
+常用快捷查询：
+<w>.</w>             列出当前层的所有物品。
+<w>..</w>            列出所有已知物品。
+<w>0</w> 到 <w>9</w>        列出指定路标（waypoint）处的所有物品。
+<w>*</w>             列出所有路标处的全部物品。
+<w><<query></w>      列出当前层中所有匹配 <<query> 的条目。
+<w>/<<regex></w>      按正则表达式 <<regex> 匹配并列出物品。
+<w>=<<string></w>     列出包含子字符串 <<string> 的物品。
+
+你也可以在搜索结果中先按 <w>?</w>，再选择结果的快捷键来检视商店或物品，
+从而查看物品说明或商店货物清单。
+
+储物搜索不区分大小写。
+
+<h>按物品属性搜索：</h>
+
+你可以搜索法术名称（例如 <w>Ignite Poison</w>），找出收录了该法术的法术书。
+
+你可以搜索神器（artefact）的词条属性（例如 <w>/prevents.*teleport</w>），
+找出带有该属性的神器。
+
+你还可以按以下附加属性进行搜索：<w>artefact</w> 或 <w>artifact</w> 可查找
+已鉴定的神器；<w>ego</w> 或 <w>branded</w> 可查找带有铭刻词缀的非神器，以及
+可能带有词缀的未鉴定物品；<w>throwable</w> 可查找可投掷物品；<w>dropped</w>
+可查找你曾丢弃的物品；<w>in_shop</w> 可查找商店中的物品；如果启用了
+autopickup_search 选项，<w>autopickup</w> 还可查找会被自动拾取的物品。
+
+输入技能名称（如 <w>Polearms</w> 或 <w>Long Blades</w>）可查找所有能训练该技能的武器。
+你也可以搜索 <w>melee weapon</w>（近战武器）和 <w>ranged weapon</w>（远程武器）。
+
+你也可以按物品类别搜索，例如 <w>book</w>、<w>manual</w> 或 <w>jewellery</w>。
+对于护甲部位，可使用 <w>helmet</w>（所有头饰）、<w>gloves</w>、<w>shield</w> 和 <w>body</w>。
+使用 <w>armour && !!body</w> 可列出除躯干护甲之外的所有护甲部位。
+
+<h>查找地牢地物：</h>
+
+你可以按名称搜索地牢地物：搜索 <w>shop</w> 会找出所有商店（哪怕商店名中
+不包含“shop”字样）；其他地牢地物也可按名称搜索，如 <w>dispersal trap</w>、
+<w>altar</w> 等。你还可以按神明名称搜索对应祭坛，例如 <w>Zin</w>（津）。
+
+<h>非正则逻辑运算符：</h>
+
+你可以使用 !! 对搜索词取反，&& 表示逻辑与（AND），|| 表示逻辑或（OR），
+并用 <<<< >> 进行分组。
+
+例如，若想查找戒指（首饰）但排除环甲（ring mail），可以使用：
+<w>ring && !!mail</w>
+
+注意 <w>/</w> 和 <w>=</w> 只作用于单个匹配模式，而非整条查询：
+你应当搜索 <w>armour && /r(C|F|Pois|Elec)</w>，而不是
+<w>/armour && r(C|F|Pois|Elec)</w>。
+%%%%
+level-map
+
+<h>楼层地图（在主界面按 '<w>X</w>' 打开）：</h>
+<w>Esc</w>        : 退出楼层地图（按 <w>Space</w> 或任意未绑定按键亦可）。
+<w>方向键</w>     : 移动光标。
+<w>Shift-方向键</w> : 以更大步长移动光标（默认为 7 格）。
+<w>-</w> 或 <w>+</w>     : 向上或向下滚动地图 20 格。
+<w>.</w>          : 开始自动寻路（<w>Enter</w>、<w>,</w> 和 <w>;</w> 亦可）。
+             （若当前仍停留在  位置，会将光标移至上次寻路目的地。）
+<w>[</w> 或 <w>]</w>     : 查看上一层或下一层的地图。
+             （若光标正选中已知楼梯，会移至该楼梯通往的目标位置。）
+<w>G</w>          : 选择分支与层数以查看其他楼层。
+<w>o</w>          : 将光标移至下一个自动探索目标。
+<w>{</w> 或 <w>}</w>     : 缩小或放大视图（仅限瓷砖图形版）。
+
+<h>寻路禁区（Travel exclusions）</h>
+<w>e</w>          : 创建寻路禁区、调整其半径或将其移除。
+<w>R#</w>         : 创建指定半径的寻路禁区，或将禁区半径改为 #
+             （# 为 1 到 8 之间的数字）。
+<w>E</w>          : 在各寻路禁区之间循环切换。
+<w>Ctrl-E</w>     : 清除当前楼层的所有寻路禁区。
+
+<h>路标（Waypoints）</h>
+<w>w</w>          : 将当前位置设为路标。
+<w>W</w>          : 在当前楼层的所有路标之间循环切换。
+
+<h>按地物循环定位</h>
+<w><<</w> 或 <w>></w>    : 在上行或下行楼梯之间循环切换。
+<w>^</w>          : 在陷阱之间循环切换。
+<w>\</w> 或 <w>Tab</w>   : 在商店与传送门之间循环切换。
+<w>I</w>          : 正向循环浏览所有物品。
+<w>O</w>          : 反向循环浏览所有物品。
+<w>_</w>          : 在祭坛之间循环切换。
+
+<h>其他功能</h>
+<w>v</w>          : 检视所指地格最后记忆中的状态。
+<w>!</w>          : 为楼层添加备注。
+<w>Ctrl-C</w>     : 清除怪物记忆。
+<w>Ctrl-F</w>     : 遗忘当前楼层地图。
+<w>Ctrl-U</w>     : 恢复已遗忘的楼层地图。{{
+if you.wizard() then
+    return "\n\n"
+          .. "<h>Wizard commands</h>\n"
+          .. "<w>T</w>          : Teleport to cursor.\n"
+          .. "<w>Ctrl-X</w>     : Completely wipe out map."
+end }}
+%%%%
+interlevel-travel.branch.prompt
+
+<h>跨层寻路（选择分支）：
+ 按下分支对应的快捷键字母即可选择要前往的分支。
+
+ 选定分支后，系统会提示你输入该分支内的具体层数
+ （该界面另有详细帮助）。
+
+ <w>Tab</w>    : 重复上次跨层寻路。
+ <w>.</w>      : 前往当前分支内的某一层。
+ <w><<</w>      : 走上最近的上行楼梯。
+ <w>></w>      : 走下最近的下行楼梯。
+ <w>Ctrl-P</w> : 前往当前分支上一级分支中的某一层。
+ <w>*</w>      : 显示可用路标（若已设置）。
+ <w>0</w>-<w>9</w>    : 前往对应编号的路标。
+ <w>_</w>      : 显示已知祭坛（若已发现）。
+%%%%
+interlevel-travel.depth.prompt
+
+<h>跨层寻路（前往所选分支的指定楼层）
+ 输入你想前往的楼层数字并按 Enter，或使用以下快捷键：
+ <w>Enter</w>  : 前往默认楼层。
+ <w>0</w>      : 前往当前分支的入口。
+ <w><<</w>      : 将默认目标改为当前层的上一层。
+ <w>></w>      : 将默认目标改为当前层的下一层。
+ <w>-</w> 或 <w>p</w> : 将默认目标改为当前分支的上一级分支。
+ <w>$</w>      : 将默认目标改为本分支中已到访的最深一层。
+ <w>^</w>      : 将默认目标改为当前分支的入口。
+%%%%
+interlevel-travel.altar.prompt
+
+<h>跨层寻路（前往祭坛）：
+ 使用快捷键字母（神明英文首字母，其中辉光之神以 1 代替）
+ 选择要前往的祭坛。
+
+ 选定神明后，你将自动寻路前往最近的一座对应祭坛。
+
+ <w>Enter</w>  : 重复上次跨层寻路。
+%%%%
+annotate.prompt
+
+<h>楼层备注（选择楼层）：
+ <w>Enter</w> 或 <w>.</w> : 为当前楼层添加备注。
+ 任意<w>字母</w>  : 为对应字母所代表分支中的楼层添加备注。
+ <w><<</w>          : 为楼上一层添加备注。
+ <w>></w>          : 为楼下一层添加备注。
+ <w>Ctrl-P</w>     : 为当前分支上一级分支中的楼层添加备注。
+ <w>!</w>          : 显示地牢分支列表。
+%%%%
+skill-menu
+
+                        <h>技能管理</h>
+
+你主要通过击杀怪物（以及极少数其他行为）获取经验值，这些经验值用于
+训练各项技能。技能界面允许你自由选择需要训练的技能。
+
+按下技能对应的字母键，即可循环切换该技能的训练状态：
+  <darkgrey>- 未选中</darkgrey>      不会训练该技能。
+  + 已选中      将会训练该技能。
+  <w>* 专注</w>        该技能在训练时将获得更高的经验权重。
+
+按下大写字母键会单独选中该技能，并取消选中其他所有技能。
+当你只想专精训练某一项技能时，这个快捷键非常实用。
+
+训练支持两种模式，可通过 <w>/</w> 键切换：
+  - 自动模式：  根据你对各项技能的实际使用频率动态分配权重。
+  - 手动模式：  将经验值平均分配给所有已启用的技能。
+
+在训练目标（training target）模式下，你可以设定技能训练目标：
+当技能达到目标等级后，系统会自动停止训练该技能。
+
+技能的提升速度由以下因素决定：
+  - 资质（Aptitude）：以<white>白色</white>显示在 Apt 列中。数值越高，升级所需经验越少，
+              具体数值取决于种族。
+  - 技能手册：稀有的典籍，可为某一技能提供 <lightred>+4</lightred> 资质加成。
+
+此外，还有一些直接改变技能等级的效果，例如训练相关技能带来的交叉训练
+（crosstraining），或特定神明赐予的神力。
+被削弱的技能会以<magenta>品红色</magenta>显示，获得强化的技能则以<green>绿色</green>显示。
+训练百分比（以<brown>棕色</brown>显示）表示将用于训练该技能的经验值占比。
+
+除了选择/取消技能之外，你还可以使用以下切换按键：
+  <w>/</w> :  在自动训练与手动训练模式之间切换。
+  <w>*</w> :  显示所有技能，包括当前暂时用不上的技能。
+  <w>?</w> :  查看各项技能的详细说明。
+  <w>_</w> :  显示或隐藏技能等级修正（神力加成、交叉训练等）。
+  <w>!</w> :  在显示训练百分比、技能消耗或训练目标之间切换。
+%%%%
+spell-library
+
+<h>法术图书馆</h>
+<w>Tab</w> 或 <w>!</w>  : 依次向后切换 <w>记忆（Memorise）</w>、<w>说明（Describe）</w>、<w>隐藏（Hide）</w> 与 <w>显示（Show）</w> 页面。
+<w>Shift-Tab</w> : 反向循环切换以上页面。
+<w>Ctrl-F</w>    : 使用正则表达式筛选显示的法术列表。
+<w>?</w>         : 显示本帮助。
+
+法术图书馆默认打开 <w>记忆</w> 页面；按下法术对应的字母即可开始记忆该法术。
+若想阅读法术说明，请先按 <w>Tab</w> 切换到 <w>说明</w> 页面，再按对应法术的字母。
+
+大多数角色并不会想记忆法术图书馆中收集到的所有法术，此时 <w>显示</w> 与 <w>隐藏</w>
+页面就能派上用场。在 <w>隐藏</w> 页面中按下法术字母，即可将该法术从 <w>记忆</w> 和
+<w>说明</w> 页面中隐藏；被隐藏的法术日后可在 <w>显示</w> 页面中重新恢复显示。
+
+<w>auto_hide_spells</w> 选项也十分实用；启用后，所有新发现的法术默认都会被隐藏。
+
+按 <w>Ctrl-F</w> 可以筛选法术列表。以此方式设置的筛选条件会一直保留，直到关闭并
+重新打开法术图书馆，或再次按 <w>Ctrl-F</w> 设定新的筛选条件为止。如果在提示框中
+不输入任何文字直接按 <w>Enter</w>，则会清空当前筛选条件。
+你可以按法术名称或法术学派进行筛选。
+%%%%
+wiz-monster
+
+<h>创建指定怪物</h>
+
+要创建带有其种族默认装备的怪物，只需输入种族名称即可，例如 <w>kobold</w>（狗头人）或 <w>Yiuf</w>（尤夫）。
+
+可以通过命名为 n<w>-headed</w> <w>hydra</w> 或 n<w>-headed</w> <w>slymdra</w> 来为九头蛇（hydra）或史莱姆九头蛇（slymdra）指定头数（最多 20 个头）：
+
+<w>four-headed hydra</w>
+
+要设置丑陋怪（ugly thing）或极丑怪（very ugly thing）初生时的颜色，请使用：
+
+<w>white very ugly thing</w>
+
+有效颜色包括 <w>brown</w>（棕）、<w>cyan</w>（青）、<w>green</w>（绿）、<w>purple</w>（紫）、<w>red</w>（红）和 <w>white</w>（白）。
+
+可以通过在名称前添加成熟度等级和/或以连字符分隔的特征集合来定制变异兽（mutant beast），如下所示：
+
+<w>mature shock-weird mutant beast</w>
+
+有效的成熟度等级为 <w>larval</w>（幼体）、<w>juvenile</w>（少年）、<w>mature</w>（成熟）、<w>elder</w>（长老）和 <w>primal</w>（原初）。可选特征面包括 <w>sting</w>（毒刺）、<w>bat</w>（蝙蝠）、<w>fire</w>（火焰）、<w>weird</w>（诡异）、<w>shock</w>（电击）和 <w>ox</w>（蛮牛）。
+
+可以使用前缀 <w>large</w>（大型）、<w>very large</w>（超大型）、<w>enormous</w>（巨型）或 <w>titanic</w>（泰坦级）将史莱姆生物（slime creature）的体型设为非常规大小：
+
+<w>very large slime creature</w>
+
+如果某怪物属于成群结队的类型，你可以在名称后加上关键字 <w>band</w>，使其有资格生成伴随的同伙成员。例如：
+
+<w>orc warlord band</w>
+
+指定 <w>band</w> 并不会强制生成怪群——它只是要求游戏按正常概率生成怪群，且仅在周围有足够空间时才会放置。
+
+要为怪物指定特定物品，可在怪物名称后加分号并附上物品列表。例如：
+
+<w>orc ; rapier | quick blade . chain mail | plate armour</w>
+
+这会生成一个手持细剑（rapier）或迅捷之刃（quick blade）、身着链甲（chain mail）或板甲（plate armour）的兽人。只有明确指定时才会生成随机神器（randart）与附魔词缀装备（ego）。注意：怪物原本自带的所有物品都会被移除并销毁。利用这一点可以强制怪物不携带任何物品：
+
+<w>orc; nothing</w>
+
+详情请参阅 <cyan>docs/develop/levels/syntax.txt</cyan> 中的 <cyan>ITEMS</cyan> 章节。
+文中提及的任何斜杠（<w>/</w>）均应替换为竖线（<w>|</w>），任何逗号（<w>,</w>）均应替换为英文句点（<w>.</w>）。
+
+同样的语法也可用于创建指定类型的狂舞武器（dancing weapon）：
+
+<w>dancing weapon; rapier</w>
+
+限制说明：如果给怪物随机指定了远程发射器，无法强制弹药类型与之匹配。但作为特例，远程发射器类的狂舞武器在生成时总会自带适量适配弹药。
+
+可以使用 <w>always_corpse</w> 标签指定怪物死后必定掉落尸体，或使用 <w>never_corpse</w> 指定其永不生成尸体。
+
+默认情况下，生成的怪物处于沉睡状态。在名称前加上 <w>generate_awake</w> 即可改为生成时即清醒。
+
+<w>generate_awake boulder beetle</w>
+
+添加前缀 <w>patrolling</w> 可防止怪物走出其生成地点视野之外。
+
+可以使用 <w>god</w>: 限定符来设置怪物信奉的神明，如下所示：
+
+<w>orc god:the_shining_one</w>
+
+如果该怪物要作为指定神明的神赐盟友，应在末尾加上 <w>god_gift</w>：
+
+<w>orc god:the_shining_one god_gift</w>
+
+注意：除非明确设置 <w>god_gift</w>，否则该怪物不会被视为神赐盟友。
+
+可以通过 <w>att</w>: 指定怪物的阵营态度，可选项包括：
+
+* <w>att:hostile</w> —— 敌对（默认）
+* <w>att:friendly</w> —— 友善/驯服，会跟随你
+* <w>att:neutral</w> —— 中立，同时敌视你与 att:hostile 怪物
+* <w>att:good_neutral</w> —— 善良中立，敌视 att:hostile 怪物
+* <w>att:fellow_slime</w> —— 友善史莱姆，不会跟随你
+
+可以为怪物指定颜色，以覆盖其默认颜色：
+
+<w>col:darkgrey fungus</w>
+
+颜色也可指定为 <w>any</w>，此时系统会随机挑选一种颜色。
+
+可以使用 <w>tile</w>: 限定符覆盖怪物显示的图块，如下所示：
+
+<w>rat tile:mons_giant_bat</w>
+
+在图形（Tiles）版本中，这会创建一个使用“<cyan>mons_giant_bat</cyan>”图块的怪物，但其余属性与普通老鼠完全相同。在 ASCII 模式下此标签无效。
+
+如果你想放置一个适合当前地图楼层的随机怪物，可以使用：
+
+<w>random</w>
+
+如果你想放置一个适合其他区域的随机怪物，可以在怪物说明中使用 place: 标签：
+
+<w>place:Abyss</w>
+
+使用 <w>place</w>: 即隐含你要生成随机怪物。你也可以从适合其他深度的随机怪物中生成亡灵形态，例如：
+
+<w>place:Elf:3 zombie</w>
+
+可用的亡灵修饰词包括 <w>zombie</w>（僵尸）、<w>draugr</w>（尸鬼）、<w>simulacrum</w>（冰幻象）和 <w>spectre</w>（幽灵）。
+
+<h>覆盖怪物名称</h>
+
+可以按如下方式为单个怪物命名：
+
+<w>kobold name:Durwent</w>
+
+这会让该怪物显示为“<cyan>Durwent the kobold</cyan>”。名称中的空格可以用下划线 _ 替代。需要注意的是，所有名称后都会自动附加“<cyan>the <<race></cyan>”，取名时请将其考虑在内。
+
+名称可使用三种不同的修饰符：
+<w>name_adjective</w>、<w>name_suffix</w> 和 <w>name_replace</w>。<w>name_adjective</w> 会让名称充当形容词。例如：
+
+<w>kobold name:ugly name_adjective</w>
+
+这将显示为“<cyan>An ugly kobold</cyan>”、“<cyan>The ugly kobold hits you</cyan>”等。
+
+<w>name_suffix</w> 作用相同，但将名称置于怪物基础名之后：
+
+<w>kobold name:wearing_mittens name_suffix</w>
+
+这将生成“<cyan>A kobold wearing mittens</cyan>”、“<cyan>The kobold wearing mittens hits you</cyan>”等。
+
+<w>name_replace</w> 会用指定名称替换基础名称，效果如同独特怪物（unique）一般：
+
+<w>kobold name:Durwent name_replace</w>
+
+这将显示为“<cyan>Durwent</cyan>”而非“<cyan>Durwent the kobold</cyan>”。但其尸体仍会是“<cyan>kobold corpse of Durwent</cyan>”。
+
+<w>name_species</w> 在生成尸体时原样使用该名称，而不会像 <w>name_replace</w> 那样加上“<cyan>kobold</cyan> <cyan>corpse of X</cyan>”前缀。同时它也会隐藏本地图形版中通常显示在独特怪物和重命名怪物头顶的名字标签。
+
+在搭配 <w>name_replace</w> 或 <w>name_species</w> 使用时，还有另外两个标签可用于给怪物改称谓（而非赋予真正的“专名”）：
+<w>name_descriptor</w> 和 <w>name_definite</w>。
+
+例如：
+
+<w>kobold name:goblin name_replace</w>
+
+这会显示为“<cyan>goblin hits you</cyan>”。而若加上上述的 <w>name_descriptor</w> 标记，则会显示为“<cyan>The goblin hits you</cyan>”，并在怪物描述中显示为“<cyan>A goblin</cyan>”。
+
+<w>kobold name:goblin name_replace name_descriptor</w>
+
+<w>name_definite</w> 标记可确保永远不会用“<cyan>a</cyan>”或“<cyan>an</cyan>”指代该怪物，而是始终使用定冠词。因此，不仅会如上显示“<cyan>The</cyan> <cyan>goblin</cyan> <cyan>hits you</cyan>”，在其描述中也会显示为“<cyan>The goblin</cyan>”。设置 <w>name_definite</w> 会自动同时启用 <w>name_descriptor</w> 标记，也就是说：
+
+<w>kobold name:goblin name_replace name_definite</w>
+
+与以下写法完全等价：
+
+<w>kobold name:goblin name_replace name_descriptor name_definite</w>
+
+<w>name_zombie</w> 可用于重新定义已经僵尸化的怪物名称（包括尸鬼 draugr、冰幻象 simulacra 和幽灵 spectrals）。
+
+最后，<w>name_nocorpse</w> 会让尸体完全忽略该自定义名称。例如：
+
+<w>wizard name:sad name_adjective name_nocorpse</w>
+
+会生成一个“<cyan>a sad wizard</cyan>”，其死亡后留下“<cyan>a wizard corpse</cyan>”。
+
+在定义空间受限的情况下，可以使用这些标签的缩写形式：
+
+* <w>name_suffix</w> -> <w>n_suf</w>
+* <w>name_adjective</w> -> <w>n_adj</w>
+* <w>name_replace</w> -> <w>n_rpl</w>
+* <w>name_species</w> -> <w>n_spe</w>
+* <w>name_descriptor</w> -> <w>n_des</w>
+* <w>name_definite</w> -> <w>n_the</w>
+* <w>name_zombie</w> -> <w>n_zom</w>
+* <w>name_nocorpse</w> -> <w>n_noc</w>
+
+<h>覆盖怪物属性</h>
+
+还可以使用 <w>hd</w> 和 <w>hp</w> 进一步定制怪物。这两个标签允许你完全覆盖怪物原有的生命骰（HD）和生命值（HP）：
+
+<w>kobold hd:20</w>
+
+创建一个生命骰为 20 的狗头人。由于生命值是根据生命骰随机生成的，因此 HP 也会随之重新投掷。而本身固定生命值的怪物，其 HP 不会因此改变。
+
+你也可以直接指定具体的生命值：
+
+<w>kobold hp:20</w>
+
+创建一个拥有 20 点生命值的狗头人。这对于原本采用非随机固定 HP 的怪物（例如雕像）同样适用。
+
+可以使用 <w>dur</w> 和 <w>sum</w> 标签将怪物标记为召唤物。<w>dur</w> 标签接受 1 到 6（含）之间的整数。<w>sum</w> 标签接受法术名称（按后文所述的 <w>spells</w> 标签规则解析），或以下任一值：<w>clone</w>（罗刹分身）、<w>animate</w>（源自操纵死尸）、<w>chaos</w>（由纯粹混沌造出）、<w>miscast</w>（因施法失误效果召出）、<w>zot</w>（由佐特陷阱召出）、<w>wrath</w>（神明施降天罚时召出）、<w>aid</w>（神明降下援助时召出）。
+
+在各法术之中，<w>shadow_creatures</w> 的效果最为显着——召唤物消散时会化入暗影，而非化作一缕青烟。填入非召唤类法术同样不会产生效果。
+
+给怪物加上 <w>seen</w> 标签会覆盖系统状态，强制将该怪物标记为“已见过”；这意味着它进入视野时不会触发诸如“<cyan>A kobold comes into view</cyan>”之类的提示消息。
+
+<h>覆盖怪物法术</h>
+
+可以使用 <w>spells</w>: 标签覆盖怪物的法术配置，用法如下：
+
+*<w>goblin spells:throw_flame.50.wizard</w>
+*<w>ancient lich spells:symbol_of_torment.26.wizard; glaciate.51.wizard</w>
+
+（这是一组法术槽位列表：由空格替换为下划线的法术名、施法频率以及随后用 <w>.</w> 分隔的一组法术槽位标记组成，各槽位之间用 <w>;</w> 分隔。<w>;</w> 周围及 <w>spells</w>: 前缀之后均不应有空格）
+
+法术名必须与 <cyan>spl-data.h</cyan> 中的名称完全一致，且空格须替换为下划线。施法频率表示该法术每次施放的触发概率为 x/200。法术标记包括：
+
+* <w>natural</w>、<w>magical</w>、<w>demonic</w>、<w>wizard</w> 或 <w>priest</w> —— 该法术的施法类型。法师类（wizard）与祭司类（priest）法术可被沉默，并会触发相应的神明戒律（特罗格奖赏诛杀法师，贝奥格奖赏诛杀祭司）。魔法类（magical）、恶魔类（demonic）与法师类法术会受到反魔效果影响。天然能力（natural）不会产生噪音。
+* <w>emergency</w> —— 怪物仅在低生命值时才会施放该法术。
+* <w>breath</w> —— 该法术为吐息武器，使用后会触发吐息冷却，在冷却期间无法再次施放。
+* <w>no_silent</w> —— 即使属于通常不受沉默影响的能力类型，在沉默状态下也无法使用。
+* <w>instant</w> —— 该法术不消耗怪物的行动能量；怪物可在同一回合内再执行一次行动。
+* <w>noisy</w> —— 即使属于天然能力，也强制使该法术产生噪音。
+
+你可以使用 <w>none</w> 来指定留空槽位。若要强制生成一个不会施法的怪物，可使用：
+
+<w>orc wizard spells:none</w>
+
+<h>设置增益/减益状态</h>
+
+你可以为怪物赋予任意数量的附魔/状态效果，例如令其开局即加速（hasted）、致盲（blind）、拥有永久箭矢偏折（RMsl）等。语法为 <w>ench:<<name>:<<duration>:<<degree></w> 或 <w>perm_ench:<<name>:<<degree></w>。其中 <w><<degree></w> 与 <w><<duration></w> 字段均可省略。
+
+例如：
+
+* <w>orc perm_ench:blind perm_ench:mad</w>
+* <w>dream sheep ench:sticky_flame</w>
+* <w>stone giant dur:1 ench:berserk</w>
+%%%%
+macro-menu
+
+<h>编辑宏与键位映射</h>
+
+要编辑现有的宏或键位映射，请使用方向键或热键从菜单中选择。（那些原本用于菜单导航的热键可以通过方向键选中）。要通过输入按键来创建新映射，请按 [<w>~</w>] 键或选择对应的菜单项，然后输入目标按键；这样便能创建（并编辑）占用菜单键位的映射。按 [<w>!</w>] 键可切换至键位映射编辑模式（关于键位映射的更多信息见下文）。
+
+<w>宏（Macros）</w>允许对输入指令时发送给游戏的按键进行重映射。这既可以用来重定义某个指令键，也能定义尚未使用的按键。宏会将单个按键映射为一串按键序列，且按键序列会顺延生效于子菜单之中。
+
+示例 1：将 <w>e</w> 映射到 <w>p</w>，即可让 `e` 键触发与 `p` 键相同的指令（在默认设置下为自动射击）。
+
+示例 2：将 <w>1</w> 映射到按键序列 <w>zaf</w>，即可按 `1` 键对默认目标施放绑定在字母 `a` 上的法术。
+
+示例 3：将 <w>F1</w> 映射到 <w>Q&a</w>，即可按 F1 键将绑定在字母 `a` 上的法术设为快捷备选（quiver）。
+
+<w>键位映射（Keymaps）</w>是更底层的按键替换机制，会将按键彻底替换为指定的按键序列。建议在需要统一改键以适配非标准键盘布局时使用。键位映射区分上下文环境，凡未处于专用上下文的场景均采用默认/“常规（regular）”上下文。宏会以键位映射处理后的结果作为输入。
+
+示例：在部分欧洲键盘布局中，§ 符号取代了 ~ 键。因此，在常规与菜单两种键位映射上下文中将 § 映射为 ~ 会很实用，这样就能更方便地打开主菜单和宏菜单。（在其他某些布局中，对应的符号则是 ½。）
+
+若用键位映射来映射游戏指令，可能会产生意想不到的副作用：例如不建议通过键位映射将 <w>1</w> 设为 <w>zaf</w>，因为这会导致你在输入技能目标等级时难以打出数字 `1`。
+
+<w>键码（Keycodes）</w>：宏与键位映射在描述动作时都支持键码，格式为用 <w>\\{n}</w> 输入键码 <w>n</w>。（输入反斜杠请使用 <w>\\\\</w>。）例如，使用 <w>\\{9}</w> 可输入 <w>tab</w> 键的键码。在宏编辑菜单中使用 <w>~~</w>，即可按键码来绑定宏和键位映射。
+
+<w>保存（Saving）</w>：在此菜单中编辑的绑定配置会保存在你存档目录下的 .macro 文件中，且会被你的选项配置文件（options file）中的设置所覆盖。更多详情请参阅 options_guide.txt 中的 `macro` 指令说明。
+%%%%
+console-keycodes
+
+<h>控制台与网页版（WebTiles）键码</h>
+
+键码既可以数字形式输入，在部分情况下也可以人类可读的字符串形式输入。
+下表同时列出了数字键码与对应字符串；带修饰键的组合通常必须通过数字输入。当把键码作为宏动作的一部分输入时，应按如下语法将键码 n 包裹起来：
+<w>\{n}</w>。在 rc 配置文件中通过数字定义键码时也应采用此语法。例如：在定义触发 F1 的宏时，你可以写成“\{F1\}”或“\{-265}”。在宏定义中使用具名按键时，可以省略 \{}。
+
+正数值代表 ASCII 字符码；负数值代表《地牢爬行石汤》内部用于特殊按键的键码。负号必须保留，才能被正确识别。不同键盘差异较大，因此并非所有按键绑定在每块键盘上都可用；常见存在差异的情况已在下文特别标出。
+
+以下是你可能想要绑定的一些主要按键速查表。
+
+<w>8</w>: Backspace（及/或 Delete，视键盘而定）
+<w>9</w>: Tab
+<w>13</w>: Enter（及/或 Return 键，视键盘而定）
+<w>27</w>: Esc
+
+<w>-233</w>: Shift-Tab
+<w>-222</w>: Ctrl-Tab（仅限部分键盘）
+<w>-255</w>: Delete（仅限部分键盘）
+<w>-265</w>: F1   <w>-264</w>: F2   <w>-263</w>: F3   <w>-262</w>: F4   <w>-261</w>: F5
+<w>-260</w>: F6   <w>-259</w>: F7   <w>-258</w>: F8   <w>-257</w>: F9   <w>-256</w>: F10
+
+最高至 F22 的键码均已定义，但在某些构建版本中可能无法使用。（在 WebTiles 网页版中，F11 与 F12 为保留键。）
+
+<w>小键盘与导航键：</w>
+
+在许多键盘上，<w>numlock</w> 用于在数字键与导航键之间切换。这些按键的修饰键组合并非在所有键盘上都有效。当带修饰键的小键盘按键可用时，无论 numlock 状态如何，Shift 和 Ctrl 通常都会将其视为带修饰键的导航键处理。
+
+导航键：
+
+<w>-245</w>: PgDn    <w>-234</w>: Shift-PgDn    <w>-223</w>: Ctrl-PgDn
+<w>-246</w>: PgUp    <w>-235</w>: Shift-PgUp    <w>-224</w>: Ctrl-PgUp
+<w>-247</w>: Clear   <w>-236</w>: Shift-Clear   <w>-225</w>: Ctrl-Clear
+<w>-248</w>: End     <w>-237</w>: Shift-End     <w>-226</w>: Ctrl-End
+<w>-249</w>: Home    <w>-238</w>: Shift-Home    <w>-227</w>: Ctrl-Home
+<w>-250</w>: Insert  <w>-239</w>: Shift-Insert  <w>-228</w>: Ctrl-Insert
+<w>-251</w>: Right   <w>-240</w>: Shift-Right   <w>-229</w>: Ctrl-Right
+<w>-252</w>: Left    <w>-241</w>: Shift-Left    <w>-230</w>: Ctrl-Left
+<w>-253</w>: Down    <w>-242</w>: Shift-Down    <w>-231</w>: Ctrl-Down
+<w>-254</w>: Up      <w>-243</w>: Shift-Up      <w>-232</w>: Ctrl-Up
+
+小键盘按键：
+
+<w>-1007</w>: NP7   <w>-1008</w>: NP8   <w>-1009</w>: NP9
+<w>-1004</w>: NP4   <w>-1005</w>: NP5   <w>-1006</w>: NP6
+<w>-1001</w>: NP1   <w>-1002</w>: NP2   <w>-1003</w>: NP3
+<w>-1000</w>: NP0
+<w>-1010</w>: NPenter
+<w>-1012</w>: NP/   <w>-1015</w>: NP*   <w>-1016</w>: NP+   <w>-1018</w>: NP-
+<w>-1019</w>: NP.   <w>-1021</w>: NP=
+
+某些小键盘标点按键可能无法与主键盘区对应的“常规”按键区分，具体同样取决于键盘与构建版本。
+%%%%

@@ -1,0 +1,1494 @@
+%%%%
+Xom general effect
+
+佐姆发出窃笑。
+
+“这招怎么样？”
+
+“咱们来做个实验，嗯哼？”
+
+w:1
+“我很好奇……按这个按钮会怎样呢？”
+%%%%
+Xom general gift
+
+佐姆赐予了你一份礼物！
+
+“接着。”
+
+佐姆慷慨的天性显露无遗。
+
+佐姆赐予了你某种奇特的器具。
+
+“拿去，这件说不清干嘛用的家伙！”
+
+“收下这份代表我敬意的信物吧。”
+
+佐姆对你露出了微笑。
+
+“接好咯！”
+%%%%
+Xom orb gift
+
+"这就是你想要的宝珠吗？"
+
+"多少冒险者曾苦苦追寻这颗宝珠。"
+
+w:3
+"好好端详我这颗不可思议的宝珠吧！"
+%%%%
+Xom single summon
+
+"去侍奉那个凡人吧，我的孩子！"
+
+"去侍奉那个玩具吧，我的孩子！"
+
+佐姆敞开了一道传送门。
+%%%%
+Xom multiple summons
+
+"去侍奉那个凡人吧，我的孩子们！"
+
+佐姆赐予了你些许短暂的援手。
+
+佐姆短暂地敞开了一道传送门。
+%%%%
+Xom animate monster weapon
+
+"该找点乐子啦！"
+
+你听见佐姆发出癫狂的大笑。
+
+佐姆施予了你一点微小的恩惠。
+
+佐姆朝你露出了微笑。
+%%%%
+Xom flora ring
+
+佐姆炫耀起了他那双生机勃勃的“绿手指”。
+
+佐姆在这座死气沉沉的地牢里播撒生机。
+
+佐姆诱使周围地面上的霉菌发生了剧烈的演化。
+
+"它活了！它活过来了！"
+
+w:5
+佐姆往地牢这道大菜里添了些新鲜蔬菜。
+
+w:5
+佐姆在地上种下了几颗魔豆。
+%%%%
+Xom scenery generic
+
+佐姆轻轻拨弄了一下你周围的环境。
+
+佐姆嫌弃起了这里的风景。
+
+佐姆改造了你身周的地牢。
+%%%%
+Xom scenery altar_xom
+
+佐姆往你周围的环境里添了些个人风格。
+
+"好了，这样看起来顺眼多了。"
+
+"不过是一点小改进……"
+
+@Xom scenery generic@
+%%%%
+Xom scenery cache_of_fruit
+
+佐姆不小心掉下了一些零食。
+
+佐姆挑出了世间最顶级的珍稀果品，随后把它们丢了下来。
+%%%%
+Xom scenery cache_of_meat
+
+佐姆为你[端来|取来]了些小点心。
+
+佐姆用你在地牢里一路杀戮留下的战利品摆开了一场盛宴。
+%%%%
+Xom scenery cache_of_baked_goods
+
+佐姆送来了一些刚出炉的美味糕点。
+%%%%
+Xom scenery enter_abyss
+
+佐姆提议换换口味，图个新鲜。
+
+佐姆在现实世界中撕开了几个小窟窿。
+
+佐姆把空间扭成了一团乱麻。
+%%%%
+Xom kind door ring
+
+你身周不远处似乎透出一种诡异却安稳的坚固感。
+
+佐姆为你筑起了一座安全的冒险者围栏。
+
+"想不想拥有一点独处空间呀，凡人？"
+%%%%
+Xom mean door ring
+
+佐姆拔地筑起了一座简陋的[好战者|决斗者]竞技场。
+
+佐姆把你关了起来，当作标本一样端详。
+
+w:5
+佐姆又建起了一座@player_genus@爱宠动物园。
+%%%%
+Xom bazaar trip
+
+佐姆一把将你卷进了折扣深不可测的购物天堂！
+
+佐姆把你丢进了……一场疯狂大血拼？
+
+佐姆为你献上了一切你梦寐以求之物（好让佐姆看得开心）。
+
+w:5
+佐姆为你献上了一切你梦寐以求之物（至少在佐姆绝无谬误的神圣裁断里是如此）。
+
+天旋地转之间，佐姆欢快的大笑声在耳畔回荡。
+
+w:2
+"你的钱袋在它的小世界里过得太安逸了，凡人！"
+%%%%
+Xom zero miscast effect
+
+佐姆差一点就注意到你了。
+
+佐姆的视线有一瞬差一点就要落到你身上。
+
+佐姆的力量有一瞬差一点就要触及你。
+
+你差一点就要听见佐姆癫狂的笑声了。
+%%%%
+_xom_number_
+
+两
+
+三
+
+四
+
+五
+
+六
+%%%%
+Xom feature lava
+
+@The_feature@迸溅出点点火星！
+
+@The_feature@短暂地凝固了一瞬。
+%%%%
+Xom feature shallow water
+
+@The_feature@短暂地冒起了气泡。
+
+@The_feature@短暂地打起了旋涡。
+
+@The_feature@短暂地泛起微光。
+
+@The_feature@短暂地泛起@any_glowing_colour@的光芒。
+
+@The_feature@短暂地闪过一道@any_colour@。
+
+@The_feature@短暂地沸腾了一瞬。
+
+@The_feature@短暂地凝结成冰。
+%%%%
+Xom feature deep water
+
+@Xom feature shallow water@
+
+你瞥见一旁的@the_feature@里似乎潜伏着什么东西。
+%%%%
+Xom feature blood
+
+@Xom feature shallow water@
+
+@The_feature@短暂地凝结成了血块。
+%%%%
+Xom feature eyes
+
+@The_feature@好奇地打量着你。
+
+@The_feature@的目光仿佛直接穿透了你。
+%%%%
+Xom feature dry
+
+一股清水短暂地从@the_feature@中喷涌而出。
+
+一阵晶莹气泡水短暂地从@the_feature@中喷涌而出。
+
+一股鲜血短暂地从@the_feature@中喷涌而出。
+
+一团尘土从@the_feature@中噗地腾起。
+%%%%
+Xom feature statuelike
+
+@The_feature@转过身来狠狠瞪着你。
+
+@The_feature@转过身来直勾勾盯着你。
+
+@The_feature@转过身去背对着你。
+
+@The_feature@在原地滴溜溜地转了一圈。
+%%%%
+Xom feature tree
+
+@The_feature@朝你的方向弯下了枝干。
+
+@The_feature@朝着远离你的方向弯下了枝干。
+
+@The_feature@在原地轻轻摇曳。
+%%%%
+Xom feature translucent wall
+
+朦胧的暗影在@the_feature@中游曳而过。
+
+幽微的@any_colour@火苗爬满了@the_feature@。
+
+@The_feature@表面短暂地浮现出@any_colour_pattern@。
+
+@The_feature@表面短暂地浮现出@any_glowing_colour_pattern@。
+
+@The_feature@表面短暂地布满了@any_graffiti@。
+%%%%
+Xom feature metal wall
+
+道道细碎的电弧在@the_feature@上爬行游走。
+
+@The_feature@表面短暂地变得黯淡无光。
+%%%%
+Xom feature stone arch
+
+@The_feature@的另一侧短暂地映出一片阳光明媚的草地。
+
+@The_feature@的另一侧短暂地映出一片毫无生机的荒原。
+
+@The_feature@的另一侧短暂地映出几个诡异的@glowing_adj@身影。
+
+@The_feature@的另一侧短暂地映出几座怪诞的@glowing_adj@建筑。
+
+@The_feature@的另一侧短暂地映出一堵布满@any_colour_pattern@的半透明墙壁。
+
+@The_feature@的另一侧短暂地映出一堵布满@any_glowing_colour_pattern@的半透明墙壁。
+
+@The_feature@的另一侧短暂地映出一堵布满@any_graffiti@的半透明墙壁。
+%%%%
+Xom underfoot general
+
+你脚下的@The_feature@短暂地晃动了一下。
+
+一道无形的幽魂轻轻拂过你身旁的@the_feature@。
+%%%%
+Xom underfoot water
+
+@The_feature@短暂地从你脚边退开。
+
+一道无形的幽魂在你身旁的@the_feature@中荡起层层涟漪。
+%%%%
+Xom underfoot airborne general
+
+你身下的@The_feature@仿佛骤然塌陷下沉！
+
+你身下的@The_feature@仿佛猛地迎面扑来！
+%%%%
+Xom underfoot airborne water
+
+@Xom underfoot airborne general@
+
+一道无形的幽魂悄然融入了你身下的@the_feature@。
+%%%%
+Xom inventory singular
+
+@Your_item@短暂地亮了起来。
+
+@Your_item@短暂地泛起@any_glowing_colour@的光芒。
+
+@Your_item@短暂地颤动了一下。
+
+@Your_item@短暂地闪过一道@any_colour@。
+%%%%
+Xom inventory plural
+
+@your_item@中的一件短暂地亮了起来。
+
+@your_item@中的一件短暂地泛起@any_glowing_colour@的光芒。
+
+@your_item@中的一件短暂地颤动了一下。
+
+@your_item@中的一件短暂地闪过一道@any_colour@。
+
+@Your_item@短暂地亮了起来。
+
+@Your_item@短暂地泛起@any_glowing_colour@的光芒。
+
+@Your_item@短暂地颤动了一下。
+
+@Your_item@短暂地闪过一道@any_colour@。
+%%%%
+Xom floor inventory singular
+
+@Xom inventory singular@
+
+@Your_item@从你的行囊里掉了出来，紧接着又一跃跳了回去！
+%%%%
+Xom floor inventory plural
+
+@Xom inventory plural@
+
+@your_item@中的一件从你的行囊里掉了出来，紧接着又一跃跳了回去！
+
+@Your_item@从你的行囊里掉了出来，紧接着又一跃跳了回去！
+%%%%
+Xom bandages
+
+你一时被身上的绷带缠了个手忙脚乱。
+%%%%
+Xom floor bandages
+
+@Xom bandages@
+
+你被自己的绷带绊了个趔趄。
+%%%%
+Xom one eye
+
+你的眼前短暂地浮现出一片单片眼镜。
+
+一只眼罩短暂地遮住了你的眼睛。
+
+你的眼里突然射出一道@any_colour@光芒！
+%%%%
+Xom eyes
+
+你的一只眼前短暂地浮现出一片单片眼镜。
+
+一只眼罩短暂地遮住了你的一只眼睛。
+
+你的双眼里突然迸射出道道@any_colour@光芒！
+%%%%
+Xom ears
+
+你的耳朵一阵狂扇。
+
+你的耳朵直打颤。
+
+你的耳朵里突然喷出一股[黑烟|蒸汽]！
+%%%%
+Xom mouth
+
+你的嘴巴短暂地缩得无影无踪。
+
+你的嘴巴短暂地咧得横贯了整张脸。
+
+你短暂地又长出了一张嘴。
+
+你的嘴里突然涌出一股[烟雾|蒸汽]！
+%%%%
+Xom hair
+
+你的眉毛短暂地变得浓密无比。
+
+你的眉毛扭动了起来。
+
+你短暂地长出了一大把浓密的八字胡与络腮胡。
+%%%%
+Xom impromptu dance
+
+你即兴跳起了一段@dance_name@。
+
+你即兴做了一个@acrobatic_move_name@。
+
+你情不自禁地将脚后跟连磕了@_xom_number_@下。
+
+你情不自禁地用@feet@连跺了@_xom_number_@下。
+%%%%
+dance_name
+
+芭蕾舞
+
+恰恰舞
+
+方丹戈舞
+
+吉格舞
+
+排舞
+
+玛卡莲娜舞
+
+探戈舞
+
+踢踏舞
+
+华尔兹
+%%%%
+acrobatic_move_name
+
+@hand@倒立
+
+侧手翻
+
+单脚旋转
+
+翻筋斗
+%%%%
+Xom tail
+
+你的尾巴短暂地缩进了体内。
+
+你的尾巴短暂地暴长到惊人的长度。
+
+你的身后短暂地多长出了一条尾巴。
+%%%%
+Xom random body part singular
+
+你的@random_body_part_internal_singular@短暂地游离出体外，随后又重新熔合了回去！
+
+你的@random_body_part_external_singular@短暂地从身上跳了下来，随后又自己接了回去！
+%%%%
+Xom random body part plural
+
+你的@random_body_part_internal_plural@短暂地游离出体外，随后又重新熔合了回去！
+
+你的@random_body_part_external_plural@短暂地从身上跳了下来，随后又自己接了回去！
+%%%%
+Xom unarmed one hand
+
+一根华丽的手杖短暂地出现在你的@hand@中。
+
+你情不自禁地朝空气挥了一拳。
+%%%%
+Xom unarmed two hands
+
+@Xom unarmed one hand@
+
+两根华丽的手杖短暂地出现在你的@hands@中。
+
+你情不自禁地拍了@_xom_number_@下@hands@。
+%%%%
+Xom cloak slot
+
+@Your_item@在无形之风中猎猎鼓荡。
+
+@Your_item@短暂地自行缠绕住了你的@head@！
+
+@Your_item@短暂地被@any_glowing_colour_pattern@所覆满！
+%%%%
+Xom helmet slot
+
+@Your_item@腾空跃起，在半空中旋转了片刻，又稳稳落回你的@head@上！
+%%%%
+Xom offhand slot
+
+@Your_item@滴溜溜地转了起来！
+
+@Your_item@短暂地闪烁起@any_glowing_colour@！
+%%%%
+Xom gloves slot
+
+@Your_item@短暂地多长出了@_xom_number_@根手指！
+%%%%
+Xom boots slot
+
+@Your_item@骤然膨胀到无比巨大，随后又缩回了原样！
+%%%%
+Xom amulet slot
+
+@Your_item@搏动起来！
+
+@Your_item@炽燃起@any_glowing_colour@的光芒，随后又恢复如常。
+
+@Your_item@短暂地飞离身体，悬停在你的@head@上方！
+%%%%
+Xom gizmo slot
+
+@Your_item@抖动起来！
+
+@Your_item@渗出了@rainbow_colour@的烟雾！
+%%%%
+Xom ring slot
+
+@Your_item@抽搐了一下！
+
+@Your_item@短暂地黯淡下去，随后又重新亮起！
+
+@Your_item@短暂地焕发光彩，随后又黯淡下去！
+%%%%
+Xom dragon armour
+
+@your_item@上的鳞片短暂地扭动起来。
+%%%%
+Xom animal skin
+
+@your_item@上的毛发以惊人的速度疯长，随后又缩回原状。
+%%%%
+Xom leather armour
+
+@Your_item@短暂地长出了毛发，随后又恢复如常。
+%%%%
+Xom robe
+
+你短暂地被@your_item@缠住了。
+%%%%
+Xom metal armour
+
+@Your_item@短暂地显出一副锈迹斑斑的模样。
+%%%%
+Xom rearrange the pieces
+
+佐姆决定重新摆弄一下棋子。
+
+“先放这儿，再挪那儿。”
+
+“这样兴许会更妙！”
+
+“这才合我心意嘛！”
+%%%%
+Xom teleportation journey
+
+“呜呼！”
+
+“咱们兜风去喽！”
+
+“会停在哪里，天晓得！”
+
+佐姆扭曲了你周遭的空间。
+%%%%
+Xom confusion
+
+“嘿嘿嘿……”
+
+佐姆的力量短暂地触及了你的心智。
+
+佐姆吃吃地窃笑起来。
+%%%%
+Xom drinkless confusion
+
+“摔得漂亮点，我的小宠物！”
+
+佐姆的力量短暂地触及了你的躯体与心智。
+%%%%
+Xom suffering
+
+“你惹我不快了，凡人。”
+
+“就凭你这点微末价值，也未免太过狂妄了。”
+
+佐姆的力量短暂地触及了你。
+
+你听见佐姆疯狂的大笑。
+
+“受苦吧！”
+
+佐姆恶毒的目光短暂地投向了你。
+%%%%
+Xom torment all
+
+佐姆折磨着众生！
+
+佐姆散布着苦痛与黑暗！
+
+佐姆倾泻出阵阵剧痛的狂潮！
+
+佐姆恶毒的目光短暂地注视着眼前的局面。
+
+w:5
+佐姆之手戳了戳在场的所有灵魂。
+%%%%
+Xom hostile monster
+
+“该找点乐子了！”
+
+“为了活命而战吧，凡人。”
+
+“且看它如今够不够格活下去。”
+
+你听见佐姆疯狂的大笑。
+%%%%
+Xom send in the clones
+
+佐姆觉得地牢里应该多来几个你才够分。
+
+佐姆轻轻把一面镜子拍碎在你的[@random_body_part_external_singular@|@random_body_part_external_plural@]上。
+
+“繁衍吧，去四处闯荡！”
+%%%%
+Xom brain drain
+
+w:20
+佐姆短暂地抽离了你体内的大部分魔力。
+
+w:20
+佐姆向你揭示了魔法至大至骇的秘辛之一。
+
+w:20
+佐姆好奇地将能量从你体内导引出去。
+
+佐姆拎起你的心智，却一不小心摔在了地上。
+
+佐姆让你一阵剧烈的头痛。
+
+“这玩意儿你不需要吧，嗯？”
+%%%%
+Xom drained brain
+
+w:20
+你的魔力从眩晕欲裂的脑海中滑溜溜地钻了出去！
+
+具现化的噬魔之物淹没了你的力量与思绪！
+
+你的魔力硬生生从你的[@random_body_part_internal_singular@|@random_body_part_internal_plural@]中挣脱而出！
+
+你的魔力顺着你的[@random_body_part_external_singular@|@random_body_part_external_plural@]奔涌而出！
+
+你的魔力从你的[@random_body_part_any_singular@|@random_body_part_any_plural@]强行撕裂而出！
+%%%%
+Xom banishment
+
+“你在这方小天地里待得太舒坦了，凡人！”
+
+佐姆将你放逐进了深渊！
+
+世界仿佛天旋地转，佐姆疯狂的大笑在耳畔回荡。
+%%%%
+Xom revert own banishment
+
+w:30
+“开玩笑的啦！”
+
+“不过转念一想……”
+
+“算了，我改变主意了。”
+
+佐姆将你拽回了相对宁静的地牢之中。
+%%%%
+Xom revert other banishment
+
+“给我滚回来！”
+
+“想得倒美！”
+
+佐姆将你拽回了相对宁静的地牢之中。
+%%%%
+Xom chaos upgrade
+
+佐姆的力量触及了附近的一件武器。
+
+“尝尝混沌的滋味吧，凡人。”
+
+佐姆得意地咯咯直笑。
+%%%%
+Xom noise
+
+佐姆陡然制造出一阵声响！你听见@weapon_noise@
+
+w:1
+“哇！”
+
+w:1
+佐姆敲起了一阵急促的鼓点。
+%%%%
+Xom fake shatter
+
+w:30
+“轰隆——哗啦！”
+
+“让混沌之力把这一切统统撕碎！”
+
+佐姆重塑了大地。
+
+w:1
+佐姆向地牢的墙壁揭示了那至高毁灭的真理！
+%%%%
+Xom blink monsters
+
+“现在滚到那边去！”
+
+“给我过来！”
+
+佐姆决定稍微挪动一下场面。
+%%%%
+Xom fast forward
+
+佐姆加快了战斗的节奏。
+
+佐姆要求节奏再快些。
+
+“麻利点儿！”
+%%%%
+Xom slow motion
+
+佐姆觉得在场诸位都太急躁了，不够悠闲。
+
+佐姆把时间拧成了死结。
+
+“别那么着急嘛！”
+%%%%
+Xom pause
+
+佐姆停住了一切，细细品味这一刻。
+
+佐姆把时间狠狠踩住了片刻。
+
+w:1
+佐姆让观众席做好准备，迎接这一层的独奏！
+%%%%
+Xom grant word of recall
+
+佐姆觉得这场寒酸的派对还需要更多宾客。
+
+佐姆发出了一批令人深感不安的请柬。
+%%%%
+Xom grant voiceless word of recall
+
+佐姆要求来一段戏剧性的对白！
+
+佐姆赐予失声者骇人的嗓音。
+%%%%
+Xom potion effect
+
+“去吧，尽情破坏！”
+
+“去吧，去大闹一场，凡人！”
+
+佐姆赐予你一份小小的恩宠。
+
+佐姆冲你露出了微笑。
+%%%%
+Xom divination
+
+“看看我所见的吧，我的孩子！”
+
+佐姆赐予你洞察之力。
+
+佐姆狡黠一笑。
+%%%%
+Xom spell effect
+
+佐姆的力量在你体内奔流！
+
+佐姆短暂地戏弄了一番现实。
+
+佐姆放声哄笑。
+%%%%
+Xom cloud trail
+
+“去吧，把这儿重新装潢一番，我的孩子！”
+
+“这地方需要再添点气氛。”
+%%%%
+Xom good monster polymorph
+
+“这样兴许会更妙！”
+
+“哼哩哼哩哼……”
+
+佐姆的力量触及了你周遭的一切。
+
+你听见佐姆那长辈般慈爱又戏谑的低笑。
+%%%%
+Xom wave of despair
+
+佐姆在转瞬之间讲述了一个恐怖故事。
+
+w:2
+佐姆兴致勃勃地追忆起数个地牢文明的覆灭。
+%%%%
+Xom good mutations
+
+“凡人，你需要做些微调！”
+
+“让我来改造你这副可怜的躯壳吧。”
+
+佐姆的力量在你的身上轻触了片刻。
+
+你听见佐姆癫狂的咯咯笑声。
+
+伴随着一束[@rainbow_colour@|@misc_colour@]光芒，佐姆重塑了你。
+%%%%
+Xom random mutations
+
+“凡人，你需要做点小改进！”
+
+“让我来改造一下你的身体。”
+
+佐姆的力量擦过你的身躯。
+
+你听见佐姆像慈祥长辈般发出一声轻笑。
+
+伴随着一道[@rainbow_colour@|@misc_colour@]闪光，佐姆重塑了你。
+%%%%
+Xom divine lightning
+
+这片区域顿时电闪雷鸣，充斥着神圣闪电！
+
+佐姆猛地掷出数道狂暴闪电！
+
+“预备，瞄准，开火！”
+%%%%
+Xom snakes to sticks
+
+佐姆将你周围的家伙变了模样。
+
+“我更喜欢它们变成这样。”
+
+“我从来就不喜欢这些扭来扭去的玩意儿。”
+
+佐姆触碰了你的周遭。
+
+@Xom good monster polymorph@
+%%%%
+Xom lights up webs
+
+佐姆[兴高采烈地|欢天喜地地]毁掉了这片蛛形纲艺术品。
+
+佐姆之光[轻拂过|横扫过]你的周遭。
+
+w:1
+@Xom fake destruction@
+%%%%
+Xom destruction
+
+“烧吧，宝贝，尽情燃烧吧！”
+
+“轰隆！”
+
+佐姆唤来震天动地的大爆炸。
+
+佐姆降下毁灭的暴雨！
+
+w:5
+佐姆猛地打了个惊天动地的喷嚏。
+
+@Xom fake destruction@
+%%%%
+Xom fake destruction
+
+“感受我的力量吧！”
+
+佐姆展示了一番毁灭性的神威。
+
+w:1
+“让一切都在地狱之火中终结吧！”
+%%%%
+Xom force lance fleet
+
+佐姆空降了一支原力步兵营！
+
+佐姆召来了原力骑兵团！
+
+佐姆点燃了原力烟花！
+
+w:1
+佐姆倾泻出整整一车神火箭齐射！
+
+w:1
+佐姆奏响了戏剧性十足的管风琴和弦！
+%%%%
+Xom accidental homicide
+
+“哎呀，我不是故意的！”
+%%%%
+Xom weird death
+
+“这怎么搞的？真够奇怪的。”
+%%%%
+Xom resurrection
+
+“让我修补好你的躯体。”
+
+佐姆把死神骗走了，让它别来烦你。
+
+佐姆癫狂的笑声把死神吓跑了。
+
+佐姆的力量令你起死回生。
+
+佐姆把你从死亡边缘拉了回来。
+
+佐姆对你露出了笑容。
+
+“小玩具，你可别这么早就死给我看啊！”
+
+在一切化作@mono_colour@之前，佐姆救下了你。
+
+w:1
+“再来[一条命|试一次|玩一局]。”
+%%%%
+Xom repel stairs
+
+佐姆换了换周围的布景。
+
+佐姆戳了戳附近的@staircase@。
+
+佐姆推了推附近的@staircase@。
+
+佐姆拽了拽附近的@staircase@。
+
+“抓到你啦，换你当鬼！”
+
+佐姆篡改了你周围的地牢格局。
+%%%%
+Xom good hyper enchant monster
+
+“见证一位真正[英雄|冠军]的崛起吧！”
+
+佐姆渴望在战斗中看到无上荣耀！
+
+佐姆的力量极短暂地掠过了你的周遭。
+
+你听见佐姆慈爱却又怪异的咯咯笑声。
+%%%%
+Xom mass charm
+
+佐姆整顿好了混沌十字军！
+
+佐姆攥住了形形色色的提线木偶丝线。
+
+“孩子，想要多交几个朋友吗？”
+
+w:5
+佐姆用@_trout_species_@鳟鱼贿赂了附近的敌人。
+
+w:5
+佐姆之手逐一拨弄了在场众人的心智。
+%%%%
+Xom stealth player
+
+佐姆颇为招摇地朝你嘘了一声。
+
+佐姆低语道：嘘——！
+%%%%
+Xom cloud
+
+“这儿的天气也太无聊了点。”
+
+佐姆请卡兹拉尔来给这儿加点料。
+
+“天气预报：大部多云。”
+%%%%
+Xom life saving general
+
+“什么？等等，不行！”
+
+“喂，事情才刚刚变得有意思起来呢！”
+
+“不——！别动我的@_xom_plaything_@！”
+
+“不能在这儿，也不能是现在。”
+
+“再给一次机会吧。”
+
+佐姆今天心情颇为慷慨。
+%%%%
+Xom life saving actor
+
+w:20
+@Xom life saving general@
+
+“喂，那可是我的@_xom_plaything_@！”
+
+“哦，休想得逞！”
+
+“那是我的@_xom_plaything_@，想要自己找去！”
+
+“离我的@_xom_plaything_@远点！”
+%%%%
+Xom boring death
+
+佐姆大大地打了个哈欠！
+
+“生前无趣，死也乏味……”
+
+“什么！？这就完了？”
+
+“看来我现在得换个新玩物了。”
+
+“嗯？我错过什么好戏了吗？”
+
+“也差不多该到头了。”
+
+“这玩具坏掉了。”
+
+“闹着玩可以，别把眼睛弄瞎了就不好笑了。”
+
+w:1
+“没人瞎只眼的话，那还算什么好玩的游戏？”
+%%%%
+Xom laughter
+
+佐姆仰天狂笑！
+
+佐姆放声大笑！
+
+佐姆觉得这简直太好笑了！
+
+佐姆被逗得乐不可支！
+
+佐姆疯癫地咯咯怪笑！
+
+佐姆窃笑不止！
+
+佐姆发出不怀好意的笑声！
+
+佐姆嚎啕大笑！
+
+佐姆猛然哄笑起来！
+
+佐姆疯了似的吃吃傻笑！
+
+佐姆抿嘴偷笑！
+
+佐姆开怀大笑！
+
+佐姆得意地哼笑出声！
+%%%%
+_xom_plaything_
+
+# piety > 180 and > 80, respectively
+{{
+if you.piety_rank() > 4 then
+    return "teddy bear"
+elseif you.piety_rank() > 2 then
+    return "toy"
+else
+    return "plaything"
+end
+}}
+######################################
+# Miscellaneous god messages.
+######################################
+%%%%
+recite_closure
+
+“阿门！”
+
+“荣耀归于津！”
+
+“经文正是如此记载。”
+
+“津之圣言如此宣示。”
+
+“愿纯净降临于尔等众人。”
+
+“以血书就；以汝之死缄封。”
+
+“出自津之口，成于津之手。”
+
+w:5
+“万世皆当如此。”
+
+w:3
+“于烈火之中！于苦痛之中！”
+%%%%
+Ignis elemental wrath
+
+“进攻吧，我最后一批忠贞的仆从！”
+
+伊格尼斯怒号悲鸣，降下炽烈的狂怒之火！
+
+伊格尼斯唤来火焰之灵，要将你彻底毁灭！
+
+“烧吧！烧到连灰都不剩！”
+
+“它们定会让你尝到应得的惩罚！”
+
+“背叛者！叛教徒！去死吧！”
+
+w:5
+“我曾以千重烈焰焚毁城邦，但对付你，这些便已足够！”
+
+w:5
+“我的双手，我的利齿，我滚烫的血泪——它们绝不会背叛我！”
+%%%%
+Makhleb executioner chatter
+
+w:40
+“杀。杀。杀！”
+
+“更多。更多。更多！”
+
+“再来一个！再来一个！再来一个！”
+
+“把他们。全都。屠尽！”
+
+w:5
+“万物皆该死！”
+%%%%
+Ashenzari welcome
+
+阿什扎里说道：共享吾之真视。共担吾之诅咒。
+%%%%
+Beogh penance
+
+贝奥格说道：切勿背叛你的兽人同胞！
+%%%%
+Beogh welcome
+
+贝奥格说道：向世人展现何为真正的兽人！
+%%%%
+Beogh apostle challenge
+
+当心，已有挑战者寻踪而来，欲与你一决胜负。向我证明你的虔诚吧！将我所有的子民凝聚在同一面战旗下！
+
+寻道者啊，在战斗中检验你勇气的时刻到了。证明你无愧于兽人之名！归入你真正的族人吧！
+
+# Shakespeare / Tolkien
+鼓起你全部的勇气迎战吧。为求生而战！在那场伟大战役中，万物终将化为兽人！
+%%%%
+Cheibriados penance
+
+凯布里亚多斯说道：切勿如此急躁！
+%%%%
+Cheibriados welcome
+
+凯布里亚多斯说道：放缓步调，从容处之。
+%%%%
+Cheibriados death
+
+凯布里亚多斯很欣赏死亡带来的永恒静止。
+%%%%
+Dithmenos welcome
+
+迪斯梅诺斯说道：独行于幽暗之地。
+%%%%
+Elyvilon penance
+
+艾莉维隆说道：当更加勤勉地施行救护与疗愈。
+%%%%
+Elyvilon welcome
+
+艾莉维隆说道：前去扶助弱者吧！
+%%%%
+Fedhas penance
+
+费达斯对你的侵扰自然之举表示抗议。
+%%%%
+Fedhas welcome
+
+费达斯说道：播撒生机与死亡。
+%%%%
+Fedhas death
+
+费达斯感谢你为生态系统作出的贡献。
+%%%%
+Gozag welcome
+
+戈扎格说道：贪婪即美德。
+%%%%
+Hepliaklqana welcome
+
+赫普利亚克纳说道：你的过往将成为你的当下！
+%%%%
+Hepliaklqana death
+
+赫普利亚克纳将你送归先祖之畔。
+%%%%
+Ignis welcome
+
+伊格尼斯的火焰轻柔地温暖着你。
+%%%%
+Ignis death
+
+伊格尼斯熄灭了，与你一同步入死亡。
+%%%%
+Jiyva welcome
+
+黏液献给黏液之神！
+
+w:1
+新肉万岁！
+%%%%
+Jiyva death corpse
+
+吉瓦派出一只胶质怪来消化你的遗骸。
+%%%%
+Jiyva death corpse nonliving
+
+吉瓦派出一只果冻怪，将你的装备消化殆尽。
+%%%%
+Kikubaaqudgha welcome
+
+基库巴库德加说道：散播无尽的毁灭与绝望吧！
+%%%%
+Kikubaaqudgha death
+
+基库巴库德加嘶哑地说道：你令我失望了！迎接……死亡吧！
+%%%%
+Kikubaaqudgha death corpse undead
+
+基库巴库德加嘶哑地说道：你令我失望了！迎接……湮灭吧！
+%%%%
+Lugonu welcome
+
+卢戈努说道：散播杀戮与腐化吧！
+%%%%
+Lugonu newgame
+
+卢戈努说道：离开深渊，去散播腐化吧，我的仆从！
+<lightgrey>(使用 <w>a</w> 键打开能力菜单以离开深渊)</lightgrey>
+%%%%
+Makhleb welcome
+
+鲜血与灵魂，尽归马科列布！
+%%%%
+Nemelex Xobeh welcome
+
+内梅莱克斯·佐贝说道：一切皆在牌中！
+%%%%
+Okawaru penance
+
+奥卡瓦鲁说道：在战斗中重夺你的荣耀吧！
+%%%%
+Okawaru welcome
+
+奥卡瓦鲁说道：在厮杀中为我献上荣耀吧！
+%%%%
+Pakellas penance
+
+帕凯拉斯说道：看来这个方法在这里行不通。
+
+帕凯拉斯说道：到目前为止，实验结果令人失望。
+
+帕凯拉斯说道：照这样下去，我们恐怕得中止这项实验了。
+
+帕凯拉斯说道：别挡在进步的道路上！
+%%%%
+Pakellas welcome
+
+帕凯拉斯说道：是时候继续实验了。
+
+帕凯拉斯说道：该多找些实验对象了。
+
+帕凯拉斯说道：准备好试试更多装置了吗？
+
+帕凯拉斯说道：这正在产生一些相当有趣的结果。
+
+帕凯拉斯说道：你接下来又会想出什么方案呢？
+
+帕凯拉斯说道：要么进步，要么灭亡！
+
+# nicolae-
+w:5
+帕凯拉斯说道：没人能命令神明别去扮演神明！
+
+w:1
+帕凯拉斯说道：他们说我疯了……哼，我们会证明给他们看的！
+%%%%
+Pakellas death
+
+帕凯拉斯说道：一切还得推倒重来！
+
+帕凯拉斯说道：这年头好助手真是太难找了！
+
+帕凯拉斯说道：该去找个新助手了……
+
+帕凯拉斯说道：又一种可行方案被排除了。
+
+帕凯拉斯说道：是时候开始下一场实验了……
+%%%%
+Qazlal penance
+
+卡兹拉尔怒吼如雷：休要干涉自然秩序！
+%%%%
+Qazlal welcome
+
+卡兹拉尔说道：让自然之力将一切撕成碎片吧！
+%%%%
+Ru welcome
+
+茹说道：斩断你虚妄的躯壳吧！
+%%%%
+Ru death
+
+茹敬重你献上的终极牺牲。
+%%%%
+Sif Muna penance
+
+西夫·穆纳说道：去追寻更多的知识与智慧吧。
+%%%%
+Sif Muna welcome
+
+西夫·穆纳低语道：我知晓许多秘密……
+%%%%
+the Shining One penance
+
+辉光之神说道：以身殉道，或能洗刷你的罪孽！
+%%%%
+the Shining One welcome
+
+辉光之神说道：率领光明之师走向胜利吧！
+%%%%
+Trog penance
+
+特罗格暴怒道：把他们全宰了！
+%%%%
+Trog welcome
+
+特罗格说道：把他们全宰了！
+%%%%
+Uskayaw welcome
+
+乌斯卡亚说道：将自己交托给律动吧！
+%%%%
+Uskayaw death corpse
+
+你的躯体在律动之中完美地倒下。
+%%%%
+Vehumet welcome
+
+维胡梅特说道：让一切在狱火中终结吧！
+%%%%
+Wu Jian welcome
+
+武剑议会说道：追随智慧与武道之路吧！
+%%%%
+Xom bored
+
+佐姆打了个哈欠。
+
+“不知道还有什么别的节目……”
+
+@Xom welcome@
+%%%%
+Xom newgame
+
+佐姆说道：新玩具来了！
+%%%%
+Xom welcome
+
+佐姆窃笑着。
+
+佐姆咯咯直笑。
+
+w:3
+@_xom_welcome_rare_@
+%%%%
+_xom_welcome_rare_
+
+佐姆说道：我正盯着你呢，我这@_xom_child_@孩子。
+
+佐姆用@_trout_species_@鳟鱼抽了你一巴掌！
+%%%%
+_xom_child_
+
+来路不明的
+
+混账
+
+丑陋的
+
+不受待见的
+
+傻乎乎的
+
+毫无用处的
+
+不成器的
+
+疯癫的
+
+顽皮的
+%%%%
+_trout_species_
+
+一条彩虹
+
+一条扁头
+
+一条割喉
+
+一条公牛
+
+一条银
+
+w:3
+@_trout_species_rare_@
+%%%%
+_trout_species_rare_
+
+一条复数
+
+一条多边形
+
+一条虚数
+
+一条反比例
+
+一条不大可能存在的
+
+一条二手的
+
+一条转手的
+
+一条被禁止的
+
+一条极具挑战性的
+
+一条美味的
+
+一条发霉的
+
+一条假冒的
+
+一条湿漉漉的
+
+w:2
+一条基尔戈
+%%%%
+Yredelemnul penance
+
+伊雷德莱姆努尔说道：死亡面前众生平等！所谓圣洁的殉道毫无意义！
+%%%%
+Yredelemnul welcome
+
+伊雷德莱姆努尔说道：高举黑火把！唤醒沉睡的亡者！
+%%%%
+Yredelemnul death corpse
+
+你的尸体从死亡中爬起，化作了一具毫无神智的僵尸。
+%%%%
+Yredelemnul death corpse undead
+
+你加入了亡灵收割的大军。
+%%%%
+Yredelemnul death corpse nonliving
+
+你的躯体在一股幽暗烈焰中化为乌有。
+%%%%
+Zin penance
+
+津因你违抗律法而严厉斥责你。
+
+津肃然阐述起@_important_subject_@的重要性
+%%%%
+Zin welcome
+
+津说道：播撒光明吧，我的孩子。
+%%%%
+Zot death
+
+# hm, is Zot a god..?
+佐特找到你了！
+
+佐特将你彻底抹除！
+
+佐特将你从存在之中剔除。
+
+佐特仅触碰了你一瞬，你便不复存在。
+
+w:5
+佐特的触须从你体内破体而出！
+
+w:3
+佐特的意志重塑了一个全新的现实——其中再无你的身影。
+
+w:3
+佐特像吹熄灯火般将你熄灭。
+
+w:3
+佐特之力席卷而来，你消散成一团黑雾。
+%%%%

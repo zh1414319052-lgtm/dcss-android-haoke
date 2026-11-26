@@ -1,0 +1,169 @@
+%%%%
+Zin lastname
+
+律法颁布者津
+%%%%
+Yredelemnul lastname
+
+堕落者伊雷德莱姆努尔
+%%%%
+Okawaru lastname
+
+战帅奥卡瓦鲁
+%%%%
+Makhleb lastname
+
+毁灭者马科列布
+%%%%
+Sif Muna lastname
+
+博识守护者西夫·穆纳
+%%%%
+Trog lastname
+
+狂怒者特罗格
+%%%%
+Elyvilon lastname
+
+治愈者艾莉维隆
+%%%%
+Lugonu lastname
+
+无形者卢戈努
+%%%%
+Beogh lastname
+
+牧者贝奥格
+%%%%
+Fedhas lastname
+
+费达斯·马达什
+%%%%
+Cheibriados lastname
+
+沉思者凯布里亚多斯
+%%%%
+Ashenzari lastname
+
+戴枷者阿什扎里
+%%%%
+Dithmenos lastname
+
+蔽影者迪斯梅诺斯
+%%%%
+Nemelex Xobeh lastname
+
+诡计大师内梅莱克斯·佐贝
+%%%%
+Gozag lastname
+
+贪婪者戈扎格·伊姆·萨戈兹
+%%%%
+Qazlal lastname
+
+风暴使者卡兹拉尔
+%%%%
+Ru lastname
+
+觉醒者茹
+%%%%
+Pakellas lastname
+
+巧匠帕克拉斯
+%%%%
+Uskayaw lastname
+
+狂欢者乌斯卡亚
+%%%%
+Hepliaklqana lastname
+
+被遗忘者赫普利亚克纳
+%%%%
+Ignis lastname
+
+垂死余烬伊格尼斯
+%%%%
+Wu Jian lastname
+
+武剑议会
+%%%%
+Xom lastname
+
+w:280
+混沌之佐姆
+
+w:20
+混乱者佐姆
+
+w:5
+随机之神佐姆
+
+w:5
+随机数之神佐姆
+
+w:5
+太古混沌神佐姆
+
+狡黠者佐姆
+
+w:5
+难以捉摸的佐姆
+
+w:5
+完全无法预测的佐姆
+
+万门之主佐姆
+
+喜怒无常的佐姆
+
+w:5
+染血奇思之佐姆
+
+w:5
+强加奇想之佐姆
+
+冷面幽默之佐姆
+
+w:5
+恶意窃笑之佐姆
+
+w:5
+歹毒痴笑之佐姆
+
+w:2
+谜语意图之佐姆
+
+w:2
+不可名状意图之佐姆
+
+w:2
+反复无常意图之佐姆
+
+w:2
+瞬息倾覆意图之佐姆
+
+w:2
+莫测意图之佐姆
+
+善变者佐姆
+
+动机不明的佐姆
+
+w:4
+佐姆大师
+
+w:2
+佐姆大师，佐姆啊啰嘛叮咚
+
+w:2
+佐姆大师，佐姆大狂欢
+
+w:2
+佐姆大师，佐姆佐姆波波姆，香蕉法纳福福姆
+
+w:5
+动荡之源佐姆
+
+w:5
+断层与裂隙之父佐姆
+%%%%

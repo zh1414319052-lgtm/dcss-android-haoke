@@ -1,0 +1,1885 @@
+ (about %d%% of your maximum possible piety)	 （约为最高可能虔诚度的 {1}%）
+(next: %s)	(下一级：{1})
+(%d in deck)	(牌堆中余 {1} 张)
+, %d MP	，{1} MP
+, Permanent MP (%d left)	，永久 MP（剩余 {1}）
+, %d HP	，{1} HP
+, Piety%s	，虔诚度{1}
+, %d/%d uses available	，可用 {1}/{2} 次
+, %d Gold	，{1} 金币
+Accept %s	接受{1}
+%dd3 / 2 (against normal-speed enemies)	{1}d3 / 2（对普通速度的敌人）
+%dd%d + 1/6 of current HP	{1}d{2} + 当前 HP 的 1/6
+not susceptible	免疫此效果
+damage: %dd3 / 2	伤害：{1}d3 / 2
+hp as a bound soul: ~%d	束缚之魂状态 HP：约 {1}
+%d/%d spells usable	{1}/{2} 个法术可用
+ <lightgrey>(%s risk of failure)</lightgrey>	 <lightgrey>（施法失败风险：{1}）</lightgrey>
+ Invocations -    	 神佑 -    
+You %svisited %d branch	你{1}踏足了地牢的 {2} 个分支
+You %svisited Pandemonium %d time	你{1}造访万魔殿 {2} 次
+You %svisited the Abyss %d time	你{1}造访无底深渊 {2} 次
+You %svisited %d bazaar	你{1}造访了 {2} 座集市
+You %svisited the chambers of the Necropolis %d time	你{1}造访亡灵密室 {2} 次
+You %s%s %d ziggurat	你{1}{2}了 {3} 座通灵塔
+ (completing %d)	（其中通关 {1} 座）
+, and %s %d of %s levels	，并{1}{3} {2} 层
+ (deepest: %d)	（最深第 {1} 层）
+ (%d times)	（{1} 次）
+You %sdonated %d gold pieces to Zin.\n	你{1}向津捐赠了 {2} 枚金币。\n
+You %spaid %d gold pieces to Gozag.\n	你{1}向戈扎格支付了 {2} 枚金币。\n
+You %sused %d gold pieces for miscellaneous purposes.\n	你{1}将 {2} 枚金币用于其他杂项。\n
+%8s: %d daAuts\n	{1}: {2} daAuts\n
+Conducts for god: %s\n	神明戒律：{1}\n
+Turn %d on 	第 {1} 回合，于 
+%d spell levels left.	剩余 {1} 级法术位。
+\n<w>crawl_dir</w>: '%s'	\n<w>crawl_dir</w>：'{1}'
+ (option '%s')	（选项 '{1}'）
+\n<w>save_dir</w>:  '%s'	\n<w>save_dir</w>： '{1}'
+\n<w>macro_dir</w>: '%s'	\n<w>macro_dir</w>：'{1}'
+<darkgrey>[%s melded]</darkgrey>	<darkgrey>[{1} 已熔合]</darkgrey>
+Frequently Asked Questions	常见问题解答
+Display type: <w>%s</w>\n	显示类型：<w>{1}</w>\n
+Terminal type (`TERM`): <w>%s</w>\n	终端类型（`TERM`）：<w>{1}</w>\n
+Terminal colours: %d foreground, %d background\n\n	终端色彩：前景色 {1} 种，背景色 {2} 种\n\n
+\nCurrent terminal options (see the Options Guide for details):\n    `<w>allow_extended_colours</w>`: %d%s\n    `<w>bold_brightens_foreground</w>`: %d        `<w>blink_brightens_background</w>`: %d\n    `<w>best_effort_brighten_foreground</w>`: %d  `<w>best_effort_brighten_background</w>`: %d\n\n	\n当前终端选项（详见选项指南）：\n    `<w>allow_extended_colours</w>`: {1}{2}\n    `<w>bold_brightens_foreground</w>`: {3}        `<w>blink_brightens_background</w>`: {4}\n    `<w>best_effort_brighten_foreground</w>`: {5}  `<w>best_effort_brighten_background</w>`: {6}\n\n
+Help file not found: %s\n	未找到帮助文件：{1}\n
+<yellow>图块界面与安卓 2.5D 触屏操作指南</yellow>\n\n<h>一、手机触屏快捷操作</h>\n  • <w>左下角 8 向摇杆</w>：已按 2.5D 斜俯视角自动校准，推正上即向屏幕正上移动，\n    长按可连续行走，点击摇杆中心原地等待一回合。\n  • <w>点击 2.5D 菱形地砖</w>：点空地自动寻路前往；点相邻怪物直接发起攻击；\n    点脚下楼梯自动上下楼，点脚下物品直接拾取。\n  • <w>脚印按钮</w>（自动探索 <w>o</w>）：一键自动探索本层未知区域并拾取战利品。\n  • <w>篝火按钮</w>（休息恢复 <w>5</w>）：安全原地回满生命与魔力。\n  • <w>右下角 5 格暗金快捷槽</w>：\n      1. 细剑（<w>Tab</w>）：自动追击并攻击最近敌人\n      2. 圆盾（<w>f</w>）：发射当前备箭 / 投掷武器\n      3. 红药水（<w>q</w>）：快速选择并饮用药水\n      4. 蓝卷轴（<w>r</w>）：快速选择并阅读卷轴\n      5. 背包（<w>i</w>）：打开装备与消耗品背包\n  • <w>右上角胶囊</w>：「地图」切换全局正交小地图，「音效」一键静音/开启音效。\n  • <w>双指滑动</w>：在弹窗或帮助长文本中双指上下滑动翻页。\n  • <w>音量键</w>：放大或缩小地牢视野；<w>返回键</w> 等效于 Esc 返回。\n\n<h>二、图块与光标指示说明</h>\n  • <yellow>暖金色脚环</yellow>：主角当前位置与实时火把光照中心。\n  • <lightred>暗红色脚环</lightred>：敌对怪物警戒标识（<lightgreen>绿色</lightgreen>为友方盟友）。\n  • <cyan>矮化半墙</cyan>：主角正前方近处的墙体会自动剖切降低，确保永不遮挡视线。\n\n\n	<yellow>图块界面与安卓 2.5D 触屏操作指南</yellow>\n\n<h>一、手机触屏快捷操作</h>\n  • <w>左下角 8 向摇杆</w>：已按 2.5D 斜俯视角自动校准，推正上即向屏幕正上移动，\n    长按可连续行走，点击摇杆中心原地等待一回合。\n  • <w>点击 2.5D 菱形地砖</w>：点空地自动寻路前往；点相邻怪物直接发起攻击；\n    点脚下楼梯自动上下楼，点脚下物品直接拾取。\n  • <w>脚印按钮</w>（自动探索 <w>o</w>）：一键自动探索本层未知区域并拾取战利品。\n  • <w>篝火按钮</w>（休息恢复 <w>5</w>）：安全原地回满生命与魔力。\n  • <w>右下角 5 格暗金快捷槽</w>：\n      1. 细剑（<w>Tab</w>）：自动追击并攻击最近敌人\n      2. 圆盾（<w>f</w>）：发射当前备箭 / 投掷武器\n      3. 红药水（<w>q</w>）：快速选择并饮用药水\n      4. 蓝卷轴（<w>r</w>）：快速选择并阅读卷轴\n      5. 背包（<w>i</w>）：打开装备与消耗品背包\n  • <w>右上角胶囊</w>：「地图」切换全局正交小地图，「音效」一键静音/开启音效。\n  • <w>双指滑动</w>：在弹窗或帮助长文本中双指上下滑动翻页。\n  • <w>音量键</w>：放大或缩小地牢视野；<w>返回键</w> 等效于 Esc 返回。\n\n<h>二、图块与光标指示说明</h>\n  • <yellow>暖金色脚环</yellow>：主角当前位置与实时火把光照中心。\n  • <lightred>暗红色脚环</lightred>：敌对怪物警戒标识（<lightgreen>绿色</lightgreen>为友方盟友）。\n  • <cyan>矮化半墙</cyan>：主角正前方近处的墙体会自动剖切降低，确保永不遮挡视线。\n\n\n
+<yellow>《地牢爬行石汤》3 分钟快速上手指南</yellow>\n\n<h>1. 游戏终极目标</h>\n  深入危机四伏的地下城，收集至少 3 枚符文打开佐特领域大门，\n  夺取最深处的 <lightmagenta>佐特之球（Orb of Zot）</lightmagenta>，并活着带回地面 1F 出口即可获胜！\n\n<h>2. 新手第一步该做什么？</h>\n  • 点击右下角 <w>脚印按钮</w>（自动探索），角色会自动搜刮全层、遇到敌人立即停下。\n  • 遇敌时点击最左下 <w>细剑槽</w>（自动近战）或推摇杆撞向敌人即可挥剑斩击。\n  • 每次战斗后血蓝未满，点击 <w>篝火按钮</w> 一键安全回满状态，切忌残血探路！\n\n<h>3. 生存黄金法则</h>\n  • <w>走位卡走廊</w>：被多只怪物围攻时退进 1 格宽的走廊，每次只与 1 只敌人单挑。\n  • <w>善用楼梯脱战</w>：打不过精英怪就赶紧上楼梯撤退，换条路探索发育再来。\n  • <w>尽早尝试未知药水与卷轴</w>：收集到 2 瓶以上同款未鉴定药水或安全区卷轴时\n    可试喝/试读完成鉴定，关键时刻治疗药水与瞬移卷轴能救命！\n  • <w>寻找神明祭坛</w>：前几层遇到发光祭坛可站在上面按 <w>_</w> 祈祷选择信仰，\n    战神奥卡瓦鲁、狂战之神、毁灭法神等都会赐予强大神力与装备。\n\n<h>4. 常用快捷键</h>\n  按 <w>?</w> 查看完整命令表，按 <w>m</w> 打开技能修炼界面，按 <w>i</w> 打开背包。\n\n\n	<yellow>《地牢爬行石汤》3 分钟快速上手指南</yellow>\n\n<h>1. 游戏终极目标</h>\n  深入危机四伏的地下城，收集至少 3 枚符文打开佐特领域大门，\n  夺取最深处的 <lightmagenta>佐特之球（Orb of Zot）</lightmagenta>，并活着带回地面 1F 出口即可获胜！\n\n<h>2. 新手第一步该做什么？</h>\n  • 点击右下角 <w>脚印按钮</w>（自动探索），角色会自动搜刮全层、遇到敌人立即停下。\n  • 遇敌时点击最左下 <w>细剑槽</w>（自动近战）或推摇杆撞向敌人即可挥剑斩击。\n  • 每次战斗后血蓝未满，点击 <w>篝火按钮</w> 一键安全回满状态，切忌残血探路！\n\n<h>3. 生存黄金法则</h>\n  • <w>走位卡走廊</w>：被多只怪物围攻时退进 1 格宽的走廊，每次只与 1 只敌人单挑。\n  • <w>善用楼梯脱战</w>：打不过精英怪就赶紧上楼梯撤退，换条路探索发育再来。\n  • <w>尽早尝试未知药水与卷轴</w>：收集到 2 瓶以上同款未鉴定药水或安全区卷轴时\n    可试喝/试读完成鉴定，关键时刻治疗药水与瞬移卷轴能救命！\n  • <w>寻找神明祭坛</w>：前几层遇到发光祭坛可站在上面按 <w>_</w> 祈祷选择信仰，\n    战神奥卡瓦鲁、狂战之神、毁灭法神等都会赐予强大神力与装备。\n\n<h>4. 常用快捷键</h>\n  按 <w>?</w> 查看完整命令表，按 <w>m</w> 打开技能修炼界面，按 <w>i</w> 打开背包。\n\n\n
+%d %s card%s	{1} 张 {2} 卡牌{3}
+It currently has %d cards 	当前内含 {1} 张卡牌，
+and can contain up to %d cards.	最多可容纳 {1} 张卡牌。
+%s which deck?        Cards available	{1}哪个牌组？        可用卡牌
+Are you done? (press y or Y to confirm)	操作完成了吗？（按 y 或 Y 确认）
+Press '<w>!</w>' or '<w>?</w>' to toggle between deck selection and description.	按 '<w>!</w>' 或 '<w>?</w>' 在选择牌组与查看说明之间切换。
+Select two cards to swap them:	选择两张卡牌以交换它们的位置：
+<lightgrey>Press <w>?</w> for the card descriptions or <w>Enter</w> to accept.	<lightgrey>按 <w>?</w> 查看卡牌说明，或按 <w>Enter</w> 确认。
+Aiming: %s	瞄准：{1}
+%s %sguards your life.\n	{1}{2}守护着你的性命。\n
+Orcs frequently recognise you as Beogh's chosen one.\n	兽人经常认出你是贝奥格的天选者。\n
+Orcs sometimes recognise you as one of their own.\n	兽人有时会将你视为同类。\n
+%s %s shields you from chaos.\n	{1}{2}庇护你免受混沌侵蚀。\n
+%s %s shields you from Hell.\n	{1}{2}庇护你免受地狱之力侵袭。\n
+%s prevents you from stabbing unaware foes.\n	{1}阻止你背刺毫无防备的敌人。\n
+You radiate a%s righteous aura, and foes within it are easier to hit.\n	你周身散发出{1}正义光环，身处其中的敌人更容易被击中。\n
+ large	宏大的
+ small	微弱的
+%s %s shields you from negative energy.\n	{1}{2}庇护你免受负能量伤害。\n
+Jellies are peaceful and will consume items off the floor.\n	凝胶怪对你保持中立，并会吞食地上的物品。\n
+Jiyva prevents you from harming jellies.\n	吉瓦禁止你伤害任何凝胶怪。\n
+Your health and magic regeneration is %saccelerated.\n	你的生命与魔力恢复速度{1}加快。\n
+very greatly 	极大
+greatly 	显著
+%s %sslows your movement.\n	{1}{2}减缓了你的行动速度。\n
+%s supports your attributes. (+%d)\n	{1}强化了你的基础属性。（+{2}）\n
+You can memorise %s.\n	你可以记忆 {1}。\n
+You can memorise some of Vehumet's spells.\n	你可以记忆部分维胡梅特赐予的法术。\n
+You are surrounded by an umbra.\nFoes that die within your umbra may be raised as undead servants.\n	你被一层暗影幽幕所笼罩。\n死在暗影幽幕中的敌人可能会被复活为你的亡灵仆从。\n
+Your life essence is reduced. (-10%% HP)\n	你的生命精华有所削减。（-10% HP）\n
+Your Destruction is augmented by the power of Gehenna.\n	你的“毁灭”神术得到了炼狱（Gehenna）之力的增幅。\n
+Your Destruction is augmented by the power of Cocytus.\n	你的“毁灭”神术得到了寒冰狱（Cocytus）之力的增幅。\n
+Your Destruction is augmented by the power of Tartarus.\n	你的“毁灭”神术得到了冥渊（Tartarus）之力的增幅。\n
+Your Destruction is augmented by the power of Dis.\n	你的“毁灭”神术得到了铁城狄斯（Dis）之力的增幅。\n
+Your Destruction will be augmented by one of the Four Hells.\n	你的“毁灭”神术将会得到四重地狱之一的力量增幅。\n
+You have been branded with the %s.\n	你已被烙上{1}。\n
+Jiyva will unlock the Slime Pits vaults.\n	吉瓦会为你开启粘液深渊的宝库。\n
+\nTitle  - 	\n称号  - 
+\nFavour - 	\n恩宠  - 
+ (%d gold; you have %d)	（需 {1} 金币；你现有 {2}）
+  [<w>J</w>/<w>Enter</w>]: join	  [<w>J</w>/<w>Enter</w>]：信奉
+Are you sure you want to abandon %s?	你确定要背弃{1}吗？
+ [Y]es or [n]o only, please.	 请只输入 [Y] 或 [n]。
+, which are affected by %s	，它们受到{1}的影响
+%s the following wand spells:	{1}以下魔杖法术：
+%s mastered %s%s:	{1}已掌握{2}{3}：
+%s the following %s abilities%s:	{1}以下{2}能力{3}：
+0-%d MP	0-{1} MP
+\n Spells                              Type                    Level	\n 法术                                类型                    等级
+       Known	       已习得
+%sIt %s%s your willpower.	{1}它{2}{3}你的意志力。
+%sIt makes you %s%s stealthy.	{1}它让你{2}{3}隐蔽。
+; use <white>(s)</white> to set %d.%d as a target for %s.	；按 <white>(s)</white> 将 {1}.{2} 设为{3}的目标等级。
+Your %sskill: %s%d.%d%s	你的{1}技能：{2}{3}.{4}{5}
+(base) 	（基础）
+At current training (%d%%) 	按当前训练比例（{1}%），
+At a training level of %d%% 	若将训练比例设为 {1}%，
+you %sreach %d.%d in %s %d.%d XLs.	你{1}在{4} {5}.{6} 个角色等级(XL)内将其提升至 {2}.{3}。
+would 	将
+\n    (%d xp, %d skp)	\n    （{1} 经验，{2} 技能点）
+\n    Current attack delay: %.1f.	\n    当前攻击延迟：{1}。
+[%d + %d (Thrw)]	[{1} + {2} (投掷)]
+[%d + %d (UC)]	[{1} + {2} (徒手)]
+[%d + %d (Hvy)]	[{1} + {2} (重击)]
+%d (Base %s x %d%% (%s) x %d%% (%s)%s)%s.	{1} (基础 {2} × {3}% ({4}) × {5}% ({6}){7}){8}。
+Your inability to study %s prevents you from drawing on the full power of this staff in melee.\n\n	你无法研习{1}，因此无法在近战中发挥这根法杖的全部威力。\n\n
+Base accuracy: %s  Base damage: %s  	基础命中：{1}  基础伤害：{2}  
+Base accuracy: %+d  Base damage: %d  	基础命中：{1}  基础伤害：{2}  
+Base attack delay: %.1f\nThis weapon's minimum attack delay (%.1f) is reached at skill level %d.	基础攻击延迟：{1}\n该武器的最小攻击延迟（{2}）在技能等级 {3} 时达到。
+ slows your attacks with this weapon by %.1f	 使你使用该武器时的攻击延迟增加 {1}
+It is a weapon for %s %s.	这是一把{1}{2}武器。
+It is a %s-%s%s weapon.	这是一把{1}{2}{3}武器。
+ '%s' category. 	 “{1}”类别。 
+It is%s good for stabbing helpless or unaware enemies. 	它{1}适合背刺无助或毫无防备的敌人。 
+ extremely	极其
+The beam does %dd%d damage.	该射线造成 {1}d{2} 伤害。
+%s by %.1f	{1} {2}
+ by up to %d%% (press '!' for details).	，最高 {1}%（按 '!' 查看详情）。
+If you %s this item, your spell failure would %s:\n	如果你{1}此物品，你的施法失败率将{2}：\n
+\n\nBase damage: %d  Base attack delay: %.1f\nThis projectile's minimum attack delay (%.1f) is reached at skill level %d.	\n\n基础伤害：{1}  基础攻击延迟：{2}\n该投射物的最小攻击延迟（{3}）在技能等级 {4} 时达到。
+\n\nIt has a 1/%d chance to be destroyed on impact.	\n\n它在命中时有 1/{1} 的几率损毁。
+\n\nSpell refund chance: %d%% (max %d%%)	\n\n法术返还几率：{1}%（最高 {2}%）
+\n\nEnemy Willpower: -%d (max -%d)	\n\n敌人意志力：-{1}（最高 -{2}）
+\n\nVitrify chance: %d%% (max %d%%)	\n\n玻璃化几率：{1}%（最高 {2}%）
+\n\nExplosion chance: %d%% (max %d%%)\nExplosion damage: %dd%d (max %dd%d)\n	\n\n爆炸几率：{1}%（最高 {2}%）\n爆炸伤害：{3}d{4}（最高 {5}d{6}）\n
+\n\nBase shooting star damage: %dd%d (max %dd%d) + 25%% per MP spent\nShooting stars conjured: 1 + 1 per visible enemy, up to %d (%d at max skill)	\n\n流星基础伤害：{1}d{2}（最高 {3}d{4}）+ 每消耗 1 点 MP 增加 25%\n唤出流星数量：1 + 每名可见敌人 1 颗，最多 {5} 颗（满级技能时 {6} 颗）
+\n\nMesmerism radius: %d (max %d)	\n\n迷魂半径：{1}（最高 {2}）
+It is cumbersome to wear, and %simpedes the evasion, spellcasting ability, and attack speed of the wearer. These penalties are reduced by the wearer's Shields skill and Strength; mastering Shields eliminates penalties.	它佩戴起来颇为笨重，会{1}阻碍佩戴者的闪避、施法能力与攻击速度。佩戴者的盾牌技能和力量可减轻这些惩罚；精通盾牌技能后惩罚将完全消除。
+by %.1f.	 {1}。
+If you quaff this potion your AC would be %d.	如果你饮下这瓶药水，你的 AC 将变为 {1}。
+\n\nIt affects your shielding (%+d).	\n\n它会影响你的盾牌格挡（{1}）。
+\n\nIt affects your AC (%+d).	\n\n它会影响你的 AC（{1}）。
+\n\nIt affects your evasion (%+d).	\n\n它会影响你的闪避（{1}）。
+\n\nIt affects your strength (%+d).	\n\n它会影响你的力量（{1}）。
+\n\nIt affects your intelligence (%+d).	\n\n它会影响你的智力（{1}）。
+\n\nIt affects your dexterity (%+d).	\n\n它会影响你的敏捷（{1}）。
+\n\nIt affects your accuracy and damage with ranged weapons and melee (%+d).	\n\n它会影响你使用远程武器与近战时的命中与伤害（{1}）。
+\nWhile standing here, you can exit the dungeon with the <w>%s</w> key.	\n站在此处时，你可以按 <w>{1}</w> 键离开地牢。
+\nWhile standing here, you can traverse %s with the <w>%s</w> key.	\n站在此处时，你可以按 <w>{2}</w> 键穿过{1}。
+ You can view the location it leads to by examining it with <w>%s</w> and pressing <w>%s</w>.	 你可以用 <w>{1}</w> 检视它并按 <w>{2}</w> 来查看其通往的位置。
+\n(If you entered the Abyss now, you could be pulled as deep as Abyss:%d.)	\n（如果你现在进入深渊，你最深可能会被拉入深渊第 {1} 层。）
+\nWhile standing here, you can %senter %s with the <w>%s</w> key; it will vanish after you do so.	\n站在此处时，你可以按 <w>{3}</w> 键{1}进入{2}；之后它将消失。
+try to 	尝试
+through %s	通过{1}
+\nWhile standing here, you can %s %s with the <w>%s</w> key%s.	\n站在此处时，你可以按 <w>{3}</w> 键{1}{2}{4}。
+\nPray here with <w>%s</w> to learn more.\n	\n按 <w>{1}</w> 在此祈祷以了解更多。\n
+\nWhile standing here, you can enter <w>%s</w> with the <w>%s</w> key.	\n站在此处时，你可以按 <w>{2}</w> 键进入 <w>{1}</w>。
+\nWhile standing here, you can enter %s with with the <w>%s</w> key.	\n站在此处时，你可以按 <w>{2}</w> 键进入{1}。
+\nWhile adjacent to it, you can %s%s it by pressing the <w>%s</w> key.	\n位于其相邻位置时，你可以按 <w>{3}</w> 键{1}{2}它。
+normally 	正常
+illegal inventory cmd '%d'	非法的物品栏指令 '{1}'
+It can be found on %s.\n\n	它位于{1}。\n\n
+Select a spell, or 	选择一个法术，或
+\nLevel: %d	\n等级：{1}
+        School%s: %s	        学派{1}：{2}
+        Fail: %s	        失败率：{1}
+\nWith your current stats and equipment, %s this skill would increase your AC by %.1f and your EV by %.1f.	\n以你当前的属性与装备，{1}此技能将使你的 AC 提高 {2}，EV 提高 {3}。
+\nWith your current stats and equipment, %s this skill would increase your EV by %.1f.	\n以你当前的属性与装备，{1}此技能将使你的 EV 提高 {2}。
+\nWith your current stats and equipment, %s this skill would increase your SH by %.1f.	\n以你当前的属性与装备，{1}此技能将使你的 SH 提高 {2}。
+deals up to %d %s damage	最多造成 {1} 点{2}伤害
+\n%s creates living %s spells.\n	\n{1}会创造活体{2}法术。\n
+\nIf you are struck by this, you will no longer be %s.\n	\n若被此击中，你将不再处于{1}状态。\n
+%s can sustain at most %s creature%s summoned by this spell.\n	{1}最多可维持 {2} 个由此法术召唤的生物{3}。\n
+ (pow %d)	 (威力 {1})
+You cannot be affected by this spell right now. %s\n	你目前不会受到此法术的影响。{1}\n
+Chance to defeat your Will: %d%%%s\n	突破你意志的几率：{1}%{2}\n
+ (level %d/%d)	 (等级 {1}/{2})
+%s bane	{1}灾厄
+\nThis bane usually lasts a %s time.\n	\n此灾厄通常会持续{1}时间。\n
+\n<lightmagenta>This bane will be lifted from you when you gain another %.1f XLs worth of experience.</lightmagenta>	\n<lightmagenta>当你再获得相当于 {1} 个 XL 的经验值时，此灾厄将从你身上解除。</lightmagenta>
+ + %d per 4 attacks	 + 每 4 次攻击 +{1}
+ (max %d%s)	 (最高 {1}{2})
+ (max %d damage)	 (最高 {1} 伤害)
+ (%d-%d dam)	 ({1}-{2} 伤害)
+%d (base %d)	{1} (基础 {2})
+ + %d (silver)	 + {1} (银质)
+\nTo read a description, press the key listed above. (AdB) indicates damage (the sum of A B-sided dice), (x%%) indicates the chance to defeat your Will, and (y) indicates the spell range	\n要阅读详细说明，请按上面列出的按键。(AdB) 表示伤害（A 颗 B 面骰之和），(x%) 表示突破你意志的几率，(y) 表示法术射程
+; shown in red if you are in range.\n	；如果你在射程内则会以红色显示。\n
+%s can %s water.\n	{1}可以{2}水域。\n
+%s can travel through lava.\n	{1}可以穿行岩浆。\n
+\nPlaced by map: %s	\n由地图生成：{1}
+%s monstatus	{1} 怪物状态
+\nClouds of this kind an adventurer makes will vanish %s once outside their sight.\n	\n冒险者制造的此类云雾一旦离开视野，便会{1}消散。\n
+almost instantly	几乎瞬间
+Location (%d, %d)	位置 ({1}, {2})
+<cyan>Item%s here:</cyan> %s.	<cyan>此处物品{1}：</cyan>{2}。
+statue of %s	{1}雕像
+chance to confuse on hit: %d%%	击中时使目标混乱的几率：{1}%
+chance to call a sprite on attack: %d%%	攻击时召唤精灵的几率：{1}%
+becoming %s	正在变为{1}
+wearing %s	穿戴着{1}
+quivering %s	预备着{1}
+This square %s.	此处地格{1}。
+There is a cloud of %s here.	此处笼罩着一团{1}云雾。
+ (height: %d)	（高度：{1}）
+ [Vault: %s (%d,%d)-(%d,%d) (%dx%d)]	 [密室：{1} ({2},{3})-({4},{5}) ({6}x{7})]
+Goodbye, %s.	再见，{1}。
+\nBest Crawlers - %s\n	\n最佳地牢爬行者 - {1}\n
+\nYou can find your morgue file in the \n'%s'\n directory.	\n你可以在以下目录中找到你的战绩档案（morgue）：\n'{1}'\n
+%d skills	{1} 项技能
+The %s is presently inert.	{1}目前毫无反应。
+%s and %s	{1}和{2}
+Really %s while wielding %s?	确定要在手持{2}时{1}吗？
+Really %s%s%s?%s	确定要{1}{2}{3}吗？{4}
+Really %s%s %s%s?%s	确定要{1}{2} {3}{4}吗？{5}
+ (and %zu other bad targets)	（以及另外 {1} 个误伤目标）
+%s might hit %s%s. %s	{1}可能会击中{2}{3}。{4}
+Really %s while %s?	确定要在{2}时{1}吗？
+death random %d	死亡随机值 {1}
+finished random %d	结束随机值 {1}
+The game lasted %s (%d turns).	本次游戏持续了 {1}（{2} 回合）。
+... %s %d rune%s	... {1} {2} 枚符文{3}
+... %s %d gem%s	... {1} {2} 颗宝石{3}
+ (%d intact)	（{1} 颗完好）
+%8d %s the %s (level %d	{1} {2}，{3}（{4} 级
+%8d %s the %s %s (level %d	{1} {2}，{3}{4}（{5} 级
+Began as a%s %s %s	初始身份为{1}{2}{3}
+Was a %sPlaything of Xom.	曾是佐姆{1}的玩物。
+Favourite 	最宠爱
+Was %s of %s%s	曾是{2}的{1}{3}
+the Champion	冠军勇士
+a High Priest	大祭司
+an Elder	长老
+a Priest	祭司
+a Believer	信徒
+a Follower	追随者
+an Initiate	初信者
+Engulfed by %s%s %s	被{1}{2}{3}吞噬
+their own	自己的
+%s by 	{1}于 
+Killed by their own %s	死于自己的{1}
+Killed %s	死于{1}
+Killed by triggering %s	因触发{1}而死
+Killed %s%s	死于{1}{2}
+... wielding %s	... 手持{1}
+... %s by %s	... {1}，源自{2}
+after being knocked back	在被击退后
+by angry trees	被愤怒的树木击杀
+by Freeze	被冻结术击杀
+%d/%d gear slots	{1}/{2} 装备栏位
+Inventory: 	背包：
+ %d item%s	 {1} 件物品{2}
+Inventory Items	背包物品
+Floor Items	地面物品
+<lightgray> (%s to select)</lightgray>	<lightgray>（按 {1} 选择）</lightgray>
+<lightgray> (%s to %s)</lightgray>	<lightgray>（按 {1} {2}）</lightgray>
+Spend multiple turns changing equipment while %s?	确定要在{1}时花费多个回合更换装备吗？
+Really quaff the %s?%s	确定要饮用{1}吗？{2}
+Really quaff with monsters nearby while wearing %s?	附近有怪物且你正穿戴着{1}，确定要饮用吗？
+Really %s? This action would place you under penance%s!	确定要{1}吗？此举将使你受到神罚{2}！
+You can't see any enemies this would affect, really %s?	你看不到任何会受此影响的敌人，确定要{1}吗？
+Really read with monsters nearby while wearing %s?	附近有怪物且你正穿戴着{1}，确定要阅读吗？
+As you %s the %s, it %s.	当你{1}{2}时，它{3}。
+thunderously recite	声如雷鸣般诵读
+ shudders as magic cascades through %s%s	随着魔力涌过{1}而剧烈颤抖{2}
+%s %s electrocuted%s	{1}{2}遭到了电击{3}
+%s freeze%s %s%s	{1}冻结{2}了{3}{4}
+The ground beneath %s fractures%s	{1}脚下的地面裂开了{2}
+%s burn%s %s%s	{1}灼烧{2}着{3}{4}
+%s envenom%s %s%s	{1}用剧毒侵蚀{2}着{3}{4}
+%s %s as negative energy consumes %s%s	{1}{2}，负能量正吞噬着{3}{4}
+ and electrocute%s %s	并电击{2}{1}
+\nTrigger chance:  %d%%\nBase damage:     %d\n\n	\n触发几率：{1}%\n基础伤害：{2}\n\n
+\nTrigger chance:  %d%%\nBase damage:     %d	\n触发几率：{1}%\n基础伤害：{2}
+ accept (%zu chosen)</lightgrey>	 确认（已选 {1} 项）</lightgrey>
+Your maximum health is %sincreased.	你的生命值上限{1}提高了。
+Your maximum health is decreased%s.	你的生命值上限降低了{1}。
+, since you lack skill for your form	，因为你缺乏维持该形态所需的技能
+Your body armour is %s at protecting you.	你的身体护甲在保护你方面{1}。
+much less effective	效果大打折扣
+less effective	效果有所降低
+slightly less effective	效果略微降低
+Your %s. (AC +%d)	你的{1}。（AC +{2}）
+serpentine skin is tough	蛇鳞皮肤十分坚韧
+%d rings	{1} 枚戒指
+You can wear up to %s rings at the same time.	你最多可以同时佩戴 {1} 枚戒指。
+%s mutation	{1}突变
+Innate Abilities, Weirdness & Mutations	天生能力、异质特征与突变
+<darkgrey>[%s]</darkgrey> XL %d	<darkgrey>[{1}]</darkgrey> 等级 {2}
+You are rather mundane.	你相当平凡普通。
+ prevents a mutation which would have shattered %s.	阻止了一次本会击碎{1}的突变。
+gaining the %s mutation	获得{1}突变
+losing the %s mutation	失去{1}突变
+You have tentacles for arms and can constrict up to %s enemies at once.	你的双臂是触手，最多可同时缠绕 {1} 名敌人。
+Bane of %s	{1}之灾厄
+Your skill with %s, %s, and %s is reduced.	你在{1}、{2}和{3}上的技能有所降低。
+HP: %d/%d MP: %d/%d	HP: {1}/{2} MP: {3}/{4}
+something (%d)	某物（{1}）
+XL Next	等级 下级
+Eq: 	装备: 
+Equip: 	装备: 
+ Turns: %d, Time: 	 回合: {1}, 用时: 
+HP:   	HP:   
+Health: 	生命: 
+MP:   	MP:   
+Magic:  	魔力:  
+Gold: 	金币: 
+Gold:   	金币:   
+AC: 	护甲: 
+EV: 	闪避: 
+SH: 	盾牌: 
+Str: 	力量: 
+Int: 	智力: 
+Dex: 	敏捷: 
+XL:     	等级:   
+   Next: 	   距升级: 
+God:    	神明:   
+Spells: 	法术: 
+%d/%d levels left	剩余 {1}/{2} 级法术位
+Lives:  	生命数: 
+   Deaths: 	   死亡: 
+inaccuracy (-%d)	不精准 (-{1})
+random rage (%d%%)	随机狂暴 ({1}%)
+corrode self (%d%%)	自我腐蚀 ({1}%)
+slow self (%d%%)	自我减速 ({1}%)
+harm (+%d%% outgoing, +%d%% incoming)	伤害放大 (造成 +{1}%，承受 +{2}%)
+wizardry (x%d)	巫术 (x{1})
+channel magic (%d%%)	魔力引导 ({1}%)
+infuse magic (%d %s)	魔力灌注 ({1} {2})
+\n<w>%s:</w> %d/%d rune%s: %s	\n<w>{1}：</w>{2}/{3} 枚符文{4}：{5}
+You'd need another %s to do that!	你需要再有一只{1}才能那样做！
+Your wings%s won't fit in that.	你的翅膀{1}穿不进那件装备。
+, even vestigial as they are,	，哪怕已经退化，
+Those are too big for your %s.	这对你的{1}来说太大了。
+Those are too small for your %s.	这对你的{1}来说太小了。
+Those can't fit on your %s.	这无法穿戴在你的{1}上。
+Those can't fit over your huge %s.	这无法套在你那庞大的{1}上。
+That is too %s for you to equip!	这件装备对你来说太{1}了，无法穿戴！
+ absorbs the residual spatial distortion as you %s your weapon.	在你{1}武器时吸收了残留的空间扭曲。
+%sing a weapon of distortion	{1}畸变武器
+Really %s into that cloud of %s?	确定要{1}那片{2}云雾之中吗？
+Really %s %s that %s?	确定要{1}{2}那个{3}吗？
+Really %s into a travel-excluded area?	确定要{1}自动寻路排除区域吗？
+You might %s into a travel-excluded area, are you sure?	你可能会{1}自动寻路排除区域，确定要继续吗？
+ is %s!	{1}！
+ (and is slowed by your %s)	（并因你的{1}而减速）
+shield and armour	盾牌与护甲
+%s (up to %d damage)	{1}（最高 {2} 点伤害）
+wielding %s	手持{1}
+wearing %s %s preventing teleportation	穿戴的{1}{2}阻止了传送
+You cannot %s because you are %s.	由于{2}，你无法{1}。
+%s corrodes you!	{1}腐蚀了你！
+You have %d tentacle%s available for constriction.	你有 {1} 条触手{2}可用于缠绕。
+You are being constricted by %s.	你正被{1}缠绕。
+This %s%s is marked as excluded! Open it anyway?	这个{1}{2}已被标记为排除！仍要打开吗？
+Buggy prompt?	有问题的提示？
+<white>[enter]</white>: %s	<white>[enter]</white>：{1}
+<lightred>%s%s only, please.</lightred>	<lightred>请仅输入{1}{2}。</lightred>
+Uppercase 	大写 
+<darkgrey>Nothing quivered</darkgrey>	<darkgrey>未快捷装填</darkgrey>
+confused 	混乱 
+Continue: 	继续：
+Cast: 	施法：
+Capacitive Coupling	电容耦合
+Abil: 	能力：
+Build '%s'	建造“{1}”
+%s focus mode: %s	{1}专注模式：{2}
+ <lightgrey>(%s to cycle)</lightgrey>	 <lightgrey>（按 {1} 切换）</lightgrey>
+Really quiver %s?	确定要快捷装填{1}吗？
+ seems mollified%s.	似乎平息了怒火{1}。
+, and vanishes	，随后消失了
+%s of %s	{2}的{1}
+ forms a fragment of your life essence into the memory of your ancestor, %s!	将你的一缕生命精华凝塑为先祖{1}的幻影记忆！
+ does not appreciate desertion%s!	可不待见背弃信仰之举{1}！
+ says: Farewell. Go and %s with %s.	说道：再会了。去与{2}一同{1}吧。
+You will suffer for embracing such %s	你会因拥抱如此{1}而受苦
+ says: %s!	说道：{1}！
+ welcomes you%s!	欢迎你{1}！
+ back	回来
+Which god (%s)? 	选择哪位神明（{1}）？
+ <%s>%c %c </%s><%s>%4d gold   %s%s</%s>	 <{1}>{2} {3} </{4}><{5}>{6} 金币   {7}{8}</{9}>
+<yellow>You have %d gold piece%s%s.	<yellow>你拥有 {1} 枚金币{2}{3}。
+ Purchasing will use your shop voucher and %d gold piece%s.	 购买将消耗你的商店代金券和 {1} 枚金币{2}。
+ You are short %d gold piece%s for the purchase.	 你的金币还差 {1} 枚{2}，无法完成购买。
+ After the purchase, you will have %d gold piece%s.	 购买后，你将剩余 {1} 枚金币{2}。
+\n[<w>/</w>] sort (%s)%s  %s	\n[<w>/</w>] 排序（{1}）{2}  {3}
+<%s>I'll put %s outside for you.</%s>\n	<{1}>我会把{2}放在门外给你。</{3}>\n
+some of them	其中一部分
+<%s>You don't have enough money.</%s>\n	<{1}>你的钱不够。</{2}>\n
+<%s>Purchase items%s for %d gold? %s (%s/N)</%s>\n	<{1}>花费 {3} 金币购买物品{2}？{4}（{5}/N）</{6}>\n
+ in shopping list	 在购物清单中
+This will use your shop voucher.	这将消耗你的商店代金券。
+%s is already on the shopping list.	{1} 已在购物清单中。
+%s isn't on shopping list, can't delete it.	{1} 不在购物清单中，无法删除。
+Shopping list: replace %dgp %s with cheaper one? (Y/n)	购物清单：要用更便宜的替换 {1} 金币的{2}吗？(Y/n)
+Shopping list: remove %s? (Y/n)	购物清单：移除{1}吗？(Y/n)
+<yellow>You have %d gold pieces%s</yellow>\n<lightgrey>	<yellow>你拥有 {1} 枚金币{2}</yellow>\n<lightgrey>
+Shopping list: %d %s%s, total cost %d gold pieces	购物清单：{1} 件{2}{3}，总花费 {4} 枚金币
+%*s%5d gold  %s%s	  {1} 金币  {2}{3}
+%s with an entry fee of %d gold pieces.	{1}，入场费为 {2} 枚金币。
+Travel to: %s\nYou cannot afford this item; travel there anyway? (y/N)	前往：{1}\n你买不起这件物品；仍要前往吗？(y/N)
+ %c Level %.*f%s %s\n	 {1} 等级 {2} {3}\n
+<w>Spells %s                   Type                      %sLevel	<w>法术 {1}                   派系                      {2}等级
+(Cast)    	(施放)    
+(Hide)    	(隐藏)    
+(Imbue)   	(灌注)    
+(Show)    	(显示)    
+Failure  	失败率   
+<lightgreen>Casting with Divine Exegesis: %d MP available</lightgreen>	<lightgreen>以神圣诠解施法：可用 MP {1}</lightgreen>
+Matches: <w>%.*s%s</w>	匹配项：<w>{1}</w>
+<lightgreen>Select a spell to cast with Divine Exegesis: %d MP available</lightgreen>	<lightgreen>选择要以神圣诠解施放的法术：可用 MP {1}</lightgreen>
+<lightgreen>%d spell level%s</lightgreen>	<lightgreen>{1} 个法术位{2}</lightgreen>
+Memorise %s, consuming %d spell level%s and leaving %d?%s%s	记忆{1}，消耗 {2} 个法术位{3}并剩余 {4} 个？{5}{6}
+Your spells (%s)	你的法术（{1}）
+<lightgrey>Select a spell to %s</lightgrey>	<lightgrey>选择要{1}的法术</lightgrey>
+   [<w>?</w>] help    	   [<w>?</w>] 帮助    
+The spell is %s to miscast (%s risk of failure)%s	该法术施法失误的后果为{1}（失败风险：{2}）{3}
+%s Continue anyway?	{1} 仍要继续吗？
+chance to confuse: %d%%	混乱几率：{1}%
+chance to slow: %d%%	减速几率：{1}%
+chance to blind: %d%%	致盲几率：{1}%
+empty space bonus: %d/8	空位加成：{1}/8
+chance to weaken: %d%%	虚弱几率：{1}%
+chance to blink: %d%%	闪烁几率：{1}%
+chance to affect: %d%%	生效几率：{1}%
+chance to teleport: %d%%	传送几率：{1}%
+chance to daze and blind: %d%%	眩晕并致盲几率：{1}%
+<lightgrey> (%d/%d uses available)</lightgrey>	<lightgrey>（可用次数：{1}/{2}）</lightgrey>
+<%s>%s</%s>; <%s>%s</%s> risk of failure	<{1}>{2}</{3}>；失败风险 <{4}>{5}</{6}>
+Warning, next level annotated: <yellow>%s</yellow>	警告，下一层带有批注：<yellow>{1}</yellow>
+You have just %d turns in %s to find a new floor before Zot consumes you.	你在{2}中仅剩 {1} 回合寻找新的楼层，否则佐特将会吞噬你。
+left a ziggurat at level %d.	在第 {1} 层离开了通天塔。
+lost %s	失去了{1}
+You have no %s!	你没有{1}！
+Torch (%d)	火炬 ({1})
+Shield (%d)	护盾 ({1})
+Corr (%d)	腐蚀 ({1})
+corroded (%d)	被腐蚀 ({1})
+Flay (%d)	剥皮 ({1})
+You are %s.	你处于{1}状态。
+Regen (%d)	再生 ({1})
+MPRegen (%d)	MP再生 ({1})
+Lash (%u)	鞭笞 ({1})
+Heavenly (%d)	天岚 ({1})
+Fugue (%s%u%s)	赋格 ({1}{2}{3})
+Slay +%d	杀伤 +{1}
+Phobia (-%d)	恐惧 (-{1})
+Your lungs are flooded with %s and you cannot breathe.	你的肺部灌满了{1}，无法呼吸。
+bribing [%s]	贿赂中 [{1}]
+Horr (%d)	惊骇 ({1})
+trickster (+%d AC)	诡诈 (+{1} AC)
+You are bolstered by spread misfortune (+%d AC)	你因散播厄运而获得强化 (+{1} AC)
+Memories (%d)	记忆 ({1})
+Enkindled (%d)	炽燃 ({1})
+Gem (%d)	宝石 ({1})
+Zot (%d)	佐特 ({1})
+Non-targeted %s	非指向性{1}
+chance to %s on hit: %d%%	命中时{1}的几率：{2}%
+<lightgray>Fire%s/use which item?</lightgray>	<lightgray>发射{1}/使用哪件物品？</lightgray>
+iron-fused scales	融铁鳞片
+Your scales are fused with iron. (AC + 5)	你的鳞片与精铁融为一体。（AC + 5）
+Iron fuses itself to your scales.	精铁熔铸到了你的鳞片上。
+The iron flakes away from your scales.	鳞片上的铁质剥落殆尽。
+Iron will fuse itself to your scales. (AC + 5)	精铁将熔铸于你的鳞片之上。（AC + 5）
+inviolate magic	不溃魔力
+Your magical power and effects resist disruption.	你的魔力与法术效果可抵御干扰。
+Your magical power grows resistant to disruption.	你的魔力逐渐能够抵御干扰。
+Your magical power loses its resistance to disruption.	你的魔力失去了抵御干扰的能力。
+Your magical power will grow resistant to disruption.	你的魔力将逐渐能够抵御干扰。
+tough skin	坚韧皮肤
+You have tough skin. (AC +1)	你的皮肤颇为坚韧。（AC +1）
+You have very tough skin. (AC +2)	你的皮肤非常坚韧。（AC +2）
+You have extremely tough skin. (AC +3)	你的皮肤极其坚韧。（AC +3）
+Your skin toughens.	你的皮肤变得坚韧。
+Your skin feels delicate.	你感觉皮肤变得脆弱。
+You are strong. (Str +4, Int/Dex -1)	你体格强健。（力量 +4，智力/敏捷 -1）
+You are very strong. (Str +8, Int/Dex -2)	你力大无穷。（力量 +8，智力/敏捷 -2）
+Your mind is acute. (Int +4, Str/Dex -1)	你思维敏锐。（智力 +4，力量/敏捷 -1）
+Your mind is very acute. (Int +8, Str/Dex -2)	你思维极为敏锐。（智力 +8，力量/敏捷 -2）
+You are agile. (Dex +4, Str/Int -1)	你身手矫健。（敏捷 +4，力量/智力 -1）
+You are very agile. (Dex +8, Str/Int -2)	你身手极其矫健。（敏捷 +8，力量/智力 -2）
+poison resistance	毒素抗性
+You are resistant to poisons. (rPois)	你对毒素具备抗性。（毒抗）
+You feel resistant to poisons.	你感到自己对毒素产生了抗性。
+You feel less resistant to poisons.	你感到自己对毒素的抗性减弱了。
+fire resistance	火焰抗性
+You are heat resistant. (rF+)	你对炎热具有抗性。（火抗+）
+You are very heat resistant. (rF++)	你对炎热具有很强的抗性。（火抗++）
+You are almost immune to the effects of heat. (rF+++)	你几乎免疫炎热的影响。（火抗+++）
+You feel resistant to heat.	你感到自己对炎热产生了抗性。
+You feel more resistant to heat.	你感到自己对炎热的抗性增强了。
+You no longer feel heat resistant.	你不再感到自己具有炎热抗性。
+You feel less heat resistant.	你感到自己对炎热的抗性减弱了。
+cold resistance	寒冷抗性
+You are cold resistant. (rC+)	你对寒冷具有抗性。（冰抗+）
+You are very cold resistant. (rC++)	你对寒冷具有很强的抗性。（冰抗++）
+You are almost immune to the effects of cold. (rC+++)	你几乎免疫寒冷的影响。（冰抗+++）
+You feel more resistant to cold.	你感到自己对寒冷的抗性增强了。
+You no longer feel cold resistant.	你不再感到自己具有寒冷抗性。
+You feel less cold resistant.	你感到自己对寒冷的抗性减弱了。
+heat vulnerability	炎热易伤
+You are vulnerable to heat. (rF-)	你容易受到炎热伤害。（火抗-）
+You are very vulnerable to heat. (rF--)	你非常容易受到炎热伤害。（火抗--）
+You are extremely vulnerable to heat. (rF---)	你极其容易受到炎热伤害。（火抗---）
+You feel vulnerable to heat.	你感到自己容易受到炎热伤害。
+You no longer feel vulnerable to heat.	你不再感到自己容易受到炎热伤害。
+You feel less vulnerable to heat.	你感到自己受炎热伤害的程度减轻了。
+cold vulnerability	寒冷易伤
+You are vulnerable to cold. (rC-)	你容易受到寒冷伤害。（冰抗-）
+You are very vulnerable to cold. (rC--)	你非常容易受到寒冷伤害。（冰抗--）
+You are extremely vulnerable to cold. (rC---)	你极其容易受到寒冷伤害。（冰抗---）
+You feel vulnerable to cold.	你感到自己容易受到寒冷伤害。
+You no longer feel vulnerable to cold.	你不再感到自己容易受到寒冷伤害。
+You feel less vulnerable to cold.	你感到自己受寒冷伤害的程度减轻了。
+demonic guardian	恶魔守卫
+A weak demonic guardian rushes to your aid.	一名弱小的恶魔守卫赶来援护你。
+A demonic guardian rushes to your aid.	一名恶魔守卫赶来援护你。
+A powerful demonic guardian rushes to your aid.	一名强大的恶魔守卫赶来援护你。
+You feel the presence of a demonic guardian.	你感受到了一名恶魔守卫的存在。
+Your guardian grows in power.	你的守卫变得更为强大。
+Your demonic guardian is gone.	你的恶魔守卫已离去。
+Your demonic guardian is weakened.	你的恶魔守卫被削弱了。
+electricity resistance	闪电抗性
+You are resistant to electric shocks. (rElec)	你对电击具备抗性。（电抗）
+You feel insulated.	你感到自己与电流绝缘。
+You feel conductive.	你感到自己变得导电。
+electricity vulnerability	闪电易伤
+You are vulnerable to electric shocks. (rElec-)	你容易受到电击伤害。（电抗-）
+You feel vulnerable to electricity.	你感到自己容易受到电流伤害。
+You feel less vulnerable to electricity.	你感到自己受电击伤害的程度减轻了。
+Your natural rate of healing is unusually fast.	你的自然愈合速度异乎寻常地快。
+You heal very quickly.	你的伤势愈合得非常快。
+You regenerate.	你能够持续再生。
+You begin to heal more quickly.	你的愈合速度开始变快。
+You begin to regenerate.	你开始再生。
+Your rate of healing slows.	你的愈合速度变慢了。
+inhibited regeneration	再生受阻
+You do not regenerate when monsters are visible.	当视野内存在怪物时，你不会再生。
+Your regeneration stops near monsters.	你在怪物附近时停止了再生。
+You begin to regenerate regardless of the presence of monsters.	无论周围是否有怪物，你都开始再生。
+feed off suffering	以苦为食
+You can sometimes gain power from killing poisoned or drained foes.	杀死中毒或被吸取的敌人时，你有时能从中汲取力量。
+You can regularly gain power from killing poisoned or drained foes.	杀死中毒或被吸取的敌人时，你经常能从中汲取力量。
+Vile energies swirl pleasantly through your soul.	污秽的能量在你灵魂中惬意地流转。
+The vile energy whirls more vigorously through your soul.	污秽的能量在你灵魂中更加剧烈地翻涌。
+The vile energy swirling through your soul dissipates.	在你灵魂中流转的污秽能量消散了。
+The vile energy whirling through your soul weakens.	在你灵魂中翻涌的污秽能量减弱了。
+You discover slightly more artefacts.	你发现神器的几率略有提升。
+You discover more artefacts.	你发现神器的几率有所提升。
+You feel fortune smile upon you.	你感到幸运正在向你微笑。
+You feel fortune smile more brightly upon you.	你感到幸运的微笑更加灿烂了。
+You feel like your luck has run out.	你觉得自己的好运已经耗尽。
+You feel a little less lucky.	你感到运气略微变差了。
+You are weak. (Str -3)	你十分虚弱。（力量 -3）
+You are very weak. (Str -6)	你极其虚弱。（力量 -6）
+You are dopey. (Int -3)	你头脑迟钝。（智力 -3）
+You are very dopey. (Int -6)	你极其迟钝。（智力 -6）
+You are clumsy. (Dex -3)	你笨手笨脚。（敏捷 -3）
+You are very clumsy. (Dex -6)	你极其笨拙。（敏捷 -6）
+Your attacks are a little less effective. (Slay -3)	你的攻击威力略有下降。（杀伤 -3）
+Your attacks are less effective. (Slay -5)	你的攻击威力有所下降。（杀伤 -5）
+Your attacks are much less effective. (Slay -7)	你的攻击威力大幅下降。（杀伤 -7）
+You feel meek.	你感到畏缩怯懦。
+You feel even more meek.	你感到更加怯懦了。
+You feel meek as a lamb.	你感到自己温顺如羔羊。
+You feel aggression return to you.	你感到斗志重新回到了体内。
+You feel a little less meek.	你的怯懦感略微消退了。
+You are occasionally teleported next to monsters.	你偶尔会被传送到怪物身旁。
+You are often teleported next to monsters.	你经常会被传送到怪物身旁。
+You feel weirdly uncertain.	你感到一种诡异的飘忽不定。
+You feel even more weirdly uncertain.	你感到更加诡异地飘忽不定了。
+You feel stable.	你感到安稳下来。
+persistent drain	持久吸取
+Your health recovers twice as slowly from being drained.	你从生命吸取中恢复的速度减半。
+You begin to recover more slowly from draining effects.	你从生命吸取效果中恢复的速度变慢了。
+You recover from draining at a normal speed again.	你从生命吸取中恢复的速度恢复正常了。
+contamination susceptible	污染易感
+You absorb twice as much mutagenic energy from being contaminated.	受到魔法污染时，你吸收的突变能量加倍。
+You feel more susceptible to contamination.	你感到自己更容易受到污染。
+You feel less susceptible to contamination.	你感到自己没那么容易受到污染了。
+You are strong-willed. (Will+)	你意志坚定。（意志+）
+You are highly strong-willed. (Will++)	你意志极为坚定。（意志++）
+You are extremely strong-willed. (Will+++)	你意志坚不可摧。（意志+++）
+You feel more strong-willed.	你感到自己的意志更加坚定了。
+You feel your will become almost unbreakable.	你感到自己的意志几乎变得坚不可摧。
+You no longer feel strong-willed.	你不再感到意志坚定了。
+You move with supernatural speed. (Speed+)	你以超自然的迅捷速度移动。（速度+）
+You move with supernatural speed. (Speed++)	你以超自然的迅捷速度移动。（速度++）
+You move with supernatural speed. (Speed+++)	你以超自然的迅捷速度移动。（速度+++）
+You feel quick.	你感到身手敏捷。
+You feel sluggish.	你感到行动迟缓。
+You cover ground slowly.	你移动得十分缓慢。
+You cover ground very slowly.	你移动得非常缓慢。
+You cover ground extremely slowly.	你移动得极其缓慢。
+see invisible	看穿隐身
+You have supernaturally acute vision. (SInv)	你拥有超自然般敏锐的视觉。（看穿隐身）
+Your vision sharpens.	你的视力变得敏锐了。
+Your vision seems duller.	你的视力似乎变迟钝了。
+deformed body	畸形躯体
+Armour fits poorly on your strangely shaped body.	护甲难以贴合你那奇异扭曲的身躯。
+Your body twists and deforms.	你的躯体发生扭曲并变得畸形。
+Your body's shape seems more normal.	你的身躯轮廓似乎恢复得更正常了。
+spit poison	喷吐毒液
+You can spit poison.	你可以喷吐毒液。
+You can exhale a cloud of poison.	你可以呼出一团毒云。
+There is a nasty taste in your mouth for a moment.	你的口中刹那间涌现出一股恶心的怪味。
+You feel an ache in your throat.	你感到喉咙一阵隐隐作痛。
+You occasionally shout uncontrollably at those who injure you.	受到伤害时，你偶尔会情不自禁地对伤你之人怒吼。
+You frequently scream uncontrollably at those who injure you.	受到伤害时，你频繁地情不自禁对伤你之人尖啸。
+You feel the urge to shout.	你感到一阵大喊的冲动。
+You feel a strong urge to scream.	你感到一阵强烈的尖叫冲动。
+Your urge to shout disappears.	你想大喊的冲动消失了。
+Your urge to scream lessens.	你想尖叫的冲动减弱了。
+You possess an exceptional clarity of mind.	你的头脑异常清明。
+Your thoughts seem clearer.	你的思绪似乎更清晰了。
+Your thinking seems confused.	你的思绪似乎变得混乱。
+poor constitution	体质虚弱
+Your body sometimes grows weak upon taking damage.	你在受到伤害时身体有时会变得虚弱。
+Your body sometimes grows weak and slow upon taking damage.	你在受到伤害时身体有时会变得虚弱而迟缓。
+You feel your constitution weaken.	你感到自己的体质变弱了。
+You feel your constitution grow even weaker.	你感到自己的体质变得更加虚弱了。
+You feel your constitution return to normal.	你感到自己的体质恢复正常了。
+You feel your constitution improve a little.	你感到自己的体质略微好转了。
+mutation resistance	变异抗性
+You are somewhat resistant to further mutation.	你对进一步的变异有一定抗性。
+You are somewhat resistant to both further mutation and mutation removal.	你对进一步的变异以及消除变异都有一定抗性。
+You are almost entirely resistant to further mutation and mutation removal.	你几乎完全抵抗进一步的变异以及消除变异。
+You feel genetically stable.	你感到自己的基因稳定了下来。
+You feel genetically immutable.	你感到自己的基因已不可动摇。
+You feel genetically unstable.	你感到自己的基因变得不稳定了。
+You have hidden genetic potential.	你体内蕴藏着潜伏的基因潜能。
+You have great hidden genetic potential.	你体内蕴藏着巨大的潜伏基因潜能。
+You feel a hidden potential growing inside you.	你感到一股潜藏的潜能在体内滋长。
+Your hidden genetic potential grows.	你潜藏的基因潜能增强了。
+You no longer feel a hidden potential within.	你不再感到体内有潜藏的潜能。
+Your hidden genetic potential wanes.	你潜藏的基因潜能衰退了。
+You have hidden genetic defects.	你体内存在潜伏的基因缺陷。
+You have terrible hidden genetic defects.	你体内存在可怕的潜伏基因缺陷。
+You feel a hidden malignance growing inside you.	你感到一股潜藏的恶疾在体内滋长。
+The malignance inside you grows.	你体内的恶疾加剧了。
+You no longer feel a malignance within.	你不再感到体内潜藏着恶疾。
+Your genetic malignance weakens.	你体内的基因恶疾减弱了。
+protean grace	百变恩赐
+You are empowered by your non-innate mutations. (+	你受非天生变异的强化。(+"
+Mutagenic power surges through your limbs.	诱变之力在你四肢中奔涌。
+The mutagenic power surging through your limbs dissipates.	在你四肢中奔涌的诱变之力消散了。
+You are frail. (-10% HP)	你体质孱弱。(-10% HP)
+You are very frail. (-20% HP)	你体质非常孱弱。(-20% HP)
+You are extremely frail. (-30% HP)	你体质极其孱弱。(-30% HP)
+You feel frail.	你感到身体孱弱。
+You feel robust.	你感到身体强健。
+You are robust. (+10% HP)	你体魄强健。(+10% HP)
+You are very robust. (+20% HP)	你体魄非常强健。(+20% HP)
+You are extremely robust. (+30% HP)	你体魄极其强健。(+30% HP)
+torment resistance	折磨抗性
+You are resistant to unholy torment.	你对邪恶的折磨具有抗性。
+You are immune to unholy pain and torment.	你对邪恶的苦痛与折磨免疫。
+You feel a strange anaesthesia.	你感到一阵奇异的麻木感。
+You feel a very strange anaesthesia.	你感到一阵极其奇异的麻木感。
+negative energy resistance	负能量抗性
+You resist negative energy. (rN+)	你抵抗负能量。（负抗+）
+You are quite resistant to negative energy. (rN++)	你对负能量有很强的抗性。（负抗++）
+You are immune to negative energy. (rN+++)	你对负能量免疫。（负抗+++）
+You feel resistant to negative energy.	你感到对负能量产生了抗性。
+You feel more resistant to negative energy.	你感到对负能量的抗性增强了。
+in touch with death	感通死力
+You are in touch with the powers of death.	你与死亡之力有所感通。
+You are strongly in touch with the powers of death.	你与死亡之力有着强烈的感通。
+You feel more in touch with the powers of death.	你感到自己与死亡之力的感通更深了。
+evasive flight	闪避飞行
+Your magical flight helps you evade attacks. (EV +4)	你的魔法飞行能助你闪避攻击。(EV +4)
+Your magical nature develops, letting you fly evasively.	你的魔力本性进一步觉醒，使你能灵巧地飞行闪避。
+Your magical flight will help you evade attacks. (EV + 4)	你的魔法飞行将助你闪避攻击。(EV + 4)
+You can magically evade attacks while moving or waiting.	你在移动或等待时能以魔力闪避攻击。
+off-hand wielding	副手持武
+You can wield a second weapon in your off-hand.	你可以在副手装备第二把武器。
+slow wielding	持武迟缓
+It takes a long time for you to wield or remove held weapons.	你装备或卸下所持武器需要耗费很长时间。
+initially attractive	初见牵引
+You sometimes pull newly seen creatures towards you.	你在初次看见生物时有时会将其拉向自己。
+You frequently pull newly seen creatures towards you.	你在初次看见生物时经常会将其拉向自己。
+You feel strangely attractive.	你感到自己散发出奇异的吸引力。
+You feel even more attractive.	你感到自己的吸引力更强了。
+You feel less attractive.	你感到自己的吸引力减弱了。
+You feel a little less attractive.	你感觉自己变得略微不那么有魅力了。
+warmup strikes	热身打击
+Your first few attacks do less damage.	你的最初几次攻击造成的伤害较低。
+no jewellery	无法佩戴首饰
+You cannot equip rings or amulets.	你无法佩戴戒指或护符。
+hurl damnation	投掷天谴
+You can hurl damnation.	你可以投掷天谴。
+You smell a hint of brimstone.	你闻到了一丝硫磺的气息。
+You have a pair of small horns on your head.	你的头上长着一对小角。
+You have a pair of horns on your head.	你的头上长着一对角。
+You have a pair of large horns on your head.	你的头上长着一对大角。
+A pair of horns grows on your head!	你的头上长出了一对角！
+The horns on your head grow some more.	你头上的角又长长了一些。
+The horns on your head shrink away.	你头上的角缩回消失了。
+The horns on your head shrink a bit.	你头上的角缩小了一些。
+You have a beak for a mouth.	你的嘴长成了一张鸟喙。
+Your mouth lengthens and hardens into a beak!	你的嘴部拉长并硬化成了一张鸟喙！
+Your beak shortens and softens into a mouth.	你的鸟喙缩短并软化变回了嘴。
+You have sharp fingernails.	你长着锋利的指甲。
+You have very sharp fingernails.	你长着非常锋利的指甲。
+You have claws for hands.	你的双手变成了利爪。
+Your fingernails lengthen.	你的指甲变长了。
+Your fingernails sharpen.	你的指甲变得更锋利了。
+Your hands twist into claws.	你的双手扭曲变成了利爪。
+Your fingernails shrink to normal size.	你的指甲缩回了正常大小。
+Your fingernails look duller.	你的指甲看起来变钝了。
+Your hands feel fleshier.	你的双手感觉恢复了血肉质感。
+You have very sharp teeth.	你长着非常锋利的牙齿。
+You have extremely sharp teeth.	你长着极其锋利的牙齿。
+You have razor-sharp teeth.	你长着剃刀般锋利的牙齿。
+Your teeth lengthen and sharpen.	你的牙齿变长变尖了。
+Your teeth lengthen and sharpen some more.	你的牙齿进一步变长变尖了。
+Your teeth grow very long and razor-sharp.	你的牙齿长得极长，如剃刀般锋利。
+Your teeth shrink to normal size.	你的牙齿缩回了正常大小。
+Your teeth shrink and become duller.	你的牙齿缩小并变钝了。
+You have large cloven feet.	你长着巨大的偶蹄足。
+You have hoof-like feet.	你长着如蹄子般的双脚。
+You have hooves in place of feet.	你的双脚已被蹄子取代。
+Your feet thicken and deform.	你的双脚变厚并发生畸变。
+Your feet have mutated into hooves.	你的双脚已经变异成了蹄子。
+Your hooves expand and flesh out into feet!	你的蹄子舒展开来，长出血肉变回了双脚！
+Your hooves look more like feet.	你的蹄子看起来更像双脚了。
+You have a pair of small antennae on your head.	你的头上长着一对小触角。
+You have a pair of antennae on your head.	你的头上长着一对触角。
+You have a pair of large antennae on your head. (SInv)	你的头上长着一对大触角。（看穿隐身）
+A pair of antennae grows on your head!	你的头上长出了一对触角！
+The antennae on your head grow some more.	你头上的触角又长长了一些。
+The antennae on your head shrink away.	你头上的触角缩回消失了。
+The antennae on your head shrink a bit.	你头上的触角缩小了一些。
+You have sharp toenails.	你长着锋利的脚趾甲。
+You have razor-sharp toenails.	你长着剃刀般锋利的脚趾甲。
+You have claws for feet.	你的双脚变成了利爪。
+Your toenails lengthen and sharpen.	你的脚趾甲变长变尖了。
+Your feet stretch into talons.	你的双脚伸展变成了猛爪。
+Your talons dull and shrink into feet.	你的猛爪变钝并缩回成了双脚。
+Your talons look more like feet.	你的猛爪看起来更像双脚了。
+tentacle spike	触手尖刺
+One of your tentacles bears a spike.	你的一条触手上长着一根尖刺。
+One of your tentacles bears a nasty spike.	你的一条触手上长着一根凶恶的尖刺。
+One of your tentacles bears a large vicious spike.	你的一条触手上长着一根巨大的恶毒尖刺。
+One of your lower tentacles grows a sharp spike.	你下方的一条触手长出了一根锋利的尖刺。
+Your tentacle spike grows bigger.	你的触手尖刺变大了。
+Your tentacle spike grows even bigger.	你的触手尖刺变得更大了。
+Your tentacle spike disappears.	你的触手尖刺消失了。
+Your tentacle spike becomes smaller.	你的触手尖刺变小了。
+Your tentacle spike recedes somewhat.	你的触手尖刺略微缩了回去。
+naga tail	纳迦蛇尾
+Your snake-like lower body moves slowly.	你蛇一般的下半身移动缓慢。
+Your snake-like lower body moves slowly, but can constrict enemies.	你蛇一般的下半身虽然移动缓慢，但能够绞杀敌人。
+Your lower body turns into a snake tail.	你的下半身变成了一条蛇尾。
+Your tail grows strong enough to constrict your enemies.	你的尾巴变得足够强壮，可以绞杀敌人了。
+Your lower body returns to normal.	你的下半身恢复了正常。
+Your snake tail weakens and can no longer constrict your enemies.	你的蛇尾变得无力，再也无法绞杀敌人了。
+Your tail will grow strong enough to constrict your foes.	你的尾巴将会变得足够强壮，足以绞杀敌人。
+Your tail ends in a venomous barb.	你的尾巴末端长着一根剧毒倒刺。
+Your tail ends in a sharp venomous barb.	你的尾巴末端长着一根锋利的毒刺。
+Your tail ends in a wickedly sharp and venomous barb.	你的尾巴末端长着一根极其锋利的剧毒倒刺。
+A venomous barb forms on the end of your tail.	你的尾巴末端长出了一根毒刺。
+The barb on your tail looks sharper.	你尾巴上的倒刺看起来更锋利了。
+The barb on your tail looks very sharp.	你尾巴上的倒刺看起来无比锋利。
+The barb on your tail disappears.	你尾巴上的倒刺消失了。
+The barb on your tail seems less sharp.	你尾巴上的倒刺似乎没那么锋利了。
+big wings	巨大双翼
+Your large and strong wings let you fly.	你那宽大强健的双翼能让你在空中飞翔。
+Your wings grow larger and stronger.	你的双翼变得更大、更强健了。
+Your wings shrivel and weaken.	你的双翼枯萎并变得虚弱。
+frog-like legs	蛙形双腿
+You can hop short distances, but move slowly.	你可以进行短距离跳跃，但移动缓慢。
+You can hop long distances, but move slowly.	你可以进行长距离跳跃，但移动缓慢。
+Your legs feel stronger.	你感觉双腿更有力量了。
+armoured tail	覆甲长尾
+You have an armoured tail.	你长有一条覆甲长尾。
+You have a heavy armoured tail.	你长有一条厚重的覆甲长尾。
+You regenerate magic when rolling toward enemies. (Rampage MPRegen)	向敌人滚进时你会恢复魔力。（猛冲魔力再生）
+You regenerate magic and health when rolling toward enemies. (Rampage Regen)	向敌人滚进时你会恢复魔力与生命。（猛冲再生）
+You begin to regenerate magic when rolling toward enemies.	你开始在向敌人滚进时恢复魔力。
+You begin to regenerate health when rolling toward enemies.	你开始在向敌人滚进时恢复生命。
+You can no longer roll toward enemies.	你无法再向敌人滚进了。
+You can no longer regenerate health when rolling toward enemies.	你无法再于向敌人滚进时恢复生命了。
+shaggy fur	浓密长毛
+You are covered in fur. (AC +1)	你全身覆有毛发。（AC +1）
+You are covered in thick fur. (AC +2)	你全身覆有浓密的毛发。（AC +2）
+Your thick and shaggy fur keeps you warm. (AC +3, rC+)	你浓密蓬松的长毛为你抵御严寒。（AC +3，冰抗+）
+Fur sprouts all over your body.	你全身长出了毛发。
+Your fur grows into a thick mane.	你的毛发长成了浓密的鬃毛。
+Your thick fur grows shaggy and warm.	你浓密的毛发变得蓬松而温暖。
+You shed all your fur.	你褪去了全身所有的毛发。
+Your thick fur recedes somewhat.	你浓密的毛发退去了一些。
+Your shaggy fur recedes somewhat.	你蓬松的长毛退去了一些。
+Your shaggy fur will keep you warm. (AC + 3, rC+)	你蓬松的长毛将为你抵御严寒。（AC + 3，冰抗+）
+high MP	高魔力上限
+You have an increased reservoir of magic. (+10% MP)	你的魔力储备有所提升。（+10% MP）
+You have a considerably increased reservoir of magic. (+20% MP)	你的魔力储备显著提升。（+20% MP）
+You have a greatly increased reservoir of magic. (+30% MP)	你的魔力储备大幅提升。（+30% MP）
+You feel more energetic.	你感到更加精力充沛。
+You feel less energetic.	你感到精力有所减退。
+low MP	低魔力上限
+Your magical capacity is low. (-10% MP)	你的魔力容量偏低。（-10% MP）
+Your magical capacity is very low. (-20% MP)	你的魔力容量很低。（-20% MP）
+Your magical capacity is extremely low. (-30% MP)	你的魔力容量极低。（-30% MP）
+wild magic	狂野魔法
+Your spells are a little harder to cast, but a little more powerful.	你的法术施放难度略微提高，但威力也略微增强。
+Your spells are harder to cast, but more powerful.	你的法术施放难度提高，但威力也更强。
+Your spells are much harder to cast, but much more powerful.	你的法术施放难度大幅提高，但威力也大幅增强。
+You feel less in control of your magic.	你感到对魔法的控制力减弱了。
+You feel your magical power running wild!	你感到体内的魔力正在狂野奔涌！
+You regain control of your magic.	你重拾了对魔法的控制。
+You feel more in control of your magic.	你感到对魔法的掌控力增强了。
+subdued magic	沉抑魔法
+Your spells are a little easier to cast, but a little less powerful.	你的法术施放难度略微降低，但威力也略微减弱。
+Your spells are easier to cast, but less powerful.	你的法术施放难度降低，但威力也有所减弱。
+Your spells are much easier to cast, but much less powerful.	你的法术施放难度大幅降低，但威力也大幅减弱。
+Your connection to magic feels subdued.	你感到与魔法的联结变得沉抑。
+Your connection to magic feels more subdued.	你感到与魔法的联结更加沉抑。
+Your connection to magic feels nearly dormant.	你感到与魔法的联结几近休眠。
+Your magic regains its normal vibrancy.	你的魔法恢复了往日的生机。
+Your connection to magic feels less subdued.	你感到与魔法的联结不再那么沉抑。
+efficient magic	高效施法
+Spells you cast cost 1 less MP (to a minimum of 1).	你施放法术的 MP 消耗减少 1 点（最低降至 1 点）。
+Spells you cast cost 2 less MP (to a minimum of 1).	你施放法术的 MP 消耗减少 2 点（最低降至 1 点）。
+You gain a new grip on the flow of your magic.	你对魔力流动有了全新的掌控。
+Your grip strengthens on the flow of your magic.	你对魔力流动的掌控更加稳固。
+The flow of your magic slips from your grasp.	魔力的流动从你的掌握中溜走了。
+The flow of your magic starts slipping from your grasp.	魔力的流动开始从你的掌握中滑脱。
+ephemeral shield	瞬息护盾
+A shield forms around you when casting spells or using Invocations. (SH +7)	施放法术或使用祈祷时，你周身会形成一面护盾。（SH +7）
+Ambient excess energy starts collecting around you.	游离的余溢能量开始在你周身聚拢。
+The ambient excess energy around you dissipates.	你周身聚拢的余溢能量消散了。
+time-warped blood	时空扭曲之血
+Your blood hastes a few of your allies when you are sufficiently damaged.	当你受到足够创伤时，你的血液会令数名盟友进入加速状态。
+Your blood hastes several of your allies when you are sufficiently damaged.	当你受到足够伤害时，你的鲜血会加速多名盟友。
+The flow of your blood desyncs from the flow of time itself.	你血液的流动与时间本身的流速失去同步。
+The flow of your blood has become unstuck from time.	你血液的流动已彻底脱离时间的束缚。
+Your blood flow once more matches the normal passage of time.	你的血流重新与正常的时间流逝保持一致。
+Your blood flow starts aligning itself with the normal passage of time.	你的血流开始重新与正常的时间流逝趋于一致。
+demonic magic	恶魔魔法
+Spells you cast may paralyse adjacent enemies.	你施放的法术可能会麻痹邻近的敌人。
+Spells you cast may paralyse nearby enemies.	你施放的法术可能会麻痹附近的敌人。
+Spells you cast and wands you use may paralyse nearby enemies.	你施放的法术与使用的魔杖可能会麻痹附近的敌人。
+A menacing aura infuses your magic.	一股凶煞灵气注入了你的魔法之中。
+Your magic grows more menacing.	你的魔法变得愈发凶煞。
+Your wands become infused with your menacing aura.	你的魔杖也被注入了你的凶煞灵气。
+You shall have no god before yourself.	除你自身之外，你不可信奉任何神明。
+You feel forlorn.	你感到孤寂无依。
+You feel more spiritual.	你感到自己更具灵性。
+sense surroundings	感知周遭
+You passively map the area around you.	你会被动绘制周围区域的地形。
+You passively map a large area around you.	你会被动绘制周围大范围区域的地形。
+You feel a strange attunement to the structure of the dungeons.	你感到自己与地牢的结构产生了某种奇异的共鸣。
+Your attunement to dungeon structure grows further.	你与地牢结构的共鸣进一步加深。
+You feel slightly disoriented.	你感到有些迷失方向。
+A meltable icy envelope protects you from harm. (AC +	一层可融化的寒冰护膜保护你免受伤害。(AC +
+A thick, meltable icy envelope protects you from harm. (AC +	一层厚实且可融化的寒冰护膜保护你免受伤害。(AC +
+An icy envelope takes form around you.	一层寒冰护膜在你周身凝聚成形。
+Your icy envelope grows thicker.	你周身的寒冰护膜变得更加厚实。
+condensation shield	凝霜护盾
+A meltable shield of frost defends you. (SH +	一面可融化的寒霜之盾为你提供防护。(SH +
+Frost condenses into a shield before you.	寒霜在你身前凝结成一面护盾。
+passive freeze	被动冻结
+A frigid envelope surrounds you and freezes all who hurt you.	一层凛冽的寒气环绕着你，将所有伤害你的敌人冻结。
+Your skin feels very cold.	你的皮肤感到刺骨冰冷。
+Your skin warms up.	你的皮肤回暖了。
+You are slightly more attuned to the shadows.	你与暗影的契合度略微提升。
+You are significantly more attuned to the shadows.	你与暗影的契合度大幅提升。
+You are completely attuned to the shadows.	你已与暗影完全融为一体。
+You slip into the darkness of the dungeon.	你融入了地牢的黑暗之中。
+You slip further into the darkness.	你进一步没入黑暗之中。
+You are surrounded by darkness.	你被黑暗彻底笼罩。
+Your affinity for the darkness vanishes.	你对黑暗的亲和力消失了。
+Your affinity for the darkness weakens.	你对黑暗的亲和力减弱了。
+You are partially covered in sharp spines.	你的身体局部覆盖着尖刺。
+You are mostly covered in sharp spines.	你的身体大部分覆盖着尖刺。
+You are completely covered in sharp spines.	你的全身都覆盖着尖刺。
+Sharp spines emerge from parts of your body.	锋利的尖刺从你身体的部分部位长出。
+Sharp spines emerge from more of your body.	锋利的尖刺从你身体更多的部位长出。
+Sharp spines emerge from your entire body.	锋利的尖刺从你全身各处长出。
+Your sharp spines disappear entirely.	你身上的尖刺完全消失了。
+Your sharp spines retract somewhat.	你身上的尖刺略微缩回。
+powered by death	死亡赋能
+You regenerate a little health from kills.	你在击杀敌人时能回复少量生命值。
+You regenerate health from kills.	你在击杀敌人时能回复生命值。
+You regenerate a lot of health from kills.	你在击杀敌人时能回复大量生命值。
+A wave of death washes over you.	一股死亡的浪潮席卷了你的全身。
+The wave of death grows in power.	那股死亡浪潮的力量愈发强盛。
+Your control of surrounding life forces is gone.	你对周围生命力的掌控已经消散。
+Your control of surrounding life forces weakens.	你对周围生命力的掌控减弱了。
+powered by pain	痛苦赋能
+You sometimes gain a little power by taking damage.	你在承受伤害时偶尔能汲取少量力量。
+You sometimes gain power by taking damage.	你在承受伤害时偶尔能汲取力量。
+You are powered by pain.	痛苦为你源源不断地提供力量。
+You feel energised by your suffering.	你感到痛苦正令你焕发力量。
+You feel even more energised by your suffering.	你感到痛苦令你焕发出更加充沛的力量。
+You feel completely energised by your suffering.	你感到自己彻底被痛苦所激发，力量充盈。
+Your magical and physical power is slightly enhanced at high health.	生命值较高时，你的魔法与物理力量略微增强。
+Your magical and physical power is enhanced at high health.	生命值较高时，你的魔法与物理力量有所增强。
+Your magical and physical power is greatly enhanced at high health.	生命值较高时，你的魔法与物理力量大幅增强。
+You feel power flowing into your body.	你感到力量正涌入你的体内。
+You feel power rushing into your body.	你感到力量正奔涌进你的体内。
+You feel saturated with power.	你感到体内已充斥着饱和的力量。
+magic shield	魔力护盾
+When hurt, damage is shared between your health and your magic reserves.	受伤时，伤害将由你的生命值与魔力储备共同分担。
+You feel your magical essence form a protective shroud around your flesh.	你感到体内的魔力精华在血肉之外凝成了一层护罩。
+magic regeneration	魔力再生
+You regenerate magic rapidly.	你的魔力回复速度极快。
+Your magic begins to regenerate rapidly.	你的魔力开始飞速回复。
+magic link	魔力链接
+When low on magic, you restore magic in place of health.	魔力低迷时，你会恢复魔力而非生命值。
+You feel your life force and your magical essence meld.	你感到自己的生命力与魔力本源融为一体。
+gelatinous body	凝胶躯体
+Your rubbery body absorbs attacks. (AC +1, EV +1)	你富有弹性的躯体能够吸收攻击。(AC +1, EV +1)
+Your pliable body absorbs attacks. (AC +2, EV +2)	你柔韧的躯体能够吸收攻击。(AC +2, EV +2)
+Your gelatinous body deflects attacks. (AC +3, EV +3)	你凝胶般的躯体能够偏折攻击。(AC +3, EV +3)
+Your body becomes stretchy.	你的躯体变得富有弹性。
+Your body becomes more malleable.	你的躯体变得更易塑形。
+Your body becomes viscous.	你的躯体变得黏稠起来。
+Your body returns to its normal consistency.	你的躯体恢复了正常的质地。
+Your body becomes less malleable.	你的躯体变得不再那么柔韧。
+Your body becomes less viscous.	你的躯体变得不那么黏稠了。
+Your body has grown eyes which may confuse attackers. (Acc +3)	你身上长出了可能迷惑攻击者的眼珠。(Acc +3)
+Your body has grown many eyes which may confuse attackers. (Acc +5)	你身上长出了许多可能迷惑攻击者的眼珠。(Acc +5)
+Your body is covered in eyes which may confuse attackers. (Acc +7, SInv)	你浑身布满了可能迷惑攻击者的眼珠。(Acc +7, 看穿隐身)
+Eyeballs grow over part of your body.	你身体的一部分长出了眼球。
+Eyeballs cover a large portion of your body.	眼球覆盖了你身体的大片区域。
+Eyeballs cover you completely.	眼球彻底布满了你的全身。
+The eyeballs on your body disappear.	你身上的眼球消失了。
+The eyeballs on your body recede somewhat.	你身上的眼球消退了一些。
+translucent skin	半透明皮肤
+Your translucent skin slightly reduces your foes' accuracy. (Stealth+)	你半透明的皮肤略微降低了敌人的命中率。(Stealth+)
+Your translucent skin reduces your foes' accuracy. (Stealth+)	你半透明的皮肤降低了敌人的命中率。(Stealth+)
+Your transparent skin significantly reduces your foes' accuracy. (Stealth+)	你完全透明的皮肤大幅降低了敌人的命中率。(Stealth+)
+Your skin becomes partially translucent.	你的皮肤变得略微半透明。
+Your skin becomes more translucent.	你的皮肤变得更加半透明了。
+Your skin becomes completely transparent.	你的皮肤变得完全透明。
+Your skin returns to its normal opacity.	你的皮肤恢复了正常的不透明度。
+Your skin's translucency fades.	你皮肤的半透明感消退了。
+Your skin's transparency fades.	你皮肤的透明感消退了。
+Armour fits poorly on your pseudopods.	护甲很难贴合你的伪足。
+Armour fits poorly on your large pseudopods.	护甲很难贴合你粗大的伪足。
+Armour fits poorly on your massive pseudopods.	护甲很难贴合你庞大的伪足。
+Pseudopods emerge from your body.	你的体内伸出了伪足。
+Your pseudopods grow in size.	你的伪足变大了。
+Your pseudopods retract into your body.	你的伪足缩回了体内。
+Your pseudopods become smaller.	你的伪足变小了。
+acidic bite	强酸噬咬
+You have acidic saliva.	你的唾液具有强酸性。
+Acid begins to drip from your mouth.	酸液开始从你的嘴角滴落。
+Your mouth feels dry.	你感到口腔发干。
+slime shroud	黏液裹身
+A fragile, slimy shroud covers you, deflecting attacks.	一层脆弱而黏滑的薄膜笼罩着你，能够偏折攻击。
+A thin film of slime covers your body.	一层薄薄的黏液覆满了你的躯体。
+Your film of slime dries up.	你身上的黏液薄膜干涸了。
+antimagic bite	破魔噬咬
+Your bite disrupts and absorbs the magic of your enemies.	你的噬咬会扰乱并汲取敌人的魔力。
+You feel a sudden thirst for magic.	你突然对魔力产生了强烈的渴求。
+Your magical appetite wanes.	你对魔力的渴望减退了。
+efficient metabolism	高效代谢
+Your metabolism doubles the duration of potion status effects.	你的新陈代谢使药水状态效果的持续时间翻倍。
+Your body churns, leaving you strangely parched.	你的体内翻涌不止，令你感到莫名的干渴。
+Your body churns, leaving you strangely quenched.	你的体内翻涌不止，干渴感却奇异地消解了。
+no potion heal	药水无法治疗
+Potions are less effective at restoring your health.	药水为你恢复生命值的效果减弱了。
+Potions cannot restore your health.	药水无法为你恢复生命值。
+Your system partially rejects the healing effects of potions.	你的体质部分排斥药水的治疗效果。
+Your system completely rejects the healing effects of potions.	你的体质完全排斥药水的治疗效果。
+Your system completely accepts the healing effects of potions.	你的体质完全接纳了药水的治疗效果。
+Your system partly accepts the healing effects of potions.	你的体质部分接纳了药水的治疗效果。
+Your SH is halved, but you deal more damage with two-handed weapons.	你的格挡值（SH）减半，但使用双手武器时会造成更高伤害。
+You feel a sudden disregard for your own safety.	你突然对自身安危毫不在意。
+You feel a little less reckless.	你感到自己没那么鲁莽了。
+spatial entanglement	空间纠缠
+When you translocate, a monster is sometimes pulled along with you.	当你进行空间移位时，有时会将一只怪物一并拉扯过来。
+You feel space start to knot itself around you.	你感到周遭的空间开始扭曲纠结。
+You feel space untangle itself from you.	你感到周遭纠缠的空间松解开来。
+repulsion field	排斥力场
+You are surrounded by a mild repulsion field. (EV +2)	你被一道微弱的排斥力场环绕。(EV +2)
+You are surrounded by a moderate repulsion field. (EV +3)	你被一道中等强度的排斥力场环绕。(EV +3)
+You are surrounded by a strong repulsion field. (EV +4, RMsl)	你被一道强大的排斥力场环绕。(EV +4, RMsl)
+You begin to radiate repulsive energy.	你开始向外散发出排斥能量。
+Your repulsive radiation grows stronger.	你散发的排斥辐射变得更强了。
+You feel less repulsive.	你感到身上的排斥感减弱了。
+icy blue scales	冰蓝鳞片
+You are partially covered in icy blue scales. (AC +2)	你的身体部分覆有冰蓝鳞片。（AC +2）
+You are mostly covered in icy blue scales. (AC +3)	你的身体大半覆有冰蓝鳞片。（AC +3）
+You are completely covered in icy blue scales. (AC +4, rC+)	你的全身完全覆有冰蓝鳞片。（AC +4，冰抗+）
+Icy blue scales grow over part of your body.	冰蓝色的鳞片在你身体的局部生长。
+Icy blue scales spread over more of your body.	冰蓝色的鳞片蔓延至你身体更多部位。
+Icy blue scales cover your body completely.	冰蓝色的鳞片彻底覆盖了你的全身。
+Your icy blue scales disappear.	你的冰蓝鳞片消失了。
+Your icy blue scales recede somewhat.	你的冰蓝鳞片有所褪去。
+iridescent scales	虹彩鳞片
+You are partially covered in iridescent scales. (AC +2)	你的身体部分覆有虹彩鳞片。（AC +2）
+You are mostly covered in iridescent scales. (AC +4)	你的身体大半覆有虹彩鳞片。（AC +4）
+You are completely covered in iridescent scales. (AC +6)	你的全身完全覆有虹彩鳞片。（AC +6）
+Iridescent scales grow over part of your body.	虹彩鳞片在你身体的局部生长。
+Iridescent scales spread over more of your body.	虹彩鳞片蔓延至你身体更多部位。
+Iridescent scales cover your body completely.	虹彩鳞片彻底覆盖了你的全身。
+Your iridescent scales disappear.	你的虹彩鳞片消失了。
+Your iridescent scales recede somewhat.	你的虹彩鳞片有所褪去。
+large bone plates	厚重骨板
+You are partially covered in large bone plates. (SH +4)	你的身体部分覆有厚重骨板。（SH +4）
+You are mostly covered in large bone plates. (SH +6)	你的身体大半覆有厚重骨板。（SH +6）
+You are completely covered in large bone plates. (SH +8)	你的全身完全覆有厚重骨板。（SH +8）
+Large bone plates grow over parts of your arms.	厚重的骨板在你双臂的局部生长。
+Large bone plates spread over more of your arms.	厚重的骨板蔓延至你双臂更多部位。
+Large bone plates cover your arms completely.	厚重的骨板彻底覆盖了你的双臂。
+Your large bone plates disappear.	你的厚重骨板消失了。
+Your large bone plates recede somewhat.	你的厚重骨板有所褪去。
+molten scales	熔岩鳞片
+You are partially covered in molten scales. (AC +2)	你的身体部分覆有熔岩鳞片。（AC +2）
+You are mostly covered in molten scales. (AC +3)	你的身体大半覆有熔岩鳞片。（AC +3）
+You are completely covered in molten scales. (AC +4, rF+)	你的全身完全覆有熔岩鳞片。（AC +4，火抗+）
+Molten scales grow over part of your body.	熔岩鳞片在你身体的局部生长。
+Molten scales spread over more of your body.	熔岩鳞片蔓延至你身体更多部位。
+Molten scales cover your body completely.	熔岩鳞片彻底覆盖了你的全身。
+Your molten scales disappear.	你的熔岩鳞片消失了。
+Your molten scales recede somewhat.	你的熔岩鳞片有所褪去。
+rugged brown scales	粗砺褐鳞
+You are partially covered in rugged brown scales. (AC +1, +3% HP)	你的身体部分覆有粗砺褐鳞。（AC +1，+3% HP）
+You are mostly covered in rugged brown scales. (AC +2, +5% HP)	你的身体大半覆有粗砺褐鳞。（AC +2，+5% HP）
+You are completely covered in rugged brown scales. (AC +3, +7% HP)	你的全身完全覆有粗砺褐鳞。（AC +3，+7% HP）
+Rugged brown scales grow over part of your body.	粗砺的褐色鳞片在你身体的局部生长。
+Rugged brown scales spread over more of your body.	粗砺的褐色鳞片蔓延至你身体更多部位。
+Rugged brown scales cover your body completely.	粗砺的褐色鳞片彻底覆盖了你的全身。
+Your rugged brown scales disappear.	你的粗砺褐鳞消失了。
+Your rugged brown scales recede somewhat.	你的粗砺褐鳞有所褪去。
+slimy green scales	黏滑绿鳞
+You are partially covered in slimy green scales. (AC +2)	你的身体部分覆有黏滑绿鳞。（AC +2）
+You are mostly covered in slimy green scales. (AC +3)	你的身体大半覆有黏滑绿鳞。（AC +3）
+You are completely covered in slimy green scales. (AC +4, rPois)	你的全身完全覆有黏滑绿鳞。（AC +4，毒抗）
+Slimy green scales grow over part of your body.	黏滑的绿色鳞片在你身体的局部生长。
+Slimy green scales spread over more of your body.	黏滑的绿色鳞片蔓延至你身体更多部位。
+Slimy green scales cover your body completely.	黏滑的绿色鳞片彻底覆盖了你的全身。
+Your slimy green scales disappear.	你的黏滑绿鳞消失了。
+Your slimy green scales recede somewhat.	你的黏滑绿鳞有所褪去。
+thin metallic scales	薄金属鳞
+You are partially covered in thin metallic scales. (AC +2)	你的身体部分覆有薄金属鳞。（AC +2）
+You are mostly covered in thin metallic scales. (AC +3)	你的身体大半覆有薄金属鳞。（AC +3）
+You are completely covered in thin metallic scales. (AC +4, rElec)	你的全身完全覆有薄金属鳞。（AC +4，电抗）
+Thin metallic scales grow over part of your body.	薄薄的金属鳞片在你身体的局部生长。
+Thin metallic scales spread over more of your body.	薄薄的金属鳞片蔓延至你身体更多部位。
+Thin metallic scales cover your body completely.	薄薄的金属鳞片彻底覆盖了你的全身。
+Your thin metallic scales disappear.	你的薄金属鳞消失了。
+Your thin metallic scales recede somewhat.	你的薄金属鳞有所褪去。
+thin skeletal structure	纤细骨骼
+You have a somewhat thin skeletal structure. (Dex +2, Stealth+)	你的骨骼略显纤细。（敏捷 +2，潜行+）
+You have a moderately thin skeletal structure. (Dex +4, Stealth++)	你的骨骼相当纤细。（敏捷 +4，潜行++）
+You have an unnaturally thin skeletal structure. (Dex +6, Stealth+++)	你的骨骼纤细得异乎寻常。（敏捷 +6，潜行+++）
+Your bones become slightly less dense.	你的骨骼变得略微疏松。
+Your bones become somewhat less dense.	你的骨骼变得更加疏松。
+Your bones become less dense.	你的骨骼愈发疏松轻盈。
+Your skeletal structure returns to normal.	你的骨骼结构恢复正常。
+Your skeletal structure densifies.	你的骨骼变得致密起来。
+yellow scales	黄色鳞片
+You are partially covered in yellow scales. (AC +2)	你的身体部分覆有黄色鳞片。（AC +2）
+You are mostly covered in yellow scales. (AC +3)	你的身体大半覆有黄色鳞片。（AC +3）
+You are completely covered in yellow scales. (AC +4, rCorr)	你全身都覆满了黄色鳞片。（AC +4，蚀抗）
+Yellow scales grow over part of your body.	你的部分躯体长出了黄色鳞片。
+Yellow scales spread over more of your body.	黄色鳞片蔓延至你更多的躯体。
+Yellow scales cover your body completely.	黄色鳞片完全覆盖了你的全身。
+Your yellow scales disappear.	你身上的黄色鳞片消失了。
+Your yellow scales recede somewhat.	你身上的黄色鳞片略微消退了。
+sharp scales	锋锐鳞片
+You are partially covered in razor-sharp scales. (AC +1, Slay +1)	你部分躯体覆有剃刀般锋利的鳞片。（AC +1，杀伤 +1）
+You are mostly covered in razor-sharp scales. (AC +2, Slay +2)	你大部分躯体覆有剃刀般锋利的鳞片。（AC +2，杀伤 +2）
+You are completely covered in razor-sharp scales. (AC +3, Slay +3)	你全身都覆满了剃刀般锋利的鳞片。（AC +3，杀伤 +3）
+Sharp scales grow over part of your body.	你的部分躯体长出了锋锐鳞片。
+Sharp scales spread over more of your body.	锋锐鳞片蔓延至你更多的躯体。
+Sharp scales cover your body completely.	锋锐鳞片完全覆盖了你的全身。
+Your sharp scales disappear.	你身上的锋锐鳞片消失了。
+Your sharp scales recede somewhat.	你身上的锋锐鳞片略微消退了。
+sturdy frame	健壮体格
+Your movements are slightly less encumbered by armour. (ER -2)	护甲对你的行动阻碍略微减轻。（ER -2）
+Your movements are less encumbered by armour. (ER -4)	护甲对你的行动阻碍有所减轻。（ER -4）
+Your movements are significantly less encumbered by armour. (ER -6)	护甲对你的行动阻碍显著减轻。（ER -6）
+You feel less encumbered by your armour.	你感到身上的护甲不再那么笨重了。
+You feel more encumbered by your armour.	你感到身上的护甲变得更加沉重了。
+sanguine armour	猩红血甲
+When seriously injured, your blood forms armour. (AC +	重伤之际，你的鲜血会凝成护甲。(AC +
+When seriously injured, your blood forms thick armour. (AC +	重伤之际，你的鲜血会凝成厚重护甲。(AC +
+When seriously injured, your blood forms very thick armour. (AC +	重伤之际，你的鲜血会凝成极为厚重的护甲。(AC +
+You feel your blood ready itself to protect you.	你感到体内的鲜血已蓄势待发，随时准备护佑你。
+You feel your blood thicken.	你感到自己的血液变得愈发浓稠。
+You feel your blood become entirely quiescent.	你感到体内的鲜血彻底归于沉寂。
+You feel your blood thin.	你感到自己的血液变得稀薄了。
+big brain	硕大脑颅
+You have an unusually large brain. (Int +2)	你的大脑异乎寻常地硕大。（智力 +2）
+You have an extremely huge brain. (Int +4)	你的大脑极为庞大。（智力 +4）
+You have an absolutely massive brain. (Int +6, Wiz)	你的大脑硕大无比。（智力 +6，Wiz）
+Your brain expands.	你的大脑膨胀了。
+Your brain expands to incredible size.	你的大脑膨胀到了不可思议的尺寸。
+Your brain returns to normal size.	你的大脑恢复了正常大小。
+Your brain shrinks.	你的大脑萎缩了。
+Your skin changes colour to match your surroundings (Stealth+).	你的皮肤会随周围环境变色（隐匿+）。
+Your skin blends seamlessly with your surroundings (Stealth++).	你的皮肤能与周围环境无缝相融（隐匿++）。
+Your skin perfectly mimics your surroundings (Stealth+++).	你的皮肤能完美拟态周围环境（隐匿+++）。
+Your skin functions as natural camouflage.	你的皮肤具备了天然伪装的效果。
+Your natural camouflage becomes more effective.	你的天然伪装变得更加有效了。
+Your skin no longer functions as natural camouflage.	你的皮肤不再具备天然伪装的效果。
+Your natural camouflage becomes less effective.	你的天然伪装效果有所减弱。
+ignite blood	引燃鲜血
+Your demonic aura sometimes causes spilled blood to erupt in flames.	你的恶魔灵气有时会令溅洒的鲜血喷涌出烈焰。
+Your demonic aura often causes spilled blood to erupt in flames.	你的恶魔灵气时常会令溅洒的鲜血喷涌出烈焰。
+Your demonic aura causes all spilled blood to erupt in flames.	你的恶魔灵气会令一切溅洒的鲜血喷涌出烈焰。
+Your blood heats up.	你的血液燥热起来。
+Your blood runs red-hot!	你的血液沸腾炽烈！
+Your blood burns even hotter!	你的血液燃烧得更加炽烈！
+foul stench	腐朽恶臭
+You may rarely emit foul miasma when damaged in melee.	在近战中受伤时，你偶有几率散发出污秽瘴气。
+You sometimes emit foul miasma when damaged in melee.	在近战中受伤时，你有时会散发出污秽瘴气。
+You frequently emit foul miasma when damaged in melee.	在近战中受伤时，你会频繁散发出污秽瘴气。
+You begin to emit a foul stench of rot and decay.	你开始散发出腐烂与衰败的刺鼻恶臭。
+Your foul stench grows more powerful.	你身上的恶臭愈发浓烈刺鼻。
+You begin to radiate miasma.	你开始向外散发出污秽的瘴气。
+You are covered in slimy tendrils that may disarm your opponents.	你周身覆盖着黏滑的触须，有几率缴械你的对手。
+Thin, slimy tendrils emerge from your body.	纤细黏滑的触须从你体内钻出。
+Your tendrils retract into your body.	你的触须缩回了体内。
+jelly sensing items	探物胶质体
+You have a small jelly attached to you that senses nearby items.	你身上附着着一只小型胶质怪，能够感知附近的物品。
+Your body partially splits into a small jelly.	你的躯体分裂出一部分，化作一只小型胶质怪。
+The jelly growth is reabsorbed into your body.	那块胶质增生物重新被你的躯体吸收了。
+jelly absorbing missiles	吸弹胶质体
+You have a small jelly attached to you that may absorb projectiles.	你身上附着着一只小型胶质怪，有几率吸收飞来的投射物。
+stone body	磐石之躯
+Your stone body is resiliant and immune to petrification. (AC +	你的磐石之躯坚韧无比，且免疫石化。(AC +
+Your body vibrates.	你的身躯震颤起来。
+You briefly stop moving.	你短暂地停滞不动了。
+black mark	漆黑印记
+Your melee attacks may debilitate your foes.	你的近战攻击有几率使敌人虚弱。
+An ominous black mark forms on your body.	一道不祥的漆黑印记在你身上显现。
+aura of silence	寂静灵光
+You are surrounded by an aura of silence.	你被寂静灵光所笼罩。
+An unnatural silence shrouds you.	一股非自然的寂静笼罩了你。
+Your hexes are more powerful.	你的妖术变得更加强大。
+You feel devilish.	你感到浑身透出恶魔般的邪气。
+corrupting presence	腐化气息
+Your presence sometimes corrodes those you injure.	你的气息有时会腐蚀你所伤及的敌人。
+Your presence sometimes corrodes or deforms those you injure.	你的气息有时会腐蚀或扭曲你所伤及的敌人。
+You feel corrupt.	你感到自己正趋于腐化。
+Your corrupting presence intensifies.	你的腐化气息愈发浓烈。
+word of chaos	混沌真言
+You can speak a Word of Chaos.	你可以诵念混沌真言。
+Your tongue twists.	你的舌头扭曲变形。
+demonic willpower	恶魔意志
+You punish those that try to bend your will. (Will+)	你会惩戒那些试图屈服你意志的家伙。（意志+）
+You feel wilful.	你感到意志坚不可摧。
+weakness stinger	致弱毒刺
+You have a small tail.	你长有一条小尾巴。
+You have a tail ending in a sharp stinger.	你的尾巴末端长有一根锋利的毒刺。
+You have a sharp stinger which inflicts weakening toxins.	你长有一根锋利的毒刺，能注入令人虚弱的毒素。
+You grow a small tail.	你长出了一条小尾巴。
+Your tail grows a sharp stinger.	你的尾巴末端长出了一根锋利的毒刺。
+Your stinger grows larger and begins to produce weakening toxins.	你的毒刺变得更大，并开始分泌令人虚弱的毒素。
+demonic touch	恶魔之触
+Your touch may inflict minor irresistible damage on your foes.	你的触碰可能会对敌人造成少量无法抵御的伤害。
+Your touch may inflict irresistible damage on your foes.	你的触碰可能会对敌人造成无法抵御的伤害。
+Your touch may irresistibly damage your foes and sap their willpower.	你的触碰可能会对敌人造成无法抵御的伤害，并削弱其意志。
+Your hands begin to faintly glow with unholy energy.	你的双手开始泛出微弱的邪恶能量微光。
+Your hands glow brighter with unholy energy.	你双手上的邪恶能量光芒变得更加耀眼。
+Your hands twist and begin to emit a powerful aura of unholy energy.	你的双手扭曲变形，开始散发出强大的邪恶能量灵光。
+You are cold-blooded and may be slowed by cold attacks.	你是冷血生物，受到冰冷攻击时可能会被减速。
+You feel cold-blooded.	你感到自己变成了冷血体质。
+You feel warm-blooded.	你感到自己恢复了温血体质。
+flame cloud immunity	烈焰云雾免疫
+You are immune to clouds of flame.	你对烈焰云雾免疫。
+You feel less concerned about heat.	你觉得酷热不再那么令人担忧。
+freezing cloud immunity	冰冻云雾免疫
+You are immune to freezing clouds.	你对冰冻云雾免疫。
+You feel less concerned about cold.	你觉得严寒不再那么令人担忧。
+renounce potions	戒绝药水
+You refuse to drink potions in combat unless seriously injured.	除非身受重伤，否则你在战斗中拒绝饮用药水。
+You renounce the hedonism of uninhibited drinking.	你戒绝了肆意狂饮的享乐主义。
+You feel willing to use your potions freely once again.	你感到自己又可以随心所欲地使用药水了。
+renounce scrolls	戒绝卷轴
+You refuse to read scrolls in combat unless seriously injured.	除非身受重伤，否则你在战斗中拒绝阅读卷轴。
+You renounce the frivolity of worldly writings.	你摒弃了世俗文字的轻浮。
+You feel willing to use your scrolls freely once again.	你感到自己又可以随心所欲地使用卷轴了。
+missing a hand	缺失一手
+You are missing a hand.	你失去了一只手。
+One of your hands has vanished, leaving only a stump!	你的一只手消失了，只剩下一个断桩！
+Your stump has regrown into a hand!	你的断肢重新长出了一只手！
+booming voice	洪亮嗓音
+You read scrolls incredibly loudly when enemies are in sight.	当视野内有敌人时，你朗读卷轴的声音会异常洪亮。
+You feel your voice swell to a thunderous volume.	你感到自己的声音陡然膨胀至雷鸣般的音量。
+You voice quiets to a reasonable volume.	你的声音平息回了正常的音量。
+potion fungus	药水共生菌
+You may spread the effect of potions you drink to nearby monsters.	你饮用药水时，药效可能会扩散至附近的怪物。
+A symbiotic fungus spreads across your body.	一种共生真菌在你全身蔓延开来。
+The fungus across your body shrivels and falls away.	蔓延在你身上的真菌干瘪并脱落了。
+no stealth	无法潜行
+You cannot be stealthy.	你无法进行潜行。
+You can no longer be stealthy.	你再也无法潜行了。
+You can once more be stealthy.	你又能重新潜行了。
+inability to use devices	无法使用魔法装置
+You cannot study or use magical devices.	你无法研习或使用魔法装置。
+You can no longer study or use magical devices.	你再也无法研习或使用魔法装置了。
+You can once more study and use magical devices.	你又能重新研习和使用魔法装置了。
+hated by all	遭万物厌憎
+You are hated by all.	你遭到了所有人的厌憎。
+You are now hated by all.	你如今遭到了所有人的厌憎。
+You are no longer hated by all.	你不再遭到所有人的厌憎了。
+Your cowardice makes you less effective in combat with threatening foes.	你的怯懦使你在面对强敌时战力大打折扣。
+You have lost your courage.	你失去了勇气。
+You have regained your courage.	你重拾了勇气。
+inability to train dodging	无法训练闪避
+You cannot train Dodging skill.	你无法训练闪避技能。
+You can no longer train Dodging skill.	你无法再修炼闪避技能。
+You can once more train Dodging skill.	你又能重新修炼闪避技能了。
+inability to train armour	无法修炼护甲
+You cannot train Armour skill.	你无法修炼护甲技能。
+You can no longer train Armour skill.	你无法再修炼护甲技能。
+You can once more train Armour skill.	你又能重新修炼护甲技能了。
+no air magic	无法使用气系魔法
+You cannot study or cast Air magic.	你无法研习或施放气系魔法。
+You can no longer study or cast Air magic.	你无法再研习或施放气系魔法。
+You can once more study and cast Air magic.	你又能重新研习并施放气系魔法了。
+no conjurations magic	无法使用咒法魔法
+You cannot study or cast Conjurations magic.	你无法研习或施放咒法魔法。
+You can no longer study or cast Conjurations magic.	你无法再研习或施放咒法魔法。
+You can once more study and cast Conjurations magic.	你又能重新研习并施放咒法魔法了。
+no earth magic	无法使用土系魔法
+You cannot study or cast Earth magic.	你无法研习或施放土系魔法。
+You can no longer study or cast Earth magic.	你无法再研习或施放土系魔法。
+You can once more study and cast Earth magic.	你又能重新研习并施放土系魔法了。
+no fire magic	无法使用火系魔法
+You cannot study or cast Fire magic.	你无法研习或施放火系魔法。
+You can no longer study or cast Fire magic.	你无法再研习或施放火系魔法。
+You can once more study and cast Fire magic.	你又能重新研习并施放火系魔法了。
+no hexes magic	无法使用妖术魔法
+You cannot study or cast Hexes magic.	你无法研习或施放妖术魔法。
+You can no longer study or cast Hexes magic.	你无法再研习或施放妖术魔法。
+You can once more study and cast Hexes magic.	你又能重新研习并施放妖术魔法了。
+no ice magic	无法使用冰系魔法
+You cannot study or cast Ice magic.	你无法研习或施放冰系魔法。
+You can no longer study or cast Ice magic.	你无法再研习或施放冰系魔法。
+You can once more study and cast Ice magic.	你又能重新研习并施放冰系魔法了。
+no necromancy magic	无法使用死灵魔法
+You cannot study or cast Necromancy magic.	你无法研习或施放死灵魔法。
+You can no longer study or cast Necromancy magic.	你无法再研习或施放死灵魔法。
+You can once more study and cast Necromancy magic.	你又能重新研习并施放死灵魔法了。
+no alchemy magic	无法使用炼金魔法
+You cannot study or cast Alchemy magic.	你无法研习或施放炼金魔法。
+You can no longer study or cast Alchemy magic.	你无法再研习或施放炼金魔法。
+You can once more study and cast Alchemy magic.	你又能重新研习并施放炼金魔法了。
+no forgecraft magic	无法使用锻造魔法
+You cannot study or cast Forgecraft magic.	你无法研习或施放锻造魔法。
+You can no longer study or cast Forgecraft magic.	你无法再研习或施放锻造魔法。
+You can once more study and cast Forgecraft magic.	你又能重新研习并施放锻造魔法了。
+no summoning magic	无法使用召唤魔法
+You cannot study or cast Summoning magic.	你无法研习或施放召唤魔法。
+You can no longer study or cast Summoning magic.	你无法再研习或施放召唤魔法。
+You can once more study and cast Summoning magic.	你又能重新研习并施放召唤魔法了。
+no translocations magic	无法使用传送魔法
+You cannot study or cast Translocations magic.	你无法研习或施放传送魔法。
+You can no longer study or cast Translocations magic.	你无法再研习或施放传送魔法。
+You can once more study and cast Translocations magic.	你又能重新研习并施放传送魔法了。
+reduced AC	AC 降低
+You take slightly more damage. (AC -5)	你受到的伤害略微增加。(AC -5)
+You take more damage. (AC -10)	你受到的伤害增加。(AC -10)
+You take considerably more damage. (AC -15)	你受到的伤害大幅增加。(AC -15)
+You feel more vulnerable to harm.	你感到自己更容易受伤了。
+You no longer feel extra vulnerable to harm.	你不再感到格外容易受伤。
+You feel less vulnerable to harm.	你感到自己没那么容易受伤了。
+reduced EV	EV 降低
+You have somewhat slow reflexes. (EV -5)	你的反应略显迟钝。(EV -5)
+You have slow reflexes. (EV -10)	你的反应十分迟钝。(EV -10)
+You have very slow reflexes. (EV -15)	你的反应极其迟钝。(EV -15)
+Your reflexes slow.	你的反应变慢了。
+Your reflexes slow further.	你的反应进一步变慢了。
+You reflexes return to normal.	你的反应恢复了正常。
+You reflexes speed back up.	你的反应重新加快了。
+You are slightly weak-willed. (Will-)	你的意志略显薄弱。（意志-）
+You are weak-willed. (Will--)	你的意志薄弱。（意志--）
+You are extremely weak-willed. (Will---)	你的意志极其薄弱。（意志---）
+You feel weak-willed.	你感到意志薄弱。
+You feel more weak-willed.	你感到意志更加薄弱了。
+You no longer feel weak-willed.	你不再感到意志薄弱。
+You feel less weak-willed.	你感到意志没那么薄弱了。
+disrupted magic	施法受扰
+Your casting is slightly disrupted.	你的施法受到轻微干扰。
+Your casting is disrupted.	你的施法受到干扰。
+Your casting is seriously disrupted.	你的施法受到了严重干扰。
+Your ability to control magic is disrupted.	你掌控魔法的能力受到了干扰。
+Your ability to control magic is more disrupted.	你掌控魔法的能力受到了更严重的干扰。
+Your ability to control magic is no longer disrupted.	你掌控魔法的能力不再受干扰。
+Your ability to control magic is less disrupted.	你掌控魔法的能力所受的干扰减轻了。
+MP-powered wands	魔力强化魔杖
+You expend magic power (3 MP) to strengthen your wands.	你消耗魔力（3 MP）来强化你的魔杖。
+You feel your magical essence link to the dungeon's wands.	你感到自身的魔力精华与地牢中的魔杖相连。
+Your magical essence no longer links to wands of the dungeon.	你自身的魔力精华不再与地牢中的魔杖相连。
+You are somewhat unskilled. (-1 Apt)	你的技艺略显拙劣。(-1 Apt)
+You are unskilled. (-2 Apt)	你的技艺颇为拙劣。(-2 Apt)
+You are extremely unskilled. (-3 Apt)	你的技艺极其拙劣。(-3 Apt)
+You feel less skilled.	你觉得自己的技艺退步了。
+You regain all your skill.	你恢复了全部的技艺水准。
+You regain some skill.	你恢复了部分技艺水准。
+You are somewhat inexperienced. (-1 XL)	你的经验略显不足。(-1 XL)
+You are inexperienced. (-2 XL)	你的经验颇为匮乏。(-2 XL)
+You are extremely inexperienced. (-3 XL)	你的经验极其匮乏。(-3 XL)
+You feel less experienced.	你感到自己的历练减少了。
+You regain all your potential.	你恢复了全部的潜能。
+You regain some potential.	你恢复了部分潜能。
+stealthy paws	潜行爪垫
+Your paws help you pounce on unaware monsters.	你的爪垫能助你扑向毫无察觉的怪物。
+missing an eye	失去一只眼睛
+You are missing an eye, making it more difficult to aim.	你失去了一只眼睛，瞄准变得更加困难。
+Your right eye vanishes! The world loses its depth.	你的右眼凭空消失了！眼前的世界失去了立体感。
+Your right eye suddenly reappears! The world regains its depth.	你的右眼骤然重现！眼前的世界恢复了立体感。
+temperature sensitive	温度敏感
+You are sensitive to extremes of temperature. (rF-, rC-)	你对极端温度十分敏感。（火抗-，冰抗-）
+You feel sensitive to extremes of temperature.	你感到自己对极端温度变得敏感。
+You no longer feel sensitive to extremes of temperature	你不再对极端温度感到敏感
+no forms	无法变形
+You cannot voluntarily change form.	你无法主动改变形态。
+You can no longer voluntarily change form.	你不再能够主动改变形态。
+You can once more change form.	你再次能够改变形态了。
+no regeneration	无法再生
+You do not regenerate.	你不会自然再生。
+You stop regenerating.	你的生命停止了自然再生。
+You start regenerating.	你重新开始了自然再生。
+treasure sense	寻宝直觉
+You have an uncanny knack for detecting items.	你拥有感知物品位置的奇异本能。
+You suddenly feel aware of treasure.	你突然敏锐地感知到了周围的宝物。
+You no longer feel aware of treasure.	你不再能感知到周围的宝物。
+acid resistance	酸蚀抗性
+You are resistant to acid. (rCorr)	你对强酸具有抗性。（蚀抗）
+You feel resistant to acid.	你感到自己对强酸产生了抗性。
+You feel less resistant to acid.	你感到自己对强酸的抗性减弱了。
+four strong arms	强健四臂
+Your four strong arms can wield two-handed weapons with a shield.	你强健的四条手臂可以在持盾的同时挥舞双手武器。
+Two of your arms shrink away.	你的两条手臂萎缩消失了。
+You grow two extra arms.	你额外长出了两条手臂。
+no potions	无法饮药
+You cannot drink.	你无法饮用任何液体。
+Your mouth dries to ashes.	你的口腔干涸如灰烬。
+You gain the ability to drink.	你获得了饮用的能力。
+You have a special connection with the divine. (Faith)	你与神明之间有着特殊的联结。(Faith)
+You feel connected to something greater than you.	你感到自己与某种更伟大的存在相连。
+You feel rebellious.	你心生叛逆之感。
+retaliatory headbutt	反击头槌
+You reflexively headbutt those who attack you in melee.	你会本能地用头槌反击近战攻击你的敌人。
+Your retaliatory reflexes feel sharp.	你的反击本能变得敏锐起来。
+Your retaliatory reflexes feel dull.	你的反击本能变得迟钝起来。
+steam resistance	蒸汽抗性
+You are immune to the effects of steam.	你免疫蒸汽的伤害效果。
+You are now immune to the effects of steam.	你现在免疫蒸汽的伤害效果了。
+You are no longer immune to the effects of steam.	你不再免疫蒸汽的伤害效果。
+no weapons or thrown items	无法持械与投掷
+You are incapable of wielding weapons or throwing items.	你无法装备武器或投掷物品。
+You can no longer grasp objects.	你再也无法抓握物体。
+You can now grasp objects.	你现在能够抓握物体了。
+no armour	无法穿甲
+You cannot wear armour.	你无法穿戴护甲。
+You can no longer wear armour.	你再也无法穿戴护甲。
+You can now wear armour.	你现在能够穿戴护甲了。
+You gain extra lives every three experience levels.	你每提升三个经验等级便会获得一条额外的生命。
+You are no longer multi-lived.	你不再拥有多条性命。
+You can now gain extra lives.	你现在可以获得额外的性命。
+distributed training	均衡修炼
+Your experience applies equally to all skills.	你的经验将均等地分配至所有技能。
+Your experience now applies equally to all skills.	你的经验现在会均等地分配至所有技能。
+Your experience no longer applies equally to all skills.	你的经验不再均等地分配至所有技能。
+nimble swimmer	灵巧泳者
+You are camouflaged when in or above water. (Stealth+)	身处水中或水面上方时，你能伪装藏匿。(Stealth+)
+You are very nimble when in or above water. (Stealth+, EV+, Speed+++)	身处水中或水面上方时，你极为矫健敏捷。(Stealth+, EV+, Speed+++)
+You feel comfortable near water.	你在水边感到自在。
+You feel very comfortable near water.	你在水边感到格外自在。
+You feel less comfortable near water.	你在水边不再那么自在。
+You have tentacles for arms and can constrict enemies.	你的双臂化为触手，可以缠绕绞杀敌人。
+Your arms feel tentacular.	你的双臂仿佛化作了触手。
+Your arms no longer feel tentacular.	你的双臂不再有触手般的感觉。
+Your lower body shifts to a powerful aquatic tail in water.	入水时，你的下半身会化为一条强健的水生鱼尾。
+Your legs feel aquatic.	你感觉双腿变得适合水生。
+Your legs no longer feel aquatic.	你的双腿不再适合水生。
+You float through the air rather than walking.	你悬浮在半空中前行，而非迈步行走。
+You feel both weightless and legless.	你感到浑身轻若无物，仿佛失去了双腿。
+You feel dragged down by the weight of the world.	你感到仿佛被世间的重担拖坠而下。
+innate caster	天生施法者
+You learn spells naturally, not from books.	你天生便能领悟法术，无需研读法术书。
+You feel mystic power welling inside you.	你感到奥秘魔力在体内涌动。
+You feel a greater respect for book-learning.	你对书本研习生出了更多敬意。
+HP casting	生命施法
+Your magical power is your life essence.	你的魔力便是你的生命精华。
+Your magical power and health merge together.	你的魔力与生命融为一体。
+Your life and magic unlink.	你的生命与魔力不再相连。
+extra vitality	充沛活力
+You have superior vitality. (+4 MHP)	你的生命力超乎常人。(+4 MHP)
+You have much superior vitality. (+8 MHP)	你的生命力远超常人。(+8 MHP)
+You have exceptionally superior vitality. (+12 MHP)	你的生命力卓绝非凡。(+12 MHP)
+You feel more vital.	你感到生机更加充沛。
+You feel less vital.	你感到生机有所衰退。
+ooze flood	黏液涌流
+Your melee attacks may flood your foes with ooze.	你的近战攻击有几率用黏液淹没敌人。
+You begin exuding ooze.	你开始渗出黏液。
+You stop exuding ooze.	你停止渗出黏液。
+You have an extended range of vision and can be seen from far away.	你的视野范围更为辽阔，也更容易从远处被察觉。
+The darkness flees at your approach.	黑暗在你的迫近下退散。
+The shadows grow bolder once more.	阴影再度嚣张地逼近。
+divine attributes	神圣禀赋
+Your divine heritage dramatically boosts your attributes as you level up.	你的神裔血统会在升级时大幅提升你的各项属性。
+You feel more divine.	你感到自己更接近神明。
+You feel more mortal.	你感到自己更接近凡人。
+devour on kill	杀戮吞噬
+You thrive by killing the living.	你借由屠戮生灵而蓬勃滋长。
+You feel hungry for flesh.	你感到对血肉充满饥渴。
+You feel less hungry for flesh.	你对血肉的饥渴有所减退。
+You are easily found by Zot.	你极易被佐特察觉。
+You feel your time running out.	你感到自己的时日正在流逝。
+You feel long-lived.	你感到自己寿元绵长。
+foul shadow	邪秽暗影
+You are faintly shadowed, very rarely releasing foul flame when damaged in melee.	你周身笼罩着淡淡的暗影，近战受创时极少会迸发邪秽之焰。
+You are shadowed, sometimes releasing foul flame when damaged in melee.	你周身笼罩着暗影，近战受创时偶尔会迸发邪秽之焰。
+You are darkly shadowed, frequently releasing foul flame when damaged in melee.	你周身笼罩着浓重的暗影，近战受创时频繁会迸发邪秽之焰。
+Your body darkens with foul flame.	你的身躯因邪秽之焰而变得幽暗。
+Your body becomes darker with foul flame.	你的身躯因邪秽之焰而愈发幽暗。
+Your body's darkness fades completely.	你身躯上的暗影彻底消散。
+Your body's darkness fades.	你身躯上的暗影渐渐淡去。
+explore regen	探索再生
+You regain HP and MP as you explore.	你在探索时会恢复生命与魔力。
+You feel a fierce wanderlust.	你心中燃起强烈的漫游渴望。
+You feel like a homebody.	你突然只想安守一隅。
+double potion healing	药水双倍疗愈
+You gain doubled healing and magic from potions.	你从药水中获得的生命与魔力恢复效果翻倍。
+You heal twice as much from potions.	你从药水中获得的治疗量翻倍。
+You no longer heal twice as much from potions.	你从药水中获得的治疗量不再翻倍。
+drunken brawling	醉拳乱斗
+Whenever you drink a healing potion, you attack all around you.	每当你饮下治疗药水时，都会向四周发动攻击。
+You brawl whenever you drink a healing potion.	每当你饮下治疗药水时，你便会挥拳猛击四周。
+You no longer brawl whenever you drink a healing potion.	你饮下治疗药水时不再挥拳猛击四周。
+artefact enchanting	神器附魔
+You can use scrolls of enchantment on lesser artefacts.	你可以对次级神器使用附魔卷轴。
+You can now use scrolls of enchantment on lesser artefacts.	你现在可以对次级神器使用附魔卷轴。
+You can no longer use scrolls of enchantment on lesser artefacts.	你不再能对次级神器使用附魔卷轴。
+runic magic	符文魔法
+Your spellcasting is much less encumbered by armour.	你的施法受护甲的阻碍大幅减轻。
+Your spellcasting becomes less encumbered by armour.	你的施法受护甲的阻碍减轻了。
+Your spellcasting no longer less encumbered by armour.	你的施法不再减少护甲带来的阻碍。
+You can equip up to 6 pieces of aux armour in any combination.	你可以以任意组合装备至多 6 件辅助护甲。
+You can equip up to 6 pieces of aux armour in any combination and unleash them.	你可以以任意组合装备至多 6 件辅助护甲并释放它们。
+You feel ready to unleash a true cacophony.	你感到已准备好释放一场真正的喧嚣狂响。
+You will be able to unleash your equipped armour.	你将能够释放你所装备的护甲。
+You gain AC when you inflict magical misfortune on nearby enemies.	当你对附近敌人施加魔法厄运时，你会获得 AC 加成。
+You can enhance your damage-dealing spells by burning harvested memories.	你可以通过焚烧收集到的记忆来强化你的伤害法术。
+Your flames flicker hungrily.	你的火焰饥渴地摇曳跳动。
+Your flames grow less ravenous.	你的火焰不再那么贪婪饥渴。
+You will be able to burn memories to enhance your damage-dealing spells.	你将能够焚烧记忆来强化你的伤害法术。
+You perform a melee attack whenever you cast damage-dealing spells.	每当你施放伤害法术时，你都会发动一次近战攻击。
+You feel destructive magic coursing through your claws.	你感到毁灭性的魔力正流淌过你的利爪。
+You no longer feel destructive magic coursing through your claws.	你不再感到毁灭性的魔力流淌过你的利爪。
+You recover more slowly from Doom and Banes.	你从厄劫与灾祸中恢复得更慢。
+You feel accursed.	你感到自己深受诅咒。
+You feel less accursed.	你感到身上的诅咒有所减轻。
+spiteful blood	怨毒之血
+Your shed blood may rise up to attack you.	你流出的鲜血可能会起身攻击你。
+Your shed blood may rise up to attack you as a group.	你流出的鲜血可能会成群起身攻击你。
+You feel a willful anger gathering in your blood.	你感到一股执拗的怒意在血液中凝聚。
+You feel your blood grow even more spiteful.	你感到你的血液变得更加怨毒。
+Your blood calms down again.	你的血液重新平息下来。
+Your blood feels a little less spiteful.	你的血液感觉没那么怨毒了。
+Gehenna destruction	欣嫩谷毁灭
+You draw destruction from the endless fires of Gehenna.	你从欣嫩谷无尽的烈焰中汲取毁灭之力。
+You feel your soul grow hot with the fiery destruction of Gehenna.	你感到灵魂因欣嫩谷的炽烈毁灭之力而滚烫。
+Cocytus destruction	科库托斯毁灭
+You draw destruction from the frigid wastes of Cocytus.	你从科库托斯的冰封荒原中汲取毁灭之力。
+You feel your soul grow cold with the frigid destruction of Cocytus.	你感到灵魂因科库托斯的极寒毁灭之力而冰冷。
+Tartarus destruction	塔尔塔罗斯毁灭
+You draw destruction from the wailing grief of Tartarus.	你从塔尔塔罗斯的哀嚎悲恸中汲取毁灭之力。
+You feel your soul grow tainted with the deathly destruction of Tartarus.	你感到灵魂因塔尔塔罗斯的死寂毁灭之力而遭玷污。
+Dis destruction	狄斯毁灭
+You draw destruction from the ruthless spite of Dis.	你从狄斯冷酷的怨毒中汲取毁灭之力。
+You feel your soul grow bitter with the corrosive destruction of Dis.	你感到灵魂因狄斯的腐蚀毁灭之力而苦涩。
+Mark of Haemoclasm	血爆印记
+You bear the Mark of Haemoclasm.	你身负血爆印记。
+Gore shall rain upon your enemies.	血肉碎块将如暴雨般降临在你的敌人身上。
+Mark of the Legion	军团印记
+You bear the Mark of the Legion.	你身负军团印记。
+The armies of chaos are now yours to lead.	混沌大军现已归你统率。
+Mark of Carnage	屠戮印记
+You bear the Mark of Carnage.	你身负屠戮印记。
+Your servants grow eager to unleash destruction.	你的仆从变得渴望倾泻毁灭之力。
+Mark of Annihilation	湮灭印记
+You bear the Mark of Annihilation.	你身负湮灭印记。
+You feel the destructive energies within you surge violently.	你感到体内的毁灭能量剧烈翻涌。
+Mark of the Tyrant	暴君印记
+You bear the Mark of the Tyrant.	你身负暴君印记。
+Even fiends shall kneel before you now.	如今就连恶魔也要在你面前跪伏。
+Mark of the Celebrant	礼赞者印记
+You bear the Mark of the Celebrant.	你身负礼赞者印记。
+Your suffering will be repaid in blood.	你的苦痛必将以鲜血偿还。
+Mark of Execution	处决印记
+You bear the Mark of Execution.	你身负处决印记。
+Murder takes root in your soul.	杀戮已在你灵魂深处生根。
+Mark of Atrocity	暴行印记
+You bear the Mark of Atrocity.	你身负暴行印记。
+You will scour this world clean.	你将把这个世界涤荡殆尽。
+Mark of the Fanatic	狂信者印记
+You bear the Mark of the Fanatic.	你身负狂信者印记。
+You will become an instrument of Makhleb's will.	你将成为玛克勒布意志的代行利器。
+Removed Mutation	已移除的变异
+Removed mutation	已移除的变异
+Validating player mutations	正在校验玩家变异
+mutation %s: total %d innate %d temp %d	变异 {1}：总计 {2}，先天 {3}，临时 {4}
+scheduled innate for %s: %d, actual %d	{1} 的预定先天值：{2}，实际值：{3}
+ mutation	 变异
+Mutations with no description: %s	缺少描述的变异：{1}
+golden breath	金色吐息
+You can breathe a blast of fire, cold, and poison.	你能喷吐蕴含火焰、寒冰与剧毒的吐息。
+Your breath weapon is enhanced in this form.	你在此形态下的吐息武器得到了强化。
+You are flying.	你处于飞行状态。
+You are amphibious.	你是两栖生物。
+boosted hp	生命值提升
+reduced hp	生命值降低
+no casting	无法施法
+You cannot cast spells.	你无法施放法术。
+<darkgray>((You are cold-blooded and may be slowed by cold attacks.))</darkgray>	<darkgray>（（你是冷血生物，可能会被寒冰攻击减速。））</darkgray>
+blade armour	刃甲
+form properties	形态特性
+walk on water	水上行走
+You can walk on water.	你可以在水面上行走。
+You can walk on water until reaching land.	你可以在水面上行走，直至踏上陆地。
+Your facial features look somewhat orcish.	你的面部特征略显兽人相。
+Your facial features are unmistakably orcish.	你的面部特征显露无疑是兽人模样。
+reduced essence	生命精华削减
+Your life essence is reduced to manifest your ancestor. (-10% HP)	为了具现你的先祖，你的生命精华有所削减。（-10% HP）
+ scales are hard	 的鳞片十分坚硬
+unfitting armour	护甲不合身
+You are too small for most types of armour.	你的体型过小，无法穿戴大多数护甲。
+no large weapons	无法使用大型武器
+You are very small and have problems with some larger weapons.	你的体型非常娇小，难以驾驭部分较大型的武器。
+You are small and have problems with some larger weapons.	你的体型较为娇小，难以驾驭部分较大型的武器。
+You are too large for most types of armour.	你的体型过于庞大，无法穿戴大多数护甲。
+You cannot fit into any form of body armour or wear helmets.	你无法穿戴任何形式的身体护甲或头盔。
+You are immune to poison.	你免疫毒素。
+no striking features	毫无奇特之处
+You are rather mundane.\n	你平平无奇。\n
+<lightmagenta>%s [%.1f]</lightmagenta>	<lightmagenta>{1} [{2}]</lightmagenta>
+<darkgrey>()</darkgrey>: Suppressed.\n	<darkgrey>()</darkgrey>：已抑制。\n
+<magenta>[]</magenta>: Transient mutations.\n	<magenta>[]</magenta>：临时变异。\n
+<darkgrey>[]</darkgrey>: Gained at a future XL.\n	<darkgrey>[]</darkgrey>：将在未来的经验等级（XL）获得。\n
+Error while selecting mutations	选择变异时发生错误
+invalid mutation class: %d	无效的变异类别：{1}
+, shattering the curse!	，粉碎了诅咒！
+Delete mutation failed: %s conflicting with innate mutation %s.	删除变异失败：{1} 与先天变异 {2} 冲突。
+invalid stat mutation: %d	无效的属性变异：{1}
+bad fall through	错误的 switch 穿透
+Found no temp mutations, expected %d	未找到临时变异，预期为 {1}
+temp mutation expiry	临时变异消退
+Category: 	类别： 
+you are frail (-10% HP)	你的体格虚弱（-10% HP）
+ EV, Slay +	 EV，杀伤 +
+You expend health (3 HP) to strengthen your wands.	你消耗生命值（3 HP）来强化你的魔杖。
+You have sharp claws.	你长有锋利的爪子。
+ can 	 可以 
+ will be able to 	 将能够 
+ have 	 拥有 
+ will have 	 将拥有 
+ are 	 是 
+ will be 	 将会 
+ is 	 是 
+Demonspawn will gain %s at level %d	魔裔将在第 {2} 级获得 {1}
+Perma Mutate %s: cap %d, total %d, innate %d	永久变异 {1}：上限 {2}，总计 {3}，先天 {4}
+Innate mutation failed.	先天变异失败。
+Invalid demonic guardian level: %d	无效的恶魔护卫等级：{1}
+setting evol XP to %d	将进化经验值设为 {1}
+ (expiring)	 (即将消退)
+Expiring: 	即将消退：
+lit torch	火炬点燃
+unable to drink	无法饮药
+You cannot drink potions.	你无法饮用药水。
+unswift	移速减缓
+You are covering ground slowly.	你的移动速度减缓了。
+mesmerised	受魅惑
+You are mesmerised.	你被魅惑了。
+peeking	窥视阶梯
+You are peeking down the stairs.	你正在阶梯口向下窥视。
+glowing	浑身发光
+You are glowing.	你正浑身发光。
+wreathed by umbra	幽影笼罩
+You are wreathed by an umbra.	你被一层幽影笼罩着。
+held	受困
+slowed movement	移动受阻
+Your movement is slowed on this liquid ground.	在这片液态地面上，你的移动速度减缓了。
+glowing red.	泛着红光。
+covered in slime.	浑身沾满粘液。
+studying 	研习 
+You are studying 	你正在研习 
+constricted (roots)	受缚（根须）
+constricted (zombie hands)	受缚（僵尸之手）
+constricted	受缚
+silenced	沉默
+You are silenced.	你处于沉默状态。
+serpent's lash	灵蛇之鞭
+You are moving at supernatural speed.	你正以超凡的速度移动。
+flooded lungs	肺部积水
+extremely drained	生命极度枯竭
+Your life force is extremely drained.	你的生命力已极度枯竭。
+very heavily drained	生命严重枯竭
+Your life force is very heavily drained.	你的生命力已严重枯竭。
+heavily drained	生命重度枯竭
+Your life force is heavily drained.	你的生命力已重度枯竭。
+drained	生命枯竭
+Your life force is drained.	你的生命力正处于枯竭状态。
+lightly drained	生命轻度枯竭
+Your life force is lightly drained.	你的生命力正处于轻度枯竭状态。
+You are bribing 	你正在贿赂 
+overwhelmed with horror	惊骇欲绝
+Horror overwhelms you!	极度的惊骇彻底吞噬了你！
+extremely horrified	极度惊恐
+You are extremely horrified!	你感到极度惊恐！
+horrified	惊恐
+You are horrified!	你感到惊恐万分！
+duelling	决斗中
+You are engaged in single combat.	你正处于一对一的决斗之中。
+inugami summoned	已召唤犬神
+Your inugami has been summoned.	你的犬神已被召唤。
+unable to read	无法读卷
+You cannot read scrolls.	你无法阅读卷轴。
+fire susceptible	火焰易伤
+You cannot resist fire.	你无法抵抗火焰。
+fortress blast	堡垒爆破
+Preparing a Fortress Blast.	正在蓄力施放堡垒爆破。
+teleporting to hostiles	正传送向敌人
+You are about to teleport to other enemies.	你即将被传送到其他敌人附近。
+slimy shroud	粘液护罩
+Missing	缺失
+missing status	缺失状态
+Missing status description.	缺失状态描述。
+ Gem (*)	 宝石 (*)
+bezotted	佐特逼近
+Zot is approaching!	佐特正在逼近！
+revving	预热中
+You're starting to limber up.	你开始舒展筋骨，渐入状态。
+You're limbering up.	你正在舒展筋骨，逐渐进入战斗状态。
+revved	预热完成
+You're fully limbered up.	你已彻底舒展筋骨，进入最佳战斗状态。
+regenerating	再生中
+You are regenerating.	你正在快速再生生命。
+inhibited regen	再生受阻
+Your regeneration is inhibited by nearby monsters.	你的生命再生因附近的怪物而受到抑制。
+lethally	致命
+seriously	严重
+quite	中度
+mildly	轻微
+ poisoned	中毒
+You are 	你当前
+hasted and slowed	加速且减速
+You are under both slowing and hasting effects.	你同时处于减速与加速效果的影响下。
+slowed	减速
+You are slowed.	你处于减速状态。
+hasted	加速
+Your actions are hasted.	你的行动处于加速状态。
+flying	飞行
+invisible	隐身
+ (but backlit and visible)	（但因逆光而显形）
+an agile web-spinner.	一只敏捷的织网蜘蛛。
+pounce on	猛扑向
+front pincers	前螯
+crawl onto	爬上
+ensnaring attack	缠网攻击
+You sometimes web enemies you hit.	你命中敌人时有时会用蛛网将其缠住。
+You can move swiftly towards enemies.	你能迅捷地逼近敌人。
+You can leap distances in the blink of an eye.	你能转瞬之间跃过一段距离。
+You are stealthy and inflict bonus damage to unaware enemies.	你身形隐匿，对毫无防备的敌人造成额外伤害。
+You are tiny and dextrous.	你体型微小而灵巧。
+poison vulnerability	毒素易伤
+You are susceptible to poisons. (rPois-)	你极易受到毒素侵害。（毒抗-）
+blade aux	利刃追击
+You can perform multiple auxiliary attacks with your blades.	你能用双刃发动多次辅助攻击。
+blade parry	利刃格挡
+You gain SH while attacking, based on your slaying.	你在攻击时可根据杀戮加值获得盾防（SH）。
+a stone statue.	一尊石像。
+place yourself before	立身于
+Your melee attacks are powerful.	你的近战攻击威力强劲。
+torment resistance 1	折磨抗性 1
+All of your actions are slow.	你的一切行动都变得缓慢。
+Your evasion is reduced.	你的闪避（EV）有所降低。
+an enormous two-headed serpent.	一条巨大的双头巨蛇。
+coil in front of	盘踞在
+You have a powerful constriction melee attack.	你拥有强力的绞杀近战攻击。
+two hats	双头戴帽
+You can wear a hat or helmet on each head.	你的每个头颅都可以佩戴一顶帽子或头盔。
+a fearsome dragon!	一条令人畏惧的巨龙！
+Teeth and claws	利齿与巨爪
+bow your head before	俯首面向
+Breath Dmg	吐息伤害
+dragon claw	龙爪
+You have a powerful clawing attack.	你拥有强力的利爪挥击。
+dragon scales	龙鳞
+Your giant scaled body is strong and resilient, but less evasive.	你覆盖鳞片的庞大身躯强壮而坚韧，但闪避较为迟钝。
+an undying horror.	一具不死的骇人存在。
+fossilised flesh	石化血肉
+vile attack	邪恶攻击
+Your melee attacks drain, slow and weaken victims.	你的近战攻击会吸取、减速并削弱受害者。
+siphon essence	汲取精华
+You can torment nearby foes to heal from their wounds.	你可以折磨附近的敌人，并从其创伤中汲取治疗。
+torment immunity	折磨免疫
+a bat.	一只蝙蝠。
+perch on	栖息于
+extremely fast	极度迅捷
+You cover ground extremely quickly.	你能以极快的速度移动。
+You are tiny, dextrous, and very evasive.	你体型微小、灵巧，且极难被击中。
+weak attacks	攻击孱弱
+Your unarmed attacks are very weak.	你的徒手攻击非常微弱。
+a filthy swine.	一头肮脏的猪猡。
+front trotter	前蹄
+very fast	行动极快
+You cover ground very quickly.	你的移动速度极快。
+a tree.	一棵树。
+sway towards	摇曳致意于
+Your bark is very hard, but your evasion is minimal.	你的树皮极为坚硬，但闪避能力微乎其微。
+Your unarmed attacks smack enemies forcefully with your branches.	你的徒手攻击会用树枝狠狠抽打敌人。
+You are immune to unholy torment.	你免疫邪恶折磨。
+Your roots penetrate the ground, keeping you stationary.	你的根系深深扎入地面，使你无法移动。
+You cannot be teleported.	你无法被传送。
+a spiny porcupine.	一只浑身尖刺的豪猪。
+front leg	前腿
+curl into a sanctuary of spikes before	蜷缩成尖刺壁垒俯伏于
+an insubstantial wisp.	一缕虚无缥缈的幽光。
+Misty tendrils	迷雾触须
+misty tendril	迷雾触须
+swirl around	盘旋环绕于
+You are tiny and evasive.	你体型微小，极易闪避。
+You are insubstantial and cannot be petrified, ensnared, or set on fire.	你身躯虚幻无形，不会被石化、诱捕或点燃。
+highly resistant	高度抗性
+You are highly resistant to most damage types. (rF++, rC++, rN+++, rElec, rCorr)	你对大多数伤害类型具有极高抗性。（火抗++，冰抗++，负抗+++，电抗，蚀抗）
+a lump of jelly.	一团胶质软泥。
+squish down before	软塌匍匐于
+acid body	酸液之躯
+You are resistant to acid and immune to corrosive walls.	你具有强酸抗性，并免疫腐蚀性墙壁。
+amorphous state	无定形状态
+Your amorphous body is immune to blinding, drowning, and ensnarement.	你无定形的身躯免疫致盲、溺水与诱捕。
+acidic touch	强酸之触
+Your melee attacks splash acid on your foes.	你的近战攻击会向敌人溅射强酸。
+heavily diminished spells	法术大幅削弱
+You cast all spells with heavily decreased power.	你施放的所有法术威力均大幅下降。
+a sentient fungus.	一株具有灵智的真菌。
+release spores at	释放孢子朝向
+release spores on	释放孢子洒向
+Your melee attacks release spores that confuse breathing creatures.	你的近战攻击会释放孢子，使需要呼吸的生物陷入混乱。
+You become terrified and freeze when enemies are visible.	当视野内出现敌人时，你会陷入恐惧并僵直不动。
+a swirling mass of dark shadows.	一团翻涌旋转的暗影。
+half damage	伤害减半
+Damage taken is halved, but you are drained when taking damage.	你受到的伤害减半，但受伤时会承受生命汲取。
+bleed smoke	创伤化烟
+You bleed smoke when taking damage.	你受到伤害时，伤口会涌出烟雾。
+You are invisible.	你处于隐身状态。
+unshakeable will	意志不可动摇
+Your willpower is unshakeable.	你的意志力不可动摇。
+Your attacks do half damage.	你的攻击只能造成一半伤害。
+weak spells	法术微弱
+Your spells are much less powerful.	你的法术威力大幅减弱。
+nip at	啃咬
+bow your heads before	俯下众首拜伏于
+fast swimmer	游弋迅捷
+You swim very quickly.	你在水中游得极快。
+You can devour living enemies to heal.	你可以吞噬活着的敌人来恢复生命。
+a lightning-filled tempest!	一场电闪雷鸣的狂暴风暴！
+Blinkbolt Dmg	闪雷伤害
+electrical cleaving	雷电横扫
+Your electrical attacks strike out in all directions at once.	你的雷电攻击会同时向四周所有方向劈击。
+You are incredibly evasive.	你的闪避能力高得惊人。
+You can turn into living lightning.	你可以化身为活体闪电。
+covered in sharp quills.	浑身覆满锋利的刚刺。
+Quill Dmg	刚刺伤害
+Your quills sometimes injure those who attack you in melee.	你的刚刺有时会反伤近战攻击你的敌人。
+a creature with a mouth for a stomach.	一头腹部生有巨口的怪物。
+shout twice	发出双重咆哮
+maw attack	巨口噬咬
+Your maw can bite with vicious strength.	你的腹口能以凶残的力量撕咬敌人。
+devouring maw	吞噬巨口
+You can devour enemies to increase your regeneration.	你可以吞噬敌人来提升自身的生命回复速度。
+growling stomach	饥肠辘辘
+Your maw sometimes becomes mesmerised by tasty morsels.	你的腹口有时会被美味的血肉迷住而心神荡漾。
+low body AC	躯甲防御降低
+Your maw has eaten a hole through body armour, reducing its AC.	你的腹口在躯干护甲上啃出了一个大洞，降低了其护甲值（AC）。
+something dangerously unstable.	某种极度不稳定且危险的存在。
+Contam Dmg	污染伤害
+Foes you strike become dangerously contaminated with transmutational energy.	被你击中的敌人会受到危险的异变能量污染。
+You glow with energy, making you easy to see.	你浑身散发着能量微光，极易被敌人发现。
+Your attacks are very weak.	你的攻击极其虚弱。
+a vessel of demonic slaughter.	一具承载恶魔杀戮的容器。
+damage resistance	伤害抗性
+Damage taken is decreased by 1/3.	受到的伤害降低 1/3。
+doubled heal-on-kills	击杀回复翻倍
+Healing from kills is doubled.	击杀敌人获得的生命回复翻倍。
+demonic bargain	恶魔契约
+You will endure the Crucible once your slaughter is complete.	杀戮终结之时，你将承受苦痛熔炉的试炼。
+a living vampire.	一名活体吸血鬼。
+vampire fangs	吸血鬼獠牙
+Your fangs allow you to drain the lifeblood from your enemies.	你的獠牙能吸取敌人的生命精血。
+When you kill a living creature with a stab, you may create a vampiric thrall.	当你用偷袭刺杀活物时，有机会将其转化为吸血鬼奴仆。
+bat form	蝙蝠形态
+You can occasionally transform into a swarm of bats.	你偶尔会化作一群蝙蝠。
+hypnotic gaze	催眠凝视
+You often daze monsters when they first notice you.	怪物初次察觉到你时，往往会陷入恍惚。
+very stealthy	极度隐蔽
+You are very stealthy.	你非常善于隐匿行踪。
+bat swarm	蝙蝠群
+a swarm of vampire bats.	一群吸血蝙蝠。
+rime yak	霜牦牛
+an ice-encrusted yak.	一头浑身覆冰的牦牛。
+front hooves	前蹄
+icy fur	冰霜毛皮
+Frigid Wall Dmg	极寒冰墙伤害
+frigid aura	极寒光环
+You freeze nearby walls in an area that expands as you fight.	你会冻结周围的墙壁，且冻结范围随战斗推进而扩大。
+ice wizardry	寒冰巫术
+You can cast Ice magic more easily.	你施放冰霜魔法更加得心应手。
+a living hive.	一座活体蜂巢。
+hive swarm	蜂巢蜂群
+When at low health, angry bees swarm out to defend you.	生命值危急时，愤怒的蜂群会涌出为你护卫。
+hive regen	蜂巢再生
+You regenerate HP and MP more quickly.	你的生命值与魔力值回复速度加快。
+Watery Grave Dmg	水葬之墓伤害
+water reaching	水流延展
+Your aqueous body allows to you attack from a distance.	你流动的水态身躯使你能够从远处发动攻击。
+water splatter	水花四溅
+When injured, pools of shallow water form around you.	受伤时，你周围会渗出浅水洼。
+watery grave	水葬之墓
+You can command nearby water to drown your enemies.	你能驱使附近的水流淹没并溺毙敌人。
+steam response	蒸汽反应
+When hit by fire damage, your body sometimes produces steam.	受到火焰伤害时，你的躯体有时会蒸腾出蒸汽。
+freeze response	冻结反应
+When hit by cold damage, your body sometimes freezes.	受到寒冷伤害时，你的躯体有时会凝结冰封。
+a cunning sphinx.	一只狡黠的斯芬克斯。
+curl up before	蜷身逼近
+airstrike attack	狂风突袭
+You unleash cutting winds upon enemies you strike.	每次击中敌人时，你都会释放凌厉的风刃切割对方。
+hex mastery	妖术精通
+Hexes are much easier for you to cast and harder to resist.	你施放妖术更加轻松，且敌人极难抵抗。
+riddle compulsion	谜语执念
+You often pose riddles to enemies when you first see then.	初次见到敌人时，你常会向其抛出谜题。
+a ferocious werewolf.	一头凶猛的狼人。
+You gain temporary slaying when you kill enemies in melee.	在近战中击杀敌人时，你会获得临时的杀戮加成。
+You sometimes unleash a terrifying howl when you kill enemies in melee.	在近战中击杀敌人时，你有时会发出骇人的狼嚎。
+bestial takedown	野性扑杀
+You can leap to fearful enemies and eviscerate them.	你能扑向陷入恐惧的敌人并将其开膛破肚。
+walking scroll	行走卷轴
+a walking scroll.	一卷会行走的卷轴。
+Magic Parchment	魔法羊皮纸
+flutter at	扑扇袭向
+unfurl around	展卷缠绕
+read the riot act to	严词训斥
+unroll yourself before	展卷逼近
+scribal knowledge	抄录秘识
+You have increased skill with all magical schools.	你在所有魔法学派上的技能均有所提升。
+magic absorption	魔力汲取
+Your melee attacks sometimes restore your MP.	你的近战攻击有时能恢复你的魔力值。
+novice magic	初级魔法
+You cannot cast spells above level 4.	你无法施放 4 级以上的法术。
+Your melee attacks are very weak.	你的近战攻击极其虚弱。
+fortress crab	堡垒巨蟹
+a heavily-armoured crab.	一只身披重甲的巨蟹。
+scuttle before	先手横行
+armoured shell	装甲硬壳
+Your body armour is fused into your shell, improving its AC and properties.	你的身体护甲与甲壳融为一体，提升了它的 AC 与各项属性。
+rust breath	铁锈吐息
+You can exhale clouds of rust.	你可以呼出铁锈云雾。
+slow movement	行动迟缓
+sun scarab	太阳圣甲虫
+a gleaming scarab beetle.	一只闪耀光辉的圣甲虫。
+Flare Dmg	耀斑伤害
+sun companion	太阳伴灵
+You manifest a globe of solar heat that you carry with you.	你具现出一团随身携带的烈阳炽球。
+Your solar ember damages enemies next to it every second time you attack.	你每攻击两次，你的烈阳余烬就会对身旁的敌人造成伤害。
+You heal your solar ember whenever you swap places with it.	每当你与烈阳余烬交换位置时，都会为其恢复生命。
+searing attack	灼热攻击
+Your melee attacks sometimes make enemies vulnerable to fire.	你的近战攻击有时会使敌人对火焰变得脆弱。
+fire wizardry	火焰巫术
+You can cast Fire magic much more easily.	你能更加轻松地施放火焰魔法。
+stinger hair	毒刺发丝
+Your tendrils poison nearby enemies when you attack.	你攻击时，你的触须发丝会令附近的敌人中毒。
+When significantly injured, you may petrify poisoned enemies.	当你身受重伤时，有几率将中毒的敌人石化。
+eel hands	电鳗之手
+Jolt damage	电击伤害
+eel punch	电鳗重拳
+Electricity sometimes discharges through enemies you attack.	你攻击敌人时，有时会有电流贯穿其身并迸发。
+When badly injured, your eels discharge electricity violently.	当你重伤濒危时，你体内的电鳗会猛烈释放电流。
+Burstshroom damage	爆裂菇伤害
+weakening spores	衰弱孢子
+Your melee attacks may weaken breathing enemies.	你的近战攻击有几率使需要呼吸的敌人陷入虚弱。
+Your melee attacks cause explosive burstshrooms to grow.	你的近战攻击会催生出爆炸性的爆裂菇。
+Your serpentine skin is tough. (AC +%d)	你的蛇鳞皮肤坚韧无比。（护甲 +{1}）
+Your serpentine skin is tough. (AC +0)	你的蛇鳞皮肤坚韧无比。（护甲 +0）

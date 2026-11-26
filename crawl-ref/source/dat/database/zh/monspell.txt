@@ -1,0 +1,1136 @@
+%%%%
+Airstrike cast
+
+@The_monster@挥舞@possessive@@arms@划出大大的圆弧。
+%%%%
+unseen Airstrike cast
+
+你听到狂风呼啸之声。
+%%%%
+Blinkbolt cast
+
+@The_monster@骤然化作一道狂暴的活体闪电！
+%%%%
+unseen Blinkbolt cast
+
+一道狂暴的活体闪电骤然映入眼帘！
+%%%%
+branch summon cast prefix
+
+@The_monster@召唤出诸般魔物，它们来自
+%%%%
+Call Lost Souls cast
+
+@The_monster@招手唤来不得安息的游魂！
+%%%%
+Call of Chaos cast
+
+@The_monster@呼唤着混沌的伟力！
+%%%%
+unseen Call of Chaos cast
+
+@The_something@呼唤着混沌的伟力！
+%%%%
+Call Down Lightning cast
+
+@the_monster_possessive@装置迸发出噼啪作响的电流。
+%%%%
+Cantrip cast
+
+@The_monster@施放了一个戏法，但什么都没有发生。
+
+@The_monster@正要施放戏法，却把咒语忘得一干二净！
+
+@The_monster@把戏法施放失败了。
+
+@The_monster@一时间显得更加英勇了。
+
+@The_monster@一时间显得颇受鼓舞。
+
+@The_monster@一时间露出了心满意足的神色。
+%%%%
+Conjure Living Spells cast
+
+@The_monster@周身迸发出一阵涌动的活体法术！
+%%%%
+Creeping Frost cast
+
+@The_monster@从墙壁中引出刺骨严寒。
+%%%%
+Divine Armament cast
+
+@The_monster@恳求@My_God@赐予一件神兵利器。
+%%%%
+Druid's Call cast
+
+@The_monster@呼唤着荒野中的百兽！
+%%%%
+Eruption cast
+
+@The_monster@撕裂了@target@脚下的大地！
+%%%%
+Grasping Roots cast
+
+@The_monster@探手触及大地深处的根须。
+%%%%
+Grasping Roots natural cast
+
+@The_monster@驱使根须潜行至@target@脚下！
+%%%%
+Harpoon Shot cast
+
+@The_monster@@at@@target@射出一发鱼叉。
+%%%%
+Hellfire Court cast
+
+@The_monster@唤出了@possessive@仆从。
+%%%%
+Hellfire Mortar cast
+
+@The_monster@@at@@target@轰出一股炽热的岩浆洪流。
+%%%%
+Hoarfrost Bullet cast
+
+@The_monster@齐射出一片冰晶碎片。
+%%%%
+Hoarfrost Bullet cast finale
+
+@The_monster@伴着刺耳的轰鸣，将最后的@reflexive@@at@@target@猛掷而出。
+%%%%
+Holy Flames cast
+
+@The_monster@唤出了祝圣圣焰！
+%%%%
+unseen Holy Flames cast
+
+祝圣圣焰被唤了出来！
+%%%%
+Launch Bomblet cast
+
+@The_monster@发射出一枚小型炸弹。
+%%%%
+Major Destruction cast
+
+@The_monster@以@possessive_God@之名唤出毁灭之力！
+%%%%
+Mara Summon cast
+
+@The_monster@编织出一道幻象。\n\n@The_monster@的身影微微摇曳。
+%%%%
+unseen Mara summon cast
+
+某种存在编织出了一道幻象！
+%%%%
+Orb of Destruction orb spider cast
+
+@The_monster@织出一颗炽亮的魔能宝珠。
+%%%%
+Orb of Destruction cast
+
+@The_monster@唤出一颗炽亮的宝珠。\n\n@The_monster@唤出一颗纯粹魔力凝成的宝珠。\n\n@The_monster@掷出一团蕴含毁灭魔力的球体。
+%%%%
+unseen Orb of Destruction cast
+
+@The_something@唤出了一颗炽亮的宝珠。
+%%%%
+Phantom Blitz cast
+
+@The_monster@编织出一道鬼魅幻影，将其@at@@target@激射而出。
+%%%%
+unseen Phantom Blitz cast
+
+@The_something@编织出一道鬼魅幻影，将其猛然掷出！
+%%%%
+Phantom Mirror cast
+
+@The_monster@编织出一道幻象。
+%%%%
+Pyroclastic Surge cast
+
+@The_monster@自熔岩中唤出翻涌的烈焰火柱！
+%%%%
+Shadow Shot cast
+
+@The_monster@@at@@target@开火射击。
+%%%%
+Siphon Essence cast
+
+@The_monster@将周遭的灵魂强行吸入@reflexive@体内！
+%%%%
+Symbol of Torment cast
+
+@The_monster@祈请黑暗的权能降临！
+%%%%
+unseen Symbol of Torment cast
+
+@The_something@祈请黑暗的权能降临！
+%%%%
+Sheza's Dance cast
+
+@The_monster@驱使利刃凌空扑入战局！\n\n@The_monster@抬手一挥，兵刃顿时腾空飞舞！
+%%%%
+Sojourning Bolt cast
+
+@The_monster@@at@@target@吐出一道撕裂时空的裂隙。
+%%%%
+Sticks to Snakes cast
+
+@The_monster@丢下两截树枝，它们顿时蜿蜒扭动着化作活蛇！
+%%%%
+Sticky Flame cast
+
+@The_monster@向@target@喷洒出粘稠的液态烈焰。
+%%%%
+Stunning Burst cast
+
+@The_monster@@at@@target@发射出一记猛烈的电击脉冲。
+%%%%
+Throw Bolas cast
+
+@The_monster@@at@@target@掷出一具流星索。
+%%%%
+Throw Klown Pie cast
+
+@The_monster@狠狠地将馅饼糊在@target@脸上！
+%%%%
+Vhi's Electrolunge cast
+
+@The_monster@周身电光噼啪作响，骤然向前突进。
+%%%%
+Wind Blast cast
+
+@The_monster@唤起一阵狂暴的烈风冲击！
+%%%%
+Word of Recall cast
+
+@The_monster@开始吟诵召回真言！\n#################################################\n# These have special hard-coded messaging.\n#################################################
+%%%%
+_unseen_breath_cast_
+
+你听到一声咆哮。
+%%%%
+_unseen_spit_cast_
+
+你听到一阵嗤嗤的喷吐声。
+%%%%
+Spit Acid cast
+
+@The_monster@@at@@target@吐出一口强酸。
+%%%%
+Acid Splash cast
+
+@The_monster@@at@@target@喷吐出一股强酸。
+%%%%
+Battlecry cast
+
+@The_monster@发出震天的战吼！
+%%%%
+Bolt of Draining natural cast
+
+@The_monster@@at@@target@喷吐出@beam@。
+%%%%
+Cold Breath cast
+
+@The_monster@@at@@target@吐出一道@beam@。
+%%%%
+Chilling Breath cast
+
+@The_monster@@at@@target@呼出一股@beam@。
+%%%%
+unseen Chilling Breath cast
+
+@_unseen_breath_cast_@\n%%%%%\nElectrical Bolt cast\n\n@The_monster@@at@@target@射出一束@beam@！
+%%%%
+Ensnare natural cast
+
+@The_monster@喷射出一道粘稠的蛛丝。
+%%%%
+unseen Ensnare natural cast
+
+一道粘稠的蛛丝凭空激射而出。
+%%%%
+Fire Breath cast
+
+@The_monster@ @at@ @target@喷吐@beam@。
+%%%%
+Freeze cast
+
+@The_monster@冻结了@target@。
+%%%%
+Lightning Bolt natural cast
+
+@The_monster@ @at@ @target@喷吐@beam@。
+%%%%
+Petrifying Cloud cast
+
+@The_monster@ @at@ @target@喷出一股石化尘雾。
+%%%%
+Poisonous Cloud natural cast
+
+@The_monster@ @at@ @target@喷吐@beam@。
+%%%%
+Quicksilver Bolt natural cast
+
+@The_monster@ @at@ @target@喷吐@beam@。
+%%%%
+Searing Breath cast
+
+@The_monster@ @at@ @target@喷吐@beam@。
+%%%%
+Slug Dart cast
+
+@The_monster@ @at@ @target@射出一枚飞镖。
+%%%%%
+Spit Lava cast
+
+@The_monster@ @at@ @target@喷吐熔岩。
+%%%%
+Spit Poison cast
+
+@The_monster@ @at@ @target@喷吐毒液。
+%%%%
+Splinterspray cast
+
+@The_monster@ @at@ @target@掷出一阵@beam@。
+%%%%
+Steam Ball natural cast
+
+@The_monster@ @at@ @target@喷吐@beam@。
+%%%%
+Paralysis Gaze cast
+
+@The_monster@的目光锐利地刺穿了@target@！
+%%%%
+Volley of Thorns cast
+
+@The_monster@ @at@ @target@齐射出一排荆棘。
+%%%%
+Warning Cry cast
+
+@The_monster@发出凄厉的警戒嚎叫！
+%%%%
+unseen Warning Cry cast
+
+你听到一声响亮的警戒嚎叫！
+%%%%
+Weakening Gaze cast
+
+@The_monster@用凶狠的目光看穿了@target@！
+%%%%
+Woodweal cast
+
+@The_monster@轻触树木，汲取它的生机。
+%%%%
+Seismic Stomp cast
+
+@The_monster@重重跺下@possessive@沉重双足。
+%%%%
+Hurl Torchlight cast
+
+@The_monster@举起了漆黑火炬。
+%%%%
+Landbreaker natural cast
+
+@The_monster@用@possessive@沉重步伐震裂了大地。
+########################################################################
+# Unique monsters
+########################################################################
+%%%%
+Ensnare Arachne cast
+
+@The_monster@ @at@ @target@举起@possessive@法杖，射出一股蛛网。
+
+@The_monster_possessive@法杖射出了一股蛛网。
+%%%%
+unseen Ensnare Arachne cast
+
+半空中突然射出一股蛛网。
+%%%%
+March of Sorrows Boris cast
+
+@The_monster@[抛出|倾泻出]@possessive@受害者们的哀痛。
+
+w:5
+@The_monster@释放出@possessive@受害者们的[悲号|苦难]。
+%%%%
+Doomsaying Cassandra cast
+
+@The_monster@说道：“我已经看到了你的未来，@player_name@！趁着还没被迫亲眼目睹之前，赶紧回头吧！”
+%%%%
+Cantrip Dissolution cast
+
+@The_monster@向那位缺席的神明发出咕噜声。
+
+@The_monster@哀伤地颤动着。
+
+@The_monster@漫无目的地晃动着。
+
+@The_monster@说道：“与我的悲伤融为一体吧！”
+
+w:1
+@The_monster@问道：“你为何要抛弃我，@My_God@？”
+%%%%
+Summon Eyeballs Dissolution cast
+
+@The_monster@发出低沉的咕噜声，呼唤着史莱姆同伴。
+
+@The_monster@说道：“@My_God@洞悉一切！”
+%%%%
+Dissolution cast
+
+@The_monster@发出低沉的咕噜声。
+%%%%
+Frances cast
+
+@The_monster@用可怖的语言喃喃自语。
+
+@The_monster@低语着难以辨识的词句。
+
+@The_monster@吟诵着恶魔口中的咒言。
+
+@The_monster@尖啸出一句真言之力！
+%%%%
+Cantrip Gastronok cast
+
+@The_monster@欢快地冒着泡泡。
+
+VISUAL:@The_monster@泛起耀眼的樱桃红色光芒。
+
+VISUAL:@The_monster@疯狂地扭动起来。
+
+VISUAL:@The_monster_possessive@眼柄伸长，随后又缩回原样。
+
+你晃动了一下。
+
+你的脸色微微发绿。
+
+你短暂地感到一阵迟钝。
+
+你突然对盐产生了一瞬间的厌恶。
+
+w:5
+你突然有股冲动，想把根本不存在的眼柄转来转去。
+%%%%
+Gastronok cast targeted
+
+@The_monster@一边吟唱，一边@at@ @target@望去。
+
+@The_monster@ @at@ @target@望去，含糊地念着奇怪的词句。
+
+@The_monster@ @at@ @target@施放了一道法术。
+%%%%
+Gastronok cast
+
+@The_monster_possessive@眼柄一阵颤抖，@subjective@嘴里含糊地念出几个怪异的音节。
+
+@The_monster@一边不停摇晃，一边吟唱法术。
+
+@The_monster@含糊地念着几个怪异的音节。
+
+@The_monster@施放了一道法术。
+%%%%
+Geryon cast
+
+@The_monster@吹响了一支巨大的银号角。
+%%%%
+unseen Geryon cast
+
+你听见一阵诡异而哀伤的声响。
+%%%%
+Smiting Jeremiah cast
+
+@The_monster@发出一声扭曲的叫喊。
+
+@The_monster@含混地念出一句祈祷词。
+
+VISUAL:@The_monster@恳求般地高举@possessive@双臂。
+
+@The_monster@哭喊道：“可怖的主人啊，庇护我吧！”
+
+@The_monster@大喊道：“哦，可畏的尊主，毁灭我的敌人吧！”
+%%%%
+Mennas cast
+
+VISUAL:@The_monster@狂乱地比划着手势。
+%%%%
+Vanquished Vanguard Nergalle cast
+
+@The_monster@高声呼唤：“@orc name@、@orc name@、@orc name@——到我这儿来！”
+
+@The_monster@高喊道：“亡魂们！为你们亲手筑就的家园而战吧！”
+%%%%
+Primal Wave Norris cast
+
+@The_monster@唤来生界之外的某物之力，对付@target@。
+
+@The_monster@平静地召来亡境之外的怒火，降临于@target@身上。
+
+@The_monster@向宇宙祈愿，盼望安宁能降临到@target@身上。
+%%%%
+Antimagic Gaze Norris cast
+
+@the_monster_possessive@波涛之下某种神秘莫测的存在突然凝视着@target@。
+
+@The_monster_possessive@双眼微光闪烁，令@target@陷入来自彼岸幻象的淹没之中。
+%%%%
+silent Berserker Rage Rupert cast
+
+@The_monster@陷入了狂怒！
+%%%%
+Berserker Rage Rupert cast
+
+@The_monster@疯狂咆哮，陷入了狂怒！
+%%%%
+Rupert cast targeted
+
+@The_monster@ @at@ @target@狂野咆哮。
+
+@The_monster@ @at@ @target@大声吼叫。
+%%%%
+Vv cast
+
+VISUAL:@The_monster@干脆利落地比划了一个手势。
+
+VISUAL:@The_monster@重重跺了一下@possessive@脚。
+
+VISUAL:@The_monster@将@possessive@双掌猛地拍在一起。
+
+w:3
+VISUAL:@The_monster@划出一道繁复的弧形动作。
+%%%%
+unseen Vv cast
+
+你听见岩石相撞的声响。
+%%%%
+Hellfire Mortar Wiglaf cast
+
+VISUAL:@The_monster@将@possessive@武器猛砸向地面。
+
+@The_monster@ @at@ @foe@大喊道：“尝尝山脉的血吧！”
+
+@The_monster@ @at@ @foe@咆哮道：“让俺给你瞧瞧啥才叫真正的火炮！”
+%%%%
+Paralyse Xtahua cast
+
+@The_monster@ @at@ @target@发出震耳欲聋的咆哮！
+
+@The_monster@ @at@ @target@发出凶猛如雷的怒吼！
+%%%%
+bes kemwar cast
+
+@The_monster@扭曲蠕动起来，@target@的体内也随之有什么东西在翻搅蠕动。
+%%%%
+Airstrike blizzard demon cast
+
+@The_monster@携着刺骨寒威猛然挥击。
+
+@The_monster@挥舞着冰封的雷霆。
+
+@The_monster@将@possessive@ @arms@划出扭曲盘旋的弧线。
+%%%%
+silent blizzard demon cast
+
+@The_monster@携着刺骨寒威猛然挥击。
+
+@The_monster@挥舞着冰封的雷霆。
+%%%%
+blizzard demon cast
+
+@The_monster@周身噼啪作响，涌动着忧郁而恶毒的寒意。
+
+@The_monster@发出一声夹杂着悲恸与怨毒的咆哮。
+%%%%
+bombardier beetle cast
+
+@The_monster@朝 @at@ @target@ 喷射出灼热的易燃毒液。
+%%%%
+March of Sorrows bone dragon cast
+
+@The_monster@朝 @at@ @target@ 吐出[众生绝望之息|无尽哀恸之息]。
+%%%%
+brain worm cast
+
+@The_monster_possessive@鼓胀头颅剧烈抽动。
+
+@The_monster_possessive@悸动头颅不断搏动。
+%%%%
+burial acolyte cast
+
+@The_monster@[低沉吟哦|诵念]着一段葬礼挽歌。
+%%%%
+Battlecry cherub cast
+
+@The_monster@高声唱响一曲威严雄浑的圣咏！
+%%%%
+Beckoning Gale chonchon cast
+
+@The_monster@一边低声吟唱，一边朝 @at@ @target@ 扇动@possessive@双翼。
+
+w:5
+@The_monster@一边旋转飞舞，一边朝 @at@ @target@ 发出尖啸。
+%%%%
+cognitogaunt cast
+
+@The_monster@骤然闪烁起刺目而狂乱的微光。
+%%%%
+clockroach cast
+
+@The_monster@从沙漏中朝 @at@ @target@ 喷洒出时之砂砾。
+%%%%
+crystal echidna cast targeted
+
+@The_monster@抖动身上的尖刺，朝 @at@ @target@ 激射而出。
+%%%%
+Crystallising Shot crystal guardian cast
+
+@The_monster@剥下一片@reflexive@的晶簇，朝 @at@ @target@ 疾射而去。
+%%%%
+culicivora cast targeted
+
+@The_monster@朝 @at@ @target@ 发出急促的嘶鸣。
+%%%%
+curse skull cast
+
+@The_monster@咔哒作响地磕动@possessive@下颌骨。
+%%%%
+silent curse skull cast
+
+@The_monster@无声地磕动@possessive@下颌骨。
+%%%%
+unseen curse skull cast
+
+你听见牙齿碰撞发出的咔哒声。
+%%%%
+Minor Healing dryad cast
+
+@The_monster@汲取自然界盎然的生机之力。
+%%%%
+dryad cast
+
+@The_monster@向幽邃森林发出呼唤。
+%%%%
+eidolon cast targeted
+
+@The_monster@以摄人心魄的目光朝 @at@ @target@ 锐利凝视。
+%%%%
+Lightning Bolt electric golem cast
+
+@The_monster@朝 @at@ @target@ 猛掷出@beam@。
+%%%%
+Primal Wave elemental wellspring cast
+
+一道汹涌的水流自@the_monster@体内奔腾涌起！
+%%%%
+Summon Water Elementals elemental wellspring cast
+
+水元素之灵自@the_monster@体内源源涌出！
+%%%%
+eye of draining cast
+
+@The_monster@诡谲一笑，朝 @at@ @target@ 投去凝视。
+%%%%
+flayed ghost cast
+
+@The_monster@满怀受刑般的怨毒，朝 @at@ @foe@ 死死盯去。
+
+@The_monster@哀嚎道：“尝尝我受过的苦吧！”
+
+@The_monster@哀嚎道：“感受我曾经历的痛楚吧！”
+%%%%
+silent flayed ghost cast
+
+@The_monster@在死寂的剧痛中无声呻吟。
+
+@The_monster@满怀受刑般的怨毒，朝 @at@ @foe@ 死死盯去。
+%%%%
+formless jellyfish cast
+
+@The_monster@泛起阴森诡异的微光。
+%%%%
+Summon Mortal Champion fravashi cast
+
+@The_monster@招手召来它的凡间斗士。
+%%%%
+Stone Arrow gargoyle cast
+
+@The_monster@朝 @at@ @target@ 掷出一发@beam@。
+%%%%
+ghost moth cast
+
+@The_monster@环顾四周。
+%%%%
+ghost moth cast targeted
+
+@The_monster@朝 @at@ @target@ 死死凝望。
+%%%%
+unseen ghost moth cast targeted
+
+你感觉暗中有某种存在正窥视着你。 @player_only@
+%%%%
+glowing orange brain cast
+
+@The_monster@剧烈搏动起来。
+%%%%
+golden eye cast targeted
+
+@The_monster@朝 @at@ @target@ 眨动眼眸。
+%%%%
+guardian serpent cast targeted
+
+@The_monster@盘卷起@reflexive@，朝 @at@ @target@ 摆动@possessive@上半身。
+
+@The_monster@用@possessive@尾巴朝 @at@ @target@ 作出施法手势。
+
+w:3
+@The_monster@用@possessive@舌尖吐信，织出繁复诡谲的符纹。
+%%%%
+guardian serpent cast
+
+@The_monster@施放了一道法术。
+%%%%
+Fireball hell hog cast
+
+@The_monster@朝 @at@ @target@ 喷吐出@beam@。
+%%%%
+Beckoning Gale hippogriff cast
+
+@The_monster@朝 @at@ @target@ 猛力扇动@possessive@双翼。
+%%%%
+Warning Cry hippogriff cast
+
+@The_monster@发出一声尖锐刺耳的警示鸣啸！
+%%%%
+unseen Warning Cry howler monkey cast
+
+你听见一阵震耳欲聋的啼啸与狂嚎！
+%%%%
+Warning Cry howler monkey cast
+
+@The_monster@气势狂放地纵声啼鸣怒嚎！
+%%%%
+Blink Range ironbound thunderhulk cast
+
+诡异的能量在@the_monster_possessive@装置上噼啪作响。
+%%%%
+kobold blastminer cast targeted
+
+@The_monster@用@possessive@火炮朝 @at@ @target@ 轰击。
+%%%%
+Awaken Flesh kobold fleshcrafter cast
+
+@The_monster@阴森咯笑，比划着施法手势。
+
+@The_monster@低声吟唱，身躯扭曲蠕动。
+%%%%
+Bolt of Flesh kobold fleshcrafter cast
+
+@The_monster@编织出一道血肉浪潮，朝 @at@ @target@ 涌去。
+%%%%
+laughing skull cast
+
+@The_monster@发出恶毒的咯咯狂笑。
+
+@The_monster@满怀轻蔑地喋喋怪笑。
+
+@The_monster@爆发出一阵怨毒刺耳的大笑。
+%%%%
+silent laughing skull cast
+
+@The_monster@在死寂中嘲弄地咧嘴狂笑。
+
+@The_monster@欣喜若狂地剧烈咔哒作响。
+%%%%
+unseen laughing skull cast
+
+你听见一阵恶毒的咯咯狂笑。
+
+你听见充满轻蔑的怪诞笑声。
+%%%%
+manticore cast
+
+@The_monster@猛地一甩@possessive@尾巴。
+%%%%
+Bolt of Magma molten gargoyle cast
+
+@The_monster@朝 @at@ @target@ 喷射出炽烈岩浆！
+%%%%
+orange crystal statue cast
+
+@The_monster@闪烁起幽光。
+%%%%
+orange crystal statue cast targeted
+
+@The_monster@将@possessive@洞彻人心的目光死死锁定在 @target@ 身上。
+%%%%
+orb of fire cast
+
+@The_monster@泛出明黄的光芒。
+
+@The_monster@闪耀着刺眼的品红光辉。
+
+@The_monster@散发出深紫色的幽光。
+
+@The_monster@通体泛起赤红光焰。
+
+@The_monster@透出一股骇人的猩红光芒。
+%%%%
+orb of entropy cast
+
+w:20
+@The_monster@发出[阵阵脉动|剧烈震颤]。
+
+@The_monster@正在啃噬这个世界。
+
+@The_monster@将现实一点点蚕食殆尽。
+
+@the_monster@周遭的一切存在都在枯萎腐朽。
+%%%%
+orb of winter cast
+
+@The_monster@凝结着晶莹冰霜，熠熠生辉。
+
+@The_monster@如暴风雪般呼啸旋转。
+
+w:30
+@The_monster@散发出[冰蓝的光芒|苍白幽光|湛蓝如宝石的光辉]。
+%%%%
+obsidian statue cast
+
+@The_monster_possessive@双眼骤然亮起一抹微光。
+%%%%
+Bolt of Fire ophan cast
+
+@The_monster@驾驭起圣火涤荡万物的威能！
+%%%%
+unseen Bolt of Fire ophan cast
+
+有什么东西驾驭起了圣火涤荡万物的威能！
+%%%%
+Force Lance polterguardian cast
+
+@The_monster@将意志凝聚起来，朝 @at@ @target@ 猛然投射。
+%%%%
+Ghostly Fireball revenant cast
+
+@The_monster@挥舞着阴森鬼火猛然袭来。
+%%%%
+Spectral Cloud revenant cast
+
+@The_monster@在 @target@ 周围唤出漫天怨灵迷雾。
+%%%%
+Dispel Undead revenant cast
+
+@The_monster@朝 @at@ @target@ 猛然做出一个凶戾的手势。
+%%%%
+Battlecry satyr cast
+
+@The_monster@吹响@possessive@排箫，奏起激昂战歌！
+%%%%
+Cause Fear satyr cast
+
+@The_monster@吹响@possessive@排箫，奏起令人胆寒的曲调！
+%%%%
+Sleep satyr cast
+
+@The_monster@吹响@possessive@排箫，奏起令人昏昏欲睡的催眠小调！
+%%%%
+Injury Mirror screaming refraction cast
+
+@The_monster@折射出凄厉哀绝的惨痛光芒。
+
+@The_monster@在炽烈痛楚中剧烈震颤着脊椎，发出咯吱脆响。
+%%%%
+Lee's Rapid Deconstruction screaming refraction cast
+
+@the_monster@的一道残影明灭闪烁，朝 @at@ @target@ 发出绝望的哀嚎。
+%%%%
+scrub nettle cast targeted
+
+@The_monster@朝 @at@ @target@ 射出剧毒棘刺。
+%%%%
+Warning Cry seraph cast
+
+@The_monster@向@possessive@盟友发出一声警示长啸！
+%%%%
+unseen Warning Cry seraph cast
+
+你听见一声响亮的警示怒吼！
+%%%%
+Invisibility shadowghast cast
+
+@The_monster@悄然隐入黑暗之中。
+%%%%
+Throw Icicle shard shrike cast
+
+@The_monster@朝 @at@ @target@ 吐出一枚锋利冰锥。
+%%%%
+Confuse sphinx marauder cast
+
+@The_monster@用晦涩怪异的语调咆哮出一道[艰深晦涩|令人费解]的谜题。
+%%%%
+Vex sphinx marauder cast
+
+@The_monster@用神秘莫测的语言尖啸出一道[根本无解|荒诞无稽|老套乏味]的谜题。
+%%%%
+Smiting guardian sphinx cast
+
+@The_monster@朝 @at@ @target@ 低声念诵起一道远古诅咒。
+%%%%
+Paralysis guardian sphinx cast
+
+@The_monster@幽幽低语出一道[震慑心智|令人目眩神迷]的秘奥谜题。
+%%%%
+sphinx cast
+
+@The_monster@含糊咕哝着几句怪异咒文。
+
+@The_monster@施放出了一道法术。
+%%%%
+Electrical Bolt shock serpent cast
+
+@The_monster@释放出一道窜动的电弧触须。
+%%%%
+sun moth cast
+
+@The_monster_possessive@双翼狂烈振颤。
+%%%%
+Rebounding Blaze thermic dynamo cast
+
+一股狂暴烈焰漩涡从 @the_monster@ 呼啸而出，直扑 @at@ @target@。
+
+@The_monster@使 @reflexive@ 过度充能，朝 @at@ @target@ 猛然倾泻出过载烈热。
+%%%%
+Rebounding Chill thermic dynamo cast
+
+一股狂暴寒冰漩涡从 @the_monster@ 呼啸而出，直扑 @at@ @target@。
+
+@The_monster@体内寒霜满溢，朝 @at@ @target@ 骤然泄放出刺骨严寒。
+%%%%
+unseen thermic dynamo cast
+
+你听见一阵狂暴的呼啸旋转声。
+%%%%
+thrashing horror cast
+
+@The_monster@剧烈翻腾扭动起来！
+%%%%
+undertaker cast targeted
+
+@The_monster@向 @target@ 伸出了手。
+%%%%
+Flashing Balestra undying armoury cast
+
+一件兵器猛然从 @the_monster@ 跃出，朝 @at@ @target@ 疾刺而去！
+%%%%
+Death Rattle ushabti cast
+
+@The_monster@震颤摇晃，发出咔哒异响。
+%%%%
+Warning Cry ushabti cast
+
+@The_monster@剧烈震颤，发出震耳欲聋的咔哒巨响！
+%%%%
+unseen Warning Cry ushabti cast
+
+你听见一阵震耳欲聋的咔哒震响！
+%%%%
+ushabti cast targeted
+
+@The_monster@僵硬地朝 @at@ @target@ 做出一个手势。
+%%%%
+unseen Warning Cry vault sentinel cast
+
+你听到一声响亮的号角声！
+%%%%
+Warning Cry vault sentinel cast
+
+@The_monster@用力吹响了信号号角！
+%%%%
+Metal Splinters war gargoyle cast
+
+@The_monster@@at@@target@射出@beam@。
+%%%%
+weeping skull cast
+
+@The_monster@[迸发出|倾泻出]汹涌的呜咽。\n\n@The_monster_possessive@悲恸[翻涌而出|满溢不止]。
+%%%%
+silent weeping skull cast
+
+@The_monster_possessive@悲恸[翻涌而出|满溢不止]。
+%%%%
+unseen weeping skull cast
+
+你听到了汹涌的呜咽声。
+%%%%
+Airstrike wind drake cast
+
+@The_monster@@at@@target@扇动@possessive@双翼。
+%%%%
+Wind Blast wind drake cast
+
+@The_monster@呼出一股狂暴的烈风！
+%%%%
+Corrupting Pulse wretched star cast
+
+@The_monster@脉动着诡谲的幽光！
+%%%%
+wretched star cast
+
+@The_monster@的光芒剧烈翻涌。
+%%%%
+Grave Claw vampire bloodprince cast
+
+@The_monster@伸出@possessive@手。\n\n@The_monster@用@possessive@手指打了个响指。
+%%%%
+Ravenous Swarm vampire bloodprince cast
+
+@The_monster@展开@possessive@双翼。\n\n@The_monster@张开@possessive@双臂。
+%%%%
+Dominate Undead vampire bloodprince cast
+
+@The_monster@倾尽@possessive@威压。\n\n@The_monster@强令亡灵俯首听命。\n\n@The_monster@低语道：“跪下。”
+%%%%
+Manifold Assault natural cast
+
+@The_monster@仿佛同时现身于无数个位置。
+%%%%
+Acid Ball nascent plasmodium cast
+
+@The_monster@@at@@target@喷射出一团强酸。
+%%%%
+angel cast targeted
+
+@The_monster@召唤@possessive_God@的神怒降临于@target@。
+%%%%
+crab cast targeted
+
+@The_monster@@at@@target@喷吐@beam@。
+%%%%
+dragon cast targeted
+
+@The_monster@@at@@target@喷吐@beam@。
+%%%%
+dragon cast
+
+@The_monster@发出震天咆哮！
+%%%%
+unseen dragon cast
+
+你听到了一声咆哮。
+%%%%
+floating eye cast targeted
+
+@The_monster@@at@@target@投去凝视。
+%%%%
+floating eye cast
+
+@The_monster@环顾四周。
+%%%%
+unseen floating eye cast targeted
+
+你感觉到有什么东西正在盯着你。@player_only@
+%%%%
+living spell cast
+
+@The_monster@将@reflexive@@at@@target@施放出去。
+%%%%
+raven cast
+
+@The_monster@直视@foe_possessive@灵魂深处。
+%%%%
+malmutate zykzyl cast
+
+@The_monster@因嫉妒@foe_possessive@形体而怨愤沸腾。
+%%%%
+enfeeble zykzyl cast
+
+@The_monster@浑身翻涌着刻骨怨恨。
+%%%%
+bolt of flesh zykzyl cast
+
+@The_monster@撕下一块@reflexive@，@at@@target@掷去。
+%%%%
+ostracise cast
+
+@The_monster@将你的灵魂冻结得冰冷刺骨。
+%%%%
+polymorphed wizard cast targeted
+
+@The_monster@@at@@target@施放了一个法术。
+%%%%
+polymorphed wizard cast
+
+@The_monster@施放了一个法术。
+%%%%
+polymorphed unseen wizard cast
+
+你听到一些古怪而含混的嘟囔声。\n######################################################\n# Generic priest, wizard and magical casting messages.\n######################################################
+%%%%
+Haste Other priest cast
+
+@The_monster@祈求@possessive_God@令@target@行动加速。
+%%%%
+Heal Other priest cast
+
+@The_monster@祈求@possessive_God@治愈@target@。
+%%%%
+Might Other priest cast
+
+@The_monster@祈求@possessive_God@赐予@target@力量。
+%%%%
+Malign Offering priest cast
+
+@The_monster@念出一段阴暗的祷词，并@at@@target@一指。
+%%%%
+priest cast targeted
+
+@The_monster@召唤@possessive_God@的神怒降临于@target@。\n\n@The_monster@向@possessive_God@咕哝着针对@target@的诡异祷言。\n\n@The_monster@祈请@possessive_God@降下神助以对抗@target@。
+%%%%
+priest cast
+
+@The_monster@向@possessive_God@虔诚祈祷。\n\n@The_monster@向@possessive_God@咕哝着诡异的祷言。\n\n@The_monster@向@possessive_God@念诵祈愿祷文。
+%%%%
+unseen priest cast targeted
+
+你听到@something@召唤@a_God@的神怒降临于@target@。\n\n你听到@something@向@a_God@咕哝着针对@target@的诡异祷言。\n\n你听到@something@祈请@a_God@降下神助以对抗@target@。
+%%%%
+unseen priest cast
+
+你听到有人向@a_God@念诵古怪而含混的祷言。
+%%%%
+non-humanoid wizard cast targeted
+
+@The_monster@一边@at@@target@凝视，一边咕哝着诡异的咒语。\n\n@The_monster@@at@@target@施放了一个法术。
+%%%%
+non-humanoid wizard cast
+
+@The_monster@咕哝着诡异的音节。\n\n@The_monster@施放了一个法术。
+%%%%
+unseen non-humanoid wizard cast
+
+你听到一些古怪而含混的嘟囔声。
+%%%%
+wizard cast targeted
+
+@The_monster@一边咏唱，一边@at@@target@比划手势。\n\n@The_monster@@at@@target@一指，嘴里咕哝着诡异的咒语。\n\n@The_monster@@at@@target@施放了一个法术。
+%%%%
+wizard cast
+
+@The_monster@一边咏唱，一边狂乱地比划着法印。\n\n@The_monster@咕哝着诡异的咒语。\n\n@The_monster@施放了一个法术。
+%%%%
+unseen wizard cast
+
+你听到一阵古怪的喃喃低语。
+%%%%
+magical cast targeted
+
+@The_monster@@at@@target@比划着施法手势。
+%%%%
+magical cast
+
+@The_monster@比划着施法手势。
+%%%%
+beam catchall cast
+
+@The_monster@@at@@target@掷出@beam@。
+%%%%

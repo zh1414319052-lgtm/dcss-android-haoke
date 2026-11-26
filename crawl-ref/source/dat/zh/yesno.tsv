@@ -1,0 +1,143 @@
+There are no victims visible. Siphon anyway?	视野内没有可汲取的目标。仍要汲取吗？
+Are you sure you want to shaft yourself?	你确定要让自己坠入竖井吗？
+Really renounce your faith, foregoing its fabulous benefits?	真的要背弃信仰，放弃它所赐予的丰厚恩惠吗？
+Are you sure?	你确定吗？
+Animating this weapon would place you under penance. Really cast this spell?	活化这件武器会让你受到神罚。真的要施放这个法术吗？
+Replace your current stack?	要替换当前的牌堆吗？
+You have fewer than five cards, stack them anyway?	你手中的卡牌不足五张，仍要堆叠吗？
+There's fewer than three cards, still triple draw?	牌库中不足三张牌，仍要三重抽取吗？
+Really abort (and waste the card)?	真的要中止（并浪费这张卡牌）吗？
+Keep equipping yourself?	要继续穿戴装备吗？
+Keep transforming yourself?	要继续进行变形吗？
+Keep imbuing your servitor?	要继续为你的魔仆灌注法术吗？
+Really target yourself?	真的要以自己为目标吗？
+Are you sure you want to fizzle?	你确定要让法术失效吗？
+You can't see anything, release a tremorstone anyway?	你什么也看不见，仍要释放震颤石吗？
+You can't see anything. Try to condense clouds anyway?	你什么也看不见。仍要尝试凝结云雾吗？
+There exists a save by that name but it appears to be invalid.\nDo you want to delete it?\nError: %s	已存在同名的存档，但似乎已损坏或无效。\n要删除它吗？\n错误：{1}
+This Lava Orc save game cannot be loaded as-is. If you load it now,\nyour character will be converted to a Mountain Dwarf. Continue?	此熔岩兽人存档无法按原样加载。若现在加载，\n你的角色将被转换为山地矮人。是否继续？
+This Vampire save game cannot be loaded as-is. If you load it now,\nyour character will be converted to a Human. Continue?	此吸血鬼存档无法按原样加载。若现在加载，\n你的角色将被转换为人类。是否继续？
+Do you wish to donate half of your money?	你愿意捐献自己一半的金币吗？
+There's no one hasty visible. Invoke Slouch anyway?	视野内没有行动迅捷的目标。仍要发动怠惰重压吗？
+Really remove and destroy %s?%s	真的要卸下并摧毁{1}吗？{2}
+ Ashenzari will withdraw the offered vision and curse!	阿什扎里将收回赐予的预知与诅咒！
+Are you sure you wish to flee a divine trial? This will place you under penance!	你确定要逃离神圣试炼吗？这将使你受到神罚！
+Your vengeful prayer will end if you leave here. Continue?	若离开此处，你的复仇祈祷将会终止。是否继续？
+There are friendlies around; are you sure you want to hurt them?	周围有友方单位；你确定要伤害他们吗？
+Do you really want to make this sacrifice?	你真的要献上这项祭品吗？
+Do you really want to reject the sacrifices Ru is offering?	你真的要拒绝茹给出的献祭选项吗？
+There are no visible enemies. Unleash your apocalypse anyway?	视野内没有敌人。仍要释放天启灾劫吗？
+There are friendlies around, are you sure you want to hurt them?	周围有友方单位，你确定要伤害他们吗？
+You can't see anything there. Try transferring anyway?	你在那里什么也看不见。仍要尝试转移吗？
+Really abort (and waste the scroll)?	真的要中止（并浪费这张卷轴）吗？
+Really %s?%s	真的要{1}吗？{2}
+ You can't even see any enemies this would affect.	你甚至看不见任何会受此影响的敌人。
+You can't see any enemy this would conceal you from. Use anyway?	你看不见任何需要借此隐蔽身形的敌人。仍要使用吗？
+Still begin transforming?	仍要开始变形吗？
+Are you sure you want to pick up this pile of gold now?	你确定现在就要拾取这堆金币吗？
+Really repeat movement command while danger is nearby?	附近存在危险，真的要重复移动指令吗？
+A rune of Zot still resides in this realm, and once you leave you can never return. Are you sure you want to leave?	这片领域中仍有一枚佐特符文，一旦离开便再也无法返回。你确定要离开吗？
+Enter transporter anyway?	仍要踏入传送阵吗？
+Are you sure you want to leave this ziggurat?	你确定要离开这座通灵塔吗？
+Are you sure you want to leave this trove?	你确定要离开这座宝库吗？
+Really leave the ziggurat figurine behind?	真的要把通灵塔雕像留在这里吗？
+Really leave the Orb behind?	真的要把佐特宝珠留在这里吗？
+Really go through this one-way escape hatch?	真的要穿过这扇单向逃生活板门吗？
+Really dive through this shaft in the floor?	真的要跃入地面上的这处竖井吗？
+You cannot leave the Vaults without holding a Rune of Zot, and the runes within are jealously guarded. Continue?	若未持有佐特符文便无法离开宝藏库，而其中的符文正被严密守卫。是否继续？
+You will be unable to climb back up again until you either destroy or join the power ruling this place. Continue?	在摧毁或归顺统治此地的力量之前，你将无法再爬回上层。是否继续？
+Really rest while Zot is near?	佐特的威胁近在咫尺，真的要休息吗？
+Are you sure you want to abandon this character%s?	你确定要放弃这个角色{1}吗？
+If you enter this portal you might not be able to return immediately. Continue?	踏入这道传送门后，你可能无法立即返回。是否继续？
+If you enter this portal you could be pulled as deep as Abyss:%d and might not be able to return immediately. Continue?	踏入这道传送门后，你可能会被拉入深达深渊第{1}层的地方，且可能无法立即返回。是否继续？
+This entrance appears to skip some branches and may be quite dangerous. Continue anyway?	这个入口似乎会跳过若干分支，可能相当危险。仍要继续吗？
+Die?	确定要死去吗？
+Do you really want to swap %s into the Zot trap?	你真的要把{1}换位到佐特陷阱上吗？
+Put travel exclusion on door? (Y/n)	要将此门设为寻路禁区吗？(Y/n)
+Casting this spell will place you under penance. Really cast?	施放这个法术会让你受到神罚。真的要施放吗？
+Casting this now could dangerously contaminate you. Continue?	现在施放此法术可能会让你受到危险的魔力污染。是否继续？
+You might harm nearby allies! Ignite poison anyway?	这可能会伤害附近的盟友！仍要引燃剧毒吗？
+You can't see anything there. Cast anyway?	你在那里什么也看不见。仍要施放吗？
+The unravelling is likely to hit you. Continue anyway?	魔力解离很可能会波及你自己。仍要继续吗？
+You cannot see any enemies that you can affect. Speak a word of chaos anyway?	你看不见任何可受影响的敌人。仍要念出混沌之言吗？
+Enter next level anyway?	仍要进入下一层吗？
+This transformation would significantly lower your maximum hit points. Transform anyway?	这次变形会大幅降低你的最大 HP。仍要变形吗？
+Really explore while Zot is near?	佐特的威胁近在咫尺，真的要继续探索吗？
+Adjust which item?	调整哪件物品？
+all %d randart properties have weight 0?	全部 {1} 项随机神器属性的权重都为 0？
+That %s could hit you up to %d times. Continue anyway?	该{1}最多可能击中你 {2} 次。确定仍要继续吗？
+That %s is likely to hit you. Continue anyway?	该{1}极有可能击中你。确定仍要继续吗？
+Keep %s?	要保留{1}吗？
+How on earth did you manage to pick this up?	你究竟是怎么把这东西捡起来的？
+What do you want to examine?	你想查看什么？
+What do you want to remember?	你想记住什么？
+Zap which item?	挥放哪件物品？
+Aim the phial where?	将小瓶瞄准何处？
+).\nUnless you reinstall that version, you can't load it.\nDo you want to DELETE that game and start a new one?	）。\n除非重新安装该版本，否则无法加载该存档。\n要删除该存档并开始新游戏吗？
+';\ndo you want to load that instead?	';\n要改为加载该存档吗？
+).\n\nIf you load it now, you won't be able to go back. Continue?	）。\n\n如果现在加载，你将无法退回。确定继续吗？
+Brand which weapon?	为哪件武器施加印记？
+...the @sinners@, after which all was well?	……那些@sinners@，此后便一切安好？
+...those who did not become @virtuous@ would be @smitten@?	……那些未能变得@virtuous@之人，必将遭到@smitten@？
+...did Zin not decree that to be @sin_adj@ was wrong?	……津难道没有颁布律令，宣告@sin_adj@乃大错特错吗？
+Uncurse and destroy which item?	解除诅咒并摧毁哪件物品？
+Invalid shop spec?	无效的商店配置？
+Do you want to bribe the denizens of %s?	你要贿赂{1}的居民吗？
+Are you sure you want to remember your ancestor as %s?	你确定要将先祖铭记为{1}吗？
+Really brand yourself with the %s?	真的要将{1}烙印在自己身上吗？
+Really dismiss %s?	真的要遣散{1}吗？
+Really abandon %s for an unknown god?	真的要背弃{1}，转而信奉一位未知之神吗？
+Why do we have all these ridiculous brand tables?	我们为什么会有这么多荒唐的印记表？
+Equip or unequip which item?	装备或卸下哪件物品？
+Equip which item?	装备哪件物品？
+Wield or unwield which item (- for none)?	手持或放下哪件物品（输入 - 表示空手）？
+Wield which item (- for none)?	手持哪件物品（输入 - 表示空手）？
+Wear or take off which item?	穿戴或脱下哪件物品？
+Wear which item?	穿戴哪件物品？
+Put on or remove which piece of jewellery?	戴上或取下哪件饰品？
+Put on which piece of jewellery?	戴上哪件饰品？
+Drink which item?	饮用哪件物品？
+Read which item?	阅读哪件物品？
+Evoke which item?	激发哪件物品？
+Take off which piece of armour?	脱下哪件护甲？
+Remove which piece of jewellery?	取下哪件饰品？
+Unequip which item?	卸下哪件物品？
+Inscribe which item?	为哪件物品刻写铭文？
+Enchant which weapon?	附魔哪件武器？
+Enchant which item?	附魔哪件物品？
+Really clear all %ss?	真的要清除所有{1}吗？
+Save game and return to main menu?	保存游戏并返回主菜单吗？
+Save game and exit?	保存游戏并退出吗？
+Select what (regex)?	选择什么（支持正则表达式）？
+ Continue?	 继续吗？
+ will break if you move. Continue?	 若移动将会中断。继续吗？
+can't close the save I've just read???	无法关闭刚刚读取的存档？？？
+Why these weights?	为何是这些权重？
+Do you really want to %s into the Zot trap?	你确定要{1}进佐特陷阱吗？
+ onto a binding sigil?	 到束缚魔印上吗？
+ into a toxic bog?	 进入剧毒泥沼吗？
+ while you are losing your buoyancy?	 在你正在失去浮力之时吗？
+ while your transformation is expiring?	 在你的变形即将结束之时吗？
+; use anyway?	；仍要使用吗？
+ Use anyway?	 仍要使用吗？
+Really become a tree while standing in a cloud of %s?	确定要在{1}云雾中化身为树吗？
+ while resistant to mutation?	 在具备变异抗性时仍要如此吗？
+Quiver which item?	要将哪件物品设为备射？
+! What would you like to do?	！你想做什么？
+Gang up on whom?	要围攻谁？
+Retreat in which direction?	要朝哪个方向撤退？
+! Ignite poison anyway?	！仍要点燃毒素吗？
+Attack anyway?	仍要攻击吗？
+Cast it anyway?	仍要施放吗？
+Breathe anyway?	仍要吐息吗？
+ to where?	 到哪里？
+Blink to where?	闪现到哪里？
+Fragment what (e.g. wall or brittle monster)?	要碎裂什么（例如墙壁或脆质怪物）？
+no upstairs on %s???	{1}上没有上楼楼梯？？？
+no downstairs on %s???	{1}上没有下楼楼梯？？？
+Failed to find a valid window layout: screen too small or game_scale too large?	未能找到有效的窗口布局：屏幕过小或 game_scale 设置过大？
+Have to go through %s. Continue?	必须穿过{1}。继续吗？
+Could not pick up %s here; Ignore %s?	无法拾取此处的{1}；要忽略{2}吗？
+Pathfind with mode %d without a game?	在没有进行游戏的情况下以模式 {1} 寻路？
+Do you really want to enter wizard mode?	你确定要进入巫师模式吗？
+Do you really want to enter explore mode?	你确定要进入探索模式吗？

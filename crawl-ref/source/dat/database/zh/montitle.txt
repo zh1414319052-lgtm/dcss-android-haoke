@@ -1,0 +1,345 @@
+%%%%
+Agnes title
+
+流浪者艾格尼丝
+%%%%
+Aizul title
+
+失职守卫艾祖尔
+%%%%
+Amaemon title
+
+恶毒的施毒者阿玛蒙
+%%%%
+Antaeus title
+
+安泰俄斯，科库托斯的守护者
+%%%%
+Arachne title
+
+被放逐者阿拉克涅
+%%%%
+Asmodeus title
+
+阿斯摩太，欣嫩谷亲王
+%%%%
+Asterion title
+
+堕落之王阿斯忒里翁
+%%%%
+Azrael title
+
+无尽烈焰阿兹瑞尔
+%%%%
+Bai Suzhen title
+
+白素贞，白蛇娘娘
+%%%%
+Boris title
+
+鲍里斯，生死主宰
+%%%%
+Cassandra title
+
+厄运先知卡珊德拉
+%%%%
+Cerebov title
+
+塞雷博夫，烈焰与钢铁的恶魔领主
+%%%%
+Chuck title
+
+收藏家查克
+%%%%
+Crazy Yiuf title
+
+悟道者疯子伊乌夫
+%%%%
+Dispater title
+
+迪斯帕特，铁城之主
+%%%%
+Dissolution title
+
+溶蚀，吉瓦高阶祭司
+%%%%
+Donald title
+
+冒险者唐纳德
+%%%%
+Dowan title
+
+多万，杜维萨之兄
+%%%%
+Duvessa title
+
+杜维萨，多万之妹
+%%%%
+Edmund title
+
+小埃德蒙
+%%%%
+Ereshkigal title
+
+埃列什基伽勒，塔尔塔罗斯女王
+%%%%
+Erica title
+
+性情火爆的艾丽卡
+%%%%
+Erolcha title
+
+狡诈者埃罗尔查
+%%%%
+Eustachio title
+
+堂皇的尤斯塔基奥
+%%%%
+Fannar title
+
+冷酷无情的法纳尔
+%%%%
+Frances title
+
+弗朗西丝，万魔殿女公爵
+%%%%
+Frederick title
+
+完美无瑕的弗雷德里克
+%%%%
+Gastronok title
+
+笨重的加斯特罗诺克
+%%%%
+Geryon title
+
+革律翁，地狱守门人
+%%%%
+Gloorx Vloq title
+
+格卢尔克斯·弗洛克，黑暗恶魔领主
+%%%%
+Grum title
+
+猎手格鲁姆
+%%%%
+Grunn title
+
+受罚者格伦
+%%%%
+Harold title
+
+饱经风霜的哈罗德
+%%%%
+Ignacio title
+
+伊格纳西奥，剧痛大师
+%%%%
+Ilsuiw title
+
+伊尔苏伊，潮汐女巫
+%%%%
+Ijyb title
+
+好奇者伊吉布
+%%%%
+Jessica title
+
+见习女术士杰西卡
+%%%%
+Jeremiah title
+
+杰里迈亚，巴拉奇梦想家
+%%%%
+Jorgrun title
+
+震地者约尔格伦
+%%%%
+Jory title
+
+染血伯爵乔里
+%%%%
+Joseph title
+
+约瑟夫，一名雇佣兵
+%%%%
+Josephina title
+
+寒冰巫妖约瑟菲娜
+%%%%
+Josephine title
+
+腐朽死灵法师约瑟芬
+%%%%
+Khufu title
+
+不朽法老胡夫
+%%%%
+Kirke title
+
+喀耳刻，神话编织者
+%%%%
+Lodul title
+
+雷霆之洛杜尔
+%%%%
+Lom Lobon title
+
+洛姆·洛邦，禁忌知识恶魔领主
+%%%%
+Louise title
+
+腐化者露易丝
+%%%%
+Maggie title
+
+虚荣的玛吉
+%%%%
+Mara title
+
+玛拉，幻象领主
+%%%%
+Margery title
+
+屠龙者玛格丽
+%%%%
+Maurice title
+
+窃贼莫里斯
+%%%%
+Menkaure title
+
+门卡乌拉，尘埃王子
+%%%%
+Mennas title
+
+梅纳斯，津之圣音
+%%%%
+Mlioglotl title
+
+姆利奥格洛特尔，无形之骇
+%%%%
+Mnoleg title
+
+姆诺莱格，混沌恶魔领主
+%%%%
+Murray title
+
+会说话的恶魔颅骨默里
+%%%%
+Natasha title
+
+娜塔莎，生死侍者
+%%%%
+Nellie title
+
+内莉，全场之星
+%%%%
+Nergalle title
+
+涅尔加莱，堕落者秘史守护者
+%%%%
+Nessos title
+
+神射人马涅索斯
+%%%%
+Nikola title
+
+疯狂发明家尼古拉
+%%%%
+Nobody title
+
+无名氏，未悼亡魂之怨
+%%%%
+Norris title
+
+哲学家诺里斯
+%%%%
+Parghit title
+
+威猛的帕尔吉特
+%%%%
+Pargi title
+
+温顺的帕尔吉
+%%%%
+Pikel title
+
+派克尔，灵魂商人
+%%%%
+Polyphemus title
+
+警觉的牧羊人波吕斐摩斯
+%%%%
+Robin title
+
+强臂罗宾
+%%%%
+Roxanne title
+
+罗克珊，荣休地卜师
+%%%%
+Rupert title
+
+狂野的鲁伯特
+%%%%
+Saint Roka title
+
+弥赛亚圣罗卡
+%%%%
+Sigmund title
+
+可怖的西格蒙德
+%%%%
+Snorg title
+
+贪得无厌的斯诺格
+%%%%
+Sojobo title
+
+僧正坊，天狗女王
+%%%%
+Sonja title
+
+索尼娅，优雅刺客
+%%%%
+Sprozz title
+
+斯普罗兹，奇思妙想的养蜂人
+%%%%
+Terence title
+
+老兵特伦斯
+%%%%
+Tiamat title
+
+提阿玛特，龙主化身
+%%%%
+Urug title
+
+兽人弩炮乌鲁格
+%%%%
+Wiglaf title
+
+炮手矮人威格拉夫
+%%%%
+Vashnia title
+
+精英神射娜迦瓦什尼亚
+%%%%
+Vv title
+
+流亡者维夫
+%%%%
+Xak'krixis title
+
+扎克'克里克西斯，皇家远征炼金术士
+%%%%
+Xtahua title
+
+远古者克塔华
+%%%%
+Zenata title
+
+泽纳塔，舍扎追寻者
+%%%%
