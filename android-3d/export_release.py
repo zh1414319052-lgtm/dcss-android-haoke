@@ -5,6 +5,7 @@ The export template is the standard Release asset created by prepare.py + Gradle
 """
 import hashlib, json, subprocess, sys, zipfile
 from pathlib import Path
+import launcher
 
 root = Path(__file__).resolve().parent.parent
 game = root / 'godot-mobile'
@@ -12,6 +13,7 @@ godot, build, dst = sys.argv[1:]
 apk = Path(dst).resolve()
 assert not apk.exists() and apk.suffix == '.apk' and not apk.is_relative_to(game)
 tpl, = (Path(build) / 'build/outputs/apk/standard/release').glob('*.apk')
+tpl, launcher_assets = launcher.prepare(godot, game, tpl, build)
 preset = game / 'export_presets.cfg'
 raw = preset.read_bytes()
 assert raw.count(b'package/signed=true') == 1
@@ -22,7 +24,7 @@ def digest():
     inputs = {}
     for f in sorted([*game.glob('scripts/*.gd'), *game.glob('shaders/*.gdshader'),
                      *game.glob('scenes/*.tscn'), game/'project.godot', preset,
-                     game/'assets/moonvault/credits.txt', game/'dcss_bridge.gdextension']):
+                     game/'assets/moonvault/credits.txt', game/'dcss_bridge.gdextension',game/'icon.png']):
         data = f.read_bytes()
         inputs[f.relative_to(game).as_posix()] = hashlib.sha256(data).hexdigest()
     return inputs
@@ -48,6 +50,9 @@ finally:
     if digest() != before:
         raise RuntimeError('Source or export preset changed during build.')
 with zipfile.ZipFile(apk) as z, zipfile.ZipFile(tpl) as ref:
+    for filename, sha in launcher_assets.items():
+        assert hashlib.sha256(z.read(filename)).hexdigest()==sha, 'Launcher icon mismatch: '+filename
+    apk.with_suffix('.launcher.json').write_text(json.dumps(launcher_assets,indent=2),encoding='utf8')
     code = [n for n in ref.namelist() if n.endswith('.dex')]
     assert code and all(z.read(n)==ref.read(n) for n in code), 'Missing Android template'
     assert any(b'ExpeditionUpdates' in z.read(n) for n in code)

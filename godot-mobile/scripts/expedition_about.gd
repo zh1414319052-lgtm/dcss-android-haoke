@@ -1,7 +1,7 @@
 extends Control
 ## A read-only view of the installed release, credits and local save contents.
 const Art=preload("res://scripts/ember_art.gd")
-const REPOSITORY:="https://github.com/zh1414319052-lgtm/dcss-android-haoke/tree/v0.34.1-3D.Haoke.2"
+const REPOSITORY:="https://github.com/zh1414319052-lgtm/dcss-android-haoke/tree/v0.34.1-3D.Haoke.3"
 const CREDITS:="res://assets/moonvault/credits.txt"
 const PAGE_SIZE:=3550
 var lobby:Control

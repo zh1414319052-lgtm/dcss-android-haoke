@@ -15,7 +15,7 @@ Set `ANDROID_HOME`, `JAVA_HOME` and `GODOT` to your installed SDK, JDK and Godot
 
 ```powershell
 $src = (Get-Location).Path
-$work = Join-Path $env:TEMP 'Ember3D-build-62'
+$work = Join-Path $env:TEMP 'Ember3D-build-63'
 $tpl = Join-Path $env:APPDATA 'Godot/export_templates/4.7.2.stable/android_source.zip'
 python android-3d/compile_core.py $env:ANDROID_HOME "$work/core" --install
 python android-3d/prepare.py $tpl "$work/template"
@@ -50,3 +50,4 @@ The unsigned output contains the two DCSS shared libraries, the engine, the Godo
 | zlib | 1229e39b4db7cd6718ee0a5dc0c3c0454a42ada3 |
 
 These are materialized files, not submodule pointers. See the license files in the component directories and `crawl-ref/docs/license/`. The primary license and contributor credits are in the root `LICENSE` and `crawl-ref/CREDITS.txt`. The asset catalog records production sources, including attribution for adapted meshes. Only the game-ready derivatives and the project's own authoring files are distributed here.
+The export script uses the SDK's Build Tools 36.0.0 aapt2 and Godot to bind launcher and splash resources from `godot-mobile/icon.png`. Keep `launcher.py` and `launcher_icons.gd` alongside the export script. This also works when the release resource optimizer shortens drawable paths.
