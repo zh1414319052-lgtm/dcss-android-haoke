@@ -77,6 +77,12 @@
 #include "viewchar.h"
 #include "view.h"
 #include "wizard-option-type.h"
+#ifdef TARGET_OS_WINDOWS
+# include <windows.h>
+#endif
+#ifdef TARGET_OS_MACOSX
+# include <CoreFoundation/CoreFoundation.h>
+#endif
 #ifdef USE_TILE
 #include "tilepick.h"
 #include "rltiles/tiledef-player.h"
@@ -96,7 +102,7 @@ extern char **NXArgv;
 #include <unistd.h>
 #endif
 
-#ifdef __ANDROID__
+#if defined(__ANDROID__) && !defined(USE_HAOKE_BRIDGE)
 #include "SDL_system.h"
 #endif
 
@@ -904,6 +910,17 @@ const vector<GameOption*> game_options::build_options_list()
              {"glyph", "glyphs"},
              {"glyphs", "glyphs"},
              {"hybrid", "hybrid"}}),
+        new MultipleChoiceGameOption<string>(
+            SIMPLE_NAME(haoke_view_mode),
+            "",
+            {{"", ""},
+             {"pixel", "pixel"},
+             {"2d", "pixel"},
+             {"hd2d", "hd2d"},
+             {"hd", "hd2d"},
+             {"iso25d", "iso25d"},
+             {"2.5d", "iso25d"},
+             {"iso", "iso25d"}}),
         new ListGameOption<string>(SIMPLE_NAME(tile_layout_priority),
             split_string(",", "minimap, inventory, command, "
                               "spell, ability, monster")),
@@ -2389,16 +2406,81 @@ void read_init_file(bool runscripts)
     Options.basefilename = base_file_name;
     Options.line_num     = -1;
 
-#ifdef __ANDROID__
     if (Options.language_option.empty())
     {
+        // Auto-detect ONLY the system primary preferred language (index [0]):
+        // zh* -> Simplified Chinese ("zh"), all other primary locales -> English ("en").
+        bool primary_is_zh = false;
+#ifdef __ANDROID__
         const char *sys_lang = getenv("DCSS_SYSTEM_LANG");
-        if (sys_lang && strcmp(sys_lang, "zh") == 0)
-            Options.read_option_line("language = zh", false);
-        else
-            Options.read_option_line("language = en", false);
-    }
+        if (sys_lang && (strncmp(sys_lang, "zh", 2) == 0 || strncmp(sys_lang, "ZH", 2) == 0))
+            primary_is_zh = true;
+#elif defined(TARGET_OS_WINDOWS)
+        typedef BOOL (WINAPI *PFN_GetUserPreferredUILanguages)(DWORD, PULONG, PZZWSTR, PULONG);
+        HMODULE hKernel = GetModuleHandleA("kernel32.dll");
+        PFN_GetUserPreferredUILanguages pfnGetPrefs = hKernel
+            ? reinterpret_cast<PFN_GetUserPreferredUILanguages>(
+                GetProcAddress(hKernel, "GetUserPreferredUILanguages"))
+            : nullptr;
+        bool checked_pref = false;
+        if (pfnGetPrefs)
+        {
+            ULONG num_langs = 0;
+            ULONG buf_len = 0;
+            // MUI_LANGUAGE_NAME == 0x8
+            if (pfnGetPrefs(0x8, &num_langs, nullptr, &buf_len) && buf_len > 2)
+            {
+                vector<WCHAR> buf(buf_len + 2, 0);
+                if (pfnGetPrefs(0x8, &num_langs, buf.data(), &buf_len) && num_langs > 0)
+                {
+                    // Inspect strictly index [0] (the first null-terminated language tag)
+                    WCHAR c0 = buf[0];
+                    WCHAR c1 = buf[1];
+                    if ((c0 == L'z' || c0 == L'Z') && (c1 == L'h' || c1 == L'H'))
+                        primary_is_zh = true;
+                    checked_pref = true;
+                }
+            }
+        }
+        if (!checked_pref)
+        {
+            LANGID lid = GetUserDefaultUILanguage();
+            if (PRIMARYLANGID(lid) == LANG_CHINESE)
+                primary_is_zh = true;
+        }
+#elif defined(TARGET_OS_MACOSX)
+        CFArrayRef langs = CFLocaleCopyPreferredLanguages();
+        if (langs)
+        {
+            if (CFArrayGetCount(langs) > 0)
+            {
+                CFStringRef first = static_cast<CFStringRef>(CFArrayGetValueAtIndex(langs, 0));
+                if (first)
+                {
+                    char tag[32] = {0};
+                    if (CFStringGetCString(first, tag, sizeof(tag), kCFStringEncodingUTF8))
+                    {
+                        if ((tag[0] == 'z' || tag[0] == 'Z') && (tag[1] == 'h' || tag[1] == 'H'))
+                            primary_is_zh = true;
+                    }
+                }
+            }
+            CFRelease(langs);
+        }
+#else
+        const char *env_lang = getenv("LC_ALL");
+        if (!env_lang || !env_lang[0])
+            env_lang = getenv("LC_MESSAGES");
+        if (!env_lang || !env_lang[0])
+            env_lang = getenv("LANG");
+        if (env_lang && (env_lang[0] == 'z' || env_lang[0] == 'Z')
+            && (env_lang[1] == 'h' || env_lang[1] == 'H'))
+        {
+            primary_is_zh = true;
+        }
 #endif
+        Options.read_option_line(primary_is_zh ? "language = zh" : "language = en", false);
+    }
 
 #ifdef DEBUG_DIAGNOSTICS
     vector<string> modified;
@@ -4730,7 +4812,7 @@ void get_system_environment()
         SysEnv.crawl_dir = SAVE_DIR_PATH;
 #endif
 
-#ifdef __ANDROID__
+#if defined(__ANDROID__) && !defined(USE_HAOKE_BRIDGE)
     if (SysEnv.crawl_dir.empty())
     {
         SysEnv.crawl_dir = SDL_AndroidGetExternalStoragePath();

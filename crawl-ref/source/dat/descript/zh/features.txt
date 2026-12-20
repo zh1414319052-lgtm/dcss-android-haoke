@@ -1099,14 +1099,9 @@ A slimy stone staircase leading down
 
 {{
     if you.god() == "Jiyva" then
-        return "It is slick with slippery slime, but that is no obstacle for one " ..
-               "such as yourself who has embraced the way of all slime."
+        return "上面覆盖着湿滑的黏液，但对于已经拥抱史莱姆之道的你而言毫无阻碍。"
     else
-        return "It is slick with slippery slime which will make it impossible " ..
-               "for you to climb back up again until the power ruling this place " ..
-               "is destroyed (or you choose to join it). However, being coated in " ..
-               "this slime will greatly increase your HP and MP regenaration for " ..
-               "short while afterward."
+        return "上面覆盖着极度湿滑的黏液，在摧毁统治此处的力量（或选择归顺它）之前，你将无法由此攀爬返回。不过，沾染这种黏液后短时间内你的生命与魔力回复速度会大幅提升。"
     end
 }}
 %%%%
@@ -1116,12 +1111,9 @@ A slimy stone staircase leading up
 
 {{
     if you.god() == "Jiyva" then
-        return "It is slick with slippery slime, but that is no obstacle for one " ..
-               "such as yourself who has embraced the way of all slime."
+        return "上面覆盖着湿滑的黏液，但对于已经拥抱史莱姆之道的你而言毫无阻碍。"
     else
-        return "It is slick with slippery slime, making it impossible for you to " ..
-               "climb until the power ruling this place is destroyed (or you choose " ..
-               "to join it)."
+        return "上面覆盖着极度湿滑的黏液，在摧毁统治此处的力量（或选择归顺它）之前，你无法由此向上攀爬。"
     end
 }}
 %%%%

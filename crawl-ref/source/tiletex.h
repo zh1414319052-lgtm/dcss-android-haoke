@@ -76,6 +76,7 @@ public:
     virtual ~ImageManager();
 
     bool load_textures(bool need_mips);
+    bool reload_textures();
     void unload_textures();
     inline const tile_info &tile_def_info(tile_def tile) const;
     const TilesTexture &get_texture(TextureID t) const;
@@ -84,6 +85,7 @@ public:
 private:
     // XX just use vector??
     FixedVector<TilesTexture, TEX_MAX> m_textures;
+    bool m_need_mips = false;
 };
 
 // TODO: This function should be moved elsewhere (where?) and called by

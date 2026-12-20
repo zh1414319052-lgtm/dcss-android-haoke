@@ -109,6 +109,16 @@ class ShapeBuffer : public VertBuffer
 public:
     ShapeBuffer();
     void add(float sx, float sy, float ex, float ey, const VColour &c);
+    void add_gradient(float sx, float sy, float ex, float ey,
+                      const VColour &top_col, const VColour &bot_col);
+    void add_rounded_rect(float sx, float sy, float ex, float ey, float radius,
+                          const VColour &top_col, const VColour &bot_col);
+    void add_rounded_border(float sx, float sy, float ex, float ey, float radius,
+                            float thickness, const VColour &top_col, const VColour &bot_col);
+    void add_glass_card(float sx, float sy, float ex, float ey, float radius,
+                        const VColour &fill_top, const VColour &fill_bot,
+                        const VColour &border_top, const VColour &border_bot,
+                        bool with_shadow = true, bool with_sheen = true);
 };
 
 class LineBuffer : public VertBuffer

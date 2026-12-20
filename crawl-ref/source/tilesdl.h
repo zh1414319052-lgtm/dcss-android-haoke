@@ -186,6 +186,7 @@ public:
 
     void maybe_redraw_screen();
     void render_current_regions();
+    void render_haoke_menu_backdrop(bool force = false);
 
     void place_cursor(cursor_type type, const coord_def &gc);
     void clear_text_tags(text_tag_type type);
@@ -208,6 +209,7 @@ public:
     bool fonts_initialized();
 
     FontWrapper* get_crt_font() const { return m_crt_font; }
+    FontWrapper* get_title_font() const { return m_title_font ? m_title_font : m_crt_font; }
     FontWrapper* get_msg_font() const { return m_msg_font; }
     FontWrapper* get_stat_font() const { return m_stat_font; }
     FontWrapper* get_tip_font() const { return m_tip_font; }
@@ -290,6 +292,7 @@ protected:
     };
     vector<font_info> m_fonts;
     FontWrapper* m_crt_font = nullptr;
+    FontWrapper* m_title_font = nullptr;
     FontWrapper* m_msg_font = nullptr;
     FontWrapper* m_stat_font = nullptr;
     FontWrapper* m_tip_font = nullptr;

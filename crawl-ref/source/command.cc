@@ -88,7 +88,7 @@ static const char *features[] =
 static string _get_version_information()
 {
     if (zh_ui_active())
-        return string("当前版本：<w>地牢爬行石汤 ") + Version::Long + "（浩科 2.5D 汉化重制版）</w>";
+        return string("当前版本：<w>地牢爬行石汤 ") + Version::Long + "（浩科 3D 汉化重制版）</w>";
     string result = string("This is <w>" CRAWL " ") + Version::Long
         + " (" CRAWL_BUILD_NAME ")</w>";
     return result;
@@ -856,7 +856,7 @@ static void _add_formatted_help_menu(column_composer &cols)
             "按下以下按键可查看对应模块的详细说明（双指可上下滚动）：\n\n"
             "<w>?</w>    : 命令快捷键一览\n"
             "<w>^</w>    : 3 分钟快速上手指南\n"
-            "<w>T</w>    : 2.5D 图块与手机触屏说明\n"
+            "<w>T</w>    : 3D 场景与手机触屏说明\n"
             "<w>%</w>    : 种族技能资质表\n"
             "<w>/</w>    : 查询怪物 / 物品 / 法术图鉴\n"
             "<w>Q</w>    : 常见问题（FAQ）\n"
@@ -880,10 +880,10 @@ static void _add_formatted_help_menu(column_composer &cols)
         cols.add_formatted(
             0,
 #ifdef __ANDROID__
-            "\n<h>安卓 2.5D 触屏快捷操作\n"
+            "\n<h>安卓 3D 触屏快捷操作\n"
             "<w>返回键</w> : 等同于 Esc 返回/关闭弹窗\n"
             "<w>音量键</w> : 放大或缩小地牢与小地图视野\n"
-            "左下摇杆：已按 2.5D 视角校准，推哪走哪。\n"
+            "左下摇杆：已按 3D 视角自动校准，按住连续流畅行走。\n"
             "长按目标：等效于鼠标右键查看怪物/物品详情。\n"
             "双指滑动：上下滚动菜单、帮助与长文本。\n"
             "键盘按钮：随时展开或收起底部虚拟键盘。\n"
@@ -984,7 +984,7 @@ static void _add_formatted_keyhelp(column_composer &cols)
         cols.add_formatted(
                 0,
                 "<h>一、移动与攻击（双指可上下滚动查看全部）\n"
-                "可直接用左下角 8 向摇杆或点击 2.5D 地砖移动与攻击，也可使用小键盘 / vi 键：\n");
+                "可直接用左下角 8 向摇杆或点击 3D 地砖移动与攻击，也可使用小键盘 / vi 键：\n");
 
         _add_insert_commands(cols, 0, "        <w>7 8 9       % % %</w>",
                              { CMD_MOVE_UP_LEFT, CMD_MOVE_UP, CMD_MOVE_UP_RIGHT });
@@ -1731,11 +1731,11 @@ static int _get_help_section(int section, formatted_string &header_out, formatte
             if (zh_ui_active())
             {
                 text_out = formatted_string::parse_string(
-                    "<yellow>图块界面与安卓 2.5D 触屏操作指南</yellow>\n\n"
+                    "<yellow>3D 场景与安卓触屏操作指南</yellow>\n\n"
                     "<h>一、手机触屏快捷操作</h>\n"
-                    "  • <w>左下角 8 向摇杆</w>：已按 2.5D 斜俯视角自动校准，推正上即向屏幕正上移动，\n"
-                    "    长按可连续行走，点击摇杆中心原地等待一回合。\n"
-                    "  • <w>点击 2.5D 菱形地砖</w>：点空地自动寻路前往；点相邻怪物直接发起攻击；\n"
+                    "  • <w>左下角 8 向摇杆</w>：已按 3D 斜俯视角自动校准，推正上即向屏幕正上移动，\n"
+                    "    长按可触发真实 3D 连续行走，点击摇杆中心原地等待一回合。\n"
+                    "  • <w>点击 3D 地砖</w>：点空地平滑连续寻路前往；点相邻怪物直接发起攻击；\n"
                     "    点脚下楼梯自动上下楼，点脚下物品直接拾取。\n"
                     "  • <w>脚印按钮</w>（自动探索 <w>o</w>）：一键自动探索本层未知区域并拾取战利品。\n"
                     "  • <w>篝火按钮</w>（休息恢复 <w>5</w>）：安全原地回满生命与魔力。\n"

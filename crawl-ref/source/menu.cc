@@ -723,14 +723,15 @@ public:
         // assumes an open object
         if (using_template)
         {
-            tiles.json_write_string("more", text_for_scrollable);
-            tiles.json_write_string("alt_more", text_for_unscrollable);
+            tiles.json_write_string("more", zh_ui_active() ? zh_translate_text(text_for_scrollable) : text_for_scrollable);
+            tiles.json_write_string("alt_more", zh_ui_active() ? zh_translate_text(text_for_unscrollable) : text_for_unscrollable);
         }
         else
         {
             const string shown_more = get_text().to_colour_string(LIGHTGRAY);
-            tiles.json_write_string("more", shown_more);
-            tiles.json_write_string("alt_more", shown_more);
+            const string out_more = zh_ui_active() ? zh_translate_text(shown_more) : shown_more;
+            tiles.json_write_string("more", out_more);
+            tiles.json_write_string("alt_more", out_more);
         }
     }
 #endif
@@ -745,7 +746,10 @@ private:
 class UIMenuPopup : public ui::Popup
 {
 public:
-    UIMenuPopup(shared_ptr<Widget> child, Menu *menu) : ui::Popup(child), m_menu(menu) {};
+    UIMenuPopup(shared_ptr<Widget> child, Menu *menu) : ui::Popup(child), m_menu(menu)
+    {
+        set_expand_width(true);
+    };
     virtual ~UIMenuPopup() {};
 
     int _calc_columns(int mw) const;
@@ -1066,8 +1070,7 @@ void UIMenu::pack_buffers()
     m_text_buf.clear();
     m_line_buf.clear();
 
-    const VColour selected_colour(50, 50, 10, 255);
-    const VColour header_div_colour(64, 64, 64, 200);
+    const VColour header_div_colour(226, 188, 112, 132);
 
     if (!item_info.size())
         return;
@@ -1106,10 +1109,10 @@ void UIMenu::pack_buffers()
                 // sorted by texture first, e.g. you can never draw
                 // a dungeon tile over a monster tile.
                 const auto tex = get_tile_texture(tile.tile);
-                m_tile_buf[tex].add(tile.tile, entry_x + item_pad, ty, 0, 0, false, tile.ymax, 1, 1);
+                m_tile_buf[tex].add(tile.tile, entry_x + item_pad + 4, ty, 0, 0, false, tile.ymax, 1, 1);
             }
 
-            const int text_indent = m_draw_tiles ? 38 : 0;
+            const int text_indent = m_draw_tiles ? 42 : 6;
             int text_sx = entry_x + text_indent + item_pad;
             int text_sy = entry.y + (entry_h - m_font_entry->char_height())/2;
 
@@ -1139,35 +1142,43 @@ void UIMenu::pack_buffers()
             m_text_buf.add(split, text_sx, text_sy);
         }
 
-        if (!m_menu->is_set(MF_NOSELECT))
+        if (!m_menu->is_set(MF_NOSELECT) && !entry.heading)
         {
             bool hovered = i == m_hover_idx
-                && !entry.heading
                 && me->hotkeys_count() > 0;
+            const float rx0 = static_cast<float>(entry_x + 2);
+            const float ry0 = static_cast<float>(entry.y + 1);
+            const float rx1 = static_cast<float>(entry_ex - 2);
+            const float ry1 = static_cast<float>(entry.y + entry_h - 1);
 
             if (me->selected() && !m_menu->is_set(MF_QUIET_SELECT))
             {
-                // draw a highlighted background on selected entries (usually only
-                // multiselect menus), overriding hover background
-                m_shape_buf.add(entry_x, entry.y,
-                        entry_ex, entry.y+entry_h, selected_colour);
+                m_shape_buf.add_glass_card(rx0, ry0, rx1, ry1, 8.0f,
+                                           VColour(104, 78, 30, 212),
+                                           VColour(58, 42, 16, 224),
+                                           VColour(250, 216, 132, 232),
+                                           VColour(182, 136, 54, 188),
+                                           false, true);
             }
             else if (hovered)
             {
-                // draw the regular hover background
-                const VColour hover_bg = m_mouse_pressed ?
-                    VColour(0, 0, 0, 255) : VColour(255, 255, 255, 25);
-                m_shape_buf.add(entry_x, entry.y,
-                        entry_ex, entry.y+entry_h, hover_bg);
+                const VColour f_top = m_mouse_pressed ? VColour(122, 88, 34, 224) : VColour(44, 54, 78, 212);
+                const VColour f_bot = m_mouse_pressed ? VColour(74, 52, 20, 232) : VColour(24, 32, 48, 220);
+                m_shape_buf.add_glass_card(rx0, ry0, rx1, ry1, 8.0f,
+                                           f_top, f_bot,
+                                           VColour(242, 204, 122, 220),
+                                           VColour(162, 122, 54, 152),
+                                           false, true);
             }
-
-            // draw a line around any hovered entry
-            if (hovered)
+            else if (me->hotkeys_count() > 0 && entry_h >= 24)
             {
-                const VColour mouse_colour = m_mouse_pressed ?
-                    VColour(34, 34, 34, 255) : VColour(255, 255, 255, 51);
-                m_line_buf.add_square(entry_x + 1, entry.y + 1,
-                        entry_x+col_width, entry.y+entry_h, mouse_colour);
+                // Subtle Obsidian-Slate card base for clickable items (Inventory/Spells/Skills/Abilities)
+                m_shape_buf.add_rounded_rect(rx0, ry0, rx1, ry1, 8.0f,
+                                             VColour(20, 28, 44, 124),
+                                             VColour(13, 19, 32, 138));
+                m_shape_buf.add_rounded_border(rx0, ry0, rx1, ry1, 8.0f, 1.0f,
+                                               VColour(210, 174, 102, 52),
+                                               VColour(120, 94, 48, 34));
             }
         }
     }
@@ -1186,6 +1197,9 @@ Menu::Menu(int _flags, const string& tagname, KeymapContext kmc)
     m_ui.menu = make_shared<UIMenu>(this);
     m_ui.scroller = make_shared<UIMenuScroller>();
     m_ui.title = make_shared<Text>();
+#ifdef USE_TILE_LOCAL
+    m_ui.title->set_font(tiles.get_title_font());
+#endif
     m_ui.more = make_shared<UIMenuMore>();
     m_ui.more->set_visible(false);
     m_ui.vbox = make_shared<Box>(Widget::VERT);
@@ -3435,7 +3449,8 @@ void Menu::webtiles_write_title() const
 {
     // the title object only exists for backwards compatibility
     tiles.json_open_object("title");
-    tiles.json_write_string("text", _webtiles_title.to_colour_string(LIGHTGRAY));
+    const string raw_title = _webtiles_title.to_colour_string(LIGHTGRAY);
+    tiles.json_write_string("text", zh_ui_active() ? zh_translate_text(raw_title) : raw_title);
     tiles.json_close_object("title");
 }
 
@@ -3468,7 +3483,10 @@ void Menu::webtiles_write_item(const MenuEntry* me) const
     tiles.json_open_object();
 
     if (me)
-        tiles.json_write_string("text", me->get_text());
+    {
+        const string raw_txt = me->get_text();
+        tiles.json_write_string("text", zh_ui_active() ? zh_translate_text(raw_txt) : raw_txt);
+    }
     else
     {
         tiles.json_write_string("text", "");

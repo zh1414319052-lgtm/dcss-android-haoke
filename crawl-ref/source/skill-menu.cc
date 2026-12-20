@@ -32,7 +32,13 @@
  #include "tilepick.h"
  #include "tilereg-crt.h"
 #endif
+#ifdef USE_TILE_LOCAL
+ #include "outer-menu.h"
+ #include "tilesdl.h"
+ #include "windowmanager.h"
+#endif
 #include "ui.h"
+#include "zh-ui.h"
 #include "unwind.h"
 
 using namespace ui;
@@ -553,18 +559,26 @@ string SkillMenuSwitch::get_help()
     switch (m_state)
     {
     case SKM_MODE_AUTO:
-        return "In automatic mode, skills are trained as you use them.";
+        return zh_ui_active()
+            ? "自动模式：技能会随你的实战使用自动分配经验。"
+            : "In automatic mode, skills are trained as you use them.";
     case SKM_MODE_MANUAL:
-        return "In manual mode, experience is spread evenly across all "
+        return zh_ui_active()
+            ? "手动模式：经验值会平均分配到所有已开启的技能上。"
+            : "In manual mode, experience is spread evenly across all "
                 "activated skills.";
     case SKM_DO_PRACTISE:
         if (skm.is_set(SKMF_SIMPLE))
             return hints_skills_info();
+        else if (zh_ui_active())
+            return "点击或按对应字母键开关技能修炼；标有「<darkgrey>-</darkgrey>」的技能不会获得经验。";
         else
             return "Press the letter of a skill to choose whether you want to "
                    "practise it. Skills marked with '<darkgrey>-</darkgrey>' "
                    "will not be trained.";
     case SKM_DO_FOCUS:
+        if (zh_ui_active())
+            return "点击或按对应字母键在 <darkgrey>关闭(-)</darkgrey>、修炼(+) 与 <white>专注(*)</white> 间切换；专注技能获得双倍权重。";
         return "Press the letter of a skill to cycle between "
                "<darkgrey>disabled</darkgrey> (<darkgrey>-</darkgrey>), "
                "enabled (+) and <white>focused</white> (<white>*</white>). "
@@ -594,9 +608,16 @@ string SkillMenuSwitch::get_help()
                 causes.push_back("the Charlatan's Orb");
             if (you.form == transformation::walking_scroll)
                 causes.push_back("scribal knowledge");
-            result = "Skills enhanced by "
-                     + comma_separated_line(causes.begin(), causes.end())
-                     + " are in <green>green</green>.";
+            if (zh_ui_active())
+            {
+                result = "受联动训练/护符/神恩加成的技能以<green>绿色</green>标出。";
+            }
+            else
+            {
+                result = "Skills enhanced by "
+                         + comma_separated_line(causes.begin(), causes.end())
+                         + " are in <green>green</green>.";
+            }
         }
 
         if (skm.is_set(SKMF_REDUCED))
@@ -610,9 +631,16 @@ string SkillMenuSwitch::get_help()
                 causes.push_back("the Bane of the Dilettante");
             if (!result.empty())
                 result += " ";
-            result += "Skills reduced by "
-                      + comma_separated_line(causes.begin(), causes.end())
-                      + " are in <magenta>magenta</magenta>.";
+            if (zh_ui_active())
+            {
+                result += "受减益惩罚影响的技能以<magenta>洋红</magenta>标出。";
+            }
+            else
+            {
+                result += "Skills reduced by "
+                          + comma_separated_line(causes.begin(), causes.end())
+                          + " are in <magenta>magenta</magenta>.";
+            }
         }
 
         if (!result.empty())
@@ -621,15 +649,21 @@ string SkillMenuSwitch::get_help()
     case SKM_VIEW_TRAINING:
         if (skm.is_set(SKMF_SIMPLE))
             return hints_skill_training_info();
+        else if (zh_ui_active())
+            return "每项技能分配到的经验值百分比以<brown>暖金色</brown>显示。\n";
         else
             return "The percentage of incoming experience used"
                    " to train each skill is in <brown>brown</brown>.\n";
     case SKM_VIEW_TARGETS:
         if (skm.is_set(SKMF_SIMPLE))
             return hints_skill_targets_info();
+        else if (zh_ui_active())
+            return "当前已设定的各技能修炼目标。\n";
         else
             return "The current training targets, if any.\n";
     case SKM_VIEW_PROGRESS:
+        if (zh_ui_active())
+            return "各技能距离升至下一级的当前进度百分比以<cyan>青色</cyan>显示。\n";
         return "The percentage of the progress done before reaching next "
                "level is in <cyan>cyan</cyan>.\n";
     case SKM_VIEW_COST:
@@ -637,6 +671,14 @@ string SkillMenuSwitch::get_help()
         if (skm.is_set(SKMF_SIMPLE))
             return hints_skill_costs_info();
 
+        if (zh_ui_active())
+        {
+            string result = "提升各技能的相对经验消耗以<cyan>青色</cyan>显示";
+            if (skm.is_set(SKMF_MANUAL))
+                result += "（若有手册加成则为<lightred>亮红</lightred>）";
+            result += "。\n";
+            return result;
+        }
         string result =
                "The relative cost of raising each skill is in "
                "<cyan>cyan</cyan>";
@@ -654,6 +696,29 @@ string SkillMenuSwitch::get_help()
 
 string SkillMenuSwitch::get_name(skill_menu_state state)
 {
+    if (zh_ui_active())
+    {
+        switch (state)
+        {
+        case SKM_MODE_AUTO:      return "自动";
+        case SKM_MODE_MANUAL:    return "手动";
+        case SKM_DO_PRACTISE:    return "修炼";
+        case SKM_DO_FOCUS:       return "专精";
+        case SKM_SHOW_DEFAULT:   return "常用";
+        case SKM_SHOW_ALL:       return "全部技能";
+        case SKM_LEVEL_ENHANCED:
+            return (skm.is_set(SKMF_ENHANCED) && skm.is_set(SKMF_REDUCED)) ? "修正值" :
+                   skm.is_set(SKMF_ENHANCED) ? "加成后" : "减益后";
+        case SKM_LEVEL_NORMAL:   return "基础等级";
+        case SKM_VIEW_TRAINING:  return "修炼占比";
+        case SKM_VIEW_TARGETS:   return "目标";
+        case SKM_VIEW_PROGRESS:  return "进度";
+        case SKM_VIEW_POINTS:    return "点数";
+        case SKM_VIEW_NEW_LEVEL: return "预计等级";
+        case SKM_VIEW_COST:      return "经验开销";
+        default: break;
+        }
+    }
     switch (state)
     {
     case SKM_MODE_AUTO:      return "auto";
@@ -1339,7 +1404,7 @@ void SkillMenu::init_switches()
     SkillMenuSwitch* sw;
     if (!you.has_mutation(MUT_DISTRIBUTED_TRAINING))
     {
-        sw = new SkillMenuSwitch("mode", '/');
+        sw = new SkillMenuSwitch(zh_ui_active() ? "模式" : "mode", '/');
         m_switches[SKM_MODE] = sw;
         sw->add(SKM_MODE_AUTO);
         if (!is_set(SKMF_SPECIAL) && !is_set(SKMF_SIMPLE))
@@ -1350,7 +1415,7 @@ void SkillMenu::init_switches()
         sw->set_id(SKM_MODE);
         add_item(sw, sw->size(), m_pos);
 
-        sw = new SkillMenuSwitch("skill", '|');
+        sw = new SkillMenuSwitch(zh_ui_active() ? "模式" : "skill", '|');
         m_switches[SKM_DO] = sw;
         if (!is_set(SKMF_EXPERIENCE)
             && (is_set(SKMF_SIMPLE) || Options.skill_focus != SKM_FOCUS_ON))
@@ -1366,7 +1431,7 @@ void SkillMenu::init_switches()
         sw->set_id(SKM_DO);
         add_item(sw, sw->size(), m_pos);
 
-        sw = new SkillMenuSwitch("skills", '*');
+        sw = new SkillMenuSwitch(zh_ui_active() ? "技能" : "skills", '*');
         m_switches[SKM_SHOW] = sw;
         sw->add(SKM_SHOW_DEFAULT);
         if (!is_set(SKMF_SIMPLE))
@@ -1382,7 +1447,7 @@ void SkillMenu::init_switches()
 
     if (is_set(SKMF_CHANGED))
     {
-        sw = new SkillMenuSwitch("level", '_');
+        sw = new SkillMenuSwitch(zh_ui_active() ? "等级" : "level", '_');
         m_switches[SKM_LEVEL] = sw;
         sw->add(SKM_LEVEL_ENHANCED);
         sw->add(SKM_LEVEL_NORMAL);
@@ -1446,30 +1511,32 @@ void SkillMenu::refresh_button_row()
     const string helpstring = "[<yellow>?</yellow>] ";
     const string azstring = "[<yellow>a</yellow>-<yellow>z</yellow>] ";
 
-    string legend = is_set(SKMF_SIMPLE) ? "Skill descriptions" : "Help";
+    string legend = is_set(SKMF_SIMPLE)
+        ? (zh_ui_active() ? "技能说明" : "Skill descriptions")
+        : (zh_ui_active() ? "帮助" : "Help");
     string midlegend = "";
     string clearlegend = "";
     if (is_set(SKMF_HELP))
     {
-        legend = is_set(SKMF_SIMPLE) ? "Return to skill selection"
-                 : "<w>Help</w>";
-        midlegend = azstring + "skill descriptions";
+        legend = is_set(SKMF_SIMPLE) ? (zh_ui_active() ? "返回技能选择" : "Return to skill selection")
+                 : (zh_ui_active() ? "<w>帮助</w>" : "<w>Help</w>");
+        midlegend = azstring + (zh_ui_active() ? "查看技能详情" : "skill descriptions");
     }
     else if (!is_set(SKMF_SIMPLE) && get_state(SKM_VIEW) == SKM_VIEW_TARGETS)
     {
         if (is_set(SKMF_SET_TARGET))
         {
-            midlegend = azstring + "set skill target";
-            clearlegend = "[<yellow>-</yellow>] clear selected target";
+            midlegend = azstring + (zh_ui_active() ? "设定技能目标" : "set skill target");
+            clearlegend = zh_ui_active() ? "[<yellow>-</yellow>] 清除选中目标" : "[<yellow>-</yellow>] clear selected target";
         }
         else
         {
-            midlegend = "[<yellow>=</yellow>] set a skill target";
-            clearlegend = "[<yellow>-</yellow>] clear all targets";
+            midlegend = zh_ui_active() ? "[<yellow>=</yellow>] 设定技能目标" : "[<yellow>=</yellow>] set a skill target";
+            clearlegend = zh_ui_active() ? "[<yellow>-</yellow>] 清除全部目标" : "[<yellow>-</yellow>] clear all targets";
         }
     }
     else if (!you.has_mutation(MUT_DISTRIBUTED_TRAINING)) // SKM_VIEW_TARGETS unavailable for Gn
-        midlegend = "[<yellow>=</yellow>] set a skill target";
+        midlegend = zh_ui_active() ? "[<yellow>=</yellow>] 设定技能目标" : "[<yellow>=</yellow>] set a skill target";
 
     m_help_button->set_text(helpstring + legend);
     m_middle_button->set_text(midlegend);
@@ -1505,7 +1572,9 @@ void SkillMenu::set_default_help()
     string text;
     if (is_set(SKMF_EXPERIENCE))
     {
-        text = "Select the skills you want to be trained. "
+        text = zh_ui_active()
+            ? "选择你希望注入经验的技能；选中技能将提升至<cyan>青色</cyan>所示等级。"
+            : "Select the skills you want to be trained. "
                "The chosen skills will be raised to the level shown in "
                "<cyan>cyan</cyan>.";
     }
@@ -1519,10 +1588,14 @@ void SkillMenu::set_default_help()
         if (get_state(SKM_LEVEL) == SKM_LEVEL_ENHANCED)
             text += m_switches[SKM_LEVEL]->get_help() + " ";
         else
-            text += "The species aptitude is in <white>white</white>. ";
+            text += zh_ui_active()
+                ? "种族资质以<white>白色</white>显示。"
+                : "The species aptitude is in <white>white</white>. ";
 
         if (is_set(SKMF_MANUAL))
-            text += "Bonus from skill manuals is in <lightred>red</lightred>. ";
+            text += zh_ui_active()
+                ? "技能手册加成以<lightred>红色</lightred>显示。"
+                : "Bonus from skill manuals is in <lightred>red</lightred>. ";
     }
 
     m_help->set_text(text);
@@ -1812,6 +1885,829 @@ bool UISkillMenu::on_event(const Event& ev)
 }
 #endif
 
+#ifdef USE_TILE_LOCAL
+static void _prompt_skill_target_card(skill_type sk)
+{
+    const string sk_zh = zh_ui_active() ? zh_translate_text(skill_name(sk)) : skill_name(sk);
+    const int cur_target = you.get_training_target(sk);
+    string input_buf = cur_target > 0 ? _format_skill_target(cur_target) : "";
+    bool done = false;
+
+    auto vbox = make_shared<Box>(Widget::VERT);
+    vbox->set_cross_alignment(Widget::STRETCH);
+
+    auto title_txt = make_shared<Text>();
+    title_txt->set_font(tiles.get_title_font());
+    title_txt->set_wrap_text(true);
+    title_txt->set_text(formatted_string::parse_string(make_stringf(
+        "<yellow>%s · %s</yellow>",
+        zh_ui_active() ? "设定修炼目标" : "Set Skill Target",
+        sk_zh.c_str())));
+
+    auto status_txt = make_shared<Text>();
+    status_txt->set_wrap_text(true);
+    auto update_status = [&](const string &warn = "") {
+        string disp = input_buf.empty()
+            ? (zh_ui_active() ? "无目标 (0)" : "None (0)")
+            : input_buf;
+        string s = make_stringf("%s<white>%s</white>",
+            zh_ui_active() ? "目标等级（上限 27.0）：" : "Target level (max 27.0): ",
+            disp.c_str());
+        if (!warn.empty())
+            s += "\n<lightred>" + warn + "</lightred>";
+        status_txt->set_text(formatted_string::parse_string(s));
+    };
+    update_status();
+
+    auto hdr_box = make_shared<Box>(Widget::VERT);
+    hdr_box->set_cross_alignment(Widget::STRETCH);
+    hdr_box->add_child(title_txt);
+    status_txt->set_margin_for_sdl(6, 0, 0, 0);
+    hdr_box->add_child(status_txt);
+
+    auto hdr_card = make_shared<GlassPanel>(hdr_box, 14, 12, true, 12.0f);
+    hdr_card->set_margin_for_sdl(0, 0, 12, 0);
+    vbox->add_child(hdr_card);
+
+    auto preset_grid = make_shared<Grid>();
+    preset_grid->stretch_h = true;
+    const int presets[] = { 0, 50, 80, 120, 160, 200, 270 };
+    const char *preset_labels[] = { "清除(0)", "5.0", "8.0", "12.0", "16.0", "20.0", "27.0" };
+    for (int i = 0; i < 7; ++i)
+    {
+        auto btn = make_shared<MenuButton>();
+        btn->card_style = MenuButton::CardStyle::SubtlePill;
+        auto lbl = make_shared<Text>(formatted_string(preset_labels[i],
+            presets[i] == 0 ? LIGHTRED : YELLOW));
+        lbl->set_margin_for_sdl(8, 10);
+        auto cx = make_shared<Box>(Widget::HORZ);
+        cx->set_main_alignment(Widget::CENTER);
+        cx->add_child(lbl);
+        btn->set_child(cx);
+        const int target_val = presets[i];
+        btn->on_activate_event([&, target_val](const ActivateEvent&) {
+            you.set_training_target(sk, target_val);
+            done = true;
+            return true;
+        });
+        preset_grid->add_child(btn, i % 4, i / 4);
+    }
+    auto cancel_btn = make_shared<MenuButton>();
+    cancel_btn->card_style = MenuButton::CardStyle::SubtlePill;
+    auto cancel_lbl = make_shared<Text>(formatted_string(
+        zh_ui_active() ? "取消" : "Cancel", LIGHTGREY));
+    cancel_lbl->set_margin_for_sdl(8, 10);
+    auto cancel_cx = make_shared<Box>(Widget::HORZ);
+    cancel_cx->set_main_alignment(Widget::CENTER);
+    cancel_cx->add_child(cancel_lbl);
+    cancel_btn->set_child(cancel_cx);
+    cancel_btn->on_activate_event([&](const ActivateEvent&) {
+        done = true;
+        return true;
+    });
+    preset_grid->add_child(cancel_btn, 3, 1);
+
+    vbox->add_child(preset_grid);
+
+    auto popup = make_shared<ui::Popup>(vbox);
+    popup->set_expand_width(true);
+    popup->on_keydown_event([&](const KeyEvent &ev) {
+        const int k = numpad_to_regular(ev.key(), true);
+        if (k == CK_ESCAPE)
+        {
+            done = true;
+            return true;
+        }
+        if (k == '-')
+        {
+            you.set_training_target(sk, 0);
+            done = true;
+            return true;
+        }
+        if (k == CK_ENTER)
+        {
+            if (input_buf.empty())
+            {
+                done = true;
+                return true;
+            }
+            const int val = static_cast<int>(round(atof(input_buf.c_str()) * 10.0));
+            if (val > 270)
+            {
+                update_status(zh_ui_active() ? "修炼目标不能超过 27.0！" : "Target must be 27 or below!");
+                return true;
+            }
+            you.set_training_target(sk, max(0, val));
+            done = true;
+            return true;
+        }
+        if (k == CK_BKSP)
+        {
+            if (!input_buf.empty())
+                input_buf.pop_back();
+            update_status();
+            return true;
+        }
+        if ((k >= '0' && k <= '9') || k == '.')
+        {
+            if (input_buf.size() < 5)
+                input_buf.push_back(static_cast<char>(k));
+            update_status();
+            return true;
+        }
+        return true;
+    });
+
+    ui::run_layout(std::move(popup), done);
+}
+
+static void _run_skill_card_menu(int flag)
+{
+    const bool is_exp = (flag & SKMF_EXPERIENCE) != 0;
+    const bool is_simple = crawl_state.game_is_hints_tutorial();
+    const bool dist_train = you.has_mutation(MUT_DISTRIBUTED_TRAINING);
+
+    skill_state exp_backup;
+    if (is_exp)
+    {
+        exp_backup.save();
+        if (you.auto_training)
+            for (int i = 0; i < NUM_SKILLS; ++i)
+            {
+                const skill_type sk = skill_type(i);
+                if (!you.training[sk])
+                    you.train[sk] = TRAINING_DISABLED;
+            }
+        you.auto_training = false;
+        reset_training();
+        you.clear_training_targets();
+        for (int i = 0; i < NUM_SKILLS; ++i)
+        {
+            const skill_type sk = skill_type(i);
+            if (!is_useless_skill(sk) && !you.can_currently_train[sk])
+            {
+                you.can_currently_train.set(sk);
+                you.train[sk] = TRAINING_DISABLED;
+            }
+        }
+        if (clua.callbooleanfn(false, "auto_experience", nullptr))
+        {
+            redraw_screen();
+            update_screen();
+            unwind_bool change_xp_for_real(crawl_state.simulating_xp_gain, false);
+            train_skills();
+            exp_backup.restore_training();
+            return;
+        }
+    }
+
+    auto finish_exp = [&](bool apply) {
+        if (is_exp && exp_backup.state_saved())
+        {
+            if (apply)
+            {
+                redraw_screen();
+                update_screen();
+                unwind_bool change_xp_for_real(crawl_state.simulating_xp_gain, false);
+                train_skills();
+            }
+            exp_backup.restore_training();
+            exp_backup = skill_state();
+        }
+    };
+
+    bool show_all = dist_train || (!is_simple && Options.default_show_all_skills);
+    bool help_mode = false;
+    bool target_mode = false;
+    bool enhanced_level = true;
+    bool any_changed = false;
+    for (int i = 0; i < NUM_SKILLS; ++i)
+    {
+        const skill_type sk = skill_type(i);
+        if (you.skill(sk, 10) != you.skill(sk, 10, true))
+        {
+            any_changed = true;
+            break;
+        }
+    }
+
+    skill_menu_state do_mode = SKM_DO_FOCUS;
+    if (is_exp || dist_train)
+        do_mode = SKM_DO_FOCUS;
+    else if (is_simple || Options.skill_focus == SKM_FOCUS_OFF)
+        do_mode = SKM_DO_PRACTISE;
+    else if (Options.skill_focus == SKM_FOCUS_ON)
+        do_mode = SKM_DO_FOCUS;
+    else
+        do_mode = (you.skill_menu_do == SKM_DO_PRACTISE) ? SKM_DO_PRACTISE : SKM_DO_FOCUS;
+
+    skill_menu_state view_mode = is_exp ? SKM_VIEW_NEW_LEVEL : you.skill_menu_view;
+    if (!is_exp
+        && view_mode != SKM_VIEW_TRAINING
+        && view_mode != SKM_VIEW_COST
+        && view_mode != SKM_VIEW_TARGETS)
+    {
+        view_mode = you.auto_training ? SKM_VIEW_TRAINING : SKM_VIEW_COST;
+    }
+    if (!is_exp && dist_train && view_mode == SKM_VIEW_TARGETS)
+        view_mode = SKM_VIEW_TRAINING;
+
+    const bool is_narrow = !wm || (wm->screen_height() > wm->screen_width())
+        || (wm->screen_width() < 860);
+    const int num_cols = is_narrow ? 1 : 2;
+
+    auto vbox = make_shared<Box>(Widget::VERT);
+    vbox->set_cross_alignment(Widget::STRETCH);
+
+    // Header Obsidian-Gold Glass Card
+    auto title_txt = make_shared<Text>();
+    title_txt->set_font(tiles.get_title_font());
+    title_txt->set_wrap_text(true);
+    title_txt->set_text(formatted_string::parse_string(
+        is_exp
+            ? (zh_ui_active() ? "<yellow>◆ 经验分配 · 选择待提升技能</yellow>" : "<yellow>Experience Allocation</yellow>")
+            : (zh_ui_active() ? "<yellow>◆ 技能修炼与经验分配</yellow>" : "<yellow>Skills & Experience</yellow>")));
+
+    auto subtitle_txt = make_shared<Text>();
+    subtitle_txt->set_wrap_text(true);
+    subtitle_txt->set_margin_for_sdl(4, 0, 0, 0);
+
+    auto hdr_box = make_shared<Box>(Widget::VERT);
+    hdr_box->set_cross_alignment(Widget::STRETCH);
+    hdr_box->add_child(title_txt);
+    hdr_box->add_child(subtitle_txt);
+
+    auto hdr_card = make_shared<GlassPanel>(hdr_box, 14, 10, true, 12.0f);
+    hdr_card->set_margin_for_sdl(0, 0, 8, 0);
+    vbox->add_child(hdr_card);
+
+    auto scroller = make_shared<Scroller>();
+    scroller->expand_h = true;
+    scroller->expand_v = true;
+    scroller->set_margin_for_sdl(0, 0, 8, 0);
+    vbox->add_child(scroller);
+
+    // Control bar buttons
+    auto ctrl_grid = make_shared<Grid>();
+    ctrl_grid->stretch_h = true;
+
+    struct CtrlBtn {
+        shared_ptr<MenuButton> btn;
+        shared_ptr<Text> lbl;
+    };
+    auto make_ctrl = [&](const string &text, colour_t col, MenuButton::CardStyle st) -> CtrlBtn {
+        auto btn = make_shared<MenuButton>();
+        btn->card_style = st;
+        auto lbl = make_shared<Text>(formatted_string(text, col));
+        lbl->set_margin_for_sdl(7, 8);
+        auto cx = make_shared<Box>(Widget::HORZ);
+        cx->set_main_alignment(Widget::CENTER);
+        cx->add_child(lbl);
+        btn->set_child(cx);
+        return { btn, lbl };
+    };
+
+    auto btn_mode   = make_ctrl("", LIGHTGREY, MenuButton::CardStyle::SubtlePill);
+    auto btn_show   = make_ctrl("", LIGHTGREY, MenuButton::CardStyle::SubtlePill);
+    auto btn_view   = make_ctrl("", LIGHTGREY, MenuButton::CardStyle::SubtlePill);
+    auto btn_do     = make_ctrl("", LIGHTGREY, MenuButton::CardStyle::SubtlePill);
+    auto btn_help   = make_ctrl("", LIGHTGREY, MenuButton::CardStyle::SubtlePill);
+    auto btn_done   = make_ctrl(
+        is_exp ? (zh_ui_active() ? "★ 确认分配" : "Confirm")
+               : (zh_ui_active() ? "完成返回" : "Done"),
+        is_exp ? WHITE : YELLOW,
+        is_exp ? MenuButton::CardStyle::PrimaryGold : MenuButton::CardStyle::SubtlePill);
+
+    if (is_narrow)
+    {
+        ctrl_grid->add_child(btn_mode.btn, 0, 0);
+        ctrl_grid->add_child(btn_show.btn, 1, 0);
+        ctrl_grid->add_child(btn_view.btn, 0, 1);
+        ctrl_grid->add_child(btn_do.btn,   1, 1);
+        ctrl_grid->add_child(btn_help.btn, 0, 2);
+        ctrl_grid->add_child(btn_done.btn, 1, 2);
+    }
+    else
+    {
+        ctrl_grid->add_child(btn_mode.btn, 0, 0);
+        ctrl_grid->add_child(btn_show.btn, 1, 0);
+        ctrl_grid->add_child(btn_view.btn, 2, 0);
+        ctrl_grid->add_child(btn_do.btn,   0, 1);
+        ctrl_grid->add_child(btn_help.btn, 1, 1);
+        ctrl_grid->add_child(btn_done.btn, 2, 1);
+    }
+    vbox->add_child(ctrl_grid);
+
+    struct SkillCardRow {
+        skill_type sk;
+        int hotkey;
+        shared_ptr<MenuButton> btn;
+        shared_ptr<Image> icon;
+        shared_ptr<Text> top_lbl;
+        shared_ptr<Text> bot_lbl;
+    };
+    vector<SkillCardRow> rows;
+    map<int, skill_type> hotkey_map;
+    string custom_alert;
+    bool done = false;
+
+    auto skill_mastered = [&](skill_type sk) -> bool {
+        return (is_exp ? exp_backup.skills[sk] : you.skills[sk]) >= MAX_SKILL_LEVEL;
+    };
+
+    auto skill_selectable = [&](skill_type sk) -> bool {
+        if (is_invalid_skill(sk) || is_useless_skill(sk))
+            return false;
+        if (help_mode)
+            return true;
+        if (dist_train)
+            return false;
+        if (skill_mastered(sk))
+            return false;
+        return you.can_currently_train[sk];
+    };
+
+    auto update_header_and_ctrls = [&]() {
+        if (!custom_alert.empty())
+            subtitle_txt->set_text(formatted_string::parse_string(custom_alert));
+        else if (help_mode)
+            subtitle_txt->set_text(formatted_string::parse_string(
+                zh_ui_active()
+                    ? "<yellow>说明模式已开启：点击任意技能卡片查看详情，再点「技能说明」查看总览。</yellow>"
+                    : "<yellow>Help mode: tap any skill to inspect it.</yellow>"));
+        else if (target_mode)
+            subtitle_txt->set_text(formatted_string::parse_string(
+                zh_ui_active()
+                    ? "<cyan>目标设定模式：点击任意技能卡片设定修炼目标等级（按 - 清空全部目标）。</cyan>"
+                    : "<cyan>Target mode: tap any skill to set its target level.</cyan>"));
+        else if (is_exp)
+            subtitle_txt->set_text(formatted_string::parse_string(
+                zh_ui_active()
+                    ? "点击技能卡片选择注入经验，选中技能将升至<cyan>青色</cyan>预览等级。"
+                    : "Select skills to train with experience."));
+        else
+            subtitle_txt->set_text(formatted_string::parse_string(
+                zh_ui_active()
+                    ? "点击卡片切换修炼状态（<darkgrey>关闭</darkgrey> / <white>修炼+</white> / <yellow>专注★</yellow>），种族资质为<white>白色</white>。"
+                    : "Tap cards to toggle training (- / + / *)."));
+
+        if (dist_train || is_exp || is_simple)
+            btn_mode.lbl->set_text(formatted_string(zh_ui_active() ? "模式：固定" : "Mode: Fixed", DARKGREY));
+        else
+            btn_mode.lbl->set_text(formatted_string::parse_string(make_stringf(
+                "%s<yellow>%s</yellow>",
+                zh_ui_active() ? "模式：" : "Mode: ",
+                you.auto_training ? (zh_ui_active() ? "自动" : "Auto")
+                                  : (zh_ui_active() ? "手动" : "Manual"))));
+
+        btn_show.lbl->set_text(formatted_string::parse_string(make_stringf(
+            "%s<yellow>%s</yellow>",
+            zh_ui_active() ? "列表：" : "Show: ",
+            show_all ? (zh_ui_active() ? "全部技能" : "All")
+                     : (zh_ui_active() ? "常用技能" : "Default"))));
+
+        const char *view_label = "训练%";
+        if (view_mode == SKM_VIEW_COST) view_label = zh_ui_active() ? "经验消耗" : "Cost";
+        else if (view_mode == SKM_VIEW_TARGETS) view_label = zh_ui_active() ? "修炼目标" : "Targets";
+        else if (view_mode == SKM_VIEW_NEW_LEVEL) view_label = zh_ui_active() ? "升级预览" : "New Lv";
+        else view_label = zh_ui_active() ? "训练%" : "Train%";
+        btn_view.lbl->set_text(formatted_string::parse_string(make_stringf(
+            "%s<yellow>%s</yellow>", zh_ui_active() ? "视图：" : "View: ", view_label)));
+
+        if (view_mode == SKM_VIEW_TARGETS && !is_exp && !dist_train)
+        {
+            btn_do.btn->card_style = target_mode ? MenuButton::CardStyle::AccentSave : MenuButton::CardStyle::SubtlePill;
+            btn_do.lbl->set_text(formatted_string(
+                target_mode ? (zh_ui_active() ? "正在设目标…" : "Setting…")
+                            : (zh_ui_active() ? "设定目标" : "Set Target"),
+                target_mode ? YELLOW : CYAN));
+        }
+        else
+        {
+            btn_do.btn->card_style = MenuButton::CardStyle::SubtlePill;
+            btn_do.lbl->set_text(formatted_string::parse_string(make_stringf(
+                "%s<yellow>%s</yellow>",
+                zh_ui_active() ? "切换：" : "Toggle: ",
+                do_mode == SKM_DO_FOCUS ? (zh_ui_active() ? "专注★" : "Focus")
+                                        : (zh_ui_active() ? "开关+" : "Practise"))));
+        }
+
+        btn_help.btn->card_style = help_mode ? MenuButton::CardStyle::AccentSave : MenuButton::CardStyle::SubtlePill;
+        btn_help.lbl->set_text(formatted_string(
+            help_mode ? (zh_ui_active() ? "点卡片看详情" : "Tap for Help")
+                      : (zh_ui_active() ? "技能说明" : "Help"),
+            help_mode ? YELLOW : LIGHTGREY));
+        btn_do.btn->_queue_allocation();
+        btn_help.btn->_queue_allocation();
+    };
+
+    auto refresh_row_contents = [&]() {
+        if (is_exp)
+            train_skills(true);
+
+        for (auto &row : rows)
+        {
+            const skill_type sk = row.sk;
+            const bool mastered = skill_mastered(sk);
+            const training_status tr = you.train[sk];
+            const bool active = you.training[sk] != 0;
+
+            tileidx_t tidx = tileidx_skill(sk,
+                mastered ? TRAINING_MASTERED
+                         : (!active ? TRAINING_INACTIVE : tr));
+            row.icon->set_tile(tile_def(tidx));
+
+            if (mastered)
+                row.btn->card_style = MenuButton::CardStyle::SubtlePill;
+            else if (tr == TRAINING_FOCUSED && active)
+                row.btn->card_style = MenuButton::CardStyle::AccentSave;
+            else if (active)
+                row.btn->card_style = MenuButton::CardStyle::Standard;
+            else
+                row.btn->card_style = MenuButton::CardStyle::SubtlePill;
+
+            const string sk_zh = zh_ui_active() ? zh_translate_text(skill_name(sk)) : skill_name(sk);
+            string name_col = "darkgrey";
+            if (mastered) name_col = "yellow";
+            else if (enhanced_level && you.skill(sk, 10, true) < you.skill(sk, 10, false))
+                name_col = active ? "lightgreen" : "green";
+            else if (enhanced_level && you.skill(sk, 10, true) > you.skill(sk, 10, false))
+                name_col = active ? "lightmagenta" : "magenta";
+            else if (you.skill_manual_points[sk])
+                name_col = "lightblue";
+            else if (tr == TRAINING_FOCUSED && active)
+                name_col = "white";
+            else if (active)
+                name_col = "lightgrey";
+
+            string badge;
+            if (mastered)
+                badge = zh_ui_active() ? "<yellow>★ 满级</yellow>" : "<yellow>MAX</yellow>";
+            else if (!you.can_currently_train[sk])
+                badge = zh_ui_active() ? "<darkgrey>不可练</darkgrey>" : "<darkgrey>N/A</darkgrey>";
+            else if (tr == TRAINING_FOCUSED && active)
+                badge = zh_ui_active() ? "<yellow>★ 专注</yellow>" : "<yellow>* Focus</yellow>";
+            else if (active)
+                badge = zh_ui_active() ? "<white>+ 修炼</white>" : "<white>+ Train</white>";
+            else
+                badge = zh_ui_active() ? "<darkgrey>- 关闭</darkgrey>" : "<darkgrey>- Off</darkgrey>";
+
+            string key_prefix = row.hotkey ? make_stringf("<darkgrey>[%c]</darkgrey> ", row.hotkey) : "";
+            row.top_lbl->set_text(formatted_string::parse_string(make_stringf(
+                "%s<%s>%s</%s>   %s",
+                key_prefix.c_str(), name_col.c_str(), sk_zh.c_str(), name_col.c_str(),
+                badge.c_str())));
+
+            const bool real_lv = !enhanced_level;
+            const int lv10 = is_exp ? exp_backup.real_skills[sk] : you.skill(sk, 10, real_lv);
+            string lv_str = mastered ? to_string(lv10 / 10) : make_stringf("%.1f", lv10 / 10.0);
+
+            string metric_str;
+            if (view_mode == SKM_VIEW_NEW_LEVEL)
+            {
+                const int new_lv = you.skill(sk, 10, real_lv);
+                if (active)
+                    metric_str = make_stringf("<cyan>→ %.1f</cyan>", new_lv / 10.0);
+                else
+                    metric_str = "<darkgrey>未分配</darkgrey>";
+            }
+            else if (view_mode == SKM_VIEW_COST)
+            {
+                auto ratio = scaled_skill_cost(sk);
+                if (mastered || ratio <= 0)
+                    metric_str = "<darkgrey>--</darkgrey>";
+                else
+                    metric_str = make_stringf("<%s>%s%.*f</%s>",
+                        you.skill_manual_points[sk] ? "lightred" : "cyan",
+                        zh_ui_active() ? "消耗 " : "Cost ",
+                        ratio < 100 ? 1 : 0, ratio,
+                        you.skill_manual_points[sk] ? "lightred" : "cyan");
+            }
+            else if (view_mode == SKM_VIEW_TARGETS)
+            {
+                const int tgt = you.get_training_target(sk);
+                if (tgt <= 0)
+                    metric_str = zh_ui_active() ? "<darkgrey>目标 --</darkgrey>" : "<darkgrey>Target --</darkgrey>";
+                else
+                    metric_str = make_stringf("<cyan>%s%s</cyan>",
+                        zh_ui_active() ? "目标 " : "Tgt ",
+                        _format_skill_target(tgt).c_str());
+            }
+            else
+            {
+                if (you.training[sk])
+                    metric_str = make_stringf("<brown>%s%d%%</brown>",
+                        zh_ui_active() ? "训练 " : "Train ", you.training[sk]);
+                else
+                    metric_str = zh_ui_active() ? "<darkgrey>训练 0%</darkgrey>" : "<darkgrey>0%</darkgrey>";
+            }
+
+            const int apt = species_apt(sk, you.species);
+            string apt_str = make_stringf("<white>%+d</white>", apt);
+            if (apt == 0)
+                apt_str = "<white>0</white>";
+            if (you.skill_manual_points[sk] > 0)
+                apt_str += "<lightred>+4</lightred>";
+
+            row.bot_lbl->set_text(formatted_string::parse_string(make_stringf(
+                "<lightgrey>%s%s</lightgrey>  <darkgrey>·</darkgrey>  %s  <darkgrey>·</darkgrey>  <lightgrey>%s</lightgrey>%s",
+                zh_ui_active() ? "等级 " : "Lv ", lv_str.c_str(),
+                metric_str.c_str(),
+                zh_ui_active() ? "资质 " : "Apt ", apt_str.c_str())));
+
+            row.btn->_queue_allocation();
+        }
+
+        if (is_exp)
+            exp_backup.restore_levels();
+        update_header_and_ctrls();
+    };
+
+    function<void()> rebuild_cards;
+    auto activate_skill = [&](skill_type sk, bool solo_shift) {
+        custom_alert.clear();
+        if (help_mode)
+        {
+            describe_skill(sk);
+            return;
+        }
+        if (target_mode && !is_exp && !dist_train)
+        {
+            _prompt_skill_target_card(sk);
+            target_mode = false;
+            refresh_row_contents();
+            return;
+        }
+        if (!skill_selectable(sk))
+            return;
+        if (solo_shift)
+            you.train.init(TRAINING_DISABLED);
+        if (do_mode == SKM_DO_PRACTISE)
+            set_training_status(sk, you.train[sk] ? TRAINING_DISABLED : TRAINING_ENABLED);
+        else
+            set_training_status(sk, (training_status)((you.train[sk] + 1) % NUM_TRAINING_STATUSES));
+        reset_training();
+        refresh_row_contents();
+    };
+
+    rebuild_cards = [&]() {
+        rows.clear();
+        hotkey_map.clear();
+        auto grid = make_shared<Grid>();
+        grid->stretch_h = true;
+
+        menu_letter2 letter = '9';
+        int idx = 0;
+        for (int i = 0; i < ndisplayed_skills; ++i)
+        {
+            const skill_type sk = skill_display_order[i];
+            if (sk == SK_COLUMN_BREAK || sk == SK_TITLE
+                || is_invalid_skill(sk) || is_useless_skill(sk))
+            {
+                continue;
+            }
+            if (!_show_skill(sk, show_all ? SKM_SHOW_ALL : SKM_SHOW_DEFAULT))
+                continue;
+
+            int hk = 0;
+            if (skill_selectable(sk))
+            {
+                hk = ++letter;
+                hotkey_map[hk] = sk;
+            }
+
+            auto btn = make_shared<MenuButton>();
+            btn->card_style = MenuButton::CardStyle::Standard;
+
+            auto hbox = make_shared<Box>(Widget::HORZ);
+            hbox->set_cross_alignment(Widget::CENTER);
+            hbox->set_margin_for_sdl(6, 10);
+
+            auto icon = make_shared<Image>(tile_def(tileidx_skill(sk, TRAINING_INACTIVE)));
+            icon->set_display_size(is_narrow ? 34 : 32);
+            icon->set_margin_for_sdl(0, 10, 0, 0);
+            hbox->add_child(icon);
+
+            auto txt_col = make_shared<Box>(Widget::VERT);
+            txt_col->expand_h = true;
+            txt_col->set_cross_alignment(Widget::STRETCH);
+            auto top_lbl = make_shared<Text>();
+            top_lbl->set_wrap_text(false);
+            auto bot_lbl = make_shared<Text>();
+            bot_lbl->set_wrap_text(false);
+            bot_lbl->set_margin_for_sdl(2, 0, 0, 0);
+            txt_col->add_child(top_lbl);
+            txt_col->add_child(bot_lbl);
+            hbox->add_child(txt_col);
+
+            btn->set_child(hbox);
+            btn->on_activate_event([&, sk](const ActivateEvent&) {
+                activate_skill(sk, false);
+                return true;
+            });
+            btn->on_mousedown_event([sk](const MouseEvent &me) {
+                if (me.button() == MouseEvent::Button::Right)
+                {
+                    describe_skill(sk);
+                    return true;
+                }
+                return false;
+            });
+
+            grid->add_child(btn, idx % num_cols, idx / num_cols);
+            rows.push_back({ sk, hk, btn, icon, top_lbl, bot_lbl });
+            ++idx;
+        }
+
+        scroller->set_child(grid);
+        refresh_row_contents();
+    };
+
+    auto try_exit = [&]() {
+        if (help_mode)
+        {
+            help_mode = false;
+            custom_alert.clear();
+            update_header_and_ctrls();
+            return;
+        }
+        if (target_mode)
+        {
+            target_mode = false;
+            custom_alert.clear();
+            update_header_and_ctrls();
+            return;
+        }
+        if (!skills_being_trained() && trainable_skills())
+        {
+            custom_alert = zh_ui_active()
+                ? "<lightred>请至少开启一项可修炼的技能后再返回。</lightred>"
+                : "<lightred>You need to enable at least one skill.</lightred>";
+            if (!show_all)
+            {
+                bool any_vis = false;
+                for (skill_type sk = SK_FIRST_SKILL; sk < NUM_SKILLS; ++sk)
+                    if (_show_skill(sk, SKM_SHOW_DEFAULT) && can_enable_skill(sk))
+                    {
+                        any_vis = true;
+                        break;
+                    }
+                if (!any_vis)
+                {
+                    show_all = true;
+                    rebuild_cards();
+                    return;
+                }
+            }
+            update_header_and_ctrls();
+            return;
+        }
+        finish_exp(true);
+        done = true;
+    };
+
+    auto toggle_mode = [&]() {
+        if (dist_train || is_exp || is_simple)
+            return;
+        custom_alert.clear();
+        you.auto_training = !you.auto_training;
+        Options.default_manual_training = !you.auto_training;
+        Options.prefs_dirty = true;
+        FixedVector<training_status, NUM_SKILLS> tmp = you.train;
+        you.train = you.train_alt;
+        you.train_alt = tmp;
+        reset_training();
+        refresh_row_contents();
+    };
+
+    auto toggle_show = [&]() {
+        if (dist_train || is_simple)
+            return;
+        custom_alert.clear();
+        show_all = !show_all;
+        rebuild_cards();
+    };
+
+    auto toggle_view = [&]() {
+        if (is_exp)
+            return;
+        custom_alert.clear();
+        target_mode = false;
+        if (view_mode == SKM_VIEW_TRAINING)
+            view_mode = SKM_VIEW_COST;
+        else if (view_mode == SKM_VIEW_COST && !dist_train)
+            view_mode = SKM_VIEW_TARGETS;
+        else
+            view_mode = SKM_VIEW_TRAINING;
+        you.skill_menu_view = view_mode;
+        refresh_row_contents();
+    };
+
+    auto toggle_do_or_target = [&]() {
+        custom_alert.clear();
+        if (view_mode == SKM_VIEW_TARGETS && !is_exp && !dist_train)
+        {
+            help_mode = false;
+            target_mode = !target_mode;
+            update_header_and_ctrls();
+            return;
+        }
+        if (is_exp || dist_train || is_simple || Options.skill_focus != SKM_FOCUS_TOGGLE)
+            return;
+        do_mode = (do_mode == SKM_DO_FOCUS) ? SKM_DO_PRACTISE : SKM_DO_FOCUS;
+        you.skill_menu_do = do_mode;
+        refresh_row_contents();
+    };
+
+    auto toggle_help = [&]() {
+        custom_alert.clear();
+        target_mode = false;
+        if (!help_mode)
+        {
+            help_mode = true;
+            update_header_and_ctrls();
+        }
+        else
+        {
+            if (!is_simple)
+                show_skill_menu_help();
+            help_mode = false;
+            update_header_and_ctrls();
+        }
+    };
+
+    btn_mode.btn->on_activate_event([&](const ActivateEvent&) { toggle_mode(); return true; });
+    btn_show.btn->on_activate_event([&](const ActivateEvent&) { toggle_show(); return true; });
+    btn_view.btn->on_activate_event([&](const ActivateEvent&) { toggle_view(); return true; });
+    btn_do.btn->on_activate_event([&](const ActivateEvent&) { toggle_do_or_target(); return true; });
+    btn_help.btn->on_activate_event([&](const ActivateEvent&) { toggle_help(); return true; });
+    btn_done.btn->on_activate_event([&](const ActivateEvent&) { try_exit(); return true; });
+
+    rebuild_cards();
+
+    auto popup = make_shared<ui::Popup>(vbox);
+    popup->set_expand_width(true);
+    popup->on_keydown_event([&](const KeyEvent &ev) {
+        const int keyn = numpad_to_regular(ev.key(), true);
+        if (keyn == CK_UP || keyn == CK_DOWN || keyn == CK_PGUP || keyn == CK_PGDN
+            || keyn == CK_HOME || keyn == CK_END)
+        {
+            return scroller->on_event(ev);
+        }
+        if (keyn == '/') { toggle_mode(); return true; }
+        if (keyn == '*') { toggle_show(); return true; }
+        if (keyn == '!') { toggle_view(); return true; }
+        if (keyn == '|' || keyn == '\t') { toggle_do_or_target(); return true; }
+        if (keyn == '?') { toggle_help(); return true; }
+        if (keyn == '_' && any_changed)
+        {
+            enhanced_level = !enhanced_level;
+            refresh_row_contents();
+            return true;
+        }
+        if (keyn == '=' && !is_exp && !dist_train)
+        {
+            view_mode = SKM_VIEW_TARGETS;
+            you.skill_menu_view = view_mode;
+            help_mode = false;
+            target_mode = true;
+            refresh_row_contents();
+            return true;
+        }
+        if (keyn == '-' && view_mode == SKM_VIEW_TARGETS && !is_exp && !dist_train)
+        {
+            you.clear_training_targets();
+            target_mode = false;
+            refresh_row_contents();
+            return true;
+        }
+        if (keyn == CK_ESCAPE || (keyn == CK_ENTER && is_exp)
+            || ui::key_exits_popup(keyn, true))
+        {
+            try_exit();
+            return true;
+        }
+        const int lower = tolower_safe(keyn);
+        auto it = hotkey_map.find(lower);
+        if (it != hotkey_map.end())
+        {
+            activate_skill(it->second, keyn >= 'A' && keyn <= 'Z');
+            return true;
+        }
+        if (!is_exp && keyn == ' ')
+        {
+            try_exit();
+            return true;
+        }
+        return true;
+    });
+
+    ui::run_layout(std::move(popup), done);
+    if (!done)
+        finish_exp(false);
+}
+#endif
+
 void skill_menu(int flag, int exp)
 {
     // experience potion; you may elect to put experience in normally
@@ -1829,6 +2725,11 @@ void skill_menu(int flag, int exp)
     you.received_noskill_warning = false;
 
     you.exp_available += exp;
+
+#ifdef USE_TILE_LOCAL
+    _run_skill_card_menu(flag);
+    return;
+#endif
 
     bool done = false;
     auto skill_menu_ui = make_shared<UISkillMenu>(flag);

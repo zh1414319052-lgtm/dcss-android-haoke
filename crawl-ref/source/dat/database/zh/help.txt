@@ -172,9 +172,9 @@ level-map
 <w>Ctrl-U</w>     : 恢复已遗忘的楼层地图。{{
 if you.wizard() then
     return "\n\n"
-          .. "<h>Wizard commands</h>\n"
-          .. "<w>T</w>          : Teleport to cursor.\n"
-          .. "<w>Ctrl-X</w>     : Completely wipe out map."
+          .. "<h>巫师调试命令</h>\n"
+          .. "<w>T</w>          : 传送至光标位置。\n"
+          .. "<w>Ctrl-X</w>     : 彻底清除当前楼层地图。"
 end }}
 %%%%
 interlevel-travel.branch.prompt

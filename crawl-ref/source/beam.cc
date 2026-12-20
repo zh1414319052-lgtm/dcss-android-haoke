@@ -4,6 +4,9 @@
 **/
 
 #include "AppHdr.h"
+#ifdef USE_HAOKE_BRIDGE
+#include "haoke_bridge/relic-fx.h"
+#endif
 
 #include "beam.h"
 
@@ -1444,6 +1447,10 @@ void bolt::do_fire()
     }
 
     // The beam has terminated.
+#ifdef USE_HAOKE_BRIDGE
+    if (auto *fx = relic_fx::active())
+        fx->impact(*this, pos());
+#endif
     affect_endpoint();
 
     // Tracers need nothing further.
@@ -4957,9 +4964,19 @@ void bolt::enchantment_affect_monster(monster* mon)
     // enchant it if it's still here. If the monster did leave the level, set
     // obvious_effect so we don't get "Nothing appears to happen".
     int res_margin = 0;
+#ifdef USE_HAOKE_BRIDGE
+    auto *item_fx = relic_fx::active();
+    const bool register_hex = item_fx && item_fx->owns(*this)
+                              && !is_tracer() && mon->alive() && you.can_see(*mon);
+    const coord_def hex_spot = mon->pos();
+#endif
     const mon_resist_type ench_result = mon->alive()
                                       ? try_enchant_monster(mon, res_margin)
                                       : (obvious_effect = true, MON_OTHER);
+#ifdef USE_HAOKE_BRIDGE
+    if (register_hex && ench_result != MON_OTHER)
+        item_fx->contact(hex_spot, ench_result == MON_AFFECTED ? 1 : -1);
+#endif
 
     if (mon->alive())           // Aftereffects.
     {
@@ -5780,7 +5797,15 @@ void bolt::affect_monster(monster* mon)
             bleed_onto_floor(mon->pos(), mon->type, blood, true);
         }
         const coord_def mpos = mon->pos();
-        if (final > 0 && you.see_cell(mpos))
+#ifdef USE_HAOKE_BRIDGE
+        auto *item_fx = relic_fx::active();
+        const bool feedback_visible = !item_fx || you.can_see(*mon);
+        if (item_fx && feedback_visible && item_fx->owns(*this) && !is_tracer() && final > 0)
+            item_fx->contact(mpos, 1);
+#else
+        constexpr bool feedback_visible = true;
+#endif
+        if (final > 0 && feedback_visible && you.see_cell(mpos))
         {
             DgnFxElement fx_el = FX_ELEM_ARCANE;
             if (flavour == BEAM_FIRE || flavour == BEAM_LAVA || flavour == BEAM_STICKY_FLAME)
@@ -5798,7 +5823,7 @@ void bolt::affect_monster(monster* mon)
         // Now hurt monster.
         mon->hurt(agent(), final, flavour, KILLED_BY_BEAM, "", "", false);
 
-        if (!mon->alive() && you.see_cell(mpos))
+        if (!mon->alive() && feedback_visible && you.see_cell(mpos))
             dgn_fx_on_kill(mpos, source_id == MID_PLAYER);
 
         // Haemoclasm explosions will always chain-explode if they kill something

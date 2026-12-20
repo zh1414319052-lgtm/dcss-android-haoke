@@ -7,6 +7,11 @@
 
 #include "scroller.h"
 #include "stringutil.h"
+#include "zh-ui.h"
+#ifdef USE_TILE_LOCAL
+#include "tilesdl.h"
+#include "windowmanager.h"
+#endif
 
 using namespace ui;
 
@@ -68,8 +73,12 @@ int formatted_scroller::show()
     {
         shared_ptr<Text> title = make_shared<Text>();
         title->set_text(m_title);
+        title->set_wrap_text(true);
+#ifdef USE_TILE_LOCAL
+        title->set_font(tiles.get_title_font());
+#endif
         title->set_margin_for_crt(0, 0, 1, 0);
-        title->set_margin_for_sdl(0, 0, 20, 0);
+        title->set_margin_for_sdl(0, 0, 16, 0);
         auto title_hbox = make_shared<Box>(Widget::HORZ);
 #ifdef USE_TILE_LOCAL
         title_hbox->set_main_alignment(Widget::Align::CENTER);
@@ -79,7 +88,9 @@ int formatted_scroller::show()
     }
 
 #ifdef USE_TILE_LOCAL
-    if (!(m_flags & FS_PREWRAPPED_TEXT))
+    const bool narrow_screen = (wm && wm->screen_height() > wm->screen_width())
+        || (wm && tiles.get_crt_font()->char_width() * 72 > wm->screen_width());
+    if (!(m_flags & FS_PREWRAPPED_TEXT) || narrow_screen)
         vbox->max_size().width = tiles.get_crt_font()->char_width()*80;
 #endif
 
@@ -91,17 +102,21 @@ int formatted_scroller::show()
     formatted_string c = formatted_string::parse_string(contents.to_colour_string(LIGHTGRAY));
     text->set_text(c);
     text->set_highlight_pattern(highlight, true);
+#ifdef USE_TILE_LOCAL
+    text->set_wrap_text(!(m_flags & FS_PREWRAPPED_TEXT) || narrow_screen);
+#else
     text->set_wrap_text(!(m_flags & FS_PREWRAPPED_TEXT));
+#endif
     m_scroller->set_child(text);
     vbox->add_child(m_scroller);
 
     if (!m_more.empty())
     {
         shared_ptr<Text> more = make_shared<Text>();
-        more = make_shared<Text>();
         more->set_text(m_more);
+        more->set_wrap_text(true);
         more->set_margin_for_crt(1, 0, 0, 0);
-        more->set_margin_for_sdl(20, 0, 0, 0);
+        more->set_margin_for_sdl(16, 0, 0, 0);
         vbox->add_child(std::move(more));
     }
 
@@ -119,7 +134,11 @@ int formatted_scroller::show()
             text->set_text(contents);
 #ifdef USE_TILE_WEB
             tiles.json_open_object();
+#ifdef USE_HAOKE_BRIDGE
+            tiles.json_write_string("text", (zh_ui_active() ? zh_translate_formatted(contents) : contents).to_colour_string(LIGHTGRAY));
+#else
             tiles.json_write_string("text", contents.to_colour_string(LIGHTGRAY));
+#endif
             tiles.json_write_string("highlight", highlight);
             tiles.ui_state_change("formatted-scroller", 0);
 #endif
@@ -146,10 +165,17 @@ int formatted_scroller::show()
 #ifdef USE_TILE_WEB
     tiles.json_open_object();
     tiles.json_write_string("tag", m_tag);
+#ifdef USE_HAOKE_BRIDGE
+    tiles.json_write_string("text", (zh_ui_active() ? zh_translate_formatted(contents) : contents).to_colour_string(LIGHTGRAY));
+    tiles.json_write_string("highlight", highlight);
+    tiles.json_write_string("more", (zh_ui_active() ? zh_translate_formatted(m_more) : m_more).to_colour_string(LIGHTGRAY));
+    tiles.json_write_string("title", (zh_ui_active() ? zh_translate_formatted(m_title) : m_title).to_colour_string(LIGHTGRAY));
+#else
     tiles.json_write_string("text", contents.to_colour_string(LIGHTGRAY));
     tiles.json_write_string("highlight", highlight);
     tiles.json_write_string("more", m_more.to_colour_string(LIGHTGRAY));
     tiles.json_write_string("title", m_title.to_colour_string(LIGHTGRAY));
+#endif
     tiles.json_write_bool("easy_exit", m_flags & FS_EASY_EXIT);
     tiles.json_write_bool("start_at_end", m_flags & FS_START_AT_END);
     tiles.push_ui_layout("formatted-scroller", 2);

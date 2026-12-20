@@ -3321,10 +3321,9 @@ pillar of rime
 
 一根散发着诡异幽暗气息的冰锥尖塔，脆弱的冰晶卷须如张开的手指般向天空伸展。{{
     if spells.memorised("rimeblight") then
-        return "If only the dying breath of every soul could create such art."
+        return "真希望每一个逝去灵魂的最后一口气息，都能凝结出如此绝美的艺术品。"
     else
-        return "It might even be beautiful if you didn't know the gruesome " ..
-               "way it formed."
+        return "若非知晓它那令人毛骨悚然的成形方式，这甚至称得上是一种美。"
     end
 }}
 %%%%

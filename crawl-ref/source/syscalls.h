@@ -28,11 +28,11 @@ int jni_ref_display_size();
 bool jni_keyboard_control(int toggle);
 #endif
 
-#ifndef CRAWL_HAVE_FDATASYNC
+#if !defined(CRAWL_HAVE_FDATASYNC) && !defined(__ANDROID__)
 int fdatasync(int fd);
 #endif
 
-#ifndef CRAWL_HAVE_USLEEP
+#if !defined(CRAWL_HAVE_USLEEP) && !defined(__ANDROID__)
 void usleep(unsigned long time);
 #endif
 

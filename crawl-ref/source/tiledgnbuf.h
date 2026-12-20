@@ -41,6 +41,7 @@ public:
     void draw_glyphs();
     void draw_tiles();
     void draw_tiles_ground();
+    void draw_tiles_features();
     void draw_tiles_entities();
     void draw_icons();
 protected:

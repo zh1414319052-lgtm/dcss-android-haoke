@@ -67,11 +67,11 @@ pain (pain) weapon ego
 
 它会对活物目标造成与你的死灵学技能成正比的额外伤害。{{
     if you.god() == "Trog" then
-        return " Trog prevents you from unleashing this effect.";
+        return " 特洛格禁止你释放这一魔法效果。";
     end
 }}{{
     if you.is_useless_skill("necromancy") then
-        return " Your inability to study Necromancy prevents you from drawing on the full power of this weapon.";
+        return " 你无法研习死灵学，因此不能发挥这件武器的全部威力。";
     end
 }}
 %%%%
@@ -297,7 +297,9 @@ wrath (*Rage) armour ego
 %%%%
 atropa-tipped (atropa) missile ego
 
-其矢尖淬有能致盲并造成短暂混乱的剧毒物质。\n\n成功触发此效果的几率随你的投掷与潜行技能提升而增加。
+其矢尖淬有能致盲并造成短暂混乱的剧毒物质。
+
+成功触发此效果的几率随你的投掷与潜行技能提升而增加。
 %%%%
 chaos (chaos) missile ego
 
@@ -305,11 +307,15 @@ chaos (chaos) missile ego
 %%%%
 curare-tipped (curare) missile ego
 
-其矢尖淬有致窒息的箭毒，不仅能造成直接伤害，还会令命中目标中毒并减速。\n\n它在命中后损毁的几率是其他吹箭的两倍。
+其矢尖淬有致窒息的箭毒，不仅能造成直接伤害，还会令命中目标中毒并减速。
+
+它在命中后损毁的几率是其他吹箭的两倍。
 %%%%
 datura-tipped (datura) missile ego
 
-其矢尖淬有令人丧失理智的迷狂之毒，中者会陷入疯狂，不分敌我地展开攻击。\n\n成功触发此效果的几率随你的投掷与潜行技能提升而增加。
+其矢尖淬有令人丧失理智的迷狂之毒，中者会陷入疯狂，不分敌我地展开攻击。
+
+成功触发此效果的几率随你的投掷与潜行技能提升而增加。
 %%%%
 disjunction (disjunct) missile ego
 

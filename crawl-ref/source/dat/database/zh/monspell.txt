@@ -115,7 +115,9 @@ Major Destruction cast
 %%%%
 Mara Summon cast
 
-@The_monster@编织出一道幻象。\n\n@The_monster@的身影微微摇曳。
+@The_monster@编织出一道幻象。
+
+@The_monster@的身影微微摇曳。
 %%%%
 unseen Mara summon cast
 
@@ -127,7 +129,11 @@ Orb of Destruction orb spider cast
 %%%%
 Orb of Destruction cast
 
-@The_monster@唤出一颗炽亮的宝珠。\n\n@The_monster@唤出一颗纯粹魔力凝成的宝珠。\n\n@The_monster@掷出一团蕴含毁灭魔力的球体。
+@The_monster@唤出一颗炽亮的宝珠。
+
+@The_monster@唤出一颗纯粹魔力凝成的宝珠。
+
+@The_monster@掷出一团蕴含毁灭魔力的球体。
 %%%%
 unseen Orb of Destruction cast
 
@@ -167,7 +173,9 @@ unseen Symbol of Torment cast
 %%%%
 Sheza's Dance cast
 
-@The_monster@驱使利刃凌空扑入战局！\n\n@The_monster@抬手一挥，兵刃顿时腾空飞舞！
+@The_monster@驱使利刃凌空扑入战局！
+
+@The_monster@抬手一挥，兵刃顿时腾空飞舞！
 %%%%
 Sojourning Bolt cast
 
@@ -203,7 +211,7 @@ Wind Blast cast
 %%%%
 Word of Recall cast
 
-@The_monster@开始吟诵召回真言！\n#################################################\n# These have special hard-coded messaging.\n#################################################
+@The_monster@开始吟诵召回真言！
 %%%%
 _unseen_breath_cast_
 
@@ -239,7 +247,11 @@ Chilling Breath cast
 %%%%
 unseen Chilling Breath cast
 
-@_unseen_breath_cast_@\n%%%%%\nElectrical Bolt cast\n\n@The_monster@@at@@target@射出一束@beam@！
+@_unseen_breath_cast_@
+%%%%
+Electrical Bolt cast
+
+@The_monster@@at@@target@射出一束@beam@！
 %%%%
 Ensnare natural cast
 
@@ -280,7 +292,7 @@ Searing Breath cast
 Slug Dart cast
 
 @The_monster@ @at@ @target@射出一枚飞镖。
-%%%%%
+%%%%
 Spit Lava cast
 
 @The_monster@ @at@ @target@喷吐熔岩。
@@ -952,7 +964,9 @@ Metal Splinters war gargoyle cast
 %%%%
 weeping skull cast
 
-@The_monster@[迸发出|倾泻出]汹涌的呜咽。\n\n@The_monster_possessive@悲恸[翻涌而出|满溢不止]。
+@The_monster@[迸发出|倾泻出]汹涌的呜咽。
+
+@The_monster_possessive@悲恸[翻涌而出|满溢不止]。
 %%%%
 silent weeping skull cast
 
@@ -980,15 +994,23 @@ wretched star cast
 %%%%
 Grave Claw vampire bloodprince cast
 
-@The_monster@伸出@possessive@手。\n\n@The_monster@用@possessive@手指打了个响指。
+@The_monster@伸出@possessive@手。
+
+@The_monster@用@possessive@手指打了个响指。
 %%%%
 Ravenous Swarm vampire bloodprince cast
 
-@The_monster@展开@possessive@双翼。\n\n@The_monster@张开@possessive@双臂。
+@The_monster@展开@possessive@双翼。
+
+@The_monster@张开@possessive@双臂。
 %%%%
 Dominate Undead vampire bloodprince cast
 
-@The_monster@倾尽@possessive@威压。\n\n@The_monster@强令亡灵俯首听命。\n\n@The_monster@低语道：“跪下。”
+@The_monster@倾尽@possessive@威压。
+
+@The_monster@强令亡灵俯首听命。
+
+@The_monster@低语道：“跪下。”
 %%%%
 Manifold Assault natural cast
 
@@ -1064,7 +1086,7 @@ polymorphed wizard cast
 %%%%
 polymorphed unseen wizard cast
 
-你听到一些古怪而含混的嘟囔声。\n######################################################\n# Generic priest, wizard and magical casting messages.\n######################################################
+你听到一些古怪而含混的嘟囔声。
 %%%%
 Haste Other priest cast
 
@@ -1084,15 +1106,27 @@ Malign Offering priest cast
 %%%%
 priest cast targeted
 
-@The_monster@召唤@possessive_God@的神怒降临于@target@。\n\n@The_monster@向@possessive_God@咕哝着针对@target@的诡异祷言。\n\n@The_monster@祈请@possessive_God@降下神助以对抗@target@。
+@The_monster@召唤@possessive_God@的神怒降临于@target@。
+
+@The_monster@向@possessive_God@咕哝着针对@target@的诡异祷言。
+
+@The_monster@祈请@possessive_God@降下神助以对抗@target@。
 %%%%
 priest cast
 
-@The_monster@向@possessive_God@虔诚祈祷。\n\n@The_monster@向@possessive_God@咕哝着诡异的祷言。\n\n@The_monster@向@possessive_God@念诵祈愿祷文。
+@The_monster@向@possessive_God@虔诚祈祷。
+
+@The_monster@向@possessive_God@咕哝着诡异的祷言。
+
+@The_monster@向@possessive_God@念诵祈愿祷文。
 %%%%
 unseen priest cast targeted
 
-你听到@something@召唤@a_God@的神怒降临于@target@。\n\n你听到@something@向@a_God@咕哝着针对@target@的诡异祷言。\n\n你听到@something@祈请@a_God@降下神助以对抗@target@。
+你听到@something@召唤@a_God@的神怒降临于@target@。
+
+你听到@something@向@a_God@咕哝着针对@target@的诡异祷言。
+
+你听到@something@祈请@a_God@降下神助以对抗@target@。
 %%%%
 unseen priest cast
 
@@ -1100,11 +1134,15 @@ unseen priest cast
 %%%%
 non-humanoid wizard cast targeted
 
-@The_monster@一边@at@@target@凝视，一边咕哝着诡异的咒语。\n\n@The_monster@@at@@target@施放了一个法术。
+@The_monster@一边@at@@target@凝视，一边咕哝着诡异的咒语。
+
+@The_monster@@at@@target@施放了一个法术。
 %%%%
 non-humanoid wizard cast
 
-@The_monster@咕哝着诡异的音节。\n\n@The_monster@施放了一个法术。
+@The_monster@咕哝着诡异的音节。
+
+@The_monster@施放了一个法术。
 %%%%
 unseen non-humanoid wizard cast
 
@@ -1112,11 +1150,19 @@ unseen non-humanoid wizard cast
 %%%%
 wizard cast targeted
 
-@The_monster@一边咏唱，一边@at@@target@比划手势。\n\n@The_monster@@at@@target@一指，嘴里咕哝着诡异的咒语。\n\n@The_monster@@at@@target@施放了一个法术。
+@The_monster@一边咏唱，一边@at@@target@比划手势。
+
+@The_monster@@at@@target@一指，嘴里咕哝着诡异的咒语。
+
+@The_monster@@at@@target@施放了一个法术。
 %%%%
 wizard cast
 
-@The_monster@一边咏唱，一边狂乱地比划着法印。\n\n@The_monster@咕哝着诡异的咒语。\n\n@The_monster@施放了一个法术。
+@The_monster@一边咏唱，一边狂乱地比划着法印。
+
+@The_monster@咕哝着诡异的咒语。
+
+@The_monster@施放了一个法术。
 %%%%
 unseen wizard cast
 

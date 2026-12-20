@@ -819,6 +819,11 @@ public:
     }
     virtual ~Image() {}
     void set_tile(tile_def tile);
+    void set_display_size(int px)
+    {
+        m_display_size = px;
+        _invalidate_sizereq();
+    }
     tile_def get_tile() const
     {
         return m_tile;
@@ -830,6 +835,7 @@ public:
 protected:
     tile_def m_tile = {TILEG_ERROR};
     int m_tw {0}, m_th {0};
+    int m_display_size {0};
 
 #ifdef USE_TILE_LOCAL
     GenericTexture m_img;
@@ -1025,6 +1031,8 @@ class Popup : public Layout
 public:
     explicit Popup(shared_ptr<Widget> child) : Layout(std::move(child)) {}
 
+    void set_expand_width(bool v) { m_expand_width = v; _queue_allocation(); }
+
     void _render() override;
     SizeReq _get_preferred_size(Direction dim, int prosp_width) override;
     void _allocate_region() override;
@@ -1034,12 +1042,39 @@ public:
 protected:
 #ifdef USE_TILE_LOCAL
     ShapeBuffer m_buf;
-    static constexpr int m_depth_indent = 20;
-    static constexpr int m_padding = 23;
+    static constexpr int m_depth_indent = 16;
+    static constexpr int m_padding = 18;
 
     int base_margin();
 #endif
     bool m_centred{!crawl_state.need_save};
+    bool m_expand_width{false};
+};
+
+class GlassPanel : public Bin
+{
+public:
+    explicit GlassPanel(shared_ptr<Widget> child = nullptr,
+                        int pad_x = 12, int pad_y = 10,
+                        bool gold_accent = false, float radius = 12.0f)
+        : m_pad_x(pad_x), m_pad_y(pad_y), m_gold_accent(gold_accent), m_radius(radius)
+    {
+        if (child)
+            set_child(std::move(child));
+    }
+
+    void _render() override;
+    SizeReq _get_preferred_size(Direction dim, int prosp_width) override;
+    void _allocate_region() override;
+
+protected:
+    int m_pad_x;
+    int m_pad_y;
+    bool m_gold_accent;
+    float m_radius;
+#ifdef USE_TILE_LOCAL
+    ShapeBuffer m_buf;
+#endif
 };
 
 class Checkbox : public Bin
@@ -1240,6 +1275,12 @@ public:
     explicit PlayerDoll(dolls_data doll);
     virtual ~PlayerDoll();
 
+    void set_display_size(int px)
+    {
+        m_display_size = px;
+        _invalidate_sizereq();
+    }
+
     void _render() override;
     SizeReq _get_preferred_size(Direction dim, int prosp_width) override;
     void _allocate_region() override;
@@ -1250,6 +1291,7 @@ protected:
     dolls_data m_save_doll;
     vector<tile_def> m_tiles;
     FixedVector<TileBuffer, TEX_MAX> m_tile_buf;
+    int m_display_size {TILE_Y};
 };
 #endif
 

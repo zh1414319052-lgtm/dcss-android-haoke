@@ -891,6 +891,7 @@ public:
     vector<colour_remapping> custom_text_colours;
 
     string      tile_display_mode;
+    string      haoke_view_mode;
 
     bool tile_show_player_species;
     tileidx_t   tile_player_tile;

@@ -6,6 +6,7 @@
 #include "AppHdr.h"
 
 #include "dgn-overview.h"
+#include "zh-ui.h"
 
 #include <algorithm>
 #include <cstdio>
@@ -246,12 +247,18 @@ string overview_description_string(bool display)
 {
     string disp;
 
-    disp += "                    <white>Dungeon Overview and Level Annotations</white>\n" ;
+    if (zh_ui_active())
+        disp += "<white>地牢总览与楼层标注</white>\n";
+    else
+        disp += "                    <white>Dungeon Overview and Level Annotations</white>\n" ;
     disp += _get_branches(display);
     if (you.zot_orb_monster_known)
     {
         string mon_name = pluralise(mons_type_name(you.zot_orb_monster, DESC_DBNAME));
-        disp += make_stringf("\nThe Realm of Zot is guarded by %s.\n", mon_name.c_str());
+        if (zh_ui_active())
+            disp += make_stringf("\n佐特领域由%s镇守。\n", zh_translate_entity_phrase(mon_name).c_str());
+        else
+            disp += make_stringf("\nThe Realm of Zot is guarded by %s.\n", mon_name.c_str());
     }
     disp += _get_altars(display);
     disp += _get_shops(display);
@@ -276,13 +283,18 @@ static string _get_seen_branches(bool display)
 {
     string disp;
 
-    disp += "\n<green>Branches:</green>";
-    if (display)
+    if (zh_ui_active())
+        disp += "\n<green>分支进度：</green>\n";
+    else
     {
-        disp += " (press <white>G</white> to reach them and "
-                "<white>?/b</white> for more information)";
+        disp += "\n<green>Branches:</green>";
+        if (display)
+        {
+            disp += " (press <white>G</white> to reach them and "
+                    "<white>?/b</white> for more information)";
+        }
+        disp += "\n";
     }
-    disp += "\n";
 
     bool zot_clock_shown = false;
     vector<string> cells;
@@ -315,14 +327,28 @@ static string _get_seen_branches(bool display)
             // XX "Gauntlet" is too long
             const char *brname = branch == BRANCH_DUNGEON
                 ? it->shortname : it->abbrevname;
+            string br_disp = brname;
+            if (zh_ui_active())
+            {
+                if (branch == BRANCH_DUNGEON) br_disp = "地牢";
+                else
+                {
+                    string tr_b = zh_translate_text(it->shortname);
+                    if (tr_b == it->shortname) tr_b = zh_translate_entity_phrase(it->shortname);
+                    br_disp = tr_b;
+                }
+            }
 
             if (entry_desc.size() == 0 && branch != BRANCH_DUNGEON
                 && you.where_are_you != branch)
             {
                 // previously visited portal branches
-                cells.push_back(make_stringf(
-                    "<yellow>%7s</yellow> <darkgrey>(visited)</darkgrey>",
-                    brname));
+                if (zh_ui_active())
+                    cells.push_back(make_stringf("<yellow>%s</yellow> <darkgrey>（已探索）</darkgrey>", br_disp.c_str()));
+                else
+                    cells.push_back(make_stringf(
+                        "<yellow>%7s</yellow> <darkgrey>(visited)</darkgrey>",
+                        brname));
             }
             else
             {
@@ -340,15 +366,18 @@ static string _get_seen_branches(bool display)
                           : bzot <= 1 ? "yellow"
                           : bzot == 2 ? "red"
                           : "lightmagenta";
-                    zclock_desc = make_stringf(" Zot: <%s>%d</%s>",
+                    zclock_desc = make_stringf(zh_ui_active() ? " 佐特倒计时：<%s>%d</%s>" : " Zot: <%s>%d</%s>",
                                     zcol, zturns, zcol);
                 }
 
-                const string main_desc = make_stringf(
-                    "<yellow>%*s</yellow> <darkgrey>(%d/%d)</darkgrey>%s",
-                    7,
-                    brname, lid.depth, brdepth[branch],
-                    entry_desc.c_str());
+                const string main_desc = zh_ui_active()
+                    ? make_stringf("<yellow>%s</yellow> <darkgrey>（%d/%d层）</darkgrey>%s",
+                                   br_disp.c_str(), lid.depth, brdepth[branch], entry_desc.c_str())
+                    : make_stringf(
+                        "<yellow>%*s</yellow> <darkgrey>(%d/%d)</darkgrey>%s",
+                        7,
+                        brname, lid.depth, brdepth[branch],
+                        entry_desc.c_str());
                 cells.push_back(_pad_cs(main_desc, 22) + zclock_desc);
             }
         }
@@ -480,13 +509,23 @@ static string _get_altars(bool display)
 
     string disp;
 
-    disp += "\n<green>Altars:</green>";
-    if (display)
+    if (zh_ui_active())
     {
-        disp += " (press <white>_</white> to reach them and "
-                "<white>?/g</white> for information about gods)";
+        disp += "\n<green>神明祭坛：</green>";
+        if (display)
+            disp += " <darkgrey>（白=已发现  黄=当前信仰  灰=未发现）</darkgrey>";
+        disp += "\n";
     }
-    disp += "\n";
+    else
+    {
+        disp += "\n<green>Altars:</green>";
+        if (display)
+        {
+            disp += " (press <white>_</white> to reach them and "
+                    "<white>?/g</white> for information about gods)";
+        }
+        disp += "\n";
+    }
     disp += _print_altars_for_gods(temple_god_list(), true, display);
     disp += _print_altars_for_gods(nontemple_god_list(), false, display);
 
@@ -498,7 +537,6 @@ static string _print_altars_for_gods(const vector<god_type>& gods,
                                      bool print_unseen, bool display)
 {
     string disp;
-    char buffer[100];
     int num_printed = 0;
     char const *colour;
     const int columns = 4;
@@ -551,27 +589,43 @@ static string _print_altars_for_gods(const vector<god_type>& gods,
             colour = "darkgrey";
 
         string disp_name = uppercase_first(god_name(god, false));
+        if (zh_ui_active())
+        {
+            string gn_zh = zh_translate_text(disp_name);
+            if (gn_zh == disp_name)
+                gn_zh = zh_translate_entity_phrase(disp_name);
+            disp_name = gn_zh;
+        }
         if (god == GOD_GOZAG && !you_worship(GOD_GOZAG))
-            disp_name += make_stringf(" ($%d)", gozag_service_fee());
+            disp_name += make_stringf(zh_ui_active() ? "（%d金）" : " ($%d)", gozag_service_fee());
 
-        snprintf(buffer, sizeof buffer, "<%s>%s</%s>",
-                 colour, disp_name.c_str(), colour);
-        disp += buffer;
+        disp += make_stringf("<%s>%s</%s>", colour, disp_name.c_str(), colour);
         num_printed++;
 
         if (num_printed % columns == 0)
             disp += "\n";
         else
-            // manually aligning the god columns: ten spaces between columns
-            switch (num_printed % columns)
+        {
+            const int sw = strwidth(disp_name);
+            if (zh_ui_active())
             {
-            case 1: disp += string(19 - strwidth(disp_name), ' ');
-                    break;
-            case 2: disp += string(23 - strwidth(disp_name), ' ');
-                    break;
-            case 3: disp += string(20 - strwidth(disp_name), ' ');
-                    break;
+                const int target_w = 18;
+                const int pads = sw < target_w ? (target_w - sw + 1) / 2 : 1;
+                for (int p = 0; p < pads; ++p)
+                    disp += "\xe3\x80\x80";
             }
+            else
+            {
+                int target_w = 20;
+                switch (num_printed % columns)
+                {
+                case 1: target_w = 19; break;
+                case 2: target_w = 23; break;
+                case 3: target_w = 20; break;
+                }
+                disp += string(sw < target_w ? target_w - sw : 2, ' ');
+            }
+        }
     }
 
     if (num_printed > 0 && num_printed % columns != 0)
@@ -587,10 +641,15 @@ static string _get_shops(bool display)
 
     if (!shops_present.empty())
     {
-        disp +="\n<green>Shops:</green>";
-        if (display)
-            disp += " (press <white>$</white> to reach them - yellow denotes antique shop)";
-        disp += "\n";
+        if (zh_ui_active())
+            disp += "\n<green>商店：</green>" + string(display ? " <darkgrey>（黄色为古董店）</darkgrey>\n" : "\n");
+        else
+        {
+            disp +="\n<green>Shops:</green>";
+            if (display)
+                disp += " (press <white>$</white> to reach them - yellow denotes antique shop)";
+            disp += "\n";
+        }
     }
     last_id.depth = 10000;
 
@@ -645,7 +704,7 @@ static string _get_portals()
     string disp;
 
     if (!portals_present.empty())
-        disp += "\n<green>Portals:</green>\n";
+        disp += zh_ui_active() ? "\n<green>传送门与秘境：</green>\n" : "\n<green>Portals:</green>\n";
     disp += _portals_description_string();
 
     return disp;
@@ -667,6 +726,8 @@ static string _get_notes(bool display)
     if (disp.empty())
         return disp;
 
+    if (zh_ui_active())
+        return "\n<green>楼层标注：</green>\n" + disp;
     if (display)
         return "\n<green>Annotations:</green> (press <white>!</white> to add a new annotation)\n" + disp;
     return "\n<green>Annotations:</green>\n" + disp;

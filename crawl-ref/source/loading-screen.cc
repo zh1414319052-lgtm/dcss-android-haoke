@@ -58,6 +58,9 @@ static string load_complete_msg = "Loading complete, press any key to start.";
 static const string _get_title_image()
 {
     vector<string> files = get_title_files();
+    for (const string &f : files)
+        if (f == "title_haoke_style_a.png")
+            return f;
     return files[random2(files.size())];
 }
 

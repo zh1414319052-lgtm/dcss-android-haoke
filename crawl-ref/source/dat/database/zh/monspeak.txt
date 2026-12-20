@@ -286,27 +286,27 @@ _suck_up_adj2_
 
 {{
 if you.race() == "Mummy" then
-    return "velvet-covered"
+    return "绒毛覆体的"
 elseif you.mutation('beak') > 0 then
-    return "pearl-beaked"
+    return "珍珠喙的"
 elseif you.transform() == "death" then
-    return "well-preserved"
+    return "保存完好的"
 elseif you.transform() == "statue" then
-    return "marble-toed"
+    return "大理石足的"
 elseif you.transform() == "dragon" then
-    return "opal-scaled"
+    return "蛋白石鳞片的"
 elseif you.race() == "Felid" then
-    return "pillow-pawed"
+    return "软垫肉爪的"
 elseif you.race() == "Octopode" then
-    return "soft-tentacled"
+    return "柔软触须的"
 elseif you.race() == "Formicid" then
-    return "massive-mandibled"
+    return "巨颚狰狞的"
 elseif you.race() == "Poltergeist" then
-    return "high-spirited"
+    return "意气风发的"
 elseif you.race() == "Revenant" then
-    return "ivory-boned"
+    return "象牙白骨的"
 else
-    return "rosy-lipped"
+    return "红唇轻启的"
 end
 }}
 
@@ -705,9 +705,9 @@ VISUAL:@The_monster@在浪花中[嬉戏|欢腾]！
 
 {{
 if you.can_smell() then
-    return "VISUAL:A distinct wet dog smell emanates from @the_monster@."
+    return "VISUAL:@The_monster@身上散发出浓烈的湿狗味。"
 else
-    return "VISUAL:@The_monster@ motions as if to dry @reflexive@ off on you."
+    return "VISUAL:@The_monster@作势想往你身上蹭干@possessive@毛发。"
 end
 }}
 
@@ -1576,16 +1576,16 @@ _Asterion_rare_
 
 @The_monster@说道：“{{
     if you.skill("Spellcasting") >= 5 then
-      return "Ah, a wizard! I'll enjoy hearing you beg for your life."
+      return "呵，是个法师！我最爱听你跪地求饶了。"
     else
-      return "You're no warrior. You fight like a peasant!"
+      return "你算什么战士！打起架来简直像个农夫！"
     end }}” @player_only@
 
 @The_monster@说道：“{{
     if you.god() == "Makhleb" then
-      return "In the name of our god, lay down your life!"
+      return "以吾神之名，献出你的性命吧！"
     else
-      return "Kneel before Makhleb, unbeliever!"
+      return "在玛克莱布面前跪下，异教徒！"
     end }}” @player_only@
 
 @The_monster@ @at_foe@狂吼道：“什么破宝珠？！我拥有的可是整座王国！” @player_only@
@@ -1868,7 +1868,7 @@ friendly Cassandra
 @The_monster@恳求道：“难道连友人的一句肺腑之言你也不愿听从、不肯就此罢手吗？”
 
 @The_monster@说道：“倘若你一意孤行，就连我也无力救你了。”
-%%%%%
+%%%%
 
 ############ CHUCK ### An avid rock collector.
 Chuck
@@ -4571,9 +4571,9 @@ VISUAL:@The_monster@停下来[端详|摆弄]着@possessive@魔杖。
 
 @The_monster@朝@at_foe@尖叫道：“{{
     if you.skill("Evocations") >= 2 then
-      return "Me learn from your wands next!"
+      return "接下来俺要拿你的魔杖练练手！"
     else
-      return "You look like good test subject!"
+      return "你看起来很适合当实验品！"
     end }}" @player_only@
 %%%%
 _Ijyb_rare_
@@ -6288,9 +6288,9 @@ _Terence_rare_
 
 @The_monster@@at_foe@怒吼道：“你的{{
 if you.race() == "Armataur" then
-    return "tough hide"
+    return "厚实兽皮"
 else
-    return "supposed skill"
+    return "所谓本领"
 end
 }}可保不住你的小命！” @player_only@
 
@@ -6485,9 +6485,9 @@ VISUAL:@The_monster_possessive@大颚若有所思地咔嗒作响。
 
 @The_monster@说道：“{{
     if you.skill("Alchemy") >= 10 then
-      return "Ah, a fellow alchemist! Surely you'll appreciate what I've learned here."
+      return "啊，同行炼金师！你一定会欣赏我在此处的研究成果。"
     else
-      return "Allow me to demonstrate my discoveries."
+      return "请容我向你展示我的新发现。"
     end }}” @player_only@
 
 w:20

@@ -218,12 +218,21 @@ int show_description(const describe_info &inf, const tile_def *tile)
             tiles.json_write_int("ymax", tile->ymax);
         tiles.json_close_object();
     }
+#ifdef USE_HAOKE_BRIDGE
+    tiles.json_write_string("title", zh_ui_active() ? zh_translate_text(inf.title) : inf.title);
+    tiles.json_write_string("prefix", zh_ui_active() ? zh_translate_text(inf.prefix) : inf.prefix);
+    tiles.json_write_string("suffix", zh_ui_active() ? zh_translate_text(inf.suffix) : inf.suffix);
+    tiles.json_write_string("footer", zh_ui_active() ? zh_translate_text(inf.footer) : inf.footer);
+    tiles.json_write_string("quote", zh_ui_active() ? zh_translate_text(inf.quote) : inf.quote);
+    tiles.json_write_string("body", zh_ui_active() ? zh_translate_text(inf.body.str()) : inf.body.str());
+#else
     tiles.json_write_string("title", inf.title);
     tiles.json_write_string("prefix", inf.prefix);
     tiles.json_write_string("suffix", inf.suffix);
     tiles.json_write_string("footer", inf.footer);
     tiles.json_write_string("quote", inf.quote);
     tiles.json_write_string("body", inf.body.str());
+#endif
     tiles.push_ui_layout("describe-generic", 0);
     popup->on_layout_pop([](){ tiles.pop_ui_layout(); });
 #endif
@@ -1594,7 +1603,28 @@ static void _append_weapon_stats(string &description, const item_def &item)
         const int penalty_scale = 100;
         const int armour_penalty = you.adjusted_body_armour_penalty(penalty_scale, true);
         description += "\n";
-        if (armour_penalty)
+        if (zh_ui_active())
+        {
+            if (armour_penalty)
+            {
+                const item_def *body_armour = you.body_armour();
+                string aname = body_armour
+                    ? zh_translate_text(body_armour->name(DESC_PLAIN))
+                    : "重甲";
+                const bool significant = armour_penalty >= penalty_scale;
+                if (significant)
+                {
+                    description += make_stringf("你的 %s 会使此武器的攻击延迟增加 %.1f。",
+                                                aname.c_str(),
+                                                armour_penalty / (10.0f * penalty_scale));
+                }
+                else
+                    description += make_stringf("你的 %s 会略微减慢此武器的攻击速度。", aname.c_str());
+            }
+            else
+                description += "穿戴重甲会降低你使用此武器时的攻击速度。";
+        }
+        else if (armour_penalty)
         {
             const item_def *body_armour = you.body_armour();
             description += (body_armour ? uppercase_first(
@@ -1610,13 +1640,13 @@ static void _append_weapon_stats(string &description, const item_def &item)
             }
             else
                 description += " slightly slows your attacks with this weapon";
+            description += ".";
         }
         else
         {
             description += "Wearing heavy armour would reduce your attack "
-                           "speed with this weapon";
+                           "speed with this weapon.";
         }
-        description += ".";
     }
 
     const bool want_player_stats = !is_useless_item(item) && crawl_state.need_save;
@@ -3608,9 +3638,15 @@ bool describe_feature_wide(const coord_def& pos, bool do_actions)
     for (const auto &feat : feats)
     {
         tiles.json_open_object();
+#ifdef USE_HAOKE_BRIDGE
+        tiles.json_write_string("title", zh_ui_active() ? zh_translate_text(feat.title) : feat.title);
+        tiles.json_write_string("body", zh_ui_active() ? zh_translate_text(trimmed_string(feat.body)) : trimmed_string(feat.body));
+        tiles.json_write_string("quote", zh_ui_active() ? zh_translate_text(trimmed_string(feat.quote)) : trimmed_string(feat.quote));
+#else
         tiles.json_write_string("title", feat.title);
         tiles.json_write_string("body", trimmed_string(feat.body));
         tiles.json_write_string("quote", trimmed_string(feat.quote));
+#endif
         tiles.json_open_object("tile");
         tiles.json_write_int("t", feat.tile.tile);
         tiles.json_write_int("tex", get_tile_texture(feat.tile.tile));
@@ -4124,10 +4160,16 @@ command_type describe_item_popup(const item_def &item,
 
 #ifdef USE_TILE_WEB
     tiles.json_open_object();
+#ifdef USE_HAOKE_BRIDGE
+    tiles.json_write_string("title", zh_ui_active() ? zh_translate_text(name) : name);
+    trim_string(desc_without_spells);
+    tiles.json_write_string("body", zh_ui_active() ? zh_translate_text(desc_without_spells) : desc_without_spells);
+#else
     tiles.json_write_string("title", name);
     desc_without_spells += "SPELLSET_PLACEHOLDER";
     trim_string(desc_without_spells);
     tiles.json_write_string("body", desc_without_spells);
+#endif
     write_spellset(spells, &item, nullptr);
 
     tiles.json_write_string("actions", footer_text.tostring());
@@ -4808,8 +4850,13 @@ void describe_spell(spell_type spell, const monster_info *mon_owner,
     if (tile.ymax != TILE_Y)
         tiles.json_write_int("ymax", tile.ymax);
     tiles.json_close_object();
+#ifdef USE_HAOKE_BRIDGE
+    tiles.json_write_string("title", zh_ui_active() ? zh_translate_text(spl_title) : spl_title);
+    tiles.json_write_string("desc", zh_ui_active() ? zh_translate_text(desc) : desc);
+#else
     tiles.json_write_string("title", spl_title);
     tiles.json_write_string("desc", desc);
+#endif
     tiles.push_ui_layout("describe-spell", 0);
     popup->on_layout_pop([](){ tiles.pop_ui_layout(); });
 #endif
@@ -7119,7 +7166,11 @@ int describe_monster(const monster_info &mi, const string& /*footer*/)
 
 #ifdef USE_TILE_WEB
     tiles.json_open_object();
+#ifdef USE_HAOKE_BRIDGE
+    tiles.json_write_string("title", zh_ui_active() ? zh_translate_text(inf.title) : inf.title);
+#else
     tiles.json_write_string("title", inf.title);
+#endif
 
     string desc_without_spells = raw_desc;
     if (!spells.empty())
@@ -7137,9 +7188,15 @@ int describe_monster(const monster_info &mi, const string& /*footer*/)
             desc_without_spells.replace(start, len, "SPELLSET_PLACEHOLDER");
         }
     }
+#ifdef USE_HAOKE_BRIDGE
+    tiles.json_write_string("body", zh_ui_active() ? zh_translate_text(desc_without_spells) : desc_without_spells);
+    tiles.json_write_string("quote", zh_ui_active() ? zh_translate_text(quote) : quote);
+    tiles.json_write_string("status", (zh_ui_active() ? zh_translate_formatted(status_desc) : status_desc).to_colour_string());
+#else
     tiles.json_write_string("body", desc_without_spells);
     tiles.json_write_string("quote", quote);
     tiles.json_write_string("status", status_desc.to_colour_string());
+#endif
     write_spellset(spells, nullptr, &mi);
 
     {

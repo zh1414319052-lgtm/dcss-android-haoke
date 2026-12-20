@@ -6,6 +6,7 @@
 #include "AppHdr.h"
 
 #include "invent.h"
+#include "zh-ui.h"
 
 #include <algorithm> // any_of
 #include <cctype>
@@ -562,6 +563,44 @@ static bool _has_temp_unwearable_armour()
  */
 string no_selectables_message(int item_selector)
 {
+    if (zh_ui_active())
+    {
+        switch (item_selector)
+        {
+        case OSEL_ANY:                  return "你的背包空空如也。";
+        case OSEL_WIELD:
+        case OBJ_WEAPONS:               return "你身上没有携带任何武器。";
+        case OSEL_BLESSABLE_WEAPON:     return "你身上没有可供祝福的武器。";
+        case OBJ_ARMOUR:                return "你身上没有当前可穿戴的护甲。";
+        case OSEL_UNIDENT:              return "你目前没有未鉴定的物品。";
+        case OSEL_ENCHANTABLE_ARMOUR:   return "你身上没有可继续附魔的护甲。";
+        case OBJ_CORPSES:               return "你身上没有任何尸体。";
+        case OBJ_POTIONS:               return "你身上没有携带任何药水。";
+        case OBJ_SCROLLS:               return "你身上没有携带任何卷轴。";
+        case OBJ_BOOKS:                 return "你身上没有携带任何法书。";
+        case OBJ_WANDS:                 return "你身上没有携带任何魔杖。";
+        case OBJ_JEWELLERY:             return "你身上没有携带任何饰品。";
+        case OSEL_AMULET:               return "你身上没有携带任何护身符。";
+        case OSEL_JEWELLERY_OR_TALISMAN:return "你身上没有携带任何饰品或变身符。";
+        case OSEL_LAUNCHING:            return "你身上没有可投掷或发射的物品。";
+        case OSEL_EVOKABLE:
+            if (you.get_mutation_level(MUT_NO_ARTIFICE))
+                return "你无法激发魔法物品。";
+            return "你身上没有可激发的魔杖或奇物。";
+        case OSEL_CURSED_WORN:          return "你已装备的物品均未被诅咒。";
+        case OSEL_WORN_ARMOUR:          return "你当前没有穿戴任何护甲。";
+        case OSEL_WORN_JEWELLERY_OR_TALISMAN: return "你当前没有佩戴任何戒指、护身符或变身符。";
+        case OSEL_WORN_EQUIPABLE:       return "你当前没有穿戴任何装备。";
+        case OSEL_EQUIPABLE:            return "你身上没有可装备的物品。";
+        case OSEL_BRANDABLE_WEAPON:     return "你身上没有可铭刻附魔属性的武器。";
+        case OSEL_ENCHANTABLE_WEAPON:   return "你身上没有可继续附魔的武器。";
+        case OSEL_ARTEFACT_WEAPON:      return "你身上没有近战神器武器。";
+        case OSEL_CURSABLE:             return "你当前没有可被诅咒的装备。";
+        case OSEL_UNCURSED_WORN_RINGS:  return "你当前没有佩戴未诅咒的戒指。";
+        case OSEL_QUIVER_ACTION:        return "你身上没有可放入备箭槽的物品。";
+        default:                        return "你身上没有此类物品。";
+        }
+    }
     switch (item_selector)
     {
     case OSEL_ANY:

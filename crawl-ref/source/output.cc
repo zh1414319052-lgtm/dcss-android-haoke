@@ -618,7 +618,11 @@ public:
     int m_request_redraw_after; // force a redraw at this turn count
 };
 
+#ifdef USE_TILE_LOCAL
+static colour_bar HP_Bar(GREEN, LIGHTGREEN, RED, DARKGREY);
+#else
 static colour_bar HP_Bar(LIGHTGREEN, GREEN, RED, DARKGREY);
+#endif
 
 #ifdef USE_TILE_LOCAL
 static colour_bar MP_Bar(BLUE, BLUE, LIGHTBLUE, DARKGREY);
@@ -1454,8 +1458,18 @@ static void _draw_wizmode_flag(const char *word)
 static void _redraw_title()
 {
     const unsigned int WIDTH = crawl_view.hudsz.x;
-    string title = filtered_lang(player_title());
-    title = you.your_name + (title[0] == ',' ? "" : " ") + title;
+    const bool zh = zh_ui_active();
+    string title;
+    if (zh)
+    {
+        const string zh_t = zh_translate_player_title(filtered_lang(player_title(false)));
+        title = you.your_name + " · " + zh_t;
+    }
+    else
+    {
+        title = filtered_lang(player_title());
+        title = you.your_name + (title[0] == ',' ? "" : " ") + title;
+    }
     const bool small_layout = _is_using_small_layout();
 
     if (small_layout)
@@ -1476,7 +1490,10 @@ static void _redraw_title()
                                            name_len - (in_len - WIDTH) - 1);
             }
 
-            title = trimmed_name + ", " + filtered_lang(player_title(false));
+            if (zh)
+                title = trimmed_name + "·" + zh_translate_player_title(filtered_lang(player_title(false)));
+            else
+                title = trimmed_name + ", " + filtered_lang(player_title(false));
         }
     }
 
@@ -1485,11 +1502,11 @@ static void _redraw_title()
     textcolour(small_layout && (you.wizard || you.explore) ? LIGHTMAGENTA : YELLOW);
     CPRINTF("%s", chop_string(title, WIDTH).c_str());
     if (you.wizard && !small_layout)
-        _draw_wizmode_flag("WIZARD");
+        _draw_wizmode_flag(zh ? "巫师模式" : "WIZARD");
     else if (you.suppress_wizard && !small_layout)
-        _draw_wizmode_flag("EX-WIZARD");
+        _draw_wizmode_flag(zh ? "曾用巫师" : "EX-WIZARD");
     else if (you.explore && !small_layout)
-        _draw_wizmode_flag("EXPLORE");
+        _draw_wizmode_flag(zh ? "探索模式" : "EXPLORE");
 #ifdef DGL_SIMPLE_MESSAGING
     update_message_status();
 #endif
@@ -2219,9 +2236,9 @@ static void _print_overview_screen_equip(column_composer& cols,
 static string _overview_screen_title(int sw)
 {
     const bool zh = zh_ui_active();
-    string title = player_title();
+    string title = zh ? player_title(false) : player_title();
     if (zh)
-        title = " · " + zh_translate_entity_phrase(title) + " ";
+        title = " · " + zh_translate_player_title(title) + " ";
     else
         title = (title[0] == ',' ? "" : " ") + title + " ";
 

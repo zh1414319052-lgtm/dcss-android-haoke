@@ -225,7 +225,7 @@ HINT_SEEN_SPBOOK
 你拾起了一本典籍<console>（'<w>$item[book]</w>'）</console>。拾取时，书中记载的法术会立即收录进你的法术库。你可以通过 <w>$cmd[CMD_MEMORISE_SPELL]</w> 来记忆其中的法术，并使用 <w>$cmd[CMD_CAST_SPELL]</w> 施放。
 {{
     if you.god() == "Trog" then
-        return "Trog hates it when you memorise or study magic, though!"
+        return "不过请注意，特洛格极其痛恨信徒记忆或研习魔法！"
     end
 }}
 %%%%
@@ -235,8 +235,7 @@ HINT_SEEN_WEAPON
 
 {{
     if crawl.hints_type() == "berserk" then
-        return "You should probably stick with axes. Checking other axes'"
-               .. " enchantments can be worthwhile, though!"
+        return "你最好坚持使用斧类武器，不过查看其他斧头的附魔词缀依然很值得！"
     end
 }}
 %%%%
@@ -247,11 +246,9 @@ HINT_SEEN_MISSILES
 
 {{
     if crawl.hints_type() == "ranger" then
-        return "As you're already trained in Ranged Weapons, you don't really "
-               .. "need another type of ranged attack."
+        return "既然你已经修炼了远程武器技能，通常不需要再额外培养另一种远程攻击方式。"
     elseif crawl.hints_type() == "magic" then
-        return "However, as a spellslinger, you don't really need another type"
-               .. " of ranged attack."
+        return "不过作为一名施法者，你其实不需要再培养另一种远程攻击方式。"
     else
         return ""
     end
@@ -265,9 +262,7 @@ HINT_SEEN_ARMOUR
 
 {{
     if you.get_base_mutation_level("horns") > 0 then
-        return "Note that because of your horns you will be unable to wear"
-               .. " helmets. (Press <w>$cmd[CMD_DISPLAY_MUTATIONS]</w> to see"
-               .. " a list of your mutations and innate abilities.)"
+        return "注意，由于头上长有双角，你无法佩戴头盔。（按 <w>$cmd[CMD_DISPLAY_MUTATIONS]</w> 可查看你的变异与天生能力列表。）"
     end
 }}
 %%%%
@@ -350,9 +345,7 @@ HINT_SEEN_ALTAR
 
 {{
     if you.god() == "No God" and crawl.hints_type() == "magic" then
-        return "The simplest god for an inexperienced conjurer is probably "
-               .. "Vehumet, though many other gods, like Sif Muna, can also "
-               .. "work well."
+        return "对于新手咒法师而言，最容易上手的神明通常是维胡梅特，不过像西芙·穆娜等其他神明也同样非常适合。"
     end
 }}
 %%%%
@@ -375,7 +368,7 @@ HINT_KILLED_MONSTER
 恭喜，你的角色通过斩杀这只怪物获得了经验值！这将提升你的部分技能，令你的手段更加致命。
 {{
     if you.god() == "Trog" then
-        return "Also, most kills will grant you favour in the eyes of Trog."
+        return "此外，大多数击杀都会为你赢得特洛格的青睐。"
     end
 }}
 %%%%
@@ -385,10 +378,7 @@ HINT_NEW_LEVEL
 
 {{
     if crawl.hints_type() == "magic" then
-        return "Gaining an experience level also lets you learn more difficult"
-               .. " spells. You can memorise a second spell with"
-               .. " <w>$cmd[CMD_MEMORISE_SPELL]</w><tiles> or by"
-               .. " <w>clicking</w> on it in the memorisation tab</tiles>."
+        return "提升角色等级还能让你学习更高难度的法术。你可以按 <w>$cmd[CMD_MEMORISE_SPELL]</w><tiles> 或在法术记忆分页中直接<w>点击</w></tiles>来记忆第二个法术。"
     end
 }}
 %%%%
@@ -517,7 +507,8 @@ HINT_RETREAT_CASTER
 %%%%
 HINT_ADVISE_USE_WAND
 
-\n或者，你也可以激发魔杖（<w>$cmd[CMD_EVOKE]</w>）来重创或削弱敌人。
+
+或者，你也可以激发魔杖（<w>$cmd[CMD_EVOKE]</w>）来重创或削弱敌人。
 %%%%
 HINT_YOU_MUTATED
 
@@ -634,11 +625,9 @@ HINT_CAUGHT_IN_NET
 当你被捕网困住时，你将无法自由移动，也无法与怪物交战。相反，你做出的任何移动指令都会被视为试图挣脱捕网的尝试。
 {{
     if crawl.hints_type() == "magic" then
-        return "Note that casting spells is still very much possible, as is"
-               .. " using wands, scrolls and potions."
+        return "请注意，此时你依然可以正常施放法术，也能使用魔杖、卷轴与药水。"
     else
-        return "Note that using wands, scrolls and potions is still very much"
-               .. " possible."
+        return "请注意，此时你依然可以正常使用魔杖、卷轴与药水。"
     end
 }}
 %%%%

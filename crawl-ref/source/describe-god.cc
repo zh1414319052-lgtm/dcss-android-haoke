@@ -6,6 +6,7 @@
 #include "AppHdr.h"
 
 #include "describe-god.h"
+#include "zh-ui.h"
 
 #include <iomanip>
 
@@ -1144,6 +1145,23 @@ static void _send_god_ui(god_type god, bool is_altar)
     tiles.json_close_object();
 
     tiles.json_write_int("colour", god_colour(god));
+#ifdef USE_HAOKE_BRIDGE
+    auto hk_tr = [](const string &s) -> string { return zh_ui_active() ? zh_translate_text(s) : s; };
+    auto hk_trf = [](const formatted_string &fs) -> string { return (zh_ui_active() ? zh_translate_formatted(fs) : fs).to_colour_string(LIGHTGREY); };
+    tiles.json_write_string("name", hk_tr(god_name(god, true)));
+    tiles.json_write_bool("is_altar", is_altar);
+    tiles.json_write_string("description", hk_tr(getLongDescription(god_name(god))));
+    if (you_worship(god))
+        tiles.json_write_string("title", hk_tr(god_title(god, you.species, you.piety())));
+    tiles.json_write_string("favour", hk_tr(you_worship(god) ?
+            _describe_favour(god) : _god_penance_message(god)));
+    tiles.json_write_string("powers_list", hk_trf(_describe_god_powers(god)));
+    tiles.json_write_string("info_table", "");
+    tiles.json_write_string("powers", hk_trf(_detailed_god_description(god)));
+    tiles.json_write_string("wrath", hk_trf(_god_wrath_description(god)));
+    tiles.json_write_string("extra", hk_trf(_god_extra_description(god)));
+    tiles.json_write_string("service_fee", hk_tr(_god_service_fee_description(god)));
+#else
     tiles.json_write_string("name", god_name(god, true));
     tiles.json_write_bool("is_altar", is_altar);
 
@@ -1164,6 +1182,7 @@ static void _send_god_ui(god_type god, bool is_altar)
             _god_extra_description(god).to_colour_string(LIGHTGREY));
     tiles.json_write_string("service_fee",
             _god_service_fee_description(god));
+#endif
     tiles.push_ui_layout("describe-god", 1);
 }
 #endif

@@ -11,7 +11,12 @@
 #include <map>
 #include <vector>
 
+#ifdef USE_HAOKE_BRIDGE
+#include <memory>
+class HaokeTcpBridge;
+#else
 #include <sys/un.h>
+#endif
 
 #include "cursor-type.h"
 #include "map-cell.h"
@@ -166,7 +171,11 @@ public:
     void send_message(PRINTF(1, ));
     void flush_messages();
 
+#ifdef USE_HAOKE_BRIDGE
+    bool has_receivers();
+#else
     bool has_receivers() { return !m_dest_addrs.empty(); }
+#endif
     bool is_controlled_from_web() { return m_controlled_from_web; }
 
     wint_t try_await_input();
@@ -231,10 +240,14 @@ public:
     void invalidate_item(int index);
 
 protected:
+#ifdef USE_HAOKE_BRIDGE
+    std::unique_ptr<HaokeTcpBridge> m_tcp_bridge;
+#else
     int m_sock;
     int m_max_msg_size;
-    string m_msg_buf;
     vector<sockaddr_un> m_dest_addrs;
+#endif
+    string m_msg_buf;
 
     bool m_controlled_from_web;
     bool m_need_flush;
@@ -242,7 +255,11 @@ protected:
     bool _send_lock; // not thread safe
 
     void _await_connection();
+#ifdef USE_HAOKE_BRIDGE
+    wint_t _handle_control_message(string data);
+#else
     wint_t _handle_control_message(sockaddr_un addr, string data);
+#endif
     wint_t _receive_control_message();
 
     struct JsonFrame

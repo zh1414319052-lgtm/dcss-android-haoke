@@ -444,6 +444,7 @@ static const vector<game_modes_menu_item> entries =
 
 static void _construct_game_modes_menu(shared_ptr<OuterMenu>& container)
 {
+    int idx = 0;
     for (size_t i = 0; i < entries.size(); ++i)
     {
         const auto& entry = entries[i];
@@ -457,48 +458,87 @@ static void _construct_game_modes_menu(shared_ptr<OuterMenu>& container)
         hbox->set_cross_alignment(Widget::Align::CENTER);
         auto tile = make_shared<Image>();
         tile->set_tile(tile_def(tileidx_gametype(entry.id)));
-        tile->set_margin_for_sdl(0, 6, 0, 0);
+        tile->set_display_size(40);
+        tile->set_margin_for_sdl(0, 10, 0, 0);
         hbox->add_child(std::move(tile));
-        hbox->add_child(label);
-#endif
 
+        string mode_title = entry.label;
+        if (zh_ui_active())
+        {
+            switch (entry.id)
+            {
+            case GAME_TYPE_NORMAL:       mode_title = "标准地牢"; break;
+            case GAME_TYPE_CUSTOM_SEED:  mode_title = "自定义种子"; break;
+            case GAME_TYPE_TUTORIAL:     mode_title = "新手教程"; break;
+            case GAME_TYPE_HINTS:        mode_title = "进阶提示"; break;
+            case GAME_TYPE_DESCENT:      mode_title = "无尽深渊"; break;
+            case GAME_TYPE_SPRINT:       mode_title = "地牢冲刺"; break;
+            case GAME_TYPE_INSTRUCTIONS: mode_title = "帮助手册"; break;
+            case GAME_TYPE_ARENA:        mode_title = "竞技场观战"; break;
+            case GAME_TYPE_HIGH_SCORES:  mode_title = "荣耀高分榜"; break;
+            default: break;
+            }
+        }
+        label->set_text(formatted_string(mode_title, WHITE));
+        label->set_ellipsize(true);
+        hbox->add_child(label);
+#else
         label->set_text(formatted_string(entry.label, WHITE));
+#endif
 
         auto btn = make_shared<MenuButton>();
 #ifdef USE_TILE_LOCAL
-        hbox->set_margin_for_sdl(2, 10, 2, 2);
+        hbox->set_margin_for_sdl(8, 12, 8, 10);
         btn->set_child(std::move(hbox));
+        btn->card_style = MenuButton::CardStyle::Standard;
 #else
         btn->set_child(std::move(label));
 #endif
         btn->id = entry.id;
         btn->description = entry.description;
         btn->highlight_colour = LIGHTGREY;
-        container->add_button(std::move(btn), 0, i);
+#ifdef USE_TILE_LOCAL
+        container->add_button(std::move(btn), idx % 2, idx / 2);
+#else
+        container->add_button(std::move(btn), 0, idx);
+#endif
+        ++idx;
     }
 }
 
 static shared_ptr<MenuButton> _make_newgame_button(int num_chars)
 {
-    auto label = make_shared<Text>(formatted_string("New Game", WHITE));
+    const string cta = zh_ui_active() ? "★ 开启全新地牢冒险" : "★ Start New Adventure";
+    auto label = make_shared<Text>(formatted_string(cta, WHITE));
+#ifdef USE_TILE_LOCAL
+    label->set_font(tiles.get_title_font());
+#endif
 
 #ifdef USE_TILE_LOCAL
     auto hbox = make_shared<Box>(Box::HORZ);
+    hbox->set_main_alignment(Widget::Align::CENTER);
     hbox->set_cross_alignment(Widget::Align::CENTER);
+    auto icon = make_shared<Image>(tile_def(TILEG_STARTUP_STONESOUP));
+    icon->set_display_size(32);
+    icon->set_margin_for_sdl(0, 10, 0, 0);
+    hbox->add_child(std::move(icon));
     hbox->add_child(label);
-    label->set_margin_for_sdl(0,0,0,TILE_Y+6);
-    hbox->min_size().height = TILE_Y;
+    hbox->min_size().height = 40;
 #endif
 
     auto btn = make_shared<MenuButton>();
 #ifdef USE_TILE_LOCAL
+    hbox->set_margin_for_sdl(6, 14, 6, 14);
     btn->set_child(std::move(hbox));
+    btn->card_style = MenuButton::CardStyle::PrimaryGold;
 #else
     btn->set_child(std::move(label));
 #endif
-    btn->get_child()->set_margin_for_sdl(2, 10, 2, 2);
     btn->id = NUM_GAME_TYPE + num_chars;
     btn->highlight_colour = LIGHTGREY;
+    btn->description = zh_ui_active()
+        ? "重新选择种族、职业与名称，开启一段全新的地牢探险。"
+        : "Choose a new species, background and name to begin a fresh run.";
     return btn;
 }
 
@@ -512,20 +552,47 @@ static void _construct_save_games_menu(shared_ptr<OuterMenu>& container,
 
 #ifdef USE_TILE_LOCAL
         auto tile = make_shared<ui::PlayerDoll>(chars.at(i).doll);
-        tile->set_margin_for_sdl(0, 6, 0, 0);
+        tile->set_display_size(64);
+        tile->set_margin_for_sdl(0, 12, 0, 6);
         hbox->add_child(std::move(tile));
 #endif
 
         const COLOURS fg = chars.at(i).save_loadable ? WHITE : RED;
         auto text = chars.at(i).short_desc();
         bool wiz = strip_suffix(text, " (WIZ)");
+
+#ifdef USE_TILE_LOCAL
+        auto info_col = make_shared<Box>(Box::VERT);
+        info_col->set_cross_alignment(Widget::Align::START);
         auto label = make_shared<Text>(formatted_string(text, fg));
         label->set_ellipsize(true);
-#ifdef USE_TILE_LOCAL
         label->max_size().height = tiles.get_crt_font()->char_height();
+        info_col->add_child(label);
+
+        formatted_string sub;
+        if (wiz)
+        {
+            sub.textcolour(LIGHTMAGENTA);
+            sub.cprintf("%s", zh_ui_active() ? "巫师调试模式 · 点击继续" : "Wizard Mode · Tap to resume");
+        }
+        else if (!chars.at(i).save_loadable)
+        {
+            sub.textcolour(LIGHTRED);
+            sub.cprintf("%s", zh_ui_active() ? "版本不兼容，无法读取" : "Incompatible save version");
+        }
+        else
+        {
+            sub.textcolour(BROWN);
+            sub.cprintf("%s", zh_ui_active() ? "点击继续当前地牢进度 ▶" : "Tap to resume adventure >");
+        }
+        auto sub_label = make_shared<Text>(sub);
+        sub_label->set_margin_for_sdl(3, 0, 0, 0);
+        info_col->add_child(std::move(sub_label));
+        hbox->add_child(std::move(info_col));
 #else
+        auto label = make_shared<Text>(formatted_string(text, fg));
+        label->set_ellipsize(true);
         label->max_size().height = 1;
-#endif
         hbox->add_child(label);
 
         if (wiz)
@@ -534,16 +601,21 @@ static void _construct_save_games_menu(shared_ptr<OuterMenu>& container,
             auto wiz_text = formatted_string(" (WIZ)", wiz_bg);
             hbox->add_child(make_shared<Text>(wiz_text));
         }
+#endif
 
         auto btn = make_shared<MenuButton>();
 #ifdef USE_TILE_LOCAL
+        hbox->set_margin_for_sdl(8, 14, 8, 10);
         btn->set_child(std::move(hbox));
+        btn->card_style = MenuButton::CardStyle::AccentSave;
 #else
         btn->set_child(std::move(label));
 #endif
-        btn->get_child()->set_margin_for_sdl(2, 10, 2, 2);
         btn->id = NUM_GAME_TYPE + i;
         btn->highlight_colour = LIGHTGREY;
+        btn->description = zh_ui_active()
+            ? "读取此冒险者存档，从上次保存的地牢层数继续探索。"
+            : "Resume this saved adventurer from your last dungeon floor.";
         container->add_button(std::move(btn), 0, i);
     }
 
@@ -586,10 +658,96 @@ public:
         add_internal_child(m_root);
         m_root->set_cross_alignment(Widget::Align::STRETCH);
 
+        descriptions = make_shared<Switcher>();
+
+#ifdef USE_TILE_LOCAL
+        // 1. Style A Hero Header Card (brand emblem + adventurer nameplate, zero 1997 terminal copyright dump)
+        auto header_row = make_shared<Box>(Box::HORZ);
+        header_row->set_cross_alignment(Widget::Align::CENTER);
+        auto crest = make_shared<Image>(tile_def(TILEG_STARTUP_STONESOUP));
+        crest->set_display_size(46);
+        crest->set_margin_for_sdl(0, 12, 0, 0);
+        header_row->add_child(std::move(crest));
+
+        auto header_col = make_shared<Box>(Box::VERT);
+        header_col->set_cross_alignment(Widget::Align::START);
+        formatted_string brand_line;
+        brand_line.textcolour(YELLOW);
+        brand_line.cprintf("%s", zh_ui_active() ? "地牢爬行石汤" : CRAWL);
+        brand_line.textcolour(BROWN);
+        brand_line.cprintf("  %s", zh_ui_active() ? "暗金重制版 · 冒险者大厅" : Version::Short);
+        auto brand_txt = make_shared<Text>(brand_line);
+        brand_txt->set_font(tiles.get_title_font());
+        header_col->add_child(std::move(brand_txt));
+
+        auto name_row = make_shared<Box>(Box::HORZ);
+        name_row->set_cross_alignment(Widget::Align::CENTER);
+        name_row->set_margin_for_sdl(5, 0, 0, 0);
+        auto name_lbl = make_shared<Text>(formatted_string(
+            zh_ui_active() ? "当前角色名：" : "Adventurer: ", LIGHTGREY));
+        input_text = make_shared<Text>(formatted_string(
+            input_string.empty()
+                ? (zh_ui_active() ? "（未命名 · 开局自动起名）" : "(auto-named)")
+                : input_string,
+            input_string.empty() ? DARKGREY : WHITE));
+        name_row->add_child(std::move(name_lbl));
+        name_row->add_child(input_text);
+        header_col->add_child(std::move(name_row));
+        header_row->add_child(std::move(header_col));
+
+        auto header_card = make_shared<GlassPanel>(std::move(header_row), 14, 12, true, 12.0f);
+        header_card->set_margin_for_sdl(0, 0, 12, 0);
+        m_root->add_child(std::move(header_card));
+
+        // 2. Saved Games Hero Section (top priority when saves exist!)
+        save_games_menu = make_shared<OuterMenu>(num_saves > 2, 1, max(1, num_saves + 1));
+        if (num_saves > 0)
+        {
+            auto save_hdr = make_shared<Text>(formatted_string(
+                zh_ui_active() ? "◆ 继续冒险" : "◆ Continue Adventure", YELLOW));
+            save_hdr->set_font(tiles.get_title_font());
+            save_hdr->set_margin_for_sdl(2, 0, 6, 4);
+            m_root->add_child(std::move(save_hdr));
+
+            save_games_menu->set_margin_for_sdl(0, 0, 12, 0);
+            save_games_menu->min_size().height = min(num_saves + 1, 3) * 68;
+            save_games_menu->descriptions = descriptions;
+            _construct_save_games_menu(save_games_menu, chars);
+            m_root->add_child(save_games_menu);
+        }
+
+        // 3. Game Modes Modern 2-Column Card Grid
+        auto mode_hdr = make_shared<Text>(formatted_string(
+            zh_ui_active() ? "◆ 玩法模式" : "◆ Game Modes", YELLOW));
+        mode_hdr->set_font(tiles.get_title_font());
+        mode_hdr->set_margin_for_sdl(2, 0, 6, 4);
+        m_root->add_child(std::move(mode_hdr));
+
+        int visible_modes = 0;
+        for (const auto &e : entries)
+            if (!(e.id == GAME_TYPE_DESCENT && Version::ReleaseType != VER_ALPHA))
+                ++visible_modes;
+        const int mode_rows = (visible_modes + 1) / 2;
+        game_modes_menu = make_shared<OuterMenu>(true, 2, max(1, mode_rows));
+        game_modes_menu->set_margin_for_sdl(0, 0, 10, 0);
+        game_modes_menu->descriptions = descriptions;
+        _construct_game_modes_menu(game_modes_menu);
+        game_modes_menu->min_size().height = min(mode_rows, 4) * 58;
+        m_root->add_child(game_modes_menu);
+
+        if (num_saves > 0)
+        {
+            save_games_menu->linked_menus[2] = game_modes_menu;
+            game_modes_menu->linked_menus[0] = save_games_menu;
+        }
+
+        // 4. Clean Description Glass Card at Bottom
+        auto desc_card = make_shared<GlassPanel>(descriptions, 12, 9, false, 10.0f);
+        desc_card->set_margin_for_sdl(2, 0, 0, 0);
+        m_root->add_child(std::move(desc_card));
+#else
         auto about = make_shared<Text>(opening_screen());
         about->set_margin_for_crt(0, 0, 1, 0);
-        about->set_margin_for_sdl(0, 0, 10, 0);
-
         m_root->add_child(std::move(about));
 
         auto grid = make_shared<Grid>();
@@ -597,35 +755,18 @@ public:
 
         auto name_prompt = make_shared<Text>("Enter your name:");
         name_prompt->set_margin_for_crt(0, 1, 1, 0);
-        name_prompt->set_margin_for_sdl(0, 0, 10, 0);
-
-        // If the game filled in a complete name, the user will
-        // usually want to enter a new name instead of adding
-        // to the current one.
         input_text = make_shared<Text>(formatted_string(input_string, WHITE));
         input_text->set_margin_for_crt(0, 0, 1, 0);
-        input_text->set_margin_for_sdl(0, 0, 10, 10);
-
         grid->add_child(std::move(name_prompt), 0, 0);
         grid->add_child(input_text, 1, 0);
 
-        descriptions = make_shared<Switcher>();
-
         auto mode_prompt = make_shared<Text>("Choices:");
         mode_prompt->set_margin_for_crt(0, 1, 1, 0);
-        mode_prompt->set_margin_for_sdl(0, 0, 10, 0);
         game_modes_menu = make_shared<OuterMenu>(true, 1, entries.size());
-        game_modes_menu->set_margin_for_sdl(0, 0, 10, 10);
         game_modes_menu->set_margin_for_crt(0, 0, 1, 0);
         game_modes_menu->descriptions = descriptions;
         _construct_game_modes_menu(game_modes_menu);
-
-#ifdef USE_TILE_LOCAL
-        game_modes_menu->min_size().height = TILE_Y*3;
-#else
         game_modes_menu->min_size().height = 2;
-#endif
-
         grid->add_child(std::move(mode_prompt), 0, 1);
         grid->add_child(game_modes_menu, 1, 1);
 
@@ -634,57 +775,21 @@ public:
         {
             auto save_prompt = make_shared<Text>("Saved games:");
             save_prompt->set_margin_for_crt(0, 1, 1, 0);
-            save_prompt->set_margin_for_sdl(0, 0, 10, 0);
-            save_games_menu->set_margin_for_sdl(0, 0, 10, 10);
-#ifdef USE_TILE_LOCAL
-            save_prompt->min_size().height = TILE_Y + 2;
-            save_games_menu->min_size().height = TILE_Y * min(num_saves, 3);
-#else
             save_games_menu->min_size().height = 2;
-#endif
             save_games_menu->descriptions = descriptions;
-
             _construct_save_games_menu(save_games_menu, chars);
             grid->add_child(std::move(save_prompt), 0, 2);
             grid->add_child(save_games_menu, 1, 2);
-
             game_modes_menu->linked_menus[2] = save_games_menu;
             save_games_menu->linked_menus[0] = game_modes_menu;
-
             grid->row_flex_grow(1) = 1000;
             grid->row_flex_grow(2) = 1;
         }
-
-        m_root->on_activate_event([this](const ActivateEvent& event) {
-            const auto button = static_pointer_cast<const MenuButton>(event.target());
-            this->menu_item_activated(button->id);
-            return true;
-        });
-
-        // TODO: focus events should probably not bubble, but there should be
-        // some way to capture them...
-        for (auto &w : game_modes_menu->get_buttons())
-        {
-            w->on_focusin_event([w, this](const FocusEvent&) {
-                return this->on_button_focusin(*w);
-            });
-        }
-        for (auto &w : save_games_menu->get_buttons())
-        {
-            w->on_focusin_event([w, this](const FocusEvent&) {
-                return this->on_button_focusin(*w);
-            });
-        }
-
         grid->column_flex_grow(0) = 1;
         grid->column_flex_grow(1) = 10;
-
         m_root->add_child(std::move(grid));
 
         string instructions_text;
-        // TODO: these can overflow on console 80x24 and won't line-wrap, is
-        // there any good solution to this? e.g.
-        // `long name long name the Vine Stalker Earth Elementalist`
         if (defaults.name.size() > 0 && _find_save(chars, defaults.name) != -1)
         {
             auto save = _find_save(chars, defaults.name);
@@ -703,13 +808,36 @@ public:
             "<white>[ctrl-p]</white> view rc file information and log";
         if (recent_error_messages())
             instructions_text += " (<red>Errors during initialization!</red>)";
-
         m_root->add_child(make_shared<Text>(
                         formatted_string::parse_string(instructions_text)));
-
         descriptions->set_margin_for_crt(1, 0, 0, 0);
-        descriptions->set_margin_for_sdl(10, 0, 0, 0);
         m_root->add_child(descriptions);
+#endif
+
+        m_root->on_activate_event([this](const ActivateEvent& event) {
+            const auto button = static_pointer_cast<const MenuButton>(event.target());
+            this->menu_item_activated(button->id);
+            return true;
+        });
+
+        for (auto &w : game_modes_menu->get_buttons())
+        {
+            if (w)
+            {
+                w->on_focusin_event([w, this](const FocusEvent&) {
+                    return this->on_button_focusin(*w);
+                });
+            }
+        }
+        for (auto &w : save_games_menu->get_buttons())
+        {
+            if (w)
+            {
+                w->on_focusin_event([w, this](const FocusEvent&) {
+                    return this->on_button_focusin(*w);
+                });
+            }
+        }
     };
 
     virtual void _render() override;
@@ -763,7 +891,11 @@ private:
                 input_string = "";
             break;
         }
-        input_text->set_text(formatted_string(input_string, WHITE));
+        if (input_string.empty())
+            input_text->set_text(formatted_string(
+                zh_ui_active() ? "（未命名 · 开局自动起名）" : "(auto-named)", DARKGREY));
+        else
+            input_text->set_text(formatted_string(input_string, WHITE));
         return false;
     }
 
@@ -897,7 +1029,11 @@ void UIStartupMenu::on_show()
         if (!changed_name)
             return false;
 
-        input_text->set_text(formatted_string(input_string, WHITE));
+        if (input_string.empty())
+            input_text->set_text(formatted_string(
+                zh_ui_active() ? "（未命名 · 开局自动起名）" : "(auto-named)", DARKGREY));
+        else
+            input_text->set_text(formatted_string(input_string, WHITE));
 
         // Depending on whether the current name occurs
         // in the saved games, update the active object.
@@ -982,6 +1118,7 @@ static void _show_startup_menu(newgame_def& ng_choice,
 
     auto startup_ui = make_shared<UIStartupMenu>(ng_choice, defaults);
     auto popup = make_shared<ui::Popup>(startup_ui);
+    popup->set_expand_width(true);
 
     ui::run_layout(std::move(popup), startup_ui->done);
 

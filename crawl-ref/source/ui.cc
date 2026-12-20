@@ -22,6 +22,7 @@
 #include "ui-scissor.h"
 
 #ifdef USE_TILE_LOCAL
+# include "dgn-iso25d.h"
 # include "glwrapper.h"
 # include "tilebuf.h"
 # include "tilepick-p.h"
@@ -1085,13 +1086,27 @@ void Image::_render()
 {
 #ifdef USE_TILE_LOCAL
     scissor_stack.push(m_region);
+    const int draw_sz = (m_display_size > 0) ? m_display_size : max(m_tw, m_th);
+    if (haoke_3d2d_draw_ui_tile(m_tile.tile, m_region.x, m_region.y, draw_sz))
+    {
+        scissor_stack.pop();
+        return;
+    }
     TileBuffer tb;
     tb.set_tex(&tiles.get_image_manager()->get_texture(
                                             get_tile_texture(m_tile.tile)));
 
-    for (int y = m_region.y; y < m_region.y+m_region.height; y+=m_th)
-        for (int x = m_region.x; x < m_region.x+m_region.width; x+=m_tw)
-            tb.add(m_tile.tile, x, y, 0, 0, false, m_th, 1.0, 1.0);
+    if (m_display_size > 0 && m_tw > 0 && m_th > 0)
+    {
+        const float sc = static_cast<float>(m_display_size) / static_cast<float>(max(m_tw, m_th));
+        tb.add_unscaled(m_tile.tile, m_region.x, m_region.y, m_th, sc);
+    }
+    else
+    {
+        for (int y = m_region.y; y < m_region.y+m_region.height; y+=m_th)
+            for (int x = m_region.x; x < m_region.x+m_region.width; x+=m_tw)
+                tb.add(m_tile.tile, x, y, 0, 0, false, m_th, 1.0, 1.0);
+    }
 
     tb.draw();
     tb.clear();
@@ -1102,10 +1117,12 @@ void Image::_render()
 SizeReq Image::_get_preferred_size(Direction dim, int /*prosp_width*/)
 {
 #ifdef USE_TILE_LOCAL
+    const int w = (m_display_size > 0) ? m_display_size : m_tw;
+    const int h = (m_display_size > 0) ? m_display_size : m_th;
     return {
         // expand takes precedence over shrink for historical reasons
-        dim ? (shrink_v ? 0 : m_th) : (shrink_h ? 0 : m_tw),
-        dim ? (shrink_v ? 0 : m_th) : (shrink_h ? 0 : m_tw)
+        dim ? (shrink_v ? 0 : h) : (shrink_h ? 0 : w),
+        dim ? (shrink_v ? 0 : h) : (shrink_h ? 0 : w)
     };
 #else
     UNUSED(dim);
@@ -1704,51 +1721,77 @@ void Popup::_allocate_region()
     m_buf.clear();
     m_buf.add(m_region.x, m_region.y,
             m_region.x + m_region.width, m_region.y + m_region.height,
-            VColour(0, 0, 0, 150));
+            VColour(4, 6, 12, 168));
     const int pad = base_margin() + m_padding;
-    region.width -= 2*pad;
-    region.height -= 2*pad + m_depth*m_depth_indent*(!m_centred);
+    const bool is_port = (m_region.height > m_region.width);
+    const int h_pad = is_port ? (12 + m_padding) : pad;
+    region.width = max(120, m_region.width - 2*h_pad);
+    region.height = max(120, m_region.height - 2*pad - m_depth*m_depth_indent*(!m_centred));
+
+#ifdef __ANDROID__
+    const int safe_top = m_centred
+        ? (is_port ? 46 : 22)
+        : (is_port ? ((int)(m_region.width * 0.19f) + m_padding) : (m_padding + 12));
+    const int safe_bot = (int)(min(m_region.width, m_region.height) * 0.145f) + m_padding + 8;
+    const int safe_avail_h = max(160, m_region.height - safe_top - safe_bot - 2*m_padding);
+    region.height = min(region.height, safe_avail_h);
+#endif
 
     SizeReq hsr = m_child->get_preferred_size(HORZ, -1);
-    region.width = max(hsr.min, min(region.width, hsr.nat));
+    const int cap_w = is_port ? region.width : min(region.width, 940);
+    const int safe_min_w = min(hsr.min, cap_w);
+    if (m_expand_width || is_port)
+    {
+        const int target_w = max(hsr.nat, (int)(cap_w * (m_expand_width ? 0.98f : 0.90f)));
+        region.width = max(safe_min_w, min(cap_w, target_w));
+    }
+    else
+    {
+        region.width = max(safe_min_w, min(region.width, hsr.nat));
+    }
     SizeReq vsr = m_child->get_preferred_size(VERT, region.width);
     region.height = max(vsr.min, min(region.height, vsr.nat));
 
-    region.x += pad + (m_region.width-2*pad-region.width)/2;
-    region.y += pad + (m_centred ? (m_region.height-2*pad-region.height)/2
-            : m_depth*m_depth_indent);
+    region.x = m_region.x + (m_region.width - region.width) / 2;
 #ifdef __ANDROID__
-    // Leave clean safe margins for slim top hero card & slim 36dp bottom popup bar (zero overlap!)
-    if (!m_centred)
+    if (m_centred)
     {
-        const bool is_port = (m_region.height > m_region.width);
-        const int safe_top = is_port ? ((int)(m_region.width * 0.21f) + m_padding) : (m_padding + 12);
-        const int safe_bot = (int)(min(m_region.width, m_region.height) * 0.145f) + m_padding;
-        if (region.y < safe_top)
-            region.y = safe_top;
-        const int max_h = max(120, m_region.height - region.y - safe_bot);
+        const int usable_h = max(region.height, m_region.height - safe_top - safe_bot);
+        region.y = m_region.y + safe_top + max(m_padding, (usable_h - region.height) / 2);
+        const int max_y = m_region.y + m_region.height - safe_bot - region.height;
+        if (region.y > max_y)
+            region.y = max(m_region.y + safe_top, max_y);
+    }
+    else
+    {
+        region.y = m_region.y + max(safe_top, pad + m_depth*m_depth_indent);
+        const int max_h = max(140, m_region.height - region.y - safe_bot);
         if (region.height > max_h)
             region.height = max_h;
     }
+#else
+    region.y += pad + (m_centred ? (m_region.height-2*pad-region.height)/2
+            : m_depth*m_depth_indent);
 #endif
 
-    const int x0 = region.x - m_padding;
-    const int y0 = region.y - m_padding;
-    const int x1 = region.x + region.width + m_padding;
-    const int y1 = region.y + region.height + m_padding;
+    const float x0 = static_cast<float>(region.x - m_padding);
+    const float y0 = static_cast<float>(region.y - m_padding);
+    const float x1 = static_cast<float>(region.x + region.width + m_padding);
+    const float y1 = static_cast<float>(region.y + region.height + m_padding);
 
-    // Soft drop shadow around dark-fantasy popup card
-    m_buf.add(x0 - 5, y0 - 3, x1 + 7, y1 + 9, VColour(0, 0, 0, 145));
-    // Outer metallic dark-gold bezel
-    m_buf.add(x0 - 2, y0 - 2, x1 + 2, y1 + 2, VColour(206, 168, 96, 245));
-    // Engraved dark bronze groove
-    m_buf.add(x0 + 1, y0 + 1, x1 - 1, y1 - 1, VColour(54, 40, 22, 255));
-    // Inner fine gold trim
-    m_buf.add(x0 + 3, y0 + 3, x1 - 3, y1 - 3, VColour(146, 114, 62, 235));
-    // Warm dark-slate interior surface (replaces harsh pure-black terminal box)
-    m_buf.add(x0 + 5, y0 + 5, x1 - 5, y1 - 5, VColour(22, 19, 17, 248));
-    // Subtle warm golden top highlight strip
-    m_buf.add(x0 + 5, y0 + 5, x1 - 5, min(y1 - 5, y0 + 9), VColour(212, 174, 96, 36));
+    // Style A Obsidian-Gold Rounded Frosted Glass Panel (matching Android Launcher)
+    m_buf.add_glass_card(x0, y0, x1, y1, 16.0f,
+                         VColour(18, 25, 40, 244),
+                         VColour(9, 14, 24, 248),
+                         VColour(246, 214, 138, 232),
+                         VColour(156, 118, 52, 178),
+                         true, true);
+    // Subtle decorative top gold crest bar inside panel
+    const float bar_w = min(140.0f, (x1 - x0) * 0.28f);
+    const float bar_cx = (x0 + x1) * 0.5f;
+    m_buf.add_rounded_rect(bar_cx - bar_w * 0.5f, y0 + 2.0f,
+                           bar_cx + bar_w * 0.5f, y0 + 5.0f, 1.5f,
+                           VColour(255, 228, 152, 235), VColour(216, 168, 72, 210));
 #else
     SizeReq hsr = m_child->get_preferred_size(HORZ, -1);
     region.width = max(hsr.min, min(region.width, hsr.nat));
@@ -1762,9 +1805,11 @@ Size Popup::get_max_child_size()
 {
     Size max_child_size = Size(m_region.width, m_region.height);
 #ifdef USE_TILE_LOCAL
-    const int pad = base_margin() + m_padding;
-    max_child_size.width = (max_child_size.width - 2*pad) & ~0x1;
-    max_child_size.height = (max_child_size.height - 2*pad - m_depth*m_depth_indent) & ~0x1;
+    const bool is_port = (m_region.height > m_region.width);
+    const int h_pad = is_port ? (12 + m_padding) : (base_margin() + m_padding);
+    const int v_pad = base_margin() + m_padding;
+    max_child_size.width = (max_child_size.width - 2*h_pad) & ~0x1;
+    max_child_size.height = (max_child_size.height - 2*v_pad - m_depth*m_depth_indent) & ~0x1;
 #endif
     return max_child_size;
 }
@@ -1774,13 +1819,77 @@ int Popup::base_margin()
 {
     if (tiles.is_using_small_layout())
         return 0;
-    const int screen_small = 800, screen_large = 1000;
-    const int margin_small = 10, margin_large = 50;
+    if (m_region.height > m_region.width)
+        return 12;
+    const int screen_small = 800, screen_large = 1100;
+    const int margin_small = 12, margin_large = 32;
     const int clipped = max(screen_small, min(screen_large, m_region.height));
     return margin_small + (clipped-screen_small)
             *(margin_large-margin_small)/(screen_large-screen_small);
 }
 #endif
+
+void GlassPanel::_render()
+{
+#ifdef USE_TILE_LOCAL
+    m_buf.draw();
+#endif
+    if (m_child)
+        m_child->render();
+}
+
+SizeReq GlassPanel::_get_preferred_size(Direction dim, int prosp_width)
+{
+    if (!m_child)
+        return { 0, 0 };
+#ifdef USE_TILE_LOCAL
+    const int pad = dim ? m_pad_y * 2 : m_pad_x * 2;
+    const int inner_w = (prosp_width >= 0) ? max(0, prosp_width - m_pad_x * 2) : -1;
+    SizeReq sr = m_child->get_preferred_size(dim, inner_w);
+    return { sr.min + pad, sr.nat + pad };
+#else
+    return m_child->get_preferred_size(dim, prosp_width);
+#endif
+}
+
+void GlassPanel::_allocate_region()
+{
+#ifdef USE_TILE_LOCAL
+    m_buf.clear();
+    const float x0 = static_cast<float>(m_region.x);
+    const float y0 = static_cast<float>(m_region.y);
+    const float x1 = static_cast<float>(m_region.ex());
+    const float y1 = static_cast<float>(m_region.ey());
+    if (m_gold_accent)
+    {
+        m_buf.add_glass_card(x0, y0, x1, y1, m_radius,
+                             VColour(30, 38, 56, 224),
+                             VColour(16, 22, 36, 232),
+                             VColour(244, 206, 124, 210),
+                             VColour(164, 124, 56, 138),
+                             false, true);
+    }
+    else
+    {
+        m_buf.add_glass_card(x0, y0, x1, y1, m_radius,
+                             VColour(20, 28, 44, 206),
+                             VColour(12, 18, 30, 216),
+                             VColour(220, 186, 114, 108),
+                             VColour(140, 110, 56, 72),
+                             false, true);
+    }
+    if (m_child)
+    {
+        Region inner(m_region.x + m_pad_x, m_region.y + m_pad_y,
+                     max(0, m_region.width - m_pad_x * 2),
+                     max(0, m_region.height - m_pad_y * 2));
+        m_child->allocate_region(inner);
+    }
+#else
+    if (m_child)
+        m_child->allocate_region(m_region);
+#endif
+}
 
 void Checkbox::_render()
 {
@@ -1908,25 +2017,21 @@ void TextEntry::_render()
     const int line_height = m_font->char_height();
     const int text_y = m_region.y + (m_region.height - line_height)/2;
 
-    const auto bg = has_focus ? VColour(30, 30, 30, 255)
-                              : VColour(29, 27, 21, 255);
-
     m_buf.clear();
-    m_buf.add(m_region.x, m_region.y, m_region.ex(), m_region.ey(), bg);
+    m_buf.add_glass_card(static_cast<float>(m_region.x), static_cast<float>(m_region.y),
+                         static_cast<float>(m_region.ex()), static_cast<float>(m_region.ey()),
+                         10.0f,
+                         has_focus ? VColour(26, 36, 54, 242) : VColour(16, 23, 36, 232),
+                         has_focus ? VColour(14, 20, 32, 248) : VColour(10, 15, 25, 240),
+                         has_focus ? VColour(250, 218, 138, 240) : VColour(206, 170, 98, 128),
+                         has_focus ? VColour(188, 144, 64, 196) : VColour(120, 94, 48, 96),
+                         false, true);
     m_buf.draw();
-
-    const auto border_bg = has_focus ? VColour(184, 141, 25)
-                                     : VColour(125, 98, 60);
-
-    LineBuffer bbuf;
-    bbuf.add_square(m_region.x+1, m_region.y+1,
-                    m_region.ex(), m_region.ey(), border_bg);
-    bbuf.draw();
 
     const int content_width = m_font->string_width(m_text.c_str());
     const int cursor_x = m_font->string_width(
             m_text.substr(0, m_cursor).c_str());
-    constexpr int x_pad = 3;
+    constexpr int x_pad = 10;
 #else
     const int content_width = strwidth(m_text);
     const int cursor_x = strwidth(m_text.substr(0, m_cursor));
@@ -2438,24 +2543,27 @@ void PlayerDoll::_pack_doll()
 
 void PlayerDoll::_render()
 {
+    if (haoke_3d2d_draw_player_doll(m_save_doll, m_region.x, m_region.y, m_display_size))
+        return;
     for (int i = 0; i < TEX_MAX; i++)
         m_tile_buf[i].draw();
 }
 
 SizeReq PlayerDoll::_get_preferred_size(Direction /*dim*/, int /*prosp_width*/)
 {
-    return { TILE_Y, TILE_Y };
+    return { m_display_size, m_display_size };
 }
 
 void PlayerDoll::_allocate_region()
 {
     for (int t = 0; t < TEX_MAX; t++)
         m_tile_buf[t].clear();
+    const float sc = static_cast<float>(m_display_size) / static_cast<float>(TILE_Y);
     for (const tile_def &tdef : m_tiles)
     {
         int tile      = tdef.tile;
         TextureID tex = get_tile_texture(tile);
-        m_tile_buf[tex].add_unscaled(tile, m_region.x, m_region.y, tdef.ymax);
+        m_tile_buf[tex].add_unscaled(tile, m_region.x, m_region.y, tdef.ymax, sc);
     }
 }
 #endif
@@ -2568,11 +2676,17 @@ void UIRoot::render()
     }
 #endif
 
+#ifdef USE_HAOKE_BRIDGE
+    if (!needs_paint || (in_headless_mode() && !tiles.is_in_crt_menu()))
+        return;
+#else
     if (!needs_paint || in_headless_mode())
         return;
+#endif
 
 #ifdef USE_TILE_LOCAL
     glmanager->reset_view_for_redraw();
+    tiles.render_haoke_menu_backdrop(!should_render_current_regions);
     tiles.maybe_redraw_screen();
     if (should_render_current_regions)
         tiles.render_current_regions();
@@ -2879,6 +2993,10 @@ bool UIRoot::on_event(wm_event& event)
             break;
         }
         case WME_KEYDOWN:
+#ifdef USE_TILE_LOCAL
+            if (haoke_handle_desktop_hotkey(event.key.keysym.sym))
+                return true;
+#endif
         case WME_KEYUP:
         {
             auto key_event = KeyEvent(convert_event_type(event), event.key);

@@ -4,6 +4,9 @@
 **/
 
 #include "AppHdr.h"
+#ifdef USE_HAOKE_BRIDGE
+#include "haoke_bridge/relic-fx.h"
+#endif
 
 #include "evoke.h"
 
@@ -202,6 +205,9 @@ void zap_wand(int slot, dist *_target)
     if (spell == SPELL_FASTROOT)
         you.props[FASTROOT_POWER_KEY] = power; // we may cancel, but that's fine
 
+#ifdef USE_HAOKE_BRIDGE
+    relic_fx wand_fx(OBJ_WANDS, wand.sub_type, you.pos());
+#endif
     spret ret = your_spells(spell, power, false, &wand, _target);
 
     if (ret == spret::abort)
@@ -224,6 +230,9 @@ void zap_wand(int slot, dist *_target)
         finalize_mp_cost();
     }
 
+#ifdef USE_HAOKE_BRIDGE
+    wand_fx.commit();
+#endif
     // Take off a charge (unless gadgeteer procs)
     if ((you.wearing_ego(OBJ_GIZMOS, SPGIZMO_GADGETEER)
         || you.unrand_equipped(UNRAND_GADGETEER))
@@ -619,6 +628,10 @@ static bool _phial_of_floods(dist *target)
         && player_tracer(ZAP_PRIMAL_WAVE, power, beam))
     {
         zappy(ZAP_PRIMAL_WAVE, power, false, beam);
+#ifdef USE_HAOKE_BRIDGE
+        if (auto *fx = relic_fx::active())
+            fx->bind(beam, beam.target);
+#endif
         beam.fire();
         return true;
     }
@@ -705,6 +718,15 @@ static spret _phantom_mirror(dist *target)
     // mirrored copy will not properly count as summoned for some purposes.
     mon->flags &= ~(MF_HARD_RESET | MF_NO_REWARD);
 
+#ifdef USE_HAOKE_BRIDGE
+    if (auto *fx = relic_fx::active())
+    {
+        if (you.can_see(*victim))
+            fx->mark(victim->pos());
+        if (you.can_see(*mon))
+            fx->mark(mon->pos());
+    }
+#endif
     mprf("You reflect %s with the mirror!",
          victim->name(DESC_THE).c_str());
 
@@ -867,6 +889,10 @@ static spret _tremorstone()
     {
         bolt explosion = beam;
         explosion.target = _fuzz_tremorstone_target(center);
+#ifdef USE_HAOKE_BRIDGE
+        if (auto *fx = relic_fx::active())
+            fx->mark(explosion.target);
+#endif
         explosion.explode(i == num_explosions - 1);
     }
 
@@ -948,6 +974,10 @@ static spret _condenser()
         const int cloud_power = 5
             + random2avg(12 + div_rand_round(pow * 3, 4), 3);
         place_cloud(cloud, p, cloud_power, &you);
+#ifdef USE_HAOKE_BRIDGE
+        if (auto *fx = relic_fx::active())
+            fx->mark(p);
+#endif
         did_something = true;
     }
 
@@ -1108,9 +1138,17 @@ bool evoke_item(item_def& item, dist *preselect)
         dec_inv_item_quantity(item.link, 1);
         transform(0, transformation::flux, true);
         you.props[FLUX_ENERGY_KEY] = 45;
+#ifdef USE_HAOKE_BRIDGE
+        relic_fx(OBJ_BAUBLES, 0, you.pos()).commit();
+#endif
         return true;
 
     case OBJ_MISCELLANY:
+    {
+#ifdef USE_HAOKE_BRIDGE
+        relic_fx device_fx(OBJ_MISCELLANY, item.sub_type, you.pos());
+        bool fx_success = true;
+#endif
         ASSERT(in_inventory(item));
         did_work = true; // easier to do it this way for misc items
 
@@ -1192,7 +1230,12 @@ bool evoke_item(item_def& item, dist *preselect)
             break;
 
         case MISC_PHANTOM_MIRROR:
-            switch (_phantom_mirror(preselect))
+        {
+            const spret result_mirror = _phantom_mirror(preselect);
+#ifdef USE_HAOKE_BRIDGE
+            fx_success = result_mirror == spret::success;
+#endif
+            switch (result_mirror)
             {
                 default:
                 case spret::abort:
@@ -1208,6 +1251,7 @@ bool evoke_item(item_def& item, dist *preselect)
                     break;
             }
             break;
+        }
 
         case MISC_ZIGGURAT:
             // Don't set did_work to false, _make_zig handles the message.
@@ -1215,7 +1259,12 @@ bool evoke_item(item_def& item, dist *preselect)
             break;
 
         case MISC_TIN_OF_TREMORSTONES:
-            switch (_tremorstone())
+        {
+            const spret result_tremor = _tremorstone();
+#ifdef USE_HAOKE_BRIDGE
+            fx_success = result_tremor == spret::success;
+#endif
+            switch (result_tremor)
             {
                 default:
                 case spret::abort:
@@ -1230,9 +1279,15 @@ bool evoke_item(item_def& item, dist *preselect)
                     break;
             }
             break;
+        }
 
         case MISC_CONDENSER_VANE:
-            switch (_condenser())
+        {
+            const spret result_vane = _condenser();
+#ifdef USE_HAOKE_BRIDGE
+            fx_success = result_vane == spret::success;
+#endif
+            switch (result_vane)
             {
                 default:
                 case spret::abort:
@@ -1247,6 +1302,7 @@ bool evoke_item(item_def& item, dist *preselect)
                     break;
             }
             break;
+        }
 
         default:
             did_work = false;
@@ -1255,7 +1311,12 @@ bool evoke_item(item_def& item, dist *preselect)
         }
         if (did_work && !unevokable)
             count_action(CACT_EVOKE, item.sub_type, OBJ_MISCELLANY);
+#ifdef USE_HAOKE_BRIDGE
+        if (did_work && !unevokable && fx_success)
+            device_fx.commit();
+#endif
         break;
+    }
 
     default:
         unevokable = true;

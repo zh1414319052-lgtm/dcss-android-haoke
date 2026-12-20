@@ -44,35 +44,108 @@ void MenuButton::_render()
 
 SizeReq MenuButton::_get_preferred_size(Direction dim, int prosp_width)
 {
+#ifdef USE_TILE_LOCAL
+    const int pad = 8;
+    const int inner_w = (prosp_width >= 0) ? max(0, prosp_width - pad) : -1;
+    SizeReq sr = m_child->get_preferred_size(dim, inner_w);
+    return { sr.min + pad, sr.nat + pad };
+#else
     return m_child->get_preferred_size(dim, prosp_width);
+#endif
 }
 
 void MenuButton::_allocate_region()
 {
-    m_child->allocate_region(m_region);
 #ifdef USE_TILE_LOCAL
+    const int inset_x = 4;
+    const int inset_y = 4;
+    ui::Region inner(m_region.x + inset_x, m_region.y + inset_y,
+                     max(0, m_region.width - inset_x * 2),
+                     max(0, m_region.height - inset_y * 2));
+    m_child->allocate_region(inner);
+
     m_buf.clear();
     m_line_buf.clear();
-    if (focused)
+
+    const float x0 = static_cast<float>(m_region.x + inset_x);
+    const float y0 = static_cast<float>(m_region.y + inset_y);
+    const float x1 = static_cast<float>(m_region.ex() - inset_x);
+    const float y1 = static_cast<float>(m_region.ey() - inset_y);
+    const float rad = (card_style == CardStyle::SubtlePill) ? 14.0f : 11.0f;
+
+    if (card_style == CardStyle::PrimaryGold)
     {
-        const VColour bg = active ?
-            VColour(0, 0, 0, 255) : VColour(255, 255, 255, 25);
-        m_buf.add(m_region.x, m_region.y, m_region.ex(), m_region.ey(), bg);
+        const VColour top = active ? VColour(246, 198, 92, 255)
+                          : focused ? VColour(238, 188, 82, 252)
+                          : hovered ? VColour(228, 178, 76, 248)
+                                    : VColour(214, 162, 62, 242);
+        const VColour bot = active ? VColour(188, 132, 38, 255)
+                          : focused ? VColour(176, 122, 34, 252)
+                                    : VColour(158, 106, 28, 244);
+        m_buf.add_glass_card(x0, y0, x1, y1, rad, top, bot,
+                             VColour(255, 238, 178, 250),
+                             VColour(192, 138, 44, 220),
+                             true, true);
     }
-
-    const auto darken = [](VColour c) {
-        c.r /= 2;
-        c.g /= 2;
-        c.b /= 2;
-        return c;
-    };
-
-    const VColour border = active ? VColour(34, 34, 34, 255) :
-        focused ? term_colours[highlight_colour] :
-        hovered ? darken(term_colours[highlight_colour]) :
-        VColour(0, 0, 0, 0);
-    m_line_buf.add_square(m_region.x+1, m_region.y+1,
-        m_region.ex(), m_region.ey(), border);
+    else if (card_style == CardStyle::AccentSave)
+    {
+        const VColour top = active ? VColour(122, 92, 42, 244)
+                          : focused ? VColour(54, 62, 86, 242)
+                          : hovered ? VColour(40, 50, 72, 236)
+                                    : VColour(26, 36, 56, 228);
+        const VColour bot = active ? VColour(74, 54, 24, 248)
+                          : focused ? VColour(28, 36, 54, 246)
+                                    : VColour(16, 22, 36, 238);
+        const VColour b_top = focused ? VColour(252, 220, 138, 248)
+                            : hovered ? VColour(236, 198, 118, 210)
+                                      : VColour(226, 188, 112, 168);
+        const VColour b_bot = focused ? VColour(186, 140, 56, 210)
+                                      : VColour(138, 106, 52, 122);
+        m_buf.add_glass_card(x0, y0, x1, y1, rad, top, bot, b_top, b_bot, true, true);
+        // Left golden accent ribbon for existing hero saves
+        if (y1 - y0 > 18.0f)
+        {
+            m_buf.add_rounded_rect(x0 + 4.0f, y0 + 8.0f, x0 + 8.0f, y1 - 8.0f, 2.0f,
+                                   VColour(252, 218, 128, 242),
+                                   VColour(192, 140, 48, 224));
+        }
+    }
+    else if (card_style == CardStyle::SubtlePill)
+    {
+        const VColour top = active ? VColour(146, 108, 44, 238)
+                          : focused ? VColour(52, 62, 84, 236)
+                          : hovered ? VColour(38, 48, 68, 224)
+                                    : VColour(20, 28, 44, 206);
+        const VColour bot = active ? VColour(96, 68, 26, 244)
+                          : focused ? VColour(28, 36, 52, 242)
+                                    : VColour(13, 19, 31, 218);
+        const VColour b_top = focused ? VColour(248, 216, 134, 242)
+                            : hovered ? VColour(226, 188, 112, 188)
+                                      : VColour(210, 174, 102, 112);
+        const VColour b_bot = focused ? VColour(176, 132, 54, 196)
+                                      : VColour(124, 96, 48, 80);
+        m_buf.add_glass_card(x0, y0, x1, y1, rad, top, bot, b_top, b_bot, false, true);
+    }
+    else
+    {
+        const VColour top = active ? VColour(162, 118, 44, 235)
+                          : focused ? VColour(76, 62, 34, 236)
+                          : hovered ? VColour(38, 48, 68, 232)
+                                    : VColour(23, 32, 50, 218);
+        const VColour bot = active ? VColour(110, 76, 26, 242)
+                          : focused ? VColour(42, 34, 20, 244)
+                                    : VColour(14, 20, 34, 228);
+        const VColour b_top = active ? VColour(255, 234, 168, 255)
+                            : focused ? VColour(250, 218, 136, 248)
+                            : hovered ? VColour(232, 194, 118, 192)
+                                      : VColour(212, 176, 104, 108);
+        const VColour b_bot = active ? VColour(204, 152, 56, 235)
+                            : focused ? VColour(184, 138, 56, 205)
+                                      : VColour(126, 98, 50, 76);
+        m_buf.add_glass_card(x0, y0, x1, y1, rad, top, bot, b_top, b_bot, false, true);
+    }
+#else
+    m_child->allocate_region(m_region);
 #endif
 }
 

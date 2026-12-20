@@ -1,0 +1,739 @@
+path,bytes,sha256,provenance
+godot-mobile/icon.png,1055837,10bcc562551d5e67ba8d5d43b1b775ac4f4c4d583b6006e94e40dbe5d545c5d6,App icon / Moonvault
+godot-mobile/assets/audio/block_chain.wav,155298,44d4d6b0cda8138c9d5545ba4f434f53b7817ba32d98ddfdf5bff6ae7acdefdf,"Audio assets and adaptations, see THIRD_PARTY.md and credits.txt"
+godot-mobile/assets/audio/block_metal.wav,149740,55b1ba32e57070ef150c3fe88e1e04f0a4dc382f47e0bfc77249d1ac62dba517,"Audio assets and adaptations, see THIRD_PARTY.md and credits.txt"
+godot-mobile/assets/audio/door_open_1.ogg,22848,4ab93bab96522d8eb109ff96dc57cb6765deb02448fe14c10472084be5bb2a0b,"Audio assets and adaptations, see THIRD_PARTY.md and credits.txt"
+godot-mobile/assets/audio/door_open_2.ogg,30280,68962fb0458c9bac59dec3adefa9849703c7c89d34712de03dd0075d095e79e9,"Audio assets and adaptations, see THIRD_PARTY.md and credits.txt"
+godot-mobile/assets/audio/dungeon_ambience.ogg,1202848,18da6d6c4492d744f5ebde5bb128a636770df4197d2d4a0b5e8d65df6e27f57b,"Audio assets and adaptations, see THIRD_PARTY.md and credits.txt"
+godot-mobile/assets/audio/hit_beast.wav,111346,3918b3517ef36c437856307a14a4a87b05a7f307742a9687a3c1c2ce859aa668,"Audio assets and adaptations, see THIRD_PARTY.md and credits.txt"
+godot-mobile/assets/audio/hit_chop.ogg,9370,d00c2b3c9fff07e376145c8c8c45c90e5084ec192f6ce0387db233f7b86f1486,"Audio assets and adaptations, see THIRD_PARTY.md and credits.txt"
+godot-mobile/assets/audio/hit_heavy.wav,106910,1dc8e8b168c2c5faa526c00e9ea8b1f9015cc57a7cb0b84c6f69e9c83e4cbfec,"Audio assets and adaptations, see THIRD_PARTY.md and credits.txt"
+godot-mobile/assets/audio/hit_sword.wav,95214,0c964284a606da1bd9591a20184c0e0aeb358bb21e41c9edd16a1410911fa042,"Audio assets and adaptations, see THIRD_PARTY.md and credits.txt"
+godot-mobile/assets/audio/mon_bite.wav,73804,bc0e9d150aaf71aefa99111cfff90ca1deea5e72fb31c7371df75288d74ab2b5,"Audio assets and adaptations, see THIRD_PARTY.md and credits.txt"
+godot-mobile/assets/audio/mon_growl_1.wav,126912,4d4979bb409239dee5e7848c9931d2c28c165069db4cdab5a2e38be52d8fb10d,"Audio assets and adaptations, see THIRD_PARTY.md and credits.txt"
+godot-mobile/assets/audio/mon_growl_2.wav,156950,c0876bdcff8443cd50389ca296cb79dab225091a690b47b8f28ba4c520b196d2,"Audio assets and adaptations, see THIRD_PARTY.md and credits.txt"
+godot-mobile/assets/audio/mon_ogre.wav,117148,acd9428134c6a7c02458983596a084702a9317466c86e586e008a59dc623ea8c,"Audio assets and adaptations, see THIRD_PARTY.md and credits.txt"
+godot-mobile/assets/audio/mon_slime.wav,49566,522bbe111f080fa762d0109e99db5fef8e23d030003294562972d8dd49a744a8,"Audio assets and adaptations, see THIRD_PARTY.md and credits.txt"
+godot-mobile/assets/audio/pickup_armor.wav,88434,1600329c7607eede7a441f66152f0626dd84e4b13f84ccd07887d020ba1c6b9e,"Audio assets and adaptations, see THIRD_PARTY.md and credits.txt"
+godot-mobile/assets/audio/pickup_coin.wav,174974,ee72adacc8630cb590f22130a9c7c855f6eeb698d9fce6461667255ec45ed184,"Audio assets and adaptations, see THIRD_PARTY.md and credits.txt"
+godot-mobile/assets/audio/pickup_potion.wav,127698,b80e52ce602f0e8f75b3a80516771a759b815416f749888f72cadcd9448ecea0,"Audio assets and adaptations, see THIRD_PARTY.md and credits.txt"
+godot-mobile/assets/audio/pickup_scroll.ogg,18248,fa81ac2fedc8c641661b87e349630a36c9800e795e0c800e029214efdbe26a7d,"Audio assets and adaptations, see THIRD_PARTY.md and credits.txt"
+godot-mobile/assets/audio/spell_cast.wav,232576,cadea162f3fe91c27666ab2a0516fa3bf156997d92d4f8145919126bca7b1e8a,"Audio assets and adaptations, see THIRD_PARTY.md and credits.txt"
+godot-mobile/assets/audio/spell_hit.wav,861816,61d79416a7cbb04e1f46618ded72386f82bb6bd9dc170170480d271f4efb3958,"Audio assets and adaptations, see THIRD_PARTY.md and credits.txt"
+godot-mobile/assets/audio/step_boot_heavy1.ogg,10288,817957e1f95d97fd36870064c41673895575cde17bccb245f50364c86ed10198,"Audio assets and adaptations, see THIRD_PARTY.md and credits.txt"
+godot-mobile/assets/audio/step_boot_heavy2.ogg,9885,6cabfe7ae95d227a84066c6e17014ac31cc7c89b14ef51d7877e98352d4a64fb,"Audio assets and adaptations, see THIRD_PARTY.md and credits.txt"
+godot-mobile/assets/audio/step_stone_l1.ogg,8889,2d85768f04a85b6068f3548b33d6e0b0424c5e62b0941042d593affd3a9555d4,"Audio assets and adaptations, see THIRD_PARTY.md and credits.txt"
+godot-mobile/assets/audio/step_stone_l2.ogg,8516,1cdd36f02590d2b968b1dd311334e71db8514d7c276e62ad474d01c26b37d4de,"Audio assets and adaptations, see THIRD_PARTY.md and credits.txt"
+godot-mobile/assets/audio/step_stone_l3.ogg,8207,6e008bba3c24c6adc20151126768eba8c9259ec9f40b7c0b8399d60a9ca67812,"Audio assets and adaptations, see THIRD_PARTY.md and credits.txt"
+godot-mobile/assets/audio/step_stone_r1.ogg,8855,d6949efd0255d50efe4853cc077b18e3ee96b155707ccf4199fd530aaac82d58,"Audio assets and adaptations, see THIRD_PARTY.md and credits.txt"
+godot-mobile/assets/audio/step_stone_r2.ogg,8346,075c27afbf29b7771cb01a7bf51530b835e82c56698ca5551318fa0c6b7adb9f,"Audio assets and adaptations, see THIRD_PARTY.md and credits.txt"
+godot-mobile/assets/audio/step_stone_r3.ogg,8404,73bbdfc3d9e891bc1afbab7050de3bd59adf13cf5145ff3fb2f1fa7b251d6d82,"Audio assets and adaptations, see THIRD_PARTY.md and credits.txt"
+godot-mobile/assets/audio/step_wet_1.ogg,10440,fe6ec00cbe8790be0f37540cb8db8d245ca062337b121003685b6a96700cd0ae,"Audio assets and adaptations, see THIRD_PARTY.md and credits.txt"
+godot-mobile/assets/audio/step_wet_2.ogg,9796,439ffe4d6fdf38194caf87e103897354756d69607bd4e48cef923e1ade68ee70,"Audio assets and adaptations, see THIRD_PARTY.md and credits.txt"
+godot-mobile/assets/audio/swing_1.wav,61462,c7d50b9cb20ccda5aee6c023f4450915594061e36f3f9e78af241ca9fde0f817,"Audio assets and adaptations, see THIRD_PARTY.md and credits.txt"
+godot-mobile/assets/audio/swing_2.wav,39384,2e4064e294d136e06c40cc562df969493907e6873f39895ca86b4a6b2e034c6e,"Audio assets and adaptations, see THIRD_PARTY.md and credits.txt"
+godot-mobile/assets/audio/swing_3.wav,37316,d725421956c9958de6d7a17c4fca299abe583a1800c59eaec358ec2e82d79bae,"Audio assets and adaptations, see THIRD_PARTY.md and credits.txt"
+godot-mobile/assets/audio/torch_fire_loop.ogg,67566,d3ff69b32c445fd4aec13a986394b03f0c36a20d8a4a0f930d05eb555b5f8681,"Iwan Gabovitch (qubodup), Fire Loop, CC BY 3.0"
+godot-mobile/assets/audio/ui_click.wav,50150,89290b137f013eb02f7f192069c7e3819a71cb87f56ce3832544cd49d410d5f8,"Audio assets and adaptations, see THIRD_PARTY.md and credits.txt"
+godot-mobile/assets/dcss_dat.zip,4012629,3cf715b02c12019db58bab27f09c9b1293146a19d8b53af7aba82064432f177e,"DCSS 0.34.1 data / see LICENSE, CREDITS.txt and embedded licensing notices"
+godot-mobile/assets/ember/amulet.glb,65020,b34544627df1ac71c51c972355d9b64105e2f6d10253891491fd98f3590eeee7,Game model / assets/blender/moonvault
+godot-mobile/assets/ember/arcane.png,2471420,a919d41c1577dc1452786ea777f024c125dc78cfbb9d90767abb120c696ea84d,Project art including generated illustrations / see ASSETS.csv
+godot-mobile/assets/ember/archer.png,2909932,8abc7c6d3f75aa50ea5e96fcd1873dd4a3c773f3c338d971d46b9d53b323f56b,Project art including generated illustrations / see ASSETS.csv
+godot-mobile/assets/ember/arrival.wav,131884,ada2b660c1e642f12c5ed641cbac7c5c6b8aadb167ef099132629af3338d8ca3,"Project shaders, effects and synthesis / assets/ember"
+godot-mobile/assets/ember/astaff.glb,74296,e94c3da1c3ecd32f5c17d06f02d39aed2776325ee3eee98387c3fe3266c8b074,Game model / assets/blender/moonvault
+godot-mobile/assets/ember/astrolabe.png,1823932,97bfa6c755b5e6282aaa73d66d8a182198ddec98b63e55e32db88b7c163f168a,Project art including generated illustrations / see ASSETS.csv
+godot-mobile/assets/ember/axe.glb,144644,faafee740669722f1518a8430802698d8b7670dc71655096639859bd9c98f00f,Game model / assets/blender/moonvault
+godot-mobile/assets/ember/barbed.glb,134560,94f5bfef001c9c3dc68b0bd92440a9df2739ac733411201a353897f67a2b00fb,Game model / assets/blender/moonvault
+godot-mobile/assets/ember/boomerang.glb,23108,2ce5ecd2f42aa2b84952759e38fc4a3abcd59b567c551af22e07635bc7e14437,Game model / assets/blender/moonvault
+godot-mobile/assets/ember/boots.glb,43468,1033521941248389e595ea08c4e33a87c2eb4de6bfb9a8926813a1c8fbde5629,Game model / assets/blender/moonvault
+godot-mobile/assets/ember/bow.glb,108044,42fee22c4e1a8be90f1fcd993f6a66054cafbde4cd7034f07eaa8d5641de98b0,Game model / assets/blender/moonvault
+godot-mobile/assets/ember/buckler.glb,91148,eae0fa1b586d3dd4a3bb4a71502f341204b5ef61d9977773f0a0a9c6b706e0e1,Game model / assets/blender/moonvault
+godot-mobile/assets/ember/bull.png,2711213,3d5d3cf143c187a73054625b91c923012d8b76cd0f9376862a55619705a5f809,Project art including generated illustrations / see ASSETS.csv
+godot-mobile/assets/ember/castnet.wav,39212,1e43f54e6e612379a1dc93216e7b06f253c12192e18eced9018daa012a968c6c,"Project shaders, effects and synthesis / assets/ember"
+godot-mobile/assets/ember/cinder.png,2553791,885e88a6b23b4bef21e38ba7d0f98be7d05ba079699befeb3e66a82cc21ebf10,Project art including generated illustrations / see ASSETS.csv
+godot-mobile/assets/ember/cinderfox.glb,167676,eeae3fa3610cda46ded0ec8212db9e5e96e621ec53884348239a88398fad2772,Game model / assets/blender/moonvault
+godot-mobile/assets/ember/club.glb,124216,8894cd602c1ccddc44a578c401dd87f295c615411b549508ee2776a97697c9db,Game model / assets/blender/moonvault
+godot-mobile/assets/ember/crest.wav,101804,ed9cec8ccea753dfae02a72a0206fc3b686ea024197a637ace63bc36b3aa6f74,"Project shaders, effects and synthesis / assets/ember"
+godot-mobile/assets/ember/critters.png,3274436,833bf4a517c024bcebd6158540282de3c46735c2db0feec2f0b4a89afcd34768,Project art including generated illustrations / see ASSETS.csv
+godot-mobile/assets/ember/crossbow.glb,55440,de6038be07bdd8edc1c88524ea7b9386bf66d5a19aeb4beaf81ee1da2dc32275,Game model / assets/blender/moonvault
+godot-mobile/assets/ember/current.wav,48364,b6ee52ebb83c91fa1d3fe59937ce2ba7a1e80eacee7bdaf6abd2b2e142b051ab,"Project shaders, effects and synthesis / assets/ember"
+godot-mobile/assets/ember/current_field.res,1399097,069759646b7e9d730b44ee0431130862cbf075c1508bf748e469a0f59b136d03,"Project shaders, effects and synthesis / assets/ember"
+godot-mobile/assets/ember/dagger.glb,48816,4a8837b6841d213a823a64613f7e6a574e5238c458f7710f9638ac5946446086,Game model / assets/blender/moonvault
+godot-mobile/assets/ember/darts.glb,26764,c7db7e2fd46d7380a85a05ab17b877d294ec890f343c44c3bebb3148f4a83661,Game model / assets/blender/moonvault
+godot-mobile/assets/ember/dodge.png,2034308,8202ad7cbfc99164e872f6b4804f6fd8979baa7b028ff1edd67f9f5fd4e2dc53,Project art including generated illustrations / see ASSETS.csv
+godot-mobile/assets/ember/drake.png,3039002,b3cebc5db5685be5406fd138c55eeda78c90428972d6f78460aab77a3cb90505,Project art including generated illustrations / see ASSETS.csv
+godot-mobile/assets/ember/dstaff.glb,69592,184d14a9d7159ee974f3022bf33af58be2ddd22a64b2e7f0f9ec521bd0325525,Game model / assets/blender/moonvault
+godot-mobile/assets/ember/duelists.png,3257512,7f4ada5b739cc0e6f94bcfef9b25a9f9cdcbaba1d5f86d691d4d97a7e6291a68,Project art including generated illustrations / see ASSETS.csv
+godot-mobile/assets/ember/dwarf.png,3142837,73c66321df4792cb8611411c5ff3e84beaab0871554e0ef36ea001053f6144bd,Project art including generated illustrations / see ASSETS.csv
+godot-mobile/assets/ember/elf.png,2903975,a637eca2e5946df06e749369de9fcbed29d5eba8281a79f637bfdc91bf99985b,Project art including generated illustrations / see ASSETS.csv
+godot-mobile/assets/ember/falchion.glb,65524,aad31062223a28419c1ba2e7606ad9b28bf5cdad936657397336c07b0351c1d4,Game model / assets/blender/moonvault
+godot-mobile/assets/ember/farewell.wav,195884,0ff6e9d36e9f27b130b5a04427b5429bf926ec5d2c72afb692936adc9ef3c9b2,"Project shaders, effects and synthesis / assets/ember"
+godot-mobile/assets/ember/fasten.wav,47404,ef29c1740be675dbacc2c93be53f8dc57645bb2d9ed525d35892b135082066ef,"Project shaders, effects and synthesis / assets/ember"
+godot-mobile/assets/ember/flail.glb,148412,72ad846deec96d2fe621b44e09e4be45d1595681bbd099139a0077c5788de03d,Game model / assets/blender/moonvault
+godot-mobile/assets/ember/focus.glb,26808,b68276828768db64f5753eb7f6b3a9d2f98aa7d80d5c053d8bc36b77f017e030,Game model / assets/blender/moonvault
+godot-mobile/assets/ember/foley/arm.wav,27298,3531f9aa8d43153a6b8ba1c452b22fa1a84a851c7495284d8f02eb35e37780bd,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/arrival.wav,303276,b10c2faaaeb559c15bfa22a6b8f75635fa4bf20cc8affcd1bad7ee3d369df418,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/arrow.wav,75192,bc942dbb192145f20ec41037f4d11c225fbe22948a1901079f4873ac9fe72544,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/axe.wav,86480,699e270535e9ec1c894a1e57ba980871f9ad69c42db17e02b0873a0ebb42de37,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/beast.wav,164448,fa8fb3ee54fb8e135aeef280988b30971367a237ff1f089b8cfa05003afa8598,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/bind.wav,184912,cea24637d19b5564c26c2f07df1598014fff96babb79f5bcb24ab3dc73915e4a,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/bite.wav,164448,9e06a486156ab5fac07596b7c06d1bb2c5135b0b5eaa03ab4c98d182a77654f0,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/blade.wav,86480,c361ed28a8152ce05f4564628edda841aed28ea51f63b54b09e1656be1b82ed8,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/blast.wav,184912,29326dfc481f4c52132845eeb080c2334e4bf396365f4c3654cfba52a892abba,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/block.wav,125992,e0ef2c93c9c092c881936f263ec9d12a42776461eb90d6aa75fa1bacb2632398,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/bolt.wav,115588,fcef408eb8ff63d6d1433756526ccdcb3da85f3746462cfe595b96fc39fda5e8,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/bow.wav,115588,ce80af29bfcc7f9098e515f7f11f8a855eb5fce2fb39b5940d483f5534f74c80,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/bronze0.wav,36736,41a221a4214f4783fbefd1e22767e60756fa6f69e586314ae071f5a969e0790c,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/bronze1.wav,36736,53893a95ce4a51307264a945c337944565fea2cffcdd1d731a47b87087b4a661,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/bronze2.wav,36736,6bbbe03235bab621a4c56fa1a80223bb8b3c21b3b1f93541ac54f4e36353ddfb,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/bronze3.wav,36736,da66c29f47a8d94c543018bf65c5b7a2f19a4daa417ec24dd8e45955f434c361,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/brute.wav,164448,2ae6a99c1d606c647578ec05694ef7ced39652ea2742dbdcae09cef918e95663,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/cinder0.wav,29238,83b4620a5782dc8ddacb08332039576ed93062e9c6105d15e698c4ba7967d168,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/cinder1.wav,29238,f86e83fba977f877f7ceb6651477e7620b71f7ba6754a0a312b8170d77217a6c,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/cinder2.wav,29238,93e56ef64a5c18245005108d91ebc2995b2daf5202172d7de3e600322e04e6a1,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/cinder3.wav,29238,cebe9e87b0de0b5d27d8390a6436be58bf8c651f32dac577334f1a1d19f26dc3,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/clarity.wav,184912,e67881e16a7af0bc5c322fcbf1af9422689ceeff037382aa6be5cc7afff987d8,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/cloak.wav,184912,e96f30ac177f79e91a9400f8135ec9a1671636309777ac0284610fa38b4409e6,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/cloth_drop.wav,36206,3a120a664e782f3b122fde58e2505d81b54fc2371e97843c51c31395b0bf4762,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/coins.wav,128288,c6c6b72cb6c295738ebdc289c295948292f69bbca1467cf6415dddced62b1548,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/combust.wav,198672,e9ecb65364e6b41cbc664855d4f073c5db04dffbf7258c9dc3870e83764081c2,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/current.wav,113116,832e25d1c0f9afccf70a01ef37bd6a62fe587d4db97248d6dba439b6eb4aa3a3,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/door0.wav,138696,7c53a7ff82f5fe06096783b69bbc435ba187c8e3c2320c06a76bfbc5d67367c3,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/door1.wav,138696,f46d1639d442196ec673d7a823ca477a451c0f2755eb9ab62a956b603149eb72,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/dread.wav,184912,6b2f6933589747057866206720e20ca964a318655bf428c167fc30ed84427d89,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/drink.wav,128288,c40d92c0fba9e17d4bc3a7f98e7b182c0f015dfeecae446b06ecd497b820bd16,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/echo.wav,184912,2c08b7e2190ae2bd8aa22c2afabe2857360d8f41f95282aeb6e7e239e4de3665,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/entrance.wav,236596,25270015372b3549f68959d55fb158cdf981cd973a7eaf1b6fb55e8dea7dc5ea,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/equip.wav,128288,9d9afb773fe3df8392f3961379423a7b64c927823c826890a58e3e4cf3a3203e,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/fall.wav,45556,5c6eb66a414b4e77ee008376b047d0c8291eccc3246cf2a81522d4834b60818d,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/farewell.wav,444572,4ad55c7a02e8f7476e9a6eab9c985aebb489aa1e58c721eebb3abe4362b5e626,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/finish0.wav,127756,c764d2fe169c5aed01e0a609166a904195f7dc5923971bacaeb65b17831a223d,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/finish1.wav,127756,47e7740a528fb4f2716fda66ed886a5c90b987612352b610b5a9963ca932875a,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/fist.wav,86480,93c216b0c65ca09ddff69b8303436761797fd4184b91c1e51a949d2d49b9fa43,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/flame_loop.ogg,74472,a2a8f2d68c268cccd7a17f59f108bf6190cc471c486ba3cd2cfa238bcd4425e0,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/flare.wav,113116,42970c8897555c075382c8996e6112698cf6e6be07ea0f68a301865fad0f5a80,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/flare_hit.wav,113116,08028b121127fe424dcff2d14fe7787e7e46ad589aa160c4693527139e52465e,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/flash.wav,113116,598d6a94a2132c4649f6620183323023f7d118af0279f2dd416aac5dc3ba1399,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/flood.wav,184912,fbdedb83b787d699088b333a1f9dc14510eac9bf304a5933f2cd284e47e3d7f3,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/forge.wav,184912,f20449f9f5d3b12068e89888599612d9490443c80495108191dd14f4f27faff1,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/furnace.wav,471032,f4ba7ad628f963a6eb2210a12b1f6fc8f9df30b18ca47c37334b665b140d359a,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/gear.wav,128288,87f14417cda77b4ec9554f32022718c97773d08668ccf1d8f0df894d1741de13,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/glade.wav,471032,fcc221cc907c4cb71db90b9df355eca071756d8f06b0e21b089fd6a0522f5a8c,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/gravity.wav,184912,ca3b85efa8310d7e4a4f8b25b8ef366356577fc74e14c4dc991195135bf8a880,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/graze.wav,86480,a7a19b6980de20f7466a61f608b908daaa234b9b78115e8dc1397375d1c74f0b,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/guard.wav,125992,a480e24d1eef8c87a76555a9bed2541eccb6729bda39277dbacdfbf28233f378,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/heavy.wav,125992,cc3745515f0d18d0f7b02a5649387c6d1a6dcad6e8301c31e625a4700b56a9e2,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/hex.wav,113116,554c3e0c44886c30fc7e65541e445ca07b7ff58c1df6460cdca6a3b237672d41,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/hollow.ogg,264586,cb083040225e530e5c2b5ba18179dcf6f9ba068f444fd2e006a7d1b5c3090e2d,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/holy.wav,184912,b0e4fde526466473f4e0f206de3d243e0c36ae763f55b161f6dacf3c421afad6,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/horn.wav,184912,2cd7919b84cca3368165fa02b9384cfb038429e8bd6032b92bd3991b7593d97e,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/invoke_fire.wav,91244,4c2bbfbe31afb35d9d0133fc67fbcdd5243b54dc3932ada2a1e31f69739989d9,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/invoke_frost.wav,123172,f1b94bb2672a2bf47814b7bd60324fda09f6c5b82a95e84dfd9bc7b95ae044a2,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/invoke_rose.wav,135520,5df733acb6ca7f28ccf00488f90e7beb14e4ba28654406c9186929246903b27b,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/level.wav,303276,6ef1a8be209ec994a0ad971c2efd78217b3f10a4d4f177da354d50a1dea89b7e,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/mail0.wav,29238,317afb7dc5a5150fb46689aecbf29fdfc02af992a9c0556920e8ea14912f03a6,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/mail1.wav,29238,c74a551dd7b7fc855a0ba8266cdc85c146916ee3e9c1b33cbed597145d8de67d,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/marble0.wav,29238,21462e14335aee0b9249ed6cc6d3ae1e90478168eacce497eb4c4038c3681ed8,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/marble1.wav,29238,0e275d4bf4fc082f4354f5e54efb68d9df9cb875925b58937dcacfb73ed7a186,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/marble2.wav,29238,58f5729ea21fc1fc1a81e56700e4ac9de9e24519f4ecbb1c5575a233ed4f0cec,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/marble3.wav,29238,f08e1d0c6078f40c97de090571e514b7ba6e76db3605b62c5fb04ee4805d350e,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/mend.wav,184912,84a960a7373ff46f4a6054553732361ca3929bbcdde00ab578180e4688789ecc,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/mercury.wav,184912,ca13084ad8e5af991ccfd1b6564f9f6004468b39266d28b72ba5952cf00fa3a8,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/miss.wav,75192,9b6bc534f5b0000b09e4862eddad64dbd4661b02269025f1ab321aa4c3f7a656,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/moss0.wav,29238,dc75a8ea4811439af1846e7f645fc27ea0a5835033e7110459e76309bbb91059,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/moss1.wav,29238,9f3082b5e575c49a0bbbc5bbde73a1304c83f897df1b2ce6ba11c66ead803987,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/moss2.wav,29238,36588e7e5e8cf5d667589cbde000920a164e43c347b08a4c6334dd1e15f09011,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/moss3.wav,29238,97102e7e8098aa9d5cb2878760c695db23af9fc4e3929d1a13471dd4c4e18e89,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/net.wav,75192,b3b624def3d9335b0c5a819e7ca16b1a000a00cf52c89fb71a2b54f196e6d580,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/new.wav,128288,231f6aa26411453edb23118bdfa3c31de8fff4f27145a7fca69cdad57409c119,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/ooze.wav,164448,2249f4b8a31f95e292afde1796696d3027ad3a380e0a38089f60d70626b11264,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/orders.wav,164448,643ba9593220d1f1cc093bfefab86baea49f7ed7744fde77ca195533c7d3f021,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/paper.wav,128288,b8a3a906d9d0ced6011077c4d23018b1752ea7aaf94eecb703994bbe49689d62,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/plume.wav,471032,dea926039378f3c6813413d3a465962ae1f85506b2a9b7a7cb66d761b100c51b,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/pool0.wav,36736,e6115811bbb5bf7c672b3c22855ce1482150f1f60f0dad1926dc6584335c9f64,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/pool1.wav,36736,31a27b7747f5edcce2656746ff31f5d7898964642439f9a3a67e458512cf4c32,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/pool2.wav,36736,2e1c5403ff41f4b11556e7ed0a8bfd36e318c4aa80172c282802fc0a1290337a,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/pool3.wav,36736,fa5def423f8639e18f010bfd693e9d56a07ded4f1823fe48aaa9f63775c808ad,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/pool_cast.wav,113116,8eee14f7c0a346bd5b7128062fb40a00abf8d7876e7e107e41d3d5ae1a323589,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/potion.wav,128288,7fb9c7efdfb5b2772eee3c5ff771cffdbd2ac0e70ded438dc83920a58365802e,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/quake.wav,184912,21f462b6781d706601b489f9e776fdd138e630b50e2609097080015deb939706,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/rage.wav,164448,2b8bbfc99919694416915912a23cfa2f2845a4d76a2aa8cf425307f327bf6bbe,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/ratchet.wav,471032,1f2738c529ea4b9411c8270f6e039e7391a2358c4fb6c7a64f0156f3372c0fb2,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/resist.wav,107120,40af6e7a6c1973a8c366133af0ca74c2ee090bbe5ebe66a67bedb45a983b705a,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/scroll.wav,128288,fd80fcdd1ec5e0aadb62d93d6f4e75ef698bc5498587450020a710e19eac02d3,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/seal.wav,273464,7cd2f5f3f80cf534a3f910c6cd2a0fb5e55c83f6738ca1346dc613f171192fd0,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/seal_burst.wav,184912,42d268845a55b4edfc57079016ca99f1212cb5130234b6a3897fdbf327f883a2,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/shatter.wav,242596,d50cd3eee0d440f05a6975ce46e7bb54f5c5fb29534794b06e15b8b0202533b0,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/shift.wav,184912,93bff9f1c4a9a104ab2cef466874737483560c58939b45e47e0f944646ba83e1,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/shrink.wav,184912,731162e39be407fe157a8827d33ed71e4faf3a8f82de383314a0f40fb792ada9,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/slate0.wav,29238,84b3e6beb9cfacaf789e7ddb5f50bd2f8a76a146f3185d9f0624e15bc21680fb,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/slate1.wav,29238,122dd12296ecae05b4c05f40eb40641b9db7fffcadf742ecc89728d5b8d38762,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/slate2.wav,29238,e3b01c8ce70f0b786d01c3bf807b6934d9c076d8bf354017a59039736c152380,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/slate3.wav,29238,05390c4801554d4a3d9def69d67ed2138aadcea9af51e6a50e3af14aee503c4a,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/slate4.wav,29238,4f1f6b28305f7db7c87bb5420f206d0943168fe49a31ccf9816081dd386ff1c5,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/slate5.wav,29238,53a5707e1b51881ad79cc7215de54d910924c25d3dff2736070f257105f978f8,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/spark.wav,113116,716ee496090237d5164a7fd615c0b051bc794b7c71e09d80f442e7e11ac361ab,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/spray.wav,184912,479b51f205bec57982963f750a9089442b4e99059035ca1930990f1f21e64e3c,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/spring.wav,471032,e1428e08b965868e89ab4f7ebe7e2b695031803f630ec5c4a73d36f96b040b1f,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/stab.wav,86480,56d044c2d688c6c4106cc3221aaa98264247efed81fb49d5d22e5aaa05b5dce1,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/stone.wav,75192,b07f0ef799564415f7ca1edf47805b10b4d7a5ea58dcd5b9eddc71363206e331,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/storm.wav,184912,8cc48c9ad1ca65b7c32e9cb8fb090b20c0b43190bc398441e52c54f03efb6b16,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/sunrise.wav,184912,7b604e495944dade0496feb9206942c54e617a4b611fada2bf38c7616e6c99bb,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/surge.wav,113116,dcf6beba4d42ef64001c74bac984d95781dfbe31f5236b2ca4023da567ded5cd,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/swarm.wav,184912,620aee483efbf137bd5d67b3d8e95a99d6420a3330acb86b4eb05cdd8fcdd6c8,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/swing0.wav,63548,6f0c62ad3b22fe97df0554f25fd6aa4015c9b8547ee487fcc0f8cb4211249079,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/swing1.wav,63548,34fb411a8aa7e2f50cac575e374e10839cc40f87a83684499954acbd44151a82,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/swing2.wav,63548,8d754e581e3d1547dfd326d0b78f9501dd680968bf574ecadda399408a1bcd70,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/tap.wav,13098,d605b19ed43967006aa98cf50b2508262b2fa075b633e9c8c7618318f120e15b,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/throw.wav,75192,1cae22629300609214a34fe2694aa9bb678607e2bf53ab85fa11e299ff8a39ec,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/vaulted.wav,471032,b6aec27ea4d921777a0a6ef6de89491772e18f32ba515849477964b860a74ea3,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/velvet0.wav,29238,9839520cbdd50f9007942c5d411065cc8447e79ca895482913b1973c47c987ba,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/velvet1.wav,29238,8fcda3c26dca7ce1b0e48aa732d9cc2b5fedfb9775ddaa5802f650777b8deada,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/velvet2.wav,29238,bbdacfde52eba85952adde6cbd089affa11d87444a7e91a33a1c409478aeddc8,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/velvet3.wav,29238,206dc0497017914d247af91c2cb654100e36e009a6edae26d509e3432012ddbb,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/venom.wav,184912,601070031b1c3f5a2d5877f4c2350db488840bef816c295ae8346a6b29eae8cb,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/vine.wav,184912,187d31c535d701087c5f88c1af9b31ac4fc333c25a9d5642f6123924f4a18e9a,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/ward.wav,184912,914f29f48e28739f37c23df87b8f7d328cefb7fa12cbfb57bac2e9ffa481634b,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/weave0.wav,29238,edf38f1d5e1ef3256c6128280203caa07ef9f73ab4a106f2e64e589c91277134,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/weave1.wav,29238,61d4484066566d5b3a73dad0f8c21f347640fb36f97fdb350d264565fd4368bc,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/whisper.wav,113116,59ea538084ec0e50b0bb2f1ae9a5d4dc8ac2f629d1c83b0b184bc4407e8e2b9a,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/foley/win.wav,444572,7bda86f5e7dc42660c48c5208c09da6ef0d678ba2a59a912dd5a0efad55c4510,"Procedural foley, including CC0 recordings for steps and doors / assets/ember/silver.py"
+godot-mobile/assets/ember/found.wav,66604,fc21e620fefe279007191e7e18de89491ca8dca6b7cdf8da8348ac6a7fdeed77,"Project shaders, effects and synthesis / assets/ember"
+godot-mobile/assets/ember/glaive.glb,66884,f02d36bd2c29d328169215bef4c5ca5231f0137430e3148371ec99a05c498e25,Game model / assets/blender/moonvault
+godot-mobile/assets/ember/gloves.glb,47316,15434bc681d2bdcca78eac28209690e18020e0652d0661912f500d3733a484e1,Game model / assets/blender/moonvault
+godot-mobile/assets/ember/greataxe.glb,169132,9fdfd5ba0dece6ec6c58027818962db144fcaa235f6f020afc5eb0e58611456f,Game model / assets/blender/moonvault
+godot-mobile/assets/ember/greatsword.glb,133528,7ffa170549c60633f4797e5b5e6aebce9a60f1b87e9d52467d853dd4a5e47094,Game model / assets/blender/moonvault
+godot-mobile/assets/ember/guild.png,1276622,6385d53a49ca95832387a9449243695c753ae51e0f320ed714abb3d8f551af48,Project art including generated illustrations / see ASSETS.csv
+godot-mobile/assets/ember/halberd.glb,104912,c5149017de79c55cc7be6d01e6495bb3a3fa5da89e86c651c02cb384266e634b,Game model / assets/blender/moonvault
+godot-mobile/assets/ember/hand_axe.glb,129148,f8ed542eeb3c6a9e9293a9b6e786a4a7188e8b4fbf36f1fbcdbb18e8e37b16a4,Game model / assets/blender/moonvault
+godot-mobile/assets/ember/handcannon.glb,43200,50735aa97398c13c70501cb651b0e4dc6235e79cf58a32efa9e41534a03b0a79,Game model / assets/blender/moonvault
+godot-mobile/assets/ember/hat.glb,15588,0240327abd4065e6c7e83c2d996f542c0fff748513556525092fda275e847c2c,Game model / assets/blender/moonvault
+godot-mobile/assets/ember/helm.glb,32920,03961276f6409c4386d650f60f0470c8a7d8ab17be664198c4f28d8acb541d1b,Game model / assets/blender/moonvault
+godot-mobile/assets/ember/heralds.png,1915386,6371772e660ff28ea118e945c8a39be2b38da28d50afd4eb6a3ea4d5748314f8,Project art including generated illustrations / see ASSETS.csv
+godot-mobile/assets/ember/hood.glb,52204,8765dc00c9deeb0597bdd060df3b190b955ece205b6a31689d370c089b22e2af,Game model / assets/blender/moonvault
+godot-mobile/assets/ember/javelin.glb,63212,dc8ebfcbd125128bddc18b9aac76bf13d53cb79e1f03df3077b032bb2ce9aa54,Game model / assets/blender/moonvault
+godot-mobile/assets/ember/jdagger.glb,52416,13dd9bd45b649463769103f66701da5b5ca9e652e9a2d2f1a74bc07569b52c2c,Game model / assets/blender/moonvault
+godot-mobile/assets/ember/kindle.wav,48364,411d0fee8e92ad77c613e6a8b9494e9342ccb25f18754cf258959c1d6d9b166c,"Project shaders, effects and synthesis / assets/ember"
+godot-mobile/assets/ember/kite.glb,83280,742232dfa6b0a322a19116ca2f86407abec3e97a339c55eb6ee31b605a9c785e,Game model / assets/blender/moonvault
+godot-mobile/assets/ember/kobold.png,2929283,b11681135b40fd54bfc5492cecd5acb618286cc327aed3cc64f94b66757adb5b,Project art including generated illustrations / see ASSETS.csv
+godot-mobile/assets/ember/leather.glb,47152,474d9b78519cdaec9383eb88c759b55a98d9b6baa95548f8531f85e8d00968d9,Game model / assets/blender/moonvault
+godot-mobile/assets/ember/mace.glb,68232,9ce71e1a0296261d21ed2ee3d9f6fe32cb51b72007b53fb84d52d9926ff82c51,Game model / assets/blender/moonvault
+godot-mobile/assets/ember/mantle.glb,30128,6cbd98bea703d8eddcbf80d4f837d42eb2fa95b50fee3da9f15d59c034a96622,Game model / assets/blender/moonvault
+godot-mobile/assets/ember/martial.png,2493086,fc3f24910885e40d2400e5ecb8453d2f8e10973e1affe6f4e68ae84105687e41,Project art including generated illustrations / see ASSETS.csv
+godot-mobile/assets/ember/maul.glb,75300,2d3098f6d1caf84bd64465f3bd772bdeb5da423a9dddd1ebdeda03e41cd11a83,Game model / assets/blender/moonvault
+godot-mobile/assets/ember/menaces.png,3393421,c4b8b95b9107acf6a32a9014aa70e886da05bfe487b3696241dc9323668ec22c,Project art including generated illustrations / see ASSETS.csv
+godot-mobile/assets/ember/net.glb,25216,33635f108073f96c9b19d69d9c2dadc864c88e74d38b11d3c899f80986487df4,Game model / assets/blender/moonvault
+godot-mobile/assets/ember/phoenix.png,2208696,0e3db27b189a127cbbfb5d09790ba9cd92be4e483fc0ae215e889a4e74f62f1f,Project art including generated illustrations / see ASSETS.csv
+godot-mobile/assets/ember/plate.glb,60440,c3cecc83fe503849581ee8c89cb0232faa63aa0e1209bb19e49e2f5789fbb960,Game model / assets/blender/moonvault
+godot-mobile/assets/ember/prots.png,2237086,ad10e97e378d49001ded44a1c2c573963daf261992a5d250ee8c37b200f3b1e3,Project art including generated illustrations / see ASSETS.csv
+godot-mobile/assets/ember/qstaff.glb,116572,1f6e10d0e85513b9a7c9ab34c1d761d85f48658ec9044e4044ff3c01c129af68,Game model / assets/blender/moonvault
+godot-mobile/assets/ember/quiver.glb,38384,631e5a5e52f0a0b0371324e5581437cedc367d61c9c2cc49dd0f1133844cbe52,Game model / assets/blender/moonvault
+godot-mobile/assets/ember/rapier.glb,73916,f62e5abe649f1c2dc9ca56ab1743184acec7044c1e35475224fdb6d0e238d6c8,Game model / assets/blender/moonvault
+godot-mobile/assets/ember/returning.wav,177324,97ed65500218bf7722f20183e1b22fbfd86935372c77cc88ae9d9dbab3f1c471,"Project shaders, effects and synthesis / assets/ember"
+godot-mobile/assets/ember/ring.glb,37448,43e159fd3b34a0bd8ea4ae1a44a56198a15b38b552438915c74f5d63049cc011,Game model / assets/blender/moonvault
+godot-mobile/assets/ember/rivals.png,3756468,8c3fd5f4bbf32c4b4c73abb727a4b8026687adf31eabc042fc18d249f405223f,Project art including generated illustrations / see ASSETS.csv
+godot-mobile/assets/ember/robe.glb,24080,87690a10b2c8333fe5267f0b05bcbbee88be89c26a045f5d09852c23f4570649,Game model / assets/blender/moonvault
+godot-mobile/assets/ember/roster.png,1003915,52d476c0e620b7e721132218517ec4ba1cd9b8a18407287a299c3e6bc47327c1,Project art including generated illustrations / see ASSETS.csv
+godot-mobile/assets/ember/satchel.png,2256549,8b1041b8931de23e7cc5a871c9dc761f94109cbdf10603068e32916ef7bb8a4b,Project art including generated illustrations / see ASSETS.csv
+godot-mobile/assets/ember/scale.glb,51396,c59e885882b56dfb4ffa2a7dfb18362313169d7a1b89fb433184dfdd04c406c1,Game model / assets/blender/moonvault
+godot-mobile/assets/ember/shortsword.glb,36700,d2e4c9eca0a89a906dcfb75223f160a51d22023ef743ad55a0a24d39b642894f,Game model / assets/blender/moonvault
+godot-mobile/assets/ember/sigils.png,3072111,fb5c38bd199dfa50a87e2b22bbca72d83e9f0063891de6656993d686adcf6ea7,Project art including generated illustrations / see ASSETS.csv
+godot-mobile/assets/ember/signal_horn.wav,85164,909076d1104d7ef124707dfa2acf53ea862ad45cd2aadd817c18f407c5471f0d,"Project shaders, effects and synthesis / assets/ember"
+godot-mobile/assets/ember/sling.glb,44336,fa0e5cf336acb759d5c71ce109049ad5f75abd3790814c3553e43b56a239f96f,Game model / assets/blender/moonvault
+godot-mobile/assets/ember/spear.glb,61476,953a4274e878bec2a0a7ce92ba05a574c1a8019dd7a19410c00aeebc0e131a99,Game model / assets/blender/moonvault
+godot-mobile/assets/ember/spiked.glb,140688,3e9e84ea9009ced5de4b87761a88ee82b156f1343106b2a8256ae21d84657e4d,Game model / assets/blender/moonvault
+godot-mobile/assets/ember/star.glb,75816,e36b25b5c481e3114090823379cbb241038b4cebfc38bc765c9dff5a0822250c,Game model / assets/blender/moonvault
+godot-mobile/assets/ember/stones.glb,16544,90c8112819610ff1a4e2054297184828877eee0ac491b7bd32fcbabbff2e7cbd,Game model / assets/blender/moonvault
+godot-mobile/assets/ember/sword.glb,63260,a829855c1f7820a67f21974b6de9f2942cef094bfa4f2f3dddcd734743842c93,Game model / assets/blender/moonvault
+godot-mobile/assets/ember/tailor/arrow.res,9400,0bcf3a17da737b727bcbbb58bdc76c72396db7b198a010159e036ba672216761,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/aurelian_collar.res,57167,df93ae6c8f6f8a603861525e3474d1770bfdbc5dd7714c51213acf13c1b99020,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/aurelian_scarf.res,43369,6cfac6d89dc07916cd082cae456255b8f04cb389d39f4c8d007a02be357863f1,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/aurelian_sling.res,74291,5cb796bf9706e65f9f65f942cec24d3be5f1a2236381dcb75f52b799d2cd55a9,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/aurelian_sling_hard.res,75324,1de349940fdfcddeff381be4b1040dfb5905c5507a1b10cbf0c9fd945afca8f6,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/barbarian_collar.res,58621,61d4b38b2aaaf28b89ff051750c96f5a577563ac8540d9338be5f298281d5293,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/barbarian_scarf.res,43401,f9e7153f4cf7bd2c83e1af80d231cb39e887e0a65bf7509266e9ba38c5e59751,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/barbarian_sling.res,78056,ac5e7ef65a988fefcd84a045be8508e6a43425098087501c1578c74c9b6a4975,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/barbarian_sling_hard.res,79018,2e5bc00e0992954d896f0e41384131b14bc853d271ab46a41fc13048d4503393,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/case.res,174054,b5c6375fd2768666e143d9ef642ca01b56a9a8ecfe64ab0916b42fb2e955e8f6,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/dark_knight_ds_collar.res,58635,e84f552c405209f19e4a18a0a67d598fa1158a44e4217a6529261ce92a8334f0,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/dark_knight_ds_scarf.res,43373,826f8fa5c05b860f0f6cba8eafeb476dd2dc25b554ec3c4727ef21625d637522,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/dark_knight_ds_sling.res,76691,d65d18500d2428200c259028cb7ab4ed4d2cb8341f0aec9b52b94ec44659d925,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/dark_knight_ds_sling_hard.res,77916,002882fe0eaee85a7dc96d2cbe1b1444c88a8a37a9f53eaf2e55f1e9d9d43737,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/dark_knight_vp_collar.res,58634,89b654611eb9f85955db7aa10fd619357a3e0c746a5c72c46913a76ec26391e2,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/dark_knight_vp_scarf.res,43373,ad5978f03f95480d2c42aa56c7ecab81819be199be151cf492c672e162f0aa0f,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/dark_knight_vp_sling.res,76692,aa90f120ef1f9baefaec0421b944b03bcd198f3c6a0976a595c33bed93ad6d17,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/dark_knight_vp_sling_hard.res,77916,4c3ecdb607d5579b355ad967c501d14bf8e6b706b4a1cbbc23ed9e3e8c46edfe,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/deep_dweller_collar.res,57194,43b8486f0f85cc81364de4532fc8e882f8215600ce8803ce25054597cc73ef30,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/deep_dweller_scarf.res,43453,37334b7fee77564b21a861f888c85a6384a4839ecbaadd47d26e90f91b0d9fdc,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/deep_dweller_sling.res,76787,8e4ed4f702653f55847aa47a8c4b6389513b2accff3231986aa5defceeec85cd,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/deep_dweller_sling_hard.res,77414,f78c668cee48092429f993cfe2d3ab44844ff3c8ac184be16ecd52a7d39a84ce,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/drac_boots.res,184090,137bb1b7d9d575f20b3ccda838eb5e02a9fa562bf1a2f2e96b5e8826fb81a691,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/drac_collar.res,63258,0a569e1f5ffebf00dd73ea11b734e0ab99b427aa437ccac4ea52d21d55b2dd2b,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/drac_cuffs.res,9696,3ad82c5ded683107efe1e7676b49d0bcb1dfcb668631047bc4b38771d75be121,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/drac_face.res,116852,159f4002654c5cbc4f02d4f1f14866f9beec0ecf307aa44b166ab998776aa16b,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/drac_gauntlets.res,16860,0900bf9c4990775a5f7c99ebd1396300f4bebff764c7417aad88381eedb1d1c1,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/drac_scarf.res,47568,1e44dcfbc9c53b51901f1438db9c2dbe067a2fd7ecdebc1907acb2eee6a87d8a,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/drac_shift.res,174540,7301f8f9d403c18787c51fdf070b512e8694857e2ef4e4da8843cf81a8e451b6,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/drac_shoes.res,174798,40147f61c2c727c8a005690ce786b9677c3a2100c434d901302a50a881be9db8,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/drac_sling.res,88270,be1ef272f22c09679e4d40f8043d158726da8a76764b6fc0c3d2b78f86d3d572,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/drac_sling_hard.res,90042,64ba9151290e91159a76abd90cab73cf2689acc0655091017f43eba75193e938,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/dryad_collar.res,57251,8d0a18fee5f64f40ef4262c204d6470d90b910d518baad5a24725ee76bef5a7c,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/dryad_scarf.res,43437,8e8c6a1d6527da42724729311c2989a105ae09c54a17cc800c9a4c4d6de0cac5,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/dryad_sling.res,75906,ca87006d126f8ad4c1eef1def5aa1e2227ac9e2fd07dd2f7b6a0b49483f616de,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/dryad_sling_hard.res,76067,d6153015c25e0e9d6af6c62c2a3a8440b497bdadc560895dc16a0edb0b936ab3,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/dwarf_boots.res,184586,1576054a3602bfa6b36e959235275641bd102acd30b18a07e1636eee42534fa2,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/dwarf_chain.res,230194,27321d2a396bbf8cf3fdd12116df576a97ff897f2a71eb25ea19c6b9d479100c,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/dwarf_collar.res,64048,105903af6562e94c109da542bc571aee5374560ae4a2bf8bd1ef2b353b2b2286,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/dwarf_complexion.res,864771,3eda851d7bc0ff73802e168df153e6b2d9c7cadadf1041ca4ac57856bd8b2a74,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/dwarf_cuffs.res,9717,e21b72164fab711a9962a56aedfd856a8e70735ad3f55b8bc410aca32c768e04,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/dwarf_face.res,780897,d5f55889449e177cd159ee4d0150518206e2615febb4acc62e616096c4689343,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/dwarf_gauntlets.res,16877,2dc8bc6c5f0bb09d08c4bc524eb60ec48ca6ce49170d19d71ba14b4a0dd1f4cb,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/dwarf_hair.res,498295,2f159b35c5ef3a144cac7a8ee32785042ca9481bb96f501f12b07e1442b45c66,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/dwarf_hide.res,226061,6dd056a3de83e80c2e00da87c7cf360ec8334db9eb05394ae98f618138603008,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/dwarf_leather.res,238707,7d9705c8acc140774f1f7f682ce08020c2064c111a84e23b0bdf732b659c7dfe,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/dwarf_plate.res,414197,bb16bd6aa5a2f3c7d0bcd4c8668c2d84678c8eccc9d8582634fc4ee26baa5a9d,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/dwarf_ring.res,230333,db61694d34fb6b06ae335e37f67d05288b09c07e25380ff406d35d99dd1af2b4,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/dwarf_robe.res,236377,c8d65cc8e44822723848e67a64a230c634fbdcbc25476c2f1de63b55caca6660,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/dwarf_scales.res,430016,d7f4554cd81a2c57afd4081b9810f1fc6b168657227e4c973b65b421a676fb9f,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/dwarf_scarf.res,47563,e28dc39bfbc62638c7aaedd8990dd3fe2d9f32c06a50a1ec8461def54825576e,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/dwarf_shift.res,133165,eb9dc4cdaecf9644f447a35a8652a98ea210093ba5645648782bbdddd3495685,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/dwarf_shoes.res,175589,f57f134fabac28d9ce01a07de4da07a6b7520b12b39185ed5fafac62516243d9,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/dwarf_sling.res,94653,ab1575314cf9a03f85c61d2376f90512866731656411d167e018a1cd03664e1e,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/dwarf_sling_hard.res,95719,476350632280c941d0faa561d1cfed0d42645e4dfde2463840431556bf4a73fc,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/dwarf_wyrm.res,208302,24bcfc394b8d6163e4b7c48bde1983ae6f1bb5be029c9021b13ecec4e0763c31,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/elf_boots.res,183534,c3fbc65fbcdc1bb8c020b5c935a99314ff39a8b0fd20c0987706722b7e23da78,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/elf_chain.res,153006,24dfb6600d0fcc800175fc96bd6b9f0b802bc1dd8f4d59d31e4f461c69df6bf4,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/elf_collar.res,62410,9aed2d59099a801fb4f838adb68db035f761a9c16aa113829b89454cc23855e7,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/elf_complexion.res,773035,e86725412611d5f663be487b42d342df03b6eb08f877c94e871d53afbe8be055,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/elf_cuffs.res,9650,3e8665bbaec19c58a963de4ed5c436eeabe08cd6d19adb39d6dbfea5216a5cdc,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/elf_face.res,298544,3aeed1e0a0fbb84a8910d54b82ff2d978e961f1858e88b5aab70100019e58b38,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/elf_gauntlets.res,16829,2c2be11ec15273d7093340c45adb35b65b64ffc304fa5069189aa538b91c5ff6,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/elf_hair.res,494388,48ee33aab8f1275303658ccddc1e285d4470caca3ce4dfde2e003c72dfbf959a,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/elf_hide.res,579320,27a1080651d938cc5132b8e6cd242c585e1d39e3e4bd7b6bcb40578f4e630792,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/elf_leather.res,642584,c937e5bba0a1b62f131403893dcfe97d858bb6cd2b00e486977202ef7d29b67e,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/elf_plate.res,226279,fa98ce96d0ce6afda1527e24e0a52bb2779c89039f6d5fe6d496e299c5e2b2aa,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/elf_ring.res,153001,fe4ba783d8a1f88afd9b1e60a3d99ddbd2b0fd868344436ae63f931b954d3902,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/elf_robe.res,411888,27447b1c1658bb7354b40f3a5a1d43bba5c379747b4b5610bfbc0764c0d9aa26,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/elf_scales.res,233222,c1fa051385d3f5e42c33995be1e7198a9cf52092aaa4d486e187ad0550464ef9,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/elf_scarf.res,47535,60087d5994879814d442468d72c8a7c726e959b062d64c36054d909eba6f8693,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/elf_shift.res,321848,a0c2c6ecaebf199ff39ecf3f034d096ef3e5ee380383ddcd54e61615d40b25f5,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/elf_shoes.res,174327,122756849195cad11bb4a231346ef5ed5c86ab4d3a895cf251d5c7d37c1b812a,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/elf_sling.res,86946,7c74b26864007b301285203fd9ae7195fa2cbe074834956f6be1438562dec369,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/elf_sling_hard.res,87820,c7a22e4404a46778aaca94103b6cedca0ca15c13f593333fcd086e988259c79e,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/elf_wyrm.res,205025,91f12e6e36f014c66a07110707e0b34fab7bd4eaa9eaaca3d9404fd2fc9ba7b3,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/forge_knight_collar.res,58651,ada7262ed73d5c3f7738b0262bb2da36cced22c274b531063f3bc38c022f6097,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/forge_knight_scarf.res,43407,9f9532a3ed3edd0cde89a104670f6fd27418b19041eace4e1249e56398a58c34,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/forge_knight_sling.res,79078,390e8fcefcae50b49fb4f3cf4d0244f1d86ed962324e1304a50b182a5279b9f9,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/forge_knight_sling_hard.res,79458,ad49a168d42c1138b46a27db57871f994e6afaadeb56385990d4bfce0a23fbde,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/gargoyle_collar.res,57182,fc1396f1131eb3d29ac15abc09b06b25391fa71e4ee1d59882b27c6ff2df33ae,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/gargoyle_scarf.res,43362,7417a31b0ee72a3d57cd7ca24434490287e472b68c4cc851923dca4687aec57e,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/gargoyle_sling.res,74272,f1bb41c0732a5cbf5945958927b27ac32b8ad8b77a203ba862cd52128bcf9b46,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/gargoyle_sling_hard.res,75310,d0ef26c55bcd8147d71fc38471448e64007fb312a35620f8cbf3da608ee67118,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/ghoul_hero_collar.res,58453,fc81d8be75108802951d6c080f4d1d358fd5d8b96e7515ead3c17c75eb4fa4b7,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/ghoul_hero_scarf.res,43423,b680c785ff5912d947b748c9f3e80247a5c0e1d7d62de6e52341720a1e4ecd39,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/ghoul_hero_sling.res,90324,16a2da097d5f2c8cfc782f014acdc5c04d5cb146674ca14f21d830748a4c4619,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/ghoul_hero_sling_hard.res,91154,a8bedeb26d279297eca51539a51968b0a5500669c37b61abcdb39093ef694bee,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/gnoll_hero_collar.res,57065,c747992b7ae777f0a497fea8f126209b31732ff9b8437cb70271d48567209577,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/gnoll_hero_scarf.res,43383,d7ec5a288b83a454a08afdafe7d41cfe8f357d862d667fd9cb0b4e77d922d391,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/gnoll_hero_sling.res,76896,63ae53b8ab51c41136da97239de80999b65e5b7ed9b37992db7859ec829d16ac,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/gnoll_hero_sling_hard.res,76438,c70789e9e2b8624ccb8821eafde5d3d66b4d8ab94c060d65b83404a8580d10fc,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/human_boots.res,183472,51452252280379254f4942ebe2c6737b8eb8016ccbe6552baafa5e299128b720,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/human_chain.res,152625,a81a68c4dfd6947e9ec6433fd91f84e1fc1cd8994ea30997425a2b23642743f0,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/human_collar.res,62295,f5da356ac734c0b2b5514ad44e5152628f88e6cbb5bee8721d7e4211825a02a4,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/human_complexion.res,785467,059d3c1352b37f8dd92c9e7d072838d691dfe7dee16f511465dd8443bf55697c,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/human_cuffs.res,9690,4b0b19be9ef5dd54dd512846560349d3fb1c641956986c08d83f28461bfb72c7,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/human_face.res,296607,744eb546b0c7c34ced2c4569819ac88ba7ab58f39bf8f07a2100a5b798515597,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/human_gauntlets.res,16779,60f3cc0b33be071ddf76b923099d8ce7619306ef0e56959bdcc4ddc0600bf116,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/human_hair.res,663725,2adcc91b349c949016650e7c4ad9d6d4ff77d0078ff70940275bbd6850c84342,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/human_hide.res,577185,b3270fc4f9662552409dcfc91054ff473275128f098b11acaa587c448a4f2ef6,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/human_leather.res,641488,cc869f53736fe44e7c9259fdd5ac8daf3299acbffb6f12d65377df463b819735,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/human_plate.res,225630,1cac8832c0351b122107c7cd50a1f8c88a524ebfdd9940aa39c41edeb5186a79,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/human_ring.res,152750,a2ccfe7db6adee72cff3128886bf2ffc525ee05cad86a54fa92d197e4b5672fc,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/human_robe.res,410988,712746f4c9ebc47cd53355da20c74ff77fbd3eb9f51c0353fcd0587f0c465304,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/human_scales.res,232948,e8d14b54d44f7bc3792f9b06301f85aae52c607f63b8c3c631f20fb67f1be3d6,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/human_scarf.res,47600,fc8efa511d8f63ec9870ca2e3dbc09769d62586cd1d8799a0c36e5cfd2ccb6ce,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/human_shift.res,321222,1261cb5003a8151703aa5eaf56a717899207ee7aac919e2f58da76a0848323f7,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/human_shoes.res,174131,c85f2bf5ef1ce5f0acc8a62809b9599eff79c683889e828c41365ea0a0e1cae1,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/human_sling.res,87802,4995e130aa99c09a02905ebe86dc68083cde40c8c936748ca343664d46be5fea,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/human_sling_hard.res,88044,2df0a3f05b54d78770fecd688896653beb30bd057680cd0118b09c984f14b68f,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/human_wyrm.res,205018,86fc347dbebb485bfc49b07ad37126033f22bb8088dff57e9e8f411e762fcf06,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/kobold_hero_boots.res,184470,9068741f00c9c73b4369c531925f682eeeb7d9a3e6c6333c90f30b884bbab7a1,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/kobold_hero_chain.res,147583,a8f090cd7c6763d3123fc13ebdef04acac30e065e543d22d2b43634baf38f7d0,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/kobold_hero_collar.res,62508,776dc3b2b59a82f9f6fd9077d52491c834d4c6f393e0b994e08ec95fef80f892,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/kobold_hero_cuffs.res,9693,943bf8300cff8eb286a9a9266f8cb7ce9789e23b0ac9185d41e44c33a2503746,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/kobold_hero_face.res,206955,44c6e4224f0a43ac286a042e1d7818d70e8b99f66ee6f7a94affdbbaba2047d2,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/kobold_hero_gauntlets.res,16728,29c47b105e0ad799ab0fea3d40cbb36144dc899d0d55eb15e800eaf30608efa1,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/kobold_hero_hide.res,243592,c6bce3372b9a735edfbf163986db93c3a0251b0a1e5ddc68f2c650c3688bb23f,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/kobold_hero_leather.res,313064,8a23cbb0f884baa9078b909cd6f44eac60ae9935c5b665736ec954094b41e5c2,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/kobold_hero_plate.res,335629,af7ff3ccb1de78f70d799cd27bc529e88de68a54041d5d579e4b0d7a277d0192,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/kobold_hero_ring.res,147571,64f92109bb556b83e5f072784afd7617fb897585fe2055bcdd89e37a0bd73b85,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/kobold_hero_robe.res,251829,93be8130df368d7eba1f660a653227cf62f6b2ad3966bfc8f2338d41ce52f310,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/kobold_hero_scales.res,341543,6c6181dec5ee1984d4619347d4ec4110e68425c4f030922c18a4d432678c08c8,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/kobold_hero_scarf.res,47693,283b3613b99ee6085cbd47175b4f10814721ac67274d58828db74070f06e9fc2,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/kobold_hero_shift.res,148398,f535404761b33fcd05477625fb8330c4106dea5e5cd2bbd063d5dbfe2620f00d,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/kobold_hero_shoes.res,174864,11bcc11edf2d085e594a100472e844b321cb546051eadfae7afb47a64f534619,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/kobold_hero_sling.res,87608,9fa780093f350f80df183ab76aeebf3f1ea8a6073ece4121da0d59148c5c2c9d,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/kobold_hero_sling_hard.res,87971,214d32a291938fc66a0cafeb29ae87502120163c1b55869d0451b62304c189dd,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/kobold_hero_wyrm.res,200223,25c1f7c23a223f31c4f2405698c8e5760f2cd3722c54d5868d71b0a89418ad81,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/left_cast.res,38124,457f7046e5712b0a527f80eb1401de047e41ff0de1a7a90ea49c98ac4cbfb04e,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/left_cast_mail.res,34106,7e470c556232cbeef9af8865255ed196777b02f7c39ae7b50fc1a30274b44492,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/left_fist.res,38918,25940a9121d5fe83b074cebcf8f714b67954bf52fe4324ef883c91be72d3a8cf,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/left_fist_mail.res,35285,c440ef5b2d2c9e5dbc19e4da286be14735081bb121b59525baf9ce00f1102258,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/left_hold.res,40356,d86ac283609ab782fff37d3e508aa8c6d18d885169cbdf95060695de95831977,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/left_hold_mail.res,36654,899a31dc3aba128dc9670324cc99fc37281c5f8df9e93acdd51d33881188d61c,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/left_nock.res,39623,d1924562ff6ae12a5549557de337dc54cfda60ab4b6e43b374092b7df5aeba7a,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/left_nock_mail.res,36482,8d1d1e34d7739db8c72003d16bef30ca78a277d4f61a7d593db463803e001a36,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/left_pinch.res,38987,2f5049adfb7ddfd78f6e0d53ef808fa47b8208bab8856f14cb5a7db8a1ce4cf3,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/left_pinch_mail.res,35329,c6bb907257340af1ade2d9199e14c32b7406af6485889584beedfa6368a179ee,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/left_rest.res,38161,2c931bfcda5864c4630bc30fd8bb307954993d558ddeff0b707c2f8b8522bd8c,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/left_rest_mail.res,34168,9270fb1404eb6d6c9cf1557052cf981d564bfb9c34f0f5b09f6013b84464fb73,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/minotaur_boots.res,44188,8f387f6d4b0fabc13d5c2c1e3ebee58673b996d3c12c85f52cca19ac26c82a5c,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/minotaur_chain.res,148025,339003892771ea47ba1f48b25f50f6623d56b97b973cf4b107660bf1eb0febfa,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/minotaur_collar.res,63977,5957658f15c51ee0edb11091b317c2a02019c58482bfa8a5dfbc9ba1de9ea3c5,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/minotaur_cuffs.res,9752,8dbd5e7845c39e04c36b40ba935130bb018a91e8484e12e417ee61653d9201e5,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/minotaur_face.res,211926,add0acde6890a34d36205d03ffee19899cb9695852a1c1dde7fca43d99428cc4,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/minotaur_gauntlets.res,16864,21800260d290438d52f96740a0850328007af8ec999b54401092ff59be164a69,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/minotaur_hide.res,373908,b661bf7f0f2fbe1cb94fc9bfb842e7cf50736d43abc7445e37d5d45d5756936c,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/minotaur_leather.res,339565,436f098c18aa04c30bcb66d9a2e263f3fb5dc2fe84bef66a24e89cd7a84e658e,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/minotaur_plate.res,377853,76508d716432db4ef4291c7f2f5780ad21166e293221827ec1df12708bb92975,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/minotaur_ring.res,148037,e7884117ab9f5527909631f98236a6d31f4d87ac5277a40efd97a35091b5ee1b,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/minotaur_robe.res,285879,8d7647fbc3633e4863bafa5fc2655dc5e1a75e6eda267aa0391d3215906b13be,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/minotaur_scales.res,393273,a1df364f2099ed438c37a46bafe1b4c744a387a13c9c15408a5cb22185642199,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/minotaur_scarf.res,47398,587a20aef359610155c66a2d8b90d522362b4a1f6c10775ca81c79f26a88281b,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/minotaur_shift.res,185115,26778f93528b8a67d92c62ab66673ae84443fe1c040eb4c8396b09fbc89895c3,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/minotaur_shoes.res,23181,b3250c1db0270170843298e9089281b9745213fb06a3efe1c79d30338f9ca350,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/minotaur_sling.res,92751,165297163f03654589c20ff127c41e8c29bac12428db9e5a5bda6463711e7ea8,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/minotaur_sling_hard.res,92804,a0e72945b0c66213b4284540b2a501ed08c26ed69920d04fdb98130fae388e0a,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/minotaur_wyrm.res,208031,322762dfe220759d7e6d163e59e7f19dbb87a2e543966b7e7f9ac6159e01f633,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/mummy_collar.res,57173,b46629528f089696149c939860dcc6a174e7c8aafa4c4dc4db4c1cd6284b0495,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/mummy_scarf.res,43320,9d5b490f38a74caa311881cae8bfe5e424c63fd4654eda922b6eb92c12c09423,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/mummy_sling.res,74571,0641e3826488c907037b6afa563f751d12b46c92c952cf5a9eff94609f2c51ef,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/mummy_sling_hard.res,75165,222bc3bebae933a27138174894c3ec997ef5bffb4daa283db3b07b491965d33d,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/orc_hero_collar.res,58578,fabcb1078fe49443391cc69f6de6fcf52f71336f4bd3327be3742e0b4a748665,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/orc_hero_scarf.res,43398,1ce4510efa497cf2dc1eee84e70b3eb6869c85df43f599c380cefe7308646f04,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/orc_hero_sling.res,75881,32d60ad6acc93b5362fd554a6c044e46dbe1c2e9fdd0a175daaedc19d2487652,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/orc_hero_sling_hard.res,76991,e5a1a33c7a97253e3f00cf5fda1b705af022dcb6a04fe0d1bae5a08a1f080181,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/recurve.res,76186,af2b0b118a4e3c160a30e3f4892e4e933fb2404b7d24f09eeb6cf6831f046620,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/right_cast.res,38051,72e682119edf7e3d112e8a7da15675e5a341375e97bac1da0aa21c5fc5152600,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/right_cast_mail.res,34088,5882b904e9f328c9d322ff5734251afe0265fe17c4bec5c4d5bdff0294b33b88,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/right_fist.res,38967,fce9fa1ecf3b7f4816e5e6d29d67497f7f0ec2a19e8081dc560e5da692ea602e,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/right_fist_mail.res,35318,9bb9a79b480399f01e388f423df659620ad48a70d86e3b63e71a465b522122b2,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/right_hold.res,40410,0b6e1a9ea9990cdf850506bc2b119bca65b418495c0844f8f60fc7220db315bc,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/right_hold_mail.res,36617,5e5e7da4ca1b7e424fb814fc0d9c22d5baa8d1f45026ce663c4a8a1e420602e8,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/right_nock.res,39673,30525862c96697003a62e873c6636469a2b0543dd66a4203844c35db1caacc73,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/right_nock_mail.res,36510,87d8b0fc95f11f22ddf706dff70c3e4e466a3f0bbeb78d942d2f7f5bfb45f3c3,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/right_pinch.res,39035,aed917deee72bca2b1dfb9b49f270e55f908f5b83f493b04e7e086143ae54f71,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/right_pinch_mail.res,35328,159ed5279b92395aadddcd09236f8362877e45714098e64bb8c474259cf02fa2,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/right_rest.res,38155,c2c737ebd77261279f33d50bdd0518ab8f9160b2bd5bdb1c9d996a05ad6e2fe7,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/right_rest_mail.res,34182,766c89a693eb3d6885555d99b4f8b5a3ddf0c7255e256bc3d15fa5c327bba8e2,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/sea_occ_aq_collar.res,57171,3c7e06ec151e2caf82de1e5dc1640478b13e3c17c3a2f8c0b11ab80e0539fc94,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/sea_occ_aq_scarf.res,43443,267ffaf4abf3e71fea8514078d5e9c767ae0f0141bd32200df690a1c9e52eea9,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/sea_occ_aq_sling.res,76855,e4c7630d3e768c2aeaa1962dcdc54a77e99914641f35d77031436a4fc7a6400a,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/sea_occ_aq_sling_hard.res,76849,c67b182e55c27b26c722be8540cce8e7ae99b2f6b46093d5cea97ef353a5ff02,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/sea_occ_np_collar.res,57172,d2de7343c467810658a976eab3f2d480e01067998f0764a1ce54a434fd2cae58,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/sea_occ_np_scarf.res,43443,b05c2001f0391731a868bfe8a1330059a480273535c28e4b77f206957cca9755,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/sea_occ_np_sling.res,76855,ef24c7eccd41559e05f2d82f035fb504a965467794856dfc93b8132163d39820,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/sea_occ_np_sling_hard.res,76848,3df14cea7a6501d728c59a498dff6468708f69fdc443906c1a836624a528d3a3,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/skeleton_hero_collar.res,57281,6a56a698b73f79ea67b9327420ae951beb064d0015086bbe0f72233cfd93f031,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/skeleton_hero_scarf.res,43381,688587fa0cbc99466f5101609790c4eecc1f7ea43341518bf5901dfef2ca09e6,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/skeleton_hero_sling.res,74798,9e27d5cdd6fbfdc7a6ed84df04a7cde752ca19088e9f71122a02e9a7e72910d0,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/skeleton_hero_sling_hard.res,75535,1ea685cf44b902bd43347480e23b2dac11ec6e20089b39284e8d2ef81a73e063,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/spriggan_collar.res,57255,0c8e19db09a299f86fe3aa7f1ee8d2543270c2f07c761de416b891464a821744,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/spriggan_scarf.res,43404,e90860bb1fd9236b5074cc192b662378fedf6c2e9a146280453bc9e020644729,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/spriggan_sling.res,75729,cbf0309f9821458053482b5933ab9adbb4a560e81c8c569294d2161150e700ed,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/spriggan_sling_hard.res,76235,4403cb58914cc7a1ff16f324760b5b3fcc4a3611bbb26af3374df887e60a0c23,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/starkeeper_dj_collar.res,58656,7d94d9ccaf891a6acc27cb28c617755d74fcd633e61dfce438ee6e17de75e596,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/starkeeper_dj_scarf.res,43384,9ce8ed959a19fa22b9a66e06be2f5eb69cada4a31b8e8dd02c9f2cd888daf3fe,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/starkeeper_dj_sling.res,76670,7d142b621bc94bc561000e61b57d26f45eecfb477943f66a389514597324aea6,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/starkeeper_dj_sling_hard.res,78497,c7d8a54c69d244d8dcdf8fe78d9a2c0ef9166310bc73367a0d18c60206edc4af,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/starkeeper_pg_collar.res,58657,0f11175b030fd0befb510b7a86d4b877362f47c302d0966493b5f7a31d531ac4,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/starkeeper_pg_scarf.res,43382,f7e6ecf9152d6ad51451e852102c0f5badfb14474d79a63ec0814d9f45d9650c,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/starkeeper_pg_sling.res,76670,8bac8652a6eb7719a2420763a751a4bab8f0505eeb5ddc98727c68e22f8e308f,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/starkeeper_pg_sling_hard.res,78497,68e050ce01fb94b4386f062fe3bfe3b1d6741272a87fe5d3cc5681fbc062ceb1,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/tengu_boots.res,183384,4ef1ef12fb3081d72089e59b7effc25fc3eb5dc44179be52b6de2d7060e83e88,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/tengu_chain.res,147326,b2e86834be56101b4e7099ee357719d55d78a5d2eaae32cddb0328724d10a506,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/tengu_collar.res,62412,3560827a4426b9e888d28c102bc76982c327fc2f87dc0164eb92e8ef2010b08d,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/tengu_cuffs.res,9708,22d1e67cbbe7eb0147f7cae88f6c7f6dddc7d1ebd4e378d60dd0dcf30adec5ba,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/tengu_face.res,142897,11fb7d1b69cb0ad3589f11064efcd3328096c372b0228fb50995b08646b822db,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/tengu_gauntlets.res,16842,86be355853374a046f192cbd9b4614dd0bf3f399b6a6ddbf04a600f4e67b817e,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/tengu_hide.res,225844,d628617a69d39b56162aba4ff7880990a2a0cc7d10afcc53026cd94c3c942f9f,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/tengu_leather.res,238366,f8fd1d5f8471390a51a243ed9b7a9b84967e1b2bf6697f1b4f1c36e99e2d4608,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/tengu_plate.res,330967,6036a295a06f1ae3a98f5ff41308151a1ce4c4d80ccd77809e498079f5fb90dc,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/tengu_ring.res,147339,1173a25599e227535fc57c72117810b77ad7e7c08ca4cda53df673f94a23f37c,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/tengu_robe.res,326732,51342c7fe834a2e57659d8d408b411d33c8a424f6cbe6c16194a3fe4b085524e,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/tengu_scales.res,336712,adf0d7439df608745855a74570de4e6c3d125caaecd6872ac58c5adbf9ceaacc,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/tengu_scarf.res,47577,85972562cc567ade5e2128c888218fd26efedb6693d631c5300177ae9d8adb1f,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/tengu_shift.res,132671,ec935c9ebf6165d66860cdcd75db98de760effb5c7af9d077035d14b1e98b408,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/tengu_shoes.res,174078,8ee676e1177355710f5df453ac01dfafd94cab34a2621d46cfd3c132a7597751,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/tengu_sling.res,88163,fc180434f946f02d604946d92eaf6478ae0325d459ba70451661b1cc09f224f1,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/tengu_sling_hard.res,88027,eb7d8d939a00cc0b4417a2fde98dd39a8aa68a3a66968092810ab5a273420eab,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/tengu_wyrm.res,199906,537762853d17846c4d8fb6e0b9b4a1c2e06f394b7c39a45c0655543da2e1e404,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tailor/weave_complexion.res,3700969,e73bcf70c8b7cbd4b2e703d0b99d392adeefe1f6b028314ad83f55731b7f9d5f,Project clothing and gear / assets/blender/moonvault/atelier
+godot-mobile/assets/ember/tengu.png,2806198,8698def385689d0ddfcdf4870589bc0f9048b4993cadd02af8e5ffd50158fd5f,Project art including generated illustrations / see ASSETS.csv
+godot-mobile/assets/ember/tower.glb,111780,61dccbc7978e44a56fedd567bdeaaa9ab9a2a20cfc375872e758c43df006da8b,Game model / assets/blender/moonvault
+godot-mobile/assets/ember/trident.glb,91196,ea400fa4914c591141038c4e579b2f08a44d3257dd8e1a2c2ef3b2cd199a1fb0,Game model / assets/blender/moonvault
+godot-mobile/assets/ember/virtues.png,3065117,82efb17254fff2f16eb97140ae0d8fed440a28e1fad9834da6557b2ed2e00efa,Project art including generated illustrations / see ASSETS.csv
+godot-mobile/assets/ember/wand.glb,87900,5052a3dce0c1b7a77918acead48572c3e550513e7ff22ec4b2bfb8f5cc796abb,Game model / assets/blender/moonvault
+godot-mobile/assets/ember/wands.png,2488175,a0506be98908f3fc143be27986bb15f766a0cc5de3b3bef99f548c720e543013,Project art including generated illustrations / see ASSETS.csv
+godot-mobile/assets/ember/warcry.wav,76524,3574ff686ba13ce01c78e27112775de1bbe6957c914d178ab5dd1d48035ac00f,"Project shaders, effects and synthesis / assets/ember"
+godot-mobile/assets/ember/warhammer.glb,63340,e7784adf40f89ee7ec14c5d231b9de96f8eb0f3f5c08fa903801cdc879d9a32f,Game model / assets/blender/moonvault
+godot-mobile/assets/ember/warpick.glb,51024,3f02dcfcef5367223e54bbd3cd79f4a271bb8f115b44cfcd5d1c96910fc3e746,Game model / assets/blender/moonvault
+godot-mobile/assets/ember/weaps.png,1414920,2a822d013da825348cc59fa6703711e1ea570773de2474906ca02334de4d9aa0,Project art including generated illustrations / see ASSETS.csv
+godot-mobile/assets/ember/whip.glb,89900,ee2fce137b8151c1cd57b70834c4f21f9b7d6cc734ec340229a8e473afb1a354,Game model / assets/blender/moonvault
+godot-mobile/assets/fonts/NotoSerifSC-Bold.ttf,3007676,d04300af77a3616e13d696fc53d5810315aea69fb21d8cd19ad8c90bf1fa44cc,Noto Serif SC / SIL OFL 1.1 / Google and Adobe
+godot-mobile/assets/fonts/NotoSerifSC-SemiBold.ttf,3007960,0e9aa98ae751e5287e04d39cec07eccfe3c2348323941a3dedd72e256453d247,Noto Serif SC / SIL OFL 1.1 / Google and Adobe
+godot-mobile/assets/moonvault/axe_channels.res,51024,dfa1bf6d058c9b3fa377128a567df50c06112df7e77d9756c28a4cc03560bfe9,Project artwork / see credits.txt and ASSETS.csv
+godot-mobile/assets/moonvault/brass.png,501246,ef7e0d1b48f5e1cf7cf23e958f8edf3dcbbf972881b4a1e88a60d00cd7a841d5,Project artwork / see credits.txt and ASSETS.csv
+godot-mobile/assets/moonvault/credits.txt,183083,4e9db1cacb6ac335c9b9c3810270b613ef2a48fac925608d2a0f44ae318cafcb,License and attribution text / included in About
+godot-mobile/assets/moonvault/gallery.jpg,811283,630c55b63ee15c9d1992cabb44d840226d1c285c7791f962a89e40efa3ea076a,Project artwork / see credits.txt and ASSETS.csv
+godot-mobile/assets/moonvault/glasslight.png,1015829,0dfdabe9354e5c1fc3d0ac0fff410b66d67c785dd9c8247bef8b1660f4b96796,Project artwork / see credits.txt and ASSETS.csv
+godot-mobile/assets/moonvault/heroes/char_aurelian.png,121036,fb72c36f5c063186504a082dc3ced8e23ceacc6542348236d9daa68c3ae8e4c1,Adapted Polyfork portraits / CC BY 4.0 / see credits.txt
+godot-mobile/assets/moonvault/heroes/char_barbarian.png,132456,f4786b188d50b51910801c730a427f8c89044da70816b136e73b1a2a8182668d,Adapted Polyfork portraits / CC BY 4.0 / see credits.txt
+godot-mobile/assets/moonvault/heroes/char_beak_priest.png,283184,99fad98e8c6b459a0287a4860c4abe01ee7c70e5c05e441ada2be85c17c000ee,Adapted Polyfork portraits / CC BY 4.0 / see credits.txt
+godot-mobile/assets/moonvault/heroes/char_dark_knight.png,137660,3d4f2e3b965840963b9b6c39c43ac6f125ec28dc0c27804f59e2a8e4f620d7a6,Adapted Polyfork portraits / CC BY 4.0 / see credits.txt
+godot-mobile/assets/moonvault/heroes/char_deep_dweller.png,100336,305512d4ce87b9899c834ee6f7605dfac14f2f0bd46f78688dc27216aeae3691,Adapted Polyfork portraits / CC BY 4.0 / see credits.txt
+godot-mobile/assets/moonvault/heroes/char_dragonborn.png,223194,35a9d9f48b95cb998fef8f95c5969a430a7b89b9b742d66c3d4394be822f443b,Adapted Polyfork portraits / CC BY 4.0 / see credits.txt
+godot-mobile/assets/moonvault/heroes/char_dryad.png,117446,af75731c02c9ecdf52ee98d8e67dd6bcd402219bb33e7a4af250ad9ca15ff4b7,Adapted Polyfork portraits / CC BY 4.0 / see credits.txt
+godot-mobile/assets/moonvault/heroes/char_elf_mage.png,220259,ba2d5c03c709ff64c5f4f895eb7e7250078d00e5b222fdf7e522b9467047acd3,Adapted Polyfork portraits / CC BY 4.0 / see credits.txt
+godot-mobile/assets/moonvault/heroes/char_forge_knight.png,132950,46376c666b5bc5a97458e94ebdb1a86799977c84647851faf4cd762b5d6592da,Adapted Polyfork portraits / CC BY 4.0 / see credits.txt
+godot-mobile/assets/moonvault/heroes/char_human_knight.png,242944,c13ec60f9534ff2b824d6eac6a0a2b8a4e06be0dab04ab3a5fb79462d70b989d,Adapted Polyfork portraits / CC BY 4.0 / see credits.txt
+godot-mobile/assets/moonvault/heroes/char_minotaur.png,224782,1343a58f02eb4caffeefcccb8af774da21b63536d52b4cb684a6646f4755b84a,Adapted Polyfork portraits / CC BY 4.0 / see credits.txt
+godot-mobile/assets/moonvault/heroes/char_morbex.png,129742,ddcaffe1c674bda8441ec3f0e3a23e403177d9fe07a4758abc05125f35c9bba7,Adapted Polyfork portraits / CC BY 4.0 / see credits.txt
+godot-mobile/assets/moonvault/heroes/char_sea_occultist.png,115097,85937511fde883f408fb9d8fb03806273e234af49b6d66dc76fccddd062930d1,Adapted Polyfork portraits / CC BY 4.0 / see credits.txt
+godot-mobile/assets/moonvault/heroes/char_starkeeper.png,138692,4ef0816efa96a0fdcb52839836a4ab3a7d07337e2ba1f4cfcd582f11bcd00f6a,Adapted Polyfork portraits / CC BY 4.0 / see credits.txt
+godot-mobile/assets/moonvault/heroes/hero_dwarf_knight.png,236869,fb16c3262ff1107a4f17a30aca35accdc14884e67e784d1a1336bd8848c89fa2,Adapted Polyfork portraits / CC BY 4.0 / see credits.txt
+godot-mobile/assets/moonvault/heroes/mon_goblin_berserker.png,118916,d5aed56a68e3c82195ac39589c0ab3c8e4b6663e347477d5904e920b0066138c,Adapted Polyfork portraits / CC BY 4.0 / see credits.txt
+godot-mobile/assets/moonvault/heroes/mon_kobold.png,120466,294b37280f57e91c651a276c76a4568280dba4a11c82ccdd3417460dce2010e9,Adapted Polyfork portraits / CC BY 4.0 / see credits.txt
+godot-mobile/assets/moonvault/heroes/mon_orc_warrior.png,119970,c702f3f28b58e91589f35451050b8d901c03bfc38d6f2c93ac95b7a6a81bbf86,Adapted Polyfork portraits / CC BY 4.0 / see credits.txt
+godot-mobile/assets/moonvault/heroes/mon_skeleton.png,117612,5711de442a748ce76c5c6743279f453afcccd8a0fee2708fa95a3dd1abbf7a5a,Adapted Polyfork portraits / CC BY 4.0 / see credits.txt
+godot-mobile/assets/moonvault/heroes/mon_zombie_fiend.png,136181,c532721551f4178573937a0580c0de1648b0f7cd18d662f16515aa9719855296,Adapted Polyfork portraits / CC BY 4.0 / see credits.txt
+godot-mobile/assets/moonvault/marginalia.glb,129920,dd83eb0f69412e4dfdb82d8e1fd91e92d52c0f18a401bf392dd8063b0bbafe03,Project artwork / see credits.txt and ASSETS.csv
+godot-mobile/assets/moonvault/moonvault.glb,4356012,0f35486fe81d98f409140457f3f19fbcacfb2bff821b783bd614cc596c77716f,Project artwork / see credits.txt and ASSETS.csv
+godot-mobile/assets/moonvault/realms.glb,2711128,20cba85690f96e8e24c81b49d704b94b3ce4bf77618fe6d844499449e26889d8,Project artwork / see credits.txt and ASSETS.csv
+godot-mobile/assets/moonvault/soles/bronze0.ogg,14962,47b4fdd18700f46ee5830716500bad7f3695b61071dab1721d62c54f4de8f887,Project footsteps with CC0 sources / credits.txt
+godot-mobile/assets/moonvault/soles/bronze1.ogg,15490,19df70c815a8367ec26035fd2f033d119e812f42fd13286c1c10880d8c911d49,Project footsteps with CC0 sources / credits.txt
+godot-mobile/assets/moonvault/soles/cinder0.ogg,17005,7b01575d4561281fc857ac4779a5c800c5be246fc6c63fe0b14e702019ad2b54,Project footsteps with CC0 sources / credits.txt
+godot-mobile/assets/moonvault/soles/cinder1.ogg,17038,3348a995a722a5d262efbdd71f6bc0d9fec15abc65d0c3f0edd8b1f64412020f,Project footsteps with CC0 sources / credits.txt
+godot-mobile/assets/moonvault/soles/furnace.ogg,64604,c46c686c012abae2d7d2077b061abe7dfe4e4e1b0a18346f6d1ac4ce8cd7287a,Project footsteps with CC0 sources / credits.txt
+godot-mobile/assets/moonvault/soles/glade.ogg,64012,34c6d672f7dbee4eaeb66aeea847a6daed283c89b1498e74ae4d8e4fa1d9b07f,Project footsteps with CC0 sources / credits.txt
+godot-mobile/assets/moonvault/soles/mail0.ogg,14793,566f6beefffe6d516f6828c371e51afe3055413a990688303e6d6435922b04da,Project footsteps with CC0 sources / credits.txt
+godot-mobile/assets/moonvault/soles/mail1.ogg,14364,ff332a034595a4e9473fc7e3015f3b28ee53be4c27b37526e6a0a574a1e62cf9,Project footsteps with CC0 sources / credits.txt
+godot-mobile/assets/moonvault/soles/marble0.ogg,22354,ccdfd077126e9fb8373b31aa360d701dbbc7f92bc8b1e4a064c341ab70f9afea,Project footsteps with CC0 sources / credits.txt
+godot-mobile/assets/moonvault/soles/marble1.ogg,22879,245adf27034fbfbcceb6973c6084d0588ed4c5ac9e0e30a5c7d0421f10a8cdbf,Project footsteps with CC0 sources / credits.txt
+godot-mobile/assets/moonvault/soles/moss0.ogg,15812,ea6f85ded6430650174f47925b5dd8984a3cb8db3d8b39800491d1bc32544025,Project footsteps with CC0 sources / credits.txt
+godot-mobile/assets/moonvault/soles/moss1.ogg,16010,26c4995e4fd5eb5ed924fc77e92a647415a5a42a7ec7fdecb399aeef17acbc46,Project footsteps with CC0 sources / credits.txt
+godot-mobile/assets/moonvault/soles/plume.ogg,38597,e9da26c15a77e4a61a8a212d62a0fdf572863fd276838b18ade83c5b5ba90846,Project footsteps with CC0 sources / credits.txt
+godot-mobile/assets/moonvault/soles/pool0.ogg,18068,64abb964b07756de4bd798f2191e703d73baf76b180c7e12be720aa89d8b2fde,Project footsteps with CC0 sources / credits.txt
+godot-mobile/assets/moonvault/soles/pool1.ogg,18960,d03d0718ce25ff5983856e5ede120b47bf8705cb68ddf5fb9a4b3262e2df7512,Project footsteps with CC0 sources / credits.txt
+godot-mobile/assets/moonvault/soles/ratchet.ogg,48056,ef85495df2c437845f37d0a81e494d52739e32df23dc5d66c6aeba39efc736a7,Project footsteps with CC0 sources / credits.txt
+godot-mobile/assets/moonvault/soles/resonance.ogg,18315,a1412ce301ab175727761f5db5b6f7528a6523e7450edf81f16e0e85dd608136,Project footsteps with CC0 sources / credits.txt
+godot-mobile/assets/moonvault/soles/slate0.ogg,17232,5ebcf15b425339c3dae71820d70803d87aa2c81880642e90cb4b3f5451f42751,Project footsteps with CC0 sources / credits.txt
+godot-mobile/assets/moonvault/soles/slate1.ogg,17214,2dc4a082bd13690e472ee92861b2d940b461ba8a715c81b92acd7311a95d8740,Project footsteps with CC0 sources / credits.txt
+godot-mobile/assets/moonvault/soles/slate2.ogg,17607,c8e0a054806dbf597deea26d56d689d156fe557ff0b9403eee712e9189888b2c,Project footsteps with CC0 sources / credits.txt
+godot-mobile/assets/moonvault/soles/slate3.ogg,17247,de324be92a5f2bb1fb87853210b5ca0a8e0cf3bad4e98a67abcd4225d5749242,Project footsteps with CC0 sources / credits.txt
+godot-mobile/assets/moonvault/soles/spring.ogg,68716,0029463e8fc24b441a57fc3610831fc6634002530715443b11db89f3773babf3,Project footsteps with CC0 sources / credits.txt
+godot-mobile/assets/moonvault/soles/vaulted.ogg,61807,eba4df72bcd1cacaf529deb8959724c51f7e166c977445d4463b822c939fa7c1,Project footsteps with CC0 sources / credits.txt
+godot-mobile/assets/moonvault/soles/velvet0.ogg,16621,017426d78b84e504cd49f63d5eb3b0e5e56dd793b80e881e2928a061435ce471,Project footsteps with CC0 sources / credits.txt
+godot-mobile/assets/moonvault/soles/velvet1.ogg,16335,36b0880ad400899347e74a16b9d40b71c82a25f08b8ba2968289490483f4a00b,Project footsteps with CC0 sources / credits.txt
+godot-mobile/assets/moonvault/soles/weave0.ogg,15410,787a82942a44eb96fcec47267146a2a7905902c310c363f36732ab4b3e505013,Project footsteps with CC0 sources / credits.txt
+godot-mobile/assets/moonvault/soles/weave1.ogg,15470,539afa3c4c9f21b6db95c80920f69466f569f77fae27f624357812256e19afcc,Project footsteps with CC0 sources / credits.txt
+godot-mobile/assets/moonvault/threshold.png,468955,1f378b5b9ff971d195106895e7b207097d1821c3ae07cce5983beac9a4caedd8,Project artwork / see credits.txt and ASSETS.csv
+godot-mobile/assets/pbr_kit/chars/char_angel.glb,2189856,0a2f9a924a15529424536317160d43754fa25bc81b85b3d17d9a0c020dc0a765,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/chars/char_aurelian.glb,1554792,eec3b71c60b6308a25e683d7f3d5843d64223b8c45e262c9ab784a381c3e3d7e,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/chars/char_barbarian.glb,1564824,dc5f8ef6803fccc2bc8e394f093e69383f0e328ae385fdb7bb1c40b9e4ddfff4,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/chars/char_beak_priest.glb,1570032,cde21a5e497698e16c1c3562c22c04d148529d26af0be17028d5d083dd988162,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/chars/char_bloom_elemental.glb,2197436,e1302bc096aa239cf4d3ba96417b8dbb92d74f63852d562263081ce8634fb2cc,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/chars/char_centipede.glb,5279280,4f5fb85fedd04a194fc4eabaf80c44e9d109671018b8352e3d2780aa6c60582d,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/chars/char_dark_knight.glb,1568232,8375c84e87a38e1414e93c314121dfcb679a9ad2b5e743250c55af839b07ac06,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/chars/char_deep_dweller.glb,1456768,6bc0aac3945354641e32dcb3cec4311a79e96d84435d507100eb6bcc5af5011f,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/chars/char_dragonborn.glb,1766916,6b1d9aac1535930dc87d0d442c9e4fa6cf4eb7b57c512da4bc15bb5737f9e206,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/chars/char_dryad.glb,1619528,3fdafe7e6153dd31ab3c8a406fce829aeaae0f0889c1c95280c9de733aff4f71,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/chars/char_elf_mage.glb,1624684,d616fe63873999646e32db7cb4699b86b8660738abd34543cc85adf0513dc0e5,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/chars/char_forge_knight.glb,1581908,76f9dd316d6bde4bc879a608561c7d30f1ac3236147e7d463540a904dfc4ff2e,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/chars/char_human_knight.glb,1713484,c19d845e7b72642a10972e94e4dd2fa39b842ebeff9c1c2ecbee049a6985a933,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/chars/char_minotaur.glb,1553940,c4f8e0f6d757ef5498c564b93900b3765b645b1df6628c69721d3c42a65b6ca8,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/chars/char_morbex.glb,1572424,f0ac02dc7e767f33a1e6ab35e240942ab8ae1612a5fc7c1f21cf54f982dc6f2f,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/chars/char_orc_hunter.glb,1669836,79c7d3dc50592e826a4bf6a91d2226be89c01ec4f2fa08dc87dd2ed80f7af478,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/chars/char_sea_occultist.glb,2089360,427c79331727072ecd08edc3d35dcce563d1677d8bc55625efb6bf3b5be4d383,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/chars/char_starkeeper.glb,2221648,529f79aa96ba4b4f81e09afb76415f8e7775846e168a9dfa24fbe0704a73e51e,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/chars/hero_dwarf_knight.glb,1146796,5ce0551ac467bf8d6036332f3dc2e4725ee035e1d624625801cd59129d4511ce,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/chars/mon_bat.glb,1674648,ba305fbe728407273881070c60820a3cb4afbff9d1fda4a34ef7f05d4f82e4a4,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/chars/mon_cobra.glb,5450896,7a3027e65dd5cf94ba10bed435b6638af93b0cf958a85c087e1003ff79fb4f6f,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/chars/mon_frog.glb,1401816,905aca7f0dedcc70474ac6d33ccf49e1555bb4a4905cd59e2f460ff788ec9f3d,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/chars/mon_ghost.glb,1542132,e27327a6e94c7c7fd73c11a203906c68dd0706c49979ab5170e0e86127c7de0b,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/chars/mon_goblin.glb,992996,70ff48ea7955fadb2c7f80eff32bcf8e7c7f0c40765164063488ec3feb36b10f,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/chars/mon_goblin_berserker.glb,1712852,9f5cd4d0e4ebdbf92e240dd82d56d3791bc8b128a8dcc36d23f44f0d6a81034f,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/chars/mon_hound.glb,1721140,918cc51167fd263ff0aeceb5f42b751accb406f0bbbb10c8f3a0965aa091ebd2,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/chars/mon_imp_cultist.glb,2198104,8915cbcb543970fe07cb4d7f275155690853d4643ef28aa1b86802a17defe83d,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/chars/mon_kobold.glb,1564596,d2f97db1d92db86421ebd81fe7d0729a259206bdf0db513693618d91cf42295c,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/chars/mon_lizard.glb,1591708,0cb92c071d6dad55f0448c8d45a2d3da8108eaf71a190fb8676ed1899df40b47,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/chars/mon_orc_brute.glb,1061996,a34f90e063dfda6b58c15e9ac23c865fa7b9dde0f88f91d47cec52c83d451e5f,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/chars/mon_orc_warrior.glb,1623628,489e6cc74e2df0dddff62a99a3577414b0d5caf804be15805f487357f7354abb,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/chars/mon_rat.glb,1363272,6b04d126d189ff8179b84958d2ef7447c723e6abf0bbe25e3b80cd58f83bc9ca,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/chars/mon_skeleton.glb,1567376,a06f0c43f39effb586a9aa7c181c866c83f01eb98e5e55218150ba4aa0dfbee5,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/chars/mon_slug.glb,1238600,ff76b995fcf0d387853d42f10e0a6b3bccafb1edb753d4ea88033f9dd1aa09dd,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/chars/mon_spider.glb,1744636,ae0990b01c9eb4203963639d1b441fbc5e0199087e3f31c2e46e701e18d17974,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/chars/mon_swamp_imp.glb,1536380,4399c9381598170f89c665c25047d6061941a8a2fec5adb8d137e424ee9e2643,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/chars/mon_troll.glb,1555152,971de67e6c846241e85deb564984f88767eaa15386791babde767eef15d34f5e,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/chars/mon_zombie_fiend.glb,1542756,e00b6553d8e08c7e985ed1c7500a1829f6d28cb73dfa2b4d3a8a9b9d4a215951,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/env/altar_gothic.glb,851600,bb0feffee504094fab2e8286d66dceb757ced30136547d97abed534198da5d6c,Project scenery including adapted Polyfork works / see credits.txt
+godot-mobile/assets/pbr_kit/env/altar_gothic_wall_pbr_albedo.webp,296574,d18bf71573e2a2d4f84982a6d48060e6c3e7e227bf5d9ff9e1d7d2311e4a4a28,Project scenery including adapted Polyfork works / see credits.txt
+godot-mobile/assets/pbr_kit/env/altar_gothic_wall_pbr_normal.webp,340398,e82f017479d70049610d40122d5f5670b1bc65180a685383140c8b5ea65e4412,Project scenery including adapted Polyfork works / see credits.txt
+godot-mobile/assets/pbr_kit/env/altar_gothic_wall_pbr_orm.webp,162386,aeb6f71f5c4c5dabb8aa52c449244c8b9e976cb286570e035bf7c1859c7bcddf,Project scenery including adapted Polyfork works / see credits.txt
+godot-mobile/assets/pbr_kit/env/bones_rubble.glb,909588,dac480b7f8d8756325052fbec40825445c8d7c862fdf9d4bf0b66ef1963247a5,Project scenery including adapted Polyfork works / see credits.txt
+godot-mobile/assets/pbr_kit/env/bones_rubble_wall_pbr_albedo.webp,296574,d18bf71573e2a2d4f84982a6d48060e6c3e7e227bf5d9ff9e1d7d2311e4a4a28,Project scenery including adapted Polyfork works / see credits.txt
+godot-mobile/assets/pbr_kit/env/bones_rubble_wall_pbr_normal.webp,340398,e82f017479d70049610d40122d5f5670b1bc65180a685383140c8b5ea65e4412,Project scenery including adapted Polyfork works / see credits.txt
+godot-mobile/assets/pbr_kit/env/bones_rubble_wall_pbr_orm.webp,162386,aeb6f71f5c4c5dabb8aa52c449244c8b9e976cb286570e035bf7c1859c7bcddf,Project scenery including adapted Polyfork works / see credits.txt
+godot-mobile/assets/pbr_kit/env/corner_pier.glb,820392,c086e94fe7abd79b6f902aa0ca810bc6890cff573884d9380fb7df3248d912c8,Project scenery including adapted Polyfork works / see credits.txt
+godot-mobile/assets/pbr_kit/env/corner_pier_wall_pbr_albedo.webp,296574,d18bf71573e2a2d4f84982a6d48060e6c3e7e227bf5d9ff9e1d7d2311e4a4a28,Project scenery including adapted Polyfork works / see credits.txt
+godot-mobile/assets/pbr_kit/env/corner_pier_wall_pbr_normal.webp,340398,e82f017479d70049610d40122d5f5670b1bc65180a685383140c8b5ea65e4412,Project scenery including adapted Polyfork works / see credits.txt
+godot-mobile/assets/pbr_kit/env/corner_pier_wall_pbr_orm.webp,162386,aeb6f71f5c4c5dabb8aa52c449244c8b9e976cb286570e035bf7c1859c7bcddf,Project scenery including adapted Polyfork works / see credits.txt
+godot-mobile/assets/pbr_kit/env/door_oak_leaf.glb,169364,438e04fe288755de25ccb0d2513c29c6be5e1fc262417bcf05f609142914f4dc,Project scenery including adapted Polyfork works / see credits.txt
+godot-mobile/assets/pbr_kit/env/drain_grate.glb,125544,eb746e7404e36f769ebd5a263c8a670c1598fd7c707672a18bbc56781f07e838,Project scenery including adapted Polyfork works / see credits.txt
+godot-mobile/assets/pbr_kit/env/floor_3d_slab_2x2.glb,3122016,88468da721681a81299dedfbd9771aa50bb36092a749b5f9070c88e5bf08269b,Project scenery including adapted Polyfork works / see credits.txt
+godot-mobile/assets/pbr_kit/env/floor_3d_slab_2x2_floor_pbr_albedo.webp,455192,540830c706b7878660c0a0be4bd949feed0be37839ff2ac12554e6ceecfdf7f9,Project scenery including adapted Polyfork works / see credits.txt
+godot-mobile/assets/pbr_kit/env/floor_3d_slab_2x2_floor_pbr_normal.webp,1477778,66d3ec00ff3226ab243a4a387b6fd65c5da410e8bc03845106c701331bc64880,Project scenery including adapted Polyfork works / see credits.txt
+godot-mobile/assets/pbr_kit/env/floor_3d_slab_2x2_floor_pbr_orm.webp,803206,11b2adcb9d509a216fe54c398fb43f46db1aa4c3e57011ff892bea17a7433ce6,Project scenery including adapted Polyfork works / see credits.txt
+godot-mobile/assets/pbr_kit/env/fountain_sapphire.glb,1113640,fa8b955039f6a919b8266d9f18a0a73f094467de6ea1999c8d30c92cc7394ecc,Project scenery including adapted Polyfork works / see credits.txt
+godot-mobile/assets/pbr_kit/env/fountain_sapphire_wall_pbr_albedo.webp,296574,d18bf71573e2a2d4f84982a6d48060e6c3e7e227bf5d9ff9e1d7d2311e4a4a28,Project scenery including adapted Polyfork works / see credits.txt
+godot-mobile/assets/pbr_kit/env/fountain_sapphire_wall_pbr_normal.webp,340398,e82f017479d70049610d40122d5f5670b1bc65180a685383140c8b5ea65e4412,Project scenery including adapted Polyfork works / see credits.txt
+godot-mobile/assets/pbr_kit/env/fountain_sapphire_wall_pbr_orm.webp,162386,aeb6f71f5c4c5dabb8aa52c449244c8b9e976cb286570e035bf7c1859c7bcddf,Project scenery including adapted Polyfork works / see credits.txt
+godot-mobile/assets/pbr_kit/env/gold_hoard.glb,269312,60e29eaae5fa2f9b74aa0440e16b3d3439062c460f6fc6a45e3bc7b4b1e3e230,Project scenery including adapted Polyfork works / see credits.txt
+godot-mobile/assets/pbr_kit/env/portcullis_grate.glb,913076,bf62f461d2af8a37dc607d1c0fba6bacad6803195802d85a889e5801d97e06df,Project scenery including adapted Polyfork works / see credits.txt
+godot-mobile/assets/pbr_kit/env/portcullis_grate_wall_pbr_albedo.webp,296574,d18bf71573e2a2d4f84982a6d48060e6c3e7e227bf5d9ff9e1d7d2311e4a4a28,Project scenery including adapted Polyfork works / see credits.txt
+godot-mobile/assets/pbr_kit/env/portcullis_grate_wall_pbr_normal.webp,340398,e82f017479d70049610d40122d5f5670b1bc65180a685383140c8b5ea65e4412,Project scenery including adapted Polyfork works / see credits.txt
+godot-mobile/assets/pbr_kit/env/portcullis_grate_wall_pbr_orm.webp,162386,aeb6f71f5c4c5dabb8aa52c449244c8b9e976cb286570e035bf7c1859c7bcddf,Project scenery including adapted Polyfork works / see credits.txt
+godot-mobile/assets/pbr_kit/env/potion_emerald.glb,75292,935bb2c9355b29400091fb331b297e7277fe5bf7456fb47457f794bff71dfef1,Project scenery including adapted Polyfork works / see credits.txt
+godot-mobile/assets/pbr_kit/env/prop_cell_door.glb,67856,33e5eb1da335d38801b3e1c619502899c809955d748da18c48756141e151b5e2,Project scenery including adapted Polyfork works / see credits.txt
+godot-mobile/assets/pbr_kit/env/prop_portal.glb,311056,3451de42f8500a5f5955dae3b75d0087da4c4e8ce25850a96885ab80dc542f97,Project scenery including adapted Polyfork works / see credits.txt
+godot-mobile/assets/pbr_kit/env/prop_rune_stone.glb,55928,147e5b78b0621f5b133179deda6f11102eeb71eae96b7c7390ad7b851a96ca00,Project scenery including adapted Polyfork works / see credits.txt
+godot-mobile/assets/pbr_kit/env/prop_spiral_stair.glb,185592,ec7949d511eff658648bc745554175cece55dcfb9e2c384676b351478ca88ebe,Project scenery including adapted Polyfork works / see credits.txt
+godot-mobile/assets/pbr_kit/env/prop_statue.glb,88296,ab0e3900d7e99746ac39893b6ec0df1fb4577f62dbebb9911d69b4047fd60796,Project scenery including adapted Polyfork works / see credits.txt
+godot-mobile/assets/pbr_kit/env/prop_trapdoor.glb,169120,39df8841822bc4d010657a5b0ef584c071fef0d39358ecf462850b3c9c926c6e,Project scenery including adapted Polyfork works / see credits.txt
+godot-mobile/assets/pbr_kit/env/prop_well.glb,103820,1ea58a81ff6e2d6581c952b960c62e78a14b8cd7a59244987c2e4c529a99bd64,Project scenery including adapted Polyfork works / see credits.txt
+godot-mobile/assets/pbr_kit/env/stairs_stone.glb,845824,84661ebe7abd96606f9ea31e091e49e40abfa75411b5d6b1c40ba1e5888fea8b,Project scenery including adapted Polyfork works / see credits.txt
+godot-mobile/assets/pbr_kit/env/stairs_stone_wall_pbr_albedo.webp,296574,d18bf71573e2a2d4f84982a6d48060e6c3e7e227bf5d9ff9e1d7d2311e4a4a28,Project scenery including adapted Polyfork works / see credits.txt
+godot-mobile/assets/pbr_kit/env/stairs_stone_wall_pbr_normal.webp,340398,e82f017479d70049610d40122d5f5670b1bc65180a685383140c8b5ea65e4412,Project scenery including adapted Polyfork works / see credits.txt
+godot-mobile/assets/pbr_kit/env/stairs_stone_wall_pbr_orm.webp,162386,aeb6f71f5c4c5dabb8aa52c449244c8b9e976cb286570e035bf7c1859c7bcddf,Project scenery including adapted Polyfork works / see credits.txt
+godot-mobile/assets/pbr_kit/env/standing_brazier.glb,79212,db6a28009b38a08914a28b1e2b5fd24e1959f47626aeec90f588debb2cdfd180,Project scenery including adapted Polyfork works / see credits.txt
+godot-mobile/assets/pbr_kit/env/tree_gnarled_3d.glb,2540524,32f30bfbb395b71756bac50aa4eb715f1bf28cb00ab6cb877c535972e76a1bed,Project scenery including adapted Polyfork works / see credits.txt
+godot-mobile/assets/pbr_kit/env/tree_gnarled_3d_haoke_3d_tree_tex_pc.png,2165142,27b00b40a993a8a9a25ce479fba0198ac67221186ec823519689853b4cf0cb19,Project scenery including adapted Polyfork works / see credits.txt
+godot-mobile/assets/pbr_kit/env/tree_gnarled_3d_haoke_3d_tree_tex_pc.webp,280358,f52bb8bc2e04fc5b419a8d59291eec1342a55f8caa7054bac7af209c125b992a,Project scenery including adapted Polyfork works / see credits.txt
+godot-mobile/assets/pbr_kit/env/wall_gothic_blind.glb,949028,6ec6fbd4d9a1f76450f04fd04ad1e1ce13c56dd672e91120688bba142a027005,Project scenery including adapted Polyfork works / see credits.txt
+godot-mobile/assets/pbr_kit/env/wall_gothic_blind_wall_pbr_albedo.webp,296574,d18bf71573e2a2d4f84982a6d48060e6c3e7e227bf5d9ff9e1d7d2311e4a4a28,Project scenery including adapted Polyfork works / see credits.txt
+godot-mobile/assets/pbr_kit/env/wall_gothic_blind_wall_pbr_normal.webp,340398,e82f017479d70049610d40122d5f5670b1bc65180a685383140c8b5ea65e4412,Project scenery including adapted Polyfork works / see credits.txt
+godot-mobile/assets/pbr_kit/env/wall_gothic_blind_wall_pbr_orm.webp,162386,aeb6f71f5c4c5dabb8aa52c449244c8b9e976cb286570e035bf7c1859c7bcddf,Project scenery including adapted Polyfork works / see credits.txt
+godot-mobile/assets/pbr_kit/env/wall_gothic_grate.glb,908064,d747401b63605662c1b9c2493f0a76d75d66fa1ad855351ed74368f757e661f2,Project scenery including adapted Polyfork works / see credits.txt
+godot-mobile/assets/pbr_kit/env/wall_gothic_grate_wall_pbr_albedo.webp,296574,d18bf71573e2a2d4f84982a6d48060e6c3e7e227bf5d9ff9e1d7d2311e4a4a28,Project scenery including adapted Polyfork works / see credits.txt
+godot-mobile/assets/pbr_kit/env/wall_gothic_grate_wall_pbr_normal.webp,340398,e82f017479d70049610d40122d5f5670b1bc65180a685383140c8b5ea65e4412,Project scenery including adapted Polyfork works / see credits.txt
+godot-mobile/assets/pbr_kit/env/wall_gothic_grate_wall_pbr_orm.webp,162386,aeb6f71f5c4c5dabb8aa52c449244c8b9e976cb286570e035bf7c1859c7bcddf,Project scenery including adapted Polyfork works / see credits.txt
+godot-mobile/assets/pbr_kit/env/wall_gothic_low_cut.glb,820848,3283248b1e909b8976e0c87d802a44850ef06531fdb21e2e1fdc5f1dd1922012,Project scenery including adapted Polyfork works / see credits.txt
+godot-mobile/assets/pbr_kit/env/wall_gothic_low_cut_wall_pbr_albedo.webp,296574,d18bf71573e2a2d4f84982a6d48060e6c3e7e227bf5d9ff9e1d7d2311e4a4a28,Project scenery including adapted Polyfork works / see credits.txt
+godot-mobile/assets/pbr_kit/env/wall_gothic_low_cut_wall_pbr_normal.webp,340398,e82f017479d70049610d40122d5f5670b1bc65180a685383140c8b5ea65e4412,Project scenery including adapted Polyfork works / see credits.txt
+godot-mobile/assets/pbr_kit/env/wall_gothic_low_cut_wall_pbr_orm.webp,162386,aeb6f71f5c4c5dabb8aa52c449244c8b9e976cb286570e035bf7c1859c7bcddf,Project scenery including adapted Polyfork works / see credits.txt
+godot-mobile/assets/pbr_kit/env/wall_gothic_torch.glb,1057644,a67447412f2511c66880961479f9850031456d410711679fae05ae19a7c4abde,Project scenery including adapted Polyfork works / see credits.txt
+godot-mobile/assets/pbr_kit/env/wall_gothic_torch_wall_pbr_albedo.webp,296574,d18bf71573e2a2d4f84982a6d48060e6c3e7e227bf5d9ff9e1d7d2311e4a4a28,Project scenery including adapted Polyfork works / see credits.txt
+godot-mobile/assets/pbr_kit/env/wall_gothic_torch_wall_pbr_normal.webp,340398,e82f017479d70049610d40122d5f5670b1bc65180a685383140c8b5ea65e4412,Project scenery including adapted Polyfork works / see credits.txt
+godot-mobile/assets/pbr_kit/env/wall_gothic_torch_wall_pbr_orm.webp,162386,aeb6f71f5c4c5dabb8aa52c449244c8b9e976cb286570e035bf7c1859c7bcddf,Project scenery including adapted Polyfork works / see credits.txt
+godot-mobile/assets/pbr_kit/env/wall_open_archway.glb,846400,38abd8aa8c08742b7806603366e3d87684528e140d33f31f473426fc232ada1f,Project scenery including adapted Polyfork works / see credits.txt
+godot-mobile/assets/pbr_kit/env/wall_open_archway_wall_pbr_albedo.webp,296574,d18bf71573e2a2d4f84982a6d48060e6c3e7e227bf5d9ff9e1d7d2311e4a4a28,Project scenery including adapted Polyfork works / see credits.txt
+godot-mobile/assets/pbr_kit/env/wall_open_archway_wall_pbr_normal.webp,340398,e82f017479d70049610d40122d5f5670b1bc65180a685383140c8b5ea65e4412,Project scenery including adapted Polyfork works / see credits.txt
+godot-mobile/assets/pbr_kit/env/wall_open_archway_wall_pbr_orm.webp,162386,aeb6f71f5c4c5dabb8aa52c449244c8b9e976cb286570e035bf7c1859c7bcddf,Project scenery including adapted Polyfork works / see credits.txt
+godot-mobile/assets/pbr_kit/env/wall_torch_sconce.glb,113420,4ae97afc8f5d97372bd9d01e2d574fea398bc3cacd7cc1f464d7dd445eac6ff2,Project scenery including adapted Polyfork works / see credits.txt
+godot-mobile/assets/pbr_kit/loot/loot_axe.glb,45780,caada90a57ed5252b4391b43222c8fc1974bf8051279648ea36450de32e32638,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/loot/loot_bow.glb,65412,10bc70c313c987889715886734baa923c686bd3cebaf1758d5df1443a0028975,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/loot/loot_buckler.glb,95944,255706c4275dc5a5eeb2ab1ea87cab81d0959c48fe9e7a98bbb1d39093a59c67,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/loot/loot_chest.glb,97084,8e167d5b005e2663144cfb2a7aa4c6ebec306be3a59d8c1f561f94908f6b5f4c,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/loot/loot_cleaver.glb,77952,8f32e7bc0cc1b2fdc8425c602de7d384b77138b4d8116d2c93911289c9abb270,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/loot/loot_crossbow.glb,93648,b29f894c52c43ff145da9e36ebde3e5883e287cdf5260c63e654bd3a7360cc40,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/loot/loot_dagger.glb,66668,ecefa10eaa18d43be36fd5ad4ac64fa337e524c7986d9c675fcccecd628063e4,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/loot/loot_druid_staff.glb,88304,d10d08b804963bfe709fde0f0f174686da9181c267cfec1b9f8b2c8a46e2d362,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/loot/loot_falchion.glb,50496,820194aa1cf77d7f7ba7f16ca64aebcafca64f46767e9a7e7a86eb3ea8139d84,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/loot/loot_greataxe.glb,77264,5a563d80c52d352f43657d1e59c6ff2c07b615d3f1ab708f4bcde6e4cdff5784,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/loot/loot_greatsword.glb,55988,bf44d28f7731e9ec29c9cdad876f36461015fd2693be17e715404463427f40e9,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/loot/loot_halberd.glb,84900,70a46afd1d08f8a2a6ad6859fc1a088f49a2d4c5740db1c75b0474680a3a90c4,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/loot/loot_hand_axe.glb,62304,8a6fecf72aff85336c999c0252794be8a9ff4f752c562cf0dca67b54c6dbd91f,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/loot/loot_heater_shield.glb,74600,e966ca8e6424149cc79fafca0c37b15fc8b0725378431f8c817dcc38c0ae0d5b,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/loot/loot_jewelled_dagger.glb,72792,689d811f549698829f9582f70950c9a58876dcf8187c469fab6a4ea08c81f762,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/loot/loot_lance.glb,85696,2e275e568a1a807bb41fdc08d98c09c5ca9fdc9e4823df593510d65a4d491664,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/loot/loot_longsword.glb,84980,1dec2dee6b5a1f97682ec9add7b46766e5427f6e60f869cafc2b42eeb941ab86,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/loot/loot_maul.glb,87416,206deb8fd38275015ae0ff950df1136f669db6a56b0b8261ef32d6c868867d1f,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/loot/loot_polearm.glb,68408,c6d53dd75d5c6666b058aa4f6a71cedd86ab384520fb6277e9af93d75eefb123,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/loot/loot_quarterstaff.glb,57896,0309a4a5fb23c68b8c835d3113304c671ae75277b1d0a5c1583ecb3c6e7d2edc,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/loot/loot_rapier.glb,88888,897862ba15ba89c30f9dd78f95830d5f49aeb697b07d0f464dbcaeafdf7dcacd,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/loot/loot_scroll_stone.glb,55928,147e5b78b0621f5b133179deda6f11102eeb71eae96b7c7390ad7b851a96ca00,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/loot/loot_shield.glb,88432,1a57d1ae2dba576b22293796f8b0f2d37f6c227bfc6ece53365922df78b177ba,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/loot/loot_spear.glb,51088,c8b207adfd612402be47164d0ea20c706b013d288fafef1bda621ae31b43dccc,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/loot/loot_staff.glb,92384,3101cd97104d2434da24f294801c9a75a9ae339c114332a06878ba6a23737aa4,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/loot/loot_sword.glb,76816,60acd265c752e62716f077cc30abc5c0d8eba771ed818cfb88b7963297d87c77,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/loot/loot_tower_shield.glb,79584,a0c5b2fa45fb3d2295f54746f7a57a85a994f93e833f6a01b6c7cb5264ca8f94,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/loot/loot_wand.glb,74288,36668ae52398dd88edd0e139eb207032cac18132030ced8496a6782564b4717e,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/loot/loot_warhammer.glb,84488,bf46f9273cd4566373ac4fefc04c0e650c455b92a4eddfbc0e617b8b511a6ac0,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/loot/loot_warpick.glb,65396,0a7bf312c52b055811beeb1e6963bfa6fef44dfad8d790e065feb59e0215be66,Game meshes and adapted Polyfork works / see credits.txt and THIRD_PARTY.md
+godot-mobile/assets/pbr_kit/textures/biomes/cave_floor_albedo.png,604515,150e16bfeccf9b8208ac06d2ee30f0583ae6f31c289f774254a3028f8f3dd58a,Project material maps / Haoke
+godot-mobile/assets/pbr_kit/textures/biomes/cave_floor_normal.png,627724,77833a7cf1a292033211da50d390a5692aae0503c5254def719dd05b9e63e6b1,Project material maps / Haoke
+godot-mobile/assets/pbr_kit/textures/biomes/cave_floor_orm.png,372952,5193efd5d6223c26e79b76d6a3706c64190a8ac378df4d5e477515d879730831,Project material maps / Haoke
+godot-mobile/assets/pbr_kit/textures/biomes/cave_wall_albedo.png,602178,fe9a4b5cbbe4c11d6f165840f4332aaad4ce1867e78d6848da7610e7ae4f8ae3,Project material maps / Haoke
+godot-mobile/assets/pbr_kit/textures/biomes/cave_wall_normal.png,657692,58d1c29fd82c795d300fee92efec58488aa49593128bcb16f880da1b38f276a0,Project material maps / Haoke
+godot-mobile/assets/pbr_kit/textures/biomes/cave_wall_orm.png,381695,534fc4e190909ce77b0d0417d5016b57f320820d4fb9ae8c9c416b757bd8f86f,Project material maps / Haoke
+godot-mobile/assets/pbr_kit/textures/biomes/crypt_floor_albedo.png,448063,2d0a9ce9cdee928e6ae82059ccbe3dfbf87241da5881676073c24db21b3b4de3,Project material maps / Haoke
+godot-mobile/assets/pbr_kit/textures/biomes/crypt_floor_normal.png,461240,99fc3b2c3c8c5e148cdee16ef95338166af748795a5b914bd6df247acd5e3e34,Project material maps / Haoke
+godot-mobile/assets/pbr_kit/textures/biomes/crypt_floor_orm.png,266972,49f1bbdf6137205fe3706951e377b352df5c3536b58961d61d6ae28736ff99fe,Project material maps / Haoke
+godot-mobile/assets/pbr_kit/textures/biomes/crypt_wall_albedo.png,487835,dc256981c75eb8758e2b99831ed5889027fd54503de6332221816a4c2ce9b2af,Project material maps / Haoke
+godot-mobile/assets/pbr_kit/textures/biomes/crypt_wall_normal.png,557091,4245a9f760582510f0b8ace0b74d72c76c8ec1ddc2f3a4479319c472e4781d12,Project material maps / Haoke
+godot-mobile/assets/pbr_kit/textures/biomes/crypt_wall_orm.png,296790,f2bd19aca278c84c15bb27480e27322117642be26b428427f4e1f0a401fe5104,Project material maps / Haoke
+godot-mobile/assets/pbr_kit/textures/biomes/hell_floor_albedo.png,593807,db4ac1e870a554b73c7a0e07c6515933e5043e8443efa7ade2adc54cb4ad5345,Project material maps / Haoke
+godot-mobile/assets/pbr_kit/textures/biomes/hell_floor_normal.png,636599,7e7ebd94a9b709341ab2570e3e48b7c59b5909a138e35a11583dd422f26b4a75,Project material maps / Haoke
+godot-mobile/assets/pbr_kit/textures/biomes/hell_floor_orm.png,373274,015de23bab64fd237666e0e3e28e077ac137ec41f9d191a2e76c5852e24851ae,Project material maps / Haoke
+godot-mobile/assets/pbr_kit/textures/biomes/hell_wall_albedo.png,512454,900c7cc8f3a8ee69eb5bdd8739aaef423c95084700cea0f33778cc07a3575403,Project material maps / Haoke
+godot-mobile/assets/pbr_kit/textures/biomes/hell_wall_normal.png,574540,9150b99c1626c78dc011a1feae1e30a282af1d85d936e079aaf4cb594561fb88,Project material maps / Haoke
+godot-mobile/assets/pbr_kit/textures/biomes/hell_wall_orm.png,317455,7decf2ebc2e82c399bfa6663fd01869ab29296c61ba3ab3d43c56138a69eda95,Project material maps / Haoke
+godot-mobile/assets/pbr_kit/textures/biomes/ice_floor_albedo.png,509484,32f99e8dd02b404e49f3e235f4d67c471c34d04daaa685081c7ed5ab7e10af31,Project material maps / Haoke
+godot-mobile/assets/pbr_kit/textures/biomes/ice_floor_normal.png,523202,043a1e4272a3de9d037a41c071d401f941ca48a5657feb73de7fd8fa4eea2dcc,Project material maps / Haoke
+godot-mobile/assets/pbr_kit/textures/biomes/ice_floor_orm.png,312312,b9eade56045af8d8c2e0cf4e106c4ca29a06673e3b83427f4d718165137f4f94,Project material maps / Haoke
+godot-mobile/assets/pbr_kit/textures/biomes/ice_wall_albedo.png,579510,ccd40539daeee324650ce264b1b3e9197aa0c4091dd33143d0e8b5cc45084622,Project material maps / Haoke
+godot-mobile/assets/pbr_kit/textures/biomes/ice_wall_normal.png,626413,463a135c8c7765a21f6612e446a6453e452ae5f2745cddbb0efc3dda198e4e42,Project material maps / Haoke
+godot-mobile/assets/pbr_kit/textures/biomes/ice_wall_orm.png,365245,834f332adb4c355a36141ea196c5de5bce812c8ed897f4c05f72b6a29c14c61d,Project material maps / Haoke
+godot-mobile/assets/pbr_kit/textures/biomes/moss_floor_albedo.png,611266,717a0705fca9fdc4eca9047a6be004bbfc3502c49ef3f9db55fbbc714f230c78,Project material maps / Haoke
+godot-mobile/assets/pbr_kit/textures/biomes/moss_floor_normal.png,627357,7c6bafeb42e98f1bab5009d0e1abb22281d23a313d603eaa8d5056227a49e281,Project material maps / Haoke
+godot-mobile/assets/pbr_kit/textures/biomes/moss_floor_orm.png,378308,0c2af7761ad96dacf706372f717e19984e3023cd680128efba7960201eafd627,Project material maps / Haoke
+godot-mobile/assets/pbr_kit/textures/biomes/moss_wall_albedo.png,629695,ac2e6913ea31f7ae84e898bb3bf75ab401f9dd3b0510f92a731d10fc1bd7d5a5,Project material maps / Haoke
+godot-mobile/assets/pbr_kit/textures/biomes/moss_wall_normal.png,668986,6f17bfbdc0eeef1e8e6cc63fb7fff4721869fc3c46a48d476055075a985978bd,Project material maps / Haoke
+godot-mobile/assets/pbr_kit/textures/biomes/moss_wall_orm.png,398440,f8e50bdbf49b1766b65c7fb68c1d811f76ab0d2260dee94d820bef132b2a0e59,Project material maps / Haoke
+godot-mobile/assets/pbr_kit/textures/biomes/orc_floor_albedo.png,532678,cc367d12ac07357d05aef83a63133525e8c12d0df50d5c7853e729fb4b2c4c4f,Project material maps / Haoke
+godot-mobile/assets/pbr_kit/textures/biomes/orc_floor_normal.png,546731,fee06495d38100027b0f4be5713ad247e547e5ff731d1ca6fe89eae9263a8636,Project material maps / Haoke
+godot-mobile/assets/pbr_kit/textures/biomes/orc_floor_orm.png,324375,7830587715ce1d0787b8e9dfe99937e151da10f293d36b598b4cf1d0eeb9b3bd,Project material maps / Haoke
+godot-mobile/assets/pbr_kit/textures/biomes/orc_wall_albedo.png,533958,58d4f6a7214ec63ae03e8fd0a0fceae031a776932cb927e9056412ac89164e82,Project material maps / Haoke
+godot-mobile/assets/pbr_kit/textures/biomes/orc_wall_normal.png,572759,d59991853b820654077b95fa286c71af67aa7fc3ed3a21fe9d1d03b0866d1890,Project material maps / Haoke
+godot-mobile/assets/pbr_kit/textures/biomes/orc_wall_orm.png,330966,1b7468f588bc76669165ebd5866eab694191561781b82d0aa76e6f7d1c0bed1e,Project material maps / Haoke
+godot-mobile/assets/pbr_kit/textures/biomes/vault_floor_albedo.png,522355,bf1cf6cd8bd66ad33515e91c615b2926d86437253275f419f42878ab7f72faf7,Project material maps / Haoke
+godot-mobile/assets/pbr_kit/textures/biomes/vault_floor_normal.png,535842,6c3aabe5390412cbce08ed63e503b7c0514369e2e1f1f02c2a95092f0ce4ddca,Project material maps / Haoke
+godot-mobile/assets/pbr_kit/textures/biomes/vault_floor_orm.png,313680,8403ac28052f9baa7bfd326dfed601ec2c2a60cf2c7e9026726514f462faaad6,Project material maps / Haoke
+godot-mobile/assets/pbr_kit/textures/biomes/vault_wall_albedo.png,493656,d6c066f4acbe53dbce0037ed8337a3ecac8dc39dedf0be0d3d7ae76934961829,Project material maps / Haoke
+godot-mobile/assets/pbr_kit/textures/biomes/vault_wall_normal.png,549408,b2ade883ea7a9f76b70ee4e336b222e3cce9110d6f375a0ad28999bc13607482,Project material maps / Haoke
+godot-mobile/assets/pbr_kit/textures/biomes/vault_wall_orm.png,295884,778f537ebc47a3522803f50127c6f08f1fdc7cdfea17a508be370290f5174997,Project material maps / Haoke
+godot-mobile/assets/pbr_kit/textures/biomes/zot_floor_albedo.png,538458,db3cfa8cb1f83fea28d017025a9fbe88dc95a1e53b1729c80fdb159cc7478287,Project material maps / Haoke
+godot-mobile/assets/pbr_kit/textures/biomes/zot_floor_normal.png,566359,49cf622f851e26f741aac426c4dd0a847838e3b5c756b0300f84d9330b0813c9,Project material maps / Haoke
+godot-mobile/assets/pbr_kit/textures/biomes/zot_floor_orm.png,320532,a121bb39e09bbd80507c806588baade01579164a9c3d54ff52794a23dd7d3ea7,Project material maps / Haoke
+godot-mobile/assets/pbr_kit/textures/biomes/zot_wall_albedo.png,477059,35377ec784a96d2c1e7e1a4683d253b6a2f0341d4cd52ed0d1a84ab5b6dc5613,Project material maps / Haoke
+godot-mobile/assets/pbr_kit/textures/biomes/zot_wall_normal.png,524389,34186bb1382261ebfe800914ec0dc54a85be0ee0e5189f366e33cc89ef225252,Project material maps / Haoke
+godot-mobile/assets/pbr_kit/textures/biomes/zot_wall_orm.png,278837,8de7d6d3358aacf87e0216101d5d2b37566db7c0ea20e078a25b093134d3068d,Project material maps / Haoke
+godot-mobile/assets/pbr_kit/textures/floor_pbr_albedo.png,5025084,54f9d57388ca6afccc8235ab60e0d18020c27394023354453b2def5a5a71a0cb,Project material maps / Haoke
+godot-mobile/assets/pbr_kit/textures/floor_pbr_normal.png,8344133,9990a7c7a07522c6b5d21666f87648d59317a5fc394f9d975d332203d5870e1b,Project material maps / Haoke
+godot-mobile/assets/pbr_kit/textures/floor_pbr_orm.png,5487791,89493e192c032347f2286267060a86a3b3964c1927d966b78b4f39b192b4233f,Project material maps / Haoke
+godot-mobile/assets/pbr_kit/textures/tree_gnarled_albedo.png,2165142,27b00b40a993a8a9a25ce479fba0198ac67221186ec823519689853b4cf0cb19,Project material maps / Haoke
+godot-mobile/assets/pbr_kit/textures/wall_pbr_albedo.png,4166550,177f1f7938ad967b3e9209311aaaee5fe131056274b41903bf6c1efb56fe35e5,Project material maps / Haoke
+godot-mobile/assets/pbr_kit/textures/wall_pbr_normal.png,4090215,4b40a6240c6dad18349bdccf0cc2842b04a025bb2069d7f980841ff22b87a065,Project material maps / Haoke
+godot-mobile/assets/pbr_kit/textures/wall_pbr_orm.png,2233404,61f698db549f146cba80b19fdb657c7ecd5cebb318c7f1bcbfbbdcf109c56f78,Project material maps / Haoke
+godot-mobile/assets/vfx/rpicster/effect_1.png,16543,d04e5fd666df65d919f832ecbe20a169888a0fc5c489ccd4167d35454dbc6f88,"CC0 / RPicster, see credits.txt"
+godot-mobile/assets/vfx/rpicster/effect_2.png,21018,a4490299f5dc1c1aec08509cf040b450f21c42f7e10ba63d2344a51cdcf8a1b1,"CC0 / RPicster, see credits.txt"
+godot-mobile/assets/vfx/rpicster/effect_3.png,13164,fa1e53532476be9611b3a7af940aca88ffdd24ca120eddcb17b3ea5e243f0070,"CC0 / RPicster, see credits.txt"
+godot-mobile/assets/vfx/rpicster/effect_4.png,20443,1e758417c35bbe2cb837cf577e107349752cff7a3abb6f0e169a9d426d9b5565,"CC0 / RPicster, see credits.txt"
+godot-mobile/assets/vfx/rpicster/spotlight_1.png,14911,ee447c7a1cc2b390e689486fc0ed504bf8b7aa2d098193c4ef3f77eb5ed30196,"CC0 / RPicster, see credits.txt"
+godot-mobile/assets/vfx/rpicster/spotlight_2.png,12649,e1de1f4301b319acae9ff8360f2e734beba83f1944c13d71f3024d7c18b05c8d,"CC0 / RPicster, see credits.txt"
+godot-mobile/assets/vfx/rpicster/spotlight_3.png,16975,9947841226e0e4532d8a9edb5c69ba53cdbd90000a53a7228b1692c4b52fa41b,"CC0 / RPicster, see credits.txt"
+godot-mobile/assets/vfx/rpicster/spotlight_4.png,18276,261d98cb7f7033c5ab013787ce97afdfc608a4e610b1bb6b5ffcb45c69a84a64,"CC0 / RPicster, see credits.txt"
+godot-mobile/assets/vfx/rpicster/spotlight_5.png,18706,b592404ca95d27cfe7e12b017db7569fd74b4f3b154286ff3fc4dc6b97651658,"CC0 / RPicster, see credits.txt"
+godot-mobile/assets/vfx/rpicster/spotlight_6.png,17547,e15c3b13cdb2fb43686e8188f43de7f683eb41ee48b1ba7c763c96d2336eaa01,"CC0 / RPicster, see credits.txt"
+godot-mobile/assets/vfx/rpicster/spotlight_7.png,16836,2593ba65e16f7c076b9d48e1e166900130ab3d105527d0d736d7a9d3d5d6962b,"CC0 / RPicster, see credits.txt"
+godot-mobile/assets/vfx/rpicster/spotlight_8.png,8881,0db278626d53dbc9678298ff654208efc8cd5fbff97e50f28ca0f449ce5724e5,"CC0 / RPicster, see credits.txt"

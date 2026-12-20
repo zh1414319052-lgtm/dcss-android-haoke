@@ -911,11 +911,9 @@ Pact status
 
 马科列布已前来索讨曾向其立下的某些誓约。
 {{ if you.religion == "Makhleb" then
-        return "Fulfill your oath as their instrument by slaying the terrified " ..
-               "mortals that have been gathered here, and they may grant you " ..
-               "freedom once again."
+        return "履行你作为神明利刃的誓言，斩杀聚集于此的惊恐凡人，他们或许会再度赐予你自由。"
    else
-        return "Fight and bleed and you may be granted freedom once again."
+        return "浴血奋战吧，你或许能重新赢得自由。"
     end}}
 %%%%
 Escape! status

@@ -5,26 +5,26 @@ default peaceful fountain_blue
   -- Wisps can drink potions, so no need for another message here.
   if you.transform() == "death" or you.race() == "Mummy" then
     if crawl.one_chance_in(3) then
-      return "You briefly stare at the drinking fountain and sigh."
+      return "你凝视着饮水喷泉片刻，轻叹了一口气。"
     else
       return "__NONE"
     end
   elseif you.transform() == "storm" then
-    return "The fountain crackles underneath you."
+    return "喷泉在你脚下噼啪作响。"
   else
-    return "You take a small sip from the fountain. Refreshing.";
+    return "你俯身啜饮了一小口泉水，顿觉神清气爽。";
   end
 }}
 
 {{
   if you.transform() == "storm" then
-    return "Small shocks surge through the fountain."
+    return "细微的电流在喷泉中窜动。"
   elseif you.transform() == "wisp" then
-    return "Your reflection flickers strangely in the water."
+    return "你在水中的倒影奇异地闪烁着。"
   elseif crawl.coinflip() or you.god() == "Okawaru" then
-    return "You briefly stop to wash @your_hands@."
+    return "你稍作停步，洗了洗@your_hands@。"
   else
-    return "You briefly stop to clean @your_weapon@."
+    return "你稍作停步，擦拭了一下@your_weapon@。"
   end
 }}
 
@@ -43,16 +43,16 @@ default peaceful fountain_sparkling
 {{
   if you.transform() == "death" or you.race() == "Mummy" then
     if crawl.one_chance_in(3) then
-      return "You briefly stare at the sparkling fountain and sigh."
+      return "你凝视着闪耀魔泉片刻，轻叹了一口气。"
     else
       return "__NONE"
     end
   elseif you.transform() == "storm" then
-    return "The fountain curiously crackles underneath you."
+    return "魔泉在你脚下奇异地噼啪作响。"
   elseif crawl.coinflip() or you.god == "Zin" or you.god == "Cheibriados" then
-    return "The fountain pulses with strange @any_colour_pattern@, and you decide not to drink from it."
+    return "魔泉闪烁着奇异的光纹，你决定不喝这里的水。"
   else
-    return "You take a small sip from the fountain. @sparkling_message@"
+    return "你俯身啜饮了一小口魔泉水。@sparkling_message@"
   end
 }}
 
@@ -83,11 +83,11 @@ default fountain_blood
 
 {{
    if you.can_smell() then
-     return "You smell the mouldering metallic scent of the fountain's ceaseless blood."
+     return "你闻到了血泉永不停歇的腐朽血腥铁锈味。"
    elseif you.god() == "Trog" then
-     return "You make sure not to track any more blood on yourself."
+     return "你小心避开，以免身上沾染更多血迹。"
    else
-     return "You make sure not to track any blood on yourself."
+     return "你小心避开，以免身上沾染血迹。"
    end
 }}
 
@@ -299,11 +299,11 @@ Trog peaceful fountain_blue
 
 {{
 if you.transform() == "wisp" then
-  return "Your reflection in the fountain writhes with quiet rage."
+  return "你在血泉中的倒影正压抑着无声的狂怒而扭曲。"
 elseif you.transform() == "fungus" then
-  return "You briefly stop and wring some of the blood out of your mycelia."
+  return "你稍作停步，把菌丝上沾染的血水拧出了一些。"
 else
-  return "You briefly stop and wash some of the blood off your face."
+  return "你稍作停步，擦去脸上沾染的一些血渍。"
 end
 }}
 %%%%

@@ -21,6 +21,7 @@
 #include "god-passive.h"
 #include "ghost.h"
 #include "hints.h"
+#include "hiscores.h"
 #include "initfile.h"
 #include "invent.h"
 #include "item-prop.h"
@@ -55,6 +56,9 @@ using namespace ui;
  */
 bool crawl_should_restart(game_exit exit)
 {
+#ifdef USE_HAOKE_BRIDGE
+    return exit != game_exit::crash && !crawl_state.seen_hups;
+#endif
 #ifdef DGAMELAUNCH
     UNUSED(exit);
     return false;
@@ -329,11 +333,26 @@ NORETURN void end_game(scorefile_entry &se)
 
     save_game_prefs();
 
+#ifdef USE_HAOKE_BRIDGE
+    const bool hk_won = (exit_reason == game_exit::win || exit_reason == game_exit::leave);
+    const string hk_desc = hiscores_format_single_long(se, false);
+    tiles.json_open_object();
+    tiles.json_write_string("msg", "haoke_fx");
+    tiles.json_write_string("kind", "game_over");
+    tiles.json_write_bool("won", hk_won);
+    tiles.json_write_string("exit", reason);
+    tiles.json_write_string("reason", hk_desc);
+    tiles.json_write_int("score", se.get_score());
+    tiles.json_close_object(true);
+    tiles.finish_message();
+    tiles.flush_messages();
+#else
     if (!crawl_state.seen_hups)
         more();
 
     if (!crawl_state.disables[DIS_CONFIRMATIONS])
         display_inventory();
+#endif
 
     clua.save_persist();
 
@@ -417,6 +436,12 @@ NORETURN void end_game(scorefile_entry &se)
     tiles.json_write_string("title", goodbye_title);
     tiles.json_write_string("body", goodbye_msg
             + hiscores_print_list(11, SCORE_TERSE, hiscore_index, start));
+#ifdef USE_HAOKE_BRIDGE
+    tiles.json_write_bool("won", hk_won);
+    tiles.json_write_string("exit", reason);
+    tiles.json_write_string("reason", hk_desc);
+    tiles.json_write_int("score", se.get_score());
+#endif
     tiles.push_ui_layout("game-over", 0);
     popup->on_layout_pop([](){ tiles.pop_ui_layout(); });
 #endif

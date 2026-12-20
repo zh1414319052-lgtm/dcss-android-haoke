@@ -23,10 +23,17 @@
 #include "player.h"
 #include "stringutil.h"
 #include "teleport.h"
+#ifdef USE_HAOKE_BRIDGE
+#include "dgn-fx.h"
+extern void haoke_fx_on_ranged(int ax, int ay, int dx, int dy, int dmg,
+                               bool player_attack, bool blocked, bool missed,
+                               const char *proj);
+#endif
 #include "throw.h"
 #include "traps.h"
 #include "unwind.h"
 #include "xom.h"
+#include "zh-ui.h"
 
 ranged_attack::ranged_attack(actor *attk, actor *defn,
                              const item_def *wpn,
@@ -100,6 +107,40 @@ bool ranged_attack::attack()
         return true;
     }
 
+#ifdef USE_HAOKE_BRIDGE
+    const coord_def hk_apos = attacker->pos();
+    const coord_def hk_dpos = defender->pos();
+    const bool hk_pl = attacker->is_player();
+    const char *hk_proj = "arrow";
+    if (weapon)
+    {
+        if (weapon->base_type == OBJ_MISSILES)
+        {
+            if (weapon->sub_type == MI_THROWING_NET) hk_proj = "net";
+            else if (weapon->sub_type == MI_JAVELIN) hk_proj = "javelin";
+            else if (weapon->sub_type == MI_DART || weapon->sub_type == MI_BOOMERANG) hk_proj = "dart";
+            else if (weapon->sub_type == MI_STONE || weapon->sub_type == MI_LARGE_ROCK) hk_proj = "stone";
+        }
+        else if (weapon->base_type == OBJ_WEAPONS)
+        {
+            const string wn = weapon->name(DESC_BASENAME, true, true);
+            if (wn.find("crossbow") != string::npos || wn.find("arbalest") != string::npos || wn.find("cannon") != string::npos)
+                hk_proj = "bolt";
+            else if (wn.find("sling") != string::npos)
+                hk_proj = "stone";
+        }
+    }
+    auto hk_emit = [&](bool blk, bool mis) {
+        if (you.see_cell(hk_apos) || you.see_cell(hk_dpos) || hk_pl)
+        {
+            haoke_fx_on_ranged(hk_apos.x, hk_apos.y, hk_dpos.x, hk_dpos.y,
+                               damage_done, hk_pl, blk, mis, hk_proj);
+            if (!defender->alive())
+                dgn_fx_on_kill(hk_dpos, hk_pl);
+        }
+    };
+#endif
+
     int ev = defender->evasion(false, attacker);
 
     // Works even if the defender is incapacitated
@@ -116,21 +157,37 @@ bool ranged_attack::attack()
     }
 
     if (shield_blocked)
+    {
         handle_phase_blocked();
+#ifdef USE_HAOKE_BRIDGE
+        hk_emit(true, false);
+#endif
+    }
     else
     {
         if (ev_margin >= 0)
         {
             if (!paragon_defends_player() && !handle_phase_hit())
             {
+#ifdef USE_HAOKE_BRIDGE
+                hk_emit(false, false);
+#endif
                 if (!defender->alive())
                     handle_phase_killed();
                 handle_phase_end();
                 return false;
             }
+#ifdef USE_HAOKE_BRIDGE
+            hk_emit(false, false);
+#endif
         }
         else
+        {
             handle_phase_dodged();
+#ifdef USE_HAOKE_BRIDGE
+            hk_emit(false, true);
+#endif
+        }
     }
 
     // Don't crash on banishment (from eg chaos).
@@ -185,11 +242,33 @@ void ranged_attack::handle_phase_blocked()
 
     if (needs_message)
     {
-        mprf("%s %s the %s%s",
-             defender_name(false).c_str(),
-             defender->conj_verb("block").c_str(),
-             proj_name.c_str(),
-             punctuation.c_str());
+        if (zh_ui_active())
+        {
+            const string def_zh = defender->is_player()
+                ? string("你")
+                : zh_translate_entity_phrase(defender_name(false));
+            const string proj_zh = zh_translate_entity_phrase(proj_name);
+            if (reflected)
+            {
+                string extra_zh = (defender_shield && shield_reflects(*defender_shield))
+                    ? ("用" + zh_translate_entity_phrase(defender_shield->name(DESC_PLAIN)))
+                    : string("用无形护盾");
+                mprf("%s%s格挡了%s……并将其反弹了回去！",
+                     def_zh.c_str(), extra_zh.c_str(), proj_zh.c_str());
+            }
+            else
+            {
+                mprf("%s格挡了%s。", def_zh.c_str(), proj_zh.c_str());
+            }
+        }
+        else
+        {
+            mprf("%s %s the %s%s",
+                 defender_name(false).c_str(),
+                 defender->conj_verb("block").c_str(),
+                 proj_name.c_str(),
+                 punctuation.c_str());
+        }
     }
 
     if (!weapon->is_type(OBJ_MISSILES, MI_DART)
@@ -208,7 +287,12 @@ void ranged_attack::handle_phase_dodged()
     if (ev_margin > -defender->missile_repulsion())
     {
         if (needs_message && defender_visible)
-            mprf("The %s is repelled.", proj_name.c_str());
+        {
+            if (zh_ui_active())
+                mprf("%s被偏折弹开了。", zh_translate_entity_phrase(proj_name).c_str());
+            else
+                mprf("The %s is repelled.", proj_name.c_str());
+        }
 
         if (defender->is_player())
             count_action(CACT_DODGE, DODGE_REPEL);
@@ -221,10 +305,26 @@ void ranged_attack::handle_phase_dodged()
 
     if (needs_message)
     {
-        mprf("The %s%s misses %s.",
-             proj_name.c_str(),
-             evasion_margin_adverb().c_str(),
-             defender_name(false).c_str());
+        if (zh_ui_active())
+        {
+            const string proj_zh = zh_translate_entity_phrase(proj_name);
+            const string def_zh = defender->is_player()
+                ? string("你")
+                : zh_translate_entity_phrase(defender_name(false));
+            const string adv = evasion_margin_adverb();
+            string adv_zh = "未能击中";
+            if (adv.find("barely") != string::npos) adv_zh = "差一点就击中了";
+            else if (adv.find("closely") != string::npos) adv_zh = "险些击中";
+            else if (adv.find("completely") != string::npos) adv_zh = "完全未能击中";
+            mprf("%s%s%s。", proj_zh.c_str(), adv_zh.c_str(), def_zh.c_str());
+        }
+        else
+        {
+            mprf("The %s%s misses %s.",
+                 proj_name.c_str(),
+                 evasion_margin_adverb().c_str(),
+                 defender_name(false).c_str());
+        }
     }
 
     if (!weapon->is_type(OBJ_MISSILES, MI_DART)
@@ -299,11 +399,27 @@ bool ranged_attack::handle_phase_hit()
         {
             if (needs_message)
             {
-                mprf("The %s %s %s%s but does no damage.",
-                    proj_name.c_str(),
-                    attack_verb.c_str(),
-                    defender->name(DESC_THE).c_str(),
-                    mulch_bonus() ? " and shatters," : "");
+                if (zh_ui_active())
+                {
+                    const string proj_zh = zh_translate_entity_phrase(proj_name);
+                    const string def_zh = defender->is_player()
+                        ? string("你")
+                        : zh_translate_entity_phrase(defender->name(DESC_THE));
+                    const string verb_zh = (attack_verb == "pierces through") ? "穿透了" : "击中了";
+                    mprf("%s%s%s%s，但未能造成伤害。",
+                         proj_zh.c_str(),
+                         verb_zh.c_str(),
+                         def_zh.c_str(),
+                         mulch_bonus() ? "并碎裂" : "");
+                }
+                else
+                {
+                    mprf("The %s %s %s%s but does no damage.",
+                        proj_name.c_str(),
+                        attack_verb.c_str(),
+                        defender->name(DESC_THE).c_str(),
+                        mulch_bonus() ? " and shatters," : "");
+                }
             }
         }
 
@@ -798,6 +914,28 @@ void ranged_attack::announce_hit()
 {
     if (!needs_message)
         return;
+
+    if (zh_ui_active())
+    {
+        const string proj_zh = zh_translate_entity_phrase(proj_name);
+        const string def_zh = defender->is_player()
+            ? string("你")
+            : zh_translate_entity_phrase(defender_name(false));
+        const string verb_zh = (attack_verb == "pierces through") ? "穿透了" : "击中了";
+        string punct = attack_strength_punctuation(damage_done);
+        if (punct == ".") punct = "。";
+        else if (punct == "!") punct = "！";
+        else if (punct == "!!") punct = "！！";
+        else if (punct == "!!!") punct = "！！！";
+        mprf("%s%s%s%s%s%s",
+             proj_zh.c_str(),
+             verb_zh.c_str(),
+             def_zh.c_str(),
+             mulch_bonus() ? "并碎裂造成额外伤害" : "",
+             debug_damage_number().c_str(),
+             punct.c_str());
+        return;
+    }
 
     mprf("The %s %s %s%s%s%s",
          proj_name.c_str(),

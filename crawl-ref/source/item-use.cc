@@ -4,6 +4,9 @@
 **/
 
 #include "AppHdr.h"
+#ifdef USE_HAOKE_BRIDGE
+#include "haoke_bridge/relic-fx.h"
+#endif
 
 #include "item-use.h"
 
@@ -1984,6 +1987,9 @@ bool drink(item_def* potion)
 
     if (!quaff_potion(*potion, did_swing))
         return false;
+#ifdef USE_HAOKE_BRIDGE
+    relic_fx(OBJ_POTIONS, potion->sub_type, you.pos()).commit();
+#endif
 
     // XXX: maybe being a status-effect potion should be in item-prop.cc?
     if (you.has_mutation(MUT_EFFICIENT_METABOLISM)
@@ -3225,6 +3231,9 @@ bool read(item_def* scroll, dist *target)
 
     if (!cancel_scroll)
     {
+#ifdef USE_HAOKE_BRIDGE
+        relic_fx(OBJ_SCROLLS, which_scroll, original_pos).commit();
+#endif
         if (in_inventory(*scroll))
             dec_inv_item_quantity(link, 1);
         else

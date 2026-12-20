@@ -1795,9 +1795,19 @@ void direction_chooser::print_target_monster_description(bool &did_cloud) const
     string text = target_description();
     if (text > "")
     {
-        mprf(MSGCH_PROMPT, "%s: <lightgrey>%s</lightgrey>",
-            target_prefix ? target_prefix : !behaviour->targeted() ? "Look" : "Aim",
-            text.c_str());
+        if (zh_ui_active())
+        {
+            const string pfx = target_prefix ? zh_translate_text(target_prefix)
+                                             : (!behaviour->targeted() ? "检视" : "瞄准");
+            mprf(MSGCH_PROMPT, "%s：<lightgrey>%s</lightgrey>",
+                 pfx.c_str(), text.c_str());
+        }
+        else
+        {
+            mprf(MSGCH_PROMPT, "%s: <lightgrey>%s</lightgrey>",
+                target_prefix ? target_prefix : !behaviour->targeted() ? "Look" : "Aim",
+                text.c_str());
+        }
         // If there's a cloud here, it's been described.
         did_cloud = true;
     }
@@ -1867,14 +1877,31 @@ string cell_monster_description(const coord_def& pos, bool include_areas, target
         text = get_monster_equipment_desc(mi);
     }
     else
-        text = "Disturbance";
+        text = zh_ui_active() ? "隐形扰动" : "Disturbance";
+
+    if (zh_ui_active())
+    {
+        if (visible)
+            text = zh_translate_text(text);
+        for (string &sf : suffixes)
+            sf = zh_translate_text(sf);
+    }
 
     // Build the final description string.
     if (!suffixes.empty())
     {
-        text += " ("
-            + comma_separated_line(suffixes.begin(), suffixes.end(), ", ")
-            + ")";
+        if (zh_ui_active())
+        {
+            text += "（"
+                + comma_separated_line(suffixes.begin(), suffixes.end(), "、", "、")
+                + "）";
+        }
+        else
+        {
+            text += " ("
+                + comma_separated_line(suffixes.begin(), suffixes.end(), ", ")
+                + ")";
+        }
     }
     return text;
 }
@@ -1889,9 +1916,19 @@ void direction_chooser::print_target_object_description() const
         return;
 
     // FIXME: remove the duplication with print_items_description().
-    mprf(MSGCH_PROMPT, "%s: %s",
-         target_prefix ? target_prefix : "Aim",
-         menu_colour_item_name(*item, DESC_A).c_str());
+    if (zh_ui_active())
+    {
+        const string pfx = target_prefix ? zh_translate_text(target_prefix) : "瞄准";
+        mprf(MSGCH_PROMPT, "%s：%s",
+             pfx.c_str(),
+             zh_translate_text(menu_colour_item_name(*item, DESC_A)).c_str());
+    }
+    else
+    {
+        mprf(MSGCH_PROMPT, "%s: %s",
+             target_prefix ? target_prefix : "Aim",
+             menu_colour_item_name(*item, DESC_A).c_str());
+    }
 }
 
 string cell_items_description(const coord_def& pos)
@@ -1904,6 +1941,11 @@ string cell_items_description(const coord_def& pos)
     if (items.empty())
         return "";
 
+    if (zh_ui_active())
+    {
+        return make_stringf("<cyan>此处物品：</cyan>%s。",
+                            zh_translate_text(item_message(items)).c_str());
+    }
     return make_stringf("<cyan>Item%s here:</cyan> %s.",
                         items.size() > 1 ? "s" : "",
                         item_message(items).c_str());
@@ -1951,7 +1993,7 @@ string get_square_desc(const coord_def &pos)
 
     string mon_desc = cell_monster_description(pos);
     if (!mon_desc.empty())
-        out << "<cyan>Here:</cyan> " << mon_desc << "\n";
+        out << (zh_ui_active() ? "<cyan>此处：</cyan>" : "<cyan>Here:</cyan> ") << mon_desc << "\n";
 
     string desc = cell_items_description(pos);
     if (!desc.empty())

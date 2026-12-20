@@ -198,9 +198,9 @@ hell_effect_quiet
 
 {{
 if you.can_smell() then
-    return "You smell brimstone."
+    return "你闻到了刺鼻的硫磺气味。"
 else
-    return "Brimstone rains from above."
+    return "滚烫的硫磺自天穹倾泻而下。"
 end
 }}
 

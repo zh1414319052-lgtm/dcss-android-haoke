@@ -17,6 +17,7 @@
 #include "syscalls.h"
 #include "tile-player-flag-cut.h"
 #ifdef USE_TILE_LOCAL
+ #include "dgn-iso25d.h"
  #include "tilebuf.h"
 #endif
 #include "rltiles/tiledef-player.h"
@@ -921,12 +922,29 @@ void reveal_bardings(const tileidx_t *parts, int (&flags)[TILEP_PART_MAX])
 }
 
 #ifdef USE_TILE_LOCAL
+static bool _haoke_hd_fullbody_base(tileidx_t base)
+{
+    // In Style A HD & 2.5D modes, every TILEP_BASE_* species sprite is already a complete
+    // full-body painterly hero. Skip legacy pixel paperdoll equipment overlays so old
+    // 32x32 pixel boots/shirts/hair are never stamped on top of the Style A artwork.
+    if (haoke_is_pixel_mode())
+        return false;
+    return base >= TILEP_BASE_HUMAN && base < TILEP_LEG_FIRST_NORM;
+}
+
+static bool _haoke_keep_part_for_fullbody(int p)
+{
+    return p == TILEP_PART_BASE || p == TILEP_PART_SHADOW
+        || p == TILEP_PART_HALO || p == TILEP_PART_ENCH;
+}
+
 void pack_doll_buf(SubmergedTileBuffer& buf, const dolls_data &doll,
                    int x, int y, bool submerged, bool ghost)
 {
     int p_order[TILEP_PART_MAX];
     int flags[TILEP_PART_MAX];
     tilep_fill_order_and_flags(doll, p_order, flags);
+    const bool hd_fullbody = _haoke_hd_fullbody_base(doll.parts[TILEP_PART_BASE]);
 
     // Set up mcache data based on equipment. We don't need this lookup if both
     // pairs of offsets are defined in Options.
@@ -969,6 +987,9 @@ void pack_doll_buf(SubmergedTileBuffer& buf, const dolls_data &doll,
         if (!doll.parts[p] || flags[p] == TILEP_FLAG_HIDE)
             continue;
 
+        if (hd_fullbody && !_haoke_keep_part_for_fullbody(p))
+            continue;
+
         if (p == TILEP_PART_SHADOW && (submerged || ghost))
             continue;
 
@@ -994,6 +1015,9 @@ void pack_tilep_set(vector<tile_def>& tileset, const dolls_data &doll)
     int p_order[TILEP_PART_MAX];
     int flags[TILEP_PART_MAX];
     tilep_fill_order_and_flags(doll, p_order, flags);
+#ifdef USE_TILE_LOCAL
+    const bool hd_fullbody = _haoke_hd_fullbody_base(doll.parts[TILEP_PART_BASE]);
+#endif
 
     for (int i = 0; i < TILEP_PART_MAX; ++i)
     {
@@ -1001,6 +1025,10 @@ void pack_tilep_set(vector<tile_def>& tileset, const dolls_data &doll)
         const tileidx_t idx = doll.parts[p];
         if (idx == 0 || idx == TILEP_SHOW_EQUIP || flags[p] == TILEP_FLAG_HIDE)
             continue;
+#ifdef USE_TILE_LOCAL
+        if (hd_fullbody && !_haoke_keep_part_for_fullbody(p))
+            continue;
+#endif
 
         ASSERT_RANGE(idx, TILE_MAIN_MAX, TILEP_PLAYER_MAX);
 

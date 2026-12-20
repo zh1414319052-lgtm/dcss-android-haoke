@@ -825,7 +825,7 @@ protean grace mutation
 你当前获得
 {{
     num = math.min(you.how_mutated(true, false, false, true, false), 7) - 1
-    return "+" .. num .. " EV and Slay +" .. num .. " from this mutation."
+    return "此变异当前为你提供 +" .. num .. " 闪避（EV）与 +" .. num .. " 杀伤加成。"
 }}
 %%%%
 feed off suffering mutation
@@ -1122,13 +1122,13 @@ Mark of Carnage mutation
 （你的仆从会释放出的冲击类型为：
 {{
     if you.get_base_mutation_level("Dis destruction") == 1 then
-        return "acid or metal splinters"
+        return "酸液或金属破片"
     elseif you.get_base_mutation_level("Tartarus destruction") == 1 then
-        return "negative energy or devastation"
+        return "负能量或寂灭之力"
     elseif you.get_base_mutation_level("Gehenna destruction") == 1 then
-        return "fire or lava"
+        return "火焰或熔岩"
     elseif you.get_base_mutation_level("Cocytus destruction") == 1 then
-        return "cold or ice"
+        return "寒冷或寒冰"
     end
 }}。）
 %%%%
@@ -1145,13 +1145,13 @@ Mark of Annihilation mutation
 （你的湮灭宝球会释放出的能量类型为：
 {{
     if you.get_base_mutation_level("Dis destruction") == 1 then
-        return "acid or metal splinters"
+        return "酸液或金属破片"
     elseif you.get_base_mutation_level("Tartarus destruction") == 1 then
-        return "negative energy or devastation"
+        return "负能量或寂灭之力"
     elseif you.get_base_mutation_level("Gehenna destruction") == 1 then
-        return "fire or lava"
+        return "火焰或熔岩"
     elseif you.get_base_mutation_level("Cocytus destruction") == 1 then
-        return "cold or ice"
+        return "寒冷或寒冰"
     end
 }}。）
 %%%%
@@ -1211,7 +1211,8 @@ electrospasm bane
 %%%%
 claustrophobia bane
 
-你攻击的伤害与命中率以及法术威力都会受到惩罚，惩罚程度取决于你当前紧邻的实体地形数量。\n（每紧邻一格实体地形，杀伤 -2，法术威力 -10%。）
+你攻击的伤害与命中率以及法术威力都会受到惩罚，惩罚程度取决于你当前紧邻的实体地形数量。
+（每紧邻一格实体地形，杀伤 -2，法术威力 -10%。）
 %%%%
 stumbling bane
 
@@ -1243,5 +1244,7 @@ hunted bane
 %%%%
 mortality bane
 
-当你身受重伤且孤立无援时，死神收割者可能会降临索命。这些收割者免疫所有非紧邻来源的伤害；若你的等级（XL）低于 14，它们还会处于迟缓状态。等级更高时，可能会同时出现多名收割者。\n\n当此厄咒解除时，所有以此方式召唤出的收割者都会立即消散。
+当你身受重伤且孤立无援时，死神收割者可能会降临索命。这些收割者免疫所有非紧邻来源的伤害；若你的等级（XL）低于 14，它们还会处于迟缓状态。等级更高时，可能会同时出现多名收割者。
+
+当此厄咒解除时，所有以此方式召唤出的收割者都会立即消散。
 %%%%

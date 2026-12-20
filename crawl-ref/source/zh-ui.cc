@@ -22,6 +22,7 @@
 static bool zh_ext_lookup_exact(const string &s, string &out);
 static bool zh_ext_match_pattern(const string &s, string &out);
 static string zh_ext_replace_entities_in_line(const string &s);
+static void _cleanup_zh_residuals(string &s);
 
 bool zh_ui_active()
 {
@@ -222,6 +223,12 @@ static const unordered_map<string, string> &_exact_ui_map()
         {"You have an existing game under this name; really overwrite? [Y/n]",
          "该名称已有存档，确定要覆盖吗？[Y/n]"},
         {" Please select your ", " 请选择你的"},
+        {" Please select your species.", " 请选择你的种族。"},
+        {" Please select your background.", " 请选择你的职业背景。"},
+        {" Please select your weapon.", " 请选择你的初始武器。"},
+        {"Please select your species.", "请选择你的种族。"},
+        {"Please select your background.", "请选择你的职业背景。"},
+        {"Please select your weapon.", "请选择你的初始武器。"},
         {"species.", "种族。"},
         {"background.", "职业背景。"},
         {"weapon.", "初始武器。"},
@@ -1077,13 +1084,21 @@ static string _translate_items_and_terms(string s)
             pos += 4;
     }
     // Strip "a " / "an " right before a UTF-8 CJK byte (>= 0xE3)
-    for (size_t i = 0; i + 2 < s.size(); ++i)
+    for (size_t i = 0; i + 1 < s.size(); ++i)
     {
-        if (s[i] == 'a' && s[i + 1] == ' '
+        if (s[i] == 'a'
             && (i == 0 || !_is_ascii_word_char(s[i - 1]))
+            && i + 2 < s.size() && s[i + 1] == ' '
             && static_cast<unsigned char>(s[i + 2]) >= 0xE3)
         {
             s.erase(i, 2);
+            if (i > 0) --i;
+        }
+        else if (s[i] == 'a'
+                 && i > 0 && static_cast<unsigned char>(s[i - 1]) >= 0x80
+                 && static_cast<unsigned char>(s[i + 1]) >= 0xE3)
+        {
+            s.erase(i, 1);
             if (i > 0) --i;
         }
         else if (i + 3 < s.size() && s[i] == 'a' && s[i + 1] == 'n' && s[i + 2] == ' '
@@ -1181,14 +1196,30 @@ static string _translate_line(const string &line)
     {
         string name = out.substr(strlen("Welcome, "), out.size() - strlen("Welcome, ") - 1);
         _replace_all(name, "unnamed ", "未命名 ");
-        _replace_all(name, " the ", " · ");
+        size_t the_p = name.find(" the ");
+        if (the_p != string::npos)
+        {
+            string head = name.substr(0, the_p);
+            string tail = _translate_species_job_tokens(name.substr(the_p + 5));
+            tail = zh_translate_player_title(tail);
+            return "欢迎，" + head + " · " + tail + "。";
+        }
         return "欢迎，" + _translate_species_job_tokens(name) + "。";
     }
     if (_starts_with(out, "Welcome back, "))
     {
         string rest = out.substr(strlen("Welcome back, "));
-        _replace_all(rest, " the ", " · ");
-        return "欢迎回来，" + _translate_species_job_tokens(rest);
+        bool had_dot = (!rest.empty() && rest.back() == '.');
+        if (had_dot) rest.pop_back();
+        size_t the_p = rest.find(" the ");
+        if (the_p != string::npos)
+        {
+            string head = rest.substr(0, the_p);
+            string tail = _translate_species_job_tokens(rest.substr(the_p + 5));
+            tail = zh_translate_player_title(tail);
+            return "欢迎回来，" + head + " · " + tail + (had_dot ? "。" : "");
+        }
+        return "欢迎回来，" + _translate_species_job_tokens(rest) + (had_dot ? "。" : "");
     }
 
     if (_starts_with(out, "You are a ") || _starts_with(out, "You are an "))
@@ -1571,8 +1602,15 @@ string zh_translate_text(const string &text)
     string ext_hit;
     if (zh_ext_lookup_exact(text, ext_hit))
         return ext_hit;
-    if (text.find('\n') == string::npos && zh_ext_match_pattern(text, ext_hit))
+    // Let dedicated _translate_line rules handle "You are a/an <species> <job>." cleanly
+    // before external generic "You are %s." -> "你处于%s状态" patterns match it!
+    if (text.find('\n') == string::npos
+        && !_starts_with(text, "You are a ")
+        && !_starts_with(text, "You are an ")
+        && zh_ext_match_pattern(text, ext_hit))
+    {
         return ext_hit;
+    }
 
     if (text.find('\n') == string::npos)
         return _translate_line(text);
@@ -1754,6 +1792,33 @@ static string _translate_keyhelp_fragment(const string &frag)
     return s;
 }
 
+static bool _zh_tags_balanced(const string &s)
+{
+    int depth = 0;
+    for (size_t i = 0; i < s.size(); ++i)
+    {
+        if (s[i] == '<')
+        {
+            if (i + 1 < s.size() && s[i + 1] == '<')
+            {
+                ++i;
+                continue;
+            }
+            size_t close = s.find('>', i + 1);
+            if (close == string::npos)
+                return false;
+            if (i + 1 < s.size() && s[i + 1] == '/')
+                --depth;
+            else
+                ++depth;
+            if (depth < 0)
+                return false;
+            i = close;
+        }
+    }
+    return depth == 0;
+}
+
 formatted_string zh_translate_formatted(const formatted_string &fs)
 {
     if (!zh_ui_active() || fs.ops.empty())
@@ -1761,6 +1826,43 @@ formatted_string zh_translate_formatted(const formatted_string &fs)
 
     const string plain = fs.tostring();
     const bool is_keyhelp = _is_ui_keyhelp_banner(plain);
+
+    // Whole-sentence colour-tag-preserving pass FIRST!
+    // When colour tags split an English sentence like "You <lightred>critically</lightred> hit..."
+    // or "Press <w>?</w> for help.", per-op translation turns it into mixed Chinese+English.
+    if (!is_keyhelp && fs.ops.size() > 1 && plain.find('\n') == string::npos
+        && _has_translatable_ascii(plain))
+    {
+        const string markup = fs.to_colour_string();
+        string full_tr;
+        if (zh_ext_lookup_exact(markup, full_tr) || zh_ext_match_pattern(markup, full_tr))
+        {
+            if (_zh_tags_balanced(full_tr))
+            {
+                formatted_string parsed = formatted_string::parse_string(full_tr);
+                zh_audit_check_leak("formatted", parsed.tostring());
+                return parsed;
+            }
+        }
+        // Also try full message/line translator when the entire tagged string translates cleanly
+        // and keeps balanced tags (great for "<yellow>Welcome, ...</yellow>", "Found a <white>...</white>.", etc.)
+        full_tr = zh_translate_message(markup);
+        if (full_tr != markup && _zh_tags_balanced(full_tr))
+        {
+            // Accept whole-sentence result if it actually reduced English ASCII tokens
+            size_t before_alpha = 0, after_alpha = 0;
+            bool in_t = false;
+            for (char c : markup) { if (c == '<') in_t = true; else if (c == '>') in_t = false; else if (!in_t && ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z'))) ++before_alpha; }
+            in_t = false;
+            for (char c : full_tr) { if (c == '<') in_t = true; else if (c == '>') in_t = false; else if (!in_t && ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z'))) ++after_alpha; }
+            if (after_alpha * 2 <= before_alpha)
+            {
+                formatted_string parsed = formatted_string::parse_string(full_tr);
+                zh_audit_check_leak("formatted", parsed.tostring());
+                return parsed;
+            }
+        }
+    }
 
     formatted_string out;
     out.ops.reserve(fs.ops.size());
@@ -1795,6 +1897,111 @@ string zh_translate_message(const string &msg)
     string ext_hit;
     if (zh_ext_lookup_exact(msg, ext_hit))
         return ext_hit;
+
+    // Intercept monster encounter & nearby alerts BEFORE generic "You %s %s." pattern matcher
+    if (_starts_with(msg, "You encounter "))
+    {
+        string rest = msg.substr(14);
+        if (_starts_with(rest, "the ")) rest = rest.substr(4);
+        else if (_starts_with(rest, "a ")) rest = rest.substr(2);
+        else if (_starts_with(rest, "an ")) rest = rest.substr(3);
+        _replace_all(rest, ". It is wielding a ", "，它正手持");
+        _replace_all(rest, ". It is wielding an ", "，它正手持");
+        _replace_all(rest, ". It is wielding the ", "，它正手持");
+        _replace_all(rest, ". It is wielding ", "，它正手持");
+        _replace_all(rest, ". He is wielding a ", "，他正手持");
+        _replace_all(rest, ". He is wielding an ", "，他正手持");
+        _replace_all(rest, ". He is wielding ", "，他正手持");
+        _replace_all(rest, ". She is wielding a ", "，她正手持");
+        _replace_all(rest, ". She is wielding an ", "，她正手持");
+        _replace_all(rest, ". She is wielding ", "，她正手持");
+        _replace_all(rest, ". They are wielding ", "，它们正手持");
+        _replace_all(rest, ". It is wearing a ", "，身着");
+        _replace_all(rest, ". It is wearing an ", "，身着");
+        _replace_all(rest, ". It is wearing ", "，身着");
+        _replace_all(rest, " and wearing a ", "，身着");
+        _replace_all(rest, " and wearing an ", "，身着");
+        _replace_all(rest, " and wearing ", "，身着");
+        _replace_all(rest, ", a ", "、");
+        _replace_all(rest, ", an ", "、");
+        _replace_all(rest, ", the ", "、");
+        _replace_all(rest, " and a ", "和");
+        _replace_all(rest, " and an ", "和");
+        _replace_all(rest, " and the ", "和");
+        _replace_all(rest, " and ", "和");
+        string t = _translate_line(rest);
+        if (!t.empty() && t.back() == '.') { t.pop_back(); t += "。"; }
+        return "你遭遇了" + t;
+    }
+    if (_ends_with(msg, " is nearby!"))
+        return _translate_line(msg.substr(0, msg.size() - 11)) + " 就在附近！";
+    if (_ends_with(msg, " are nearby!"))
+        return _translate_line(msg.substr(0, msg.size() - 12)) + " 就在附近！";
+    if (_ends_with(msg, " nearby!") && msg != "There are monsters nearby!")
+        return _translate_line(msg.substr(0, msg.size() - 8)) + "就在附近！";
+
+    // Intercept door & standing-feature messages BEFORE generic "You %s %s." pattern matcher
+    if (msg == "You open the door.")
+        return "你打开了门。";
+    if (msg == "You close the door.")
+        return "你关上了门。";
+    if (_starts_with(msg, "You open ") || _starts_with(msg, "You close "))
+    {
+        const bool is_open = _starts_with(msg, "You open ");
+        string rest = msg.substr(is_open ? 9 : 10);
+        if (_starts_with(rest, "the ")) rest = rest.substr(4);
+        else if (_starts_with(rest, "an ")) rest = rest.substr(3);
+        else if (_starts_with(rest, "a ")) rest = rest.substr(2);
+        _replace_all(rest, "huge runed gate", "巨型符文闸门");
+        _replace_all(rest, "large runed gate", "大型符文闸门");
+        _replace_all(rest, "huge gate", "巨型闸门");
+        _replace_all(rest, "large gate", "大型闸门");
+        _replace_all(rest, "runed gate", "符文闸门");
+        _replace_all(rest, "sealed gate", "封印闸门");
+        _replace_all(rest, "translucent gate", "半透明闸门");
+        _replace_all(rest, "clear gate", "透明闸门");
+        _replace_all(rest, "huge runed door", "巨型符文门");
+        _replace_all(rest, "large runed door", "大型符文门");
+        _replace_all(rest, "huge door", "巨门");
+        _replace_all(rest, "large door", "大门");
+        _replace_all(rest, "runed door", "符文门");
+        _replace_all(rest, "sealed door", "封印门");
+        _replace_all(rest, "translucent door", "半透明门");
+        _replace_all(rest, "clear door", "透明门");
+        _replace_all(rest, "gate", "闸门");
+        _replace_all(rest, "door", "门");
+        string t = _translate_line(rest);
+        if (!t.empty() && t.back() == '.') { t.pop_back(); t += "。"; }
+        return string(is_open ? "你打开了" : "你关上了") + t;
+    }
+    if (_starts_with(msg, "There is "))
+    {
+        string rest = msg.substr(9);
+        if (_starts_with(rest, "an ")) rest = rest.substr(3);
+        else if (_starts_with(rest, "a ")) rest = rest.substr(2);
+        _replace_all(rest, " here.", "。");
+        _replace_all(rest, " here", "");
+        _replace_all(rest, "在此处。", "。");
+        _replace_all(rest, "在此处", "");
+        _replace_all(rest, "stone staircase leading down", "座通往下一层的石梯");
+        _replace_all(rest, "stone staircase leading up", "座通往上一层的石梯");
+        _replace_all(rest, "staircase leading out of the dungeon", "座通往地牢外部的楼梯");
+        _replace_all(rest, "escape hatch in the floor", "道地板向下逃生活板门");
+        _replace_all(rest, "escape hatch in the ceiling", "道天花板向上逃生活板门");
+        _replace_all(rest, "fountain of sparkling water", "座闪耀魔泉");
+        _replace_all(rest, "fountain of clear blue water", "座清澈泉水");
+        _replace_all(rest, "dry fountain", "座干涸喷泉");
+        _replace_all(rest, "stone arch", "座石拱门");
+        _replace_all(rest, "open door", "扇敞开的门");
+        _replace_all(rest, "closed door", "扇关闭的门");
+        _replace_all(rest, "granite statue", "座花岗岩雕像");
+        string t = _translate_line(rest);
+        if (!t.empty() && t.back() == '.') { t.pop_back(); t += "。"; }
+        if (_starts_with(t, "座") || _starts_with(t, "扇") || _starts_with(t, "道"))
+            return "这里有一" + t;
+        return "这里有" + t;
+    }
+
     if (zh_ext_match_pattern(msg, ext_hit))
         return ext_hit;
 
@@ -1821,8 +2028,16 @@ string zh_translate_message(const string &msg)
         string tail = (close_pos == string::npos) ? "" : out.substr(close_pos + strlen("</yellow>"));
         if (!core.empty() && core.back() == '.')
             core.pop_back();
-        _replace_all(core, " the ", " · ");
-        core = _translate_species_job_tokens(core);
+        size_t the_p = core.find(" the ");
+        if (the_p != string::npos)
+        {
+            string head = core.substr(0, the_p);
+            string role = _translate_species_job_tokens(core.substr(the_p + 5));
+            role = zh_translate_player_title(role);
+            core = head + " · " + role;
+        }
+        else
+            core = _translate_species_job_tokens(core);
         if (!tail.empty())
         {
             _replace_all(tail, "[Hints]", "[提示模式]");
@@ -1929,13 +2144,37 @@ string zh_translate_message(const string &msg)
         _replace_all(rest, "book shop", "家魔法书店");
         _replace_all(rest, "jewellery shop", "家饰品商店");
         _replace_all(rest, "altar of ", "座神明祭坛（供奉");
+        _replace_word(rest, "stairs", "座楼梯");
+        _replace_word(rest, "stair", "座楼梯");
+        _replace_word(rest, "shops", "家商店");
+        _replace_word(rest, "shop", "家商店");
+        _replace_word(rest, "altars", "座神明祭坛");
+        _replace_word(rest, "altar", "座神明祭坛");
+        _replace_word(rest, "portals", "座传送门");
+        _replace_word(rest, "portal", "座传送门");
+        _replace_word(rest, "transporters", "座传送阵");
+        _replace_word(rest, "transporter", "座传送阵");
+        _replace_word(rest, "fountains", "座喷泉");
+        _replace_word(rest, "fountain", "座喷泉");
+        _replace_word(rest, "items", "件物品");
+        _replace_word(rest, "item", "件物品");
+        _replace_word(rest, "one", "一");
         _replace_word(rest, "two", "两");
         _replace_word(rest, "three", "三");
         _replace_word(rest, "four", "四");
         _replace_word(rest, "five", "五");
         _replace_word(rest, "six", "六");
+        _replace_word(rest, "seven", "七");
+        _replace_word(rest, "eight", "八");
+        _replace_word(rest, "nine", "九");
+        _replace_word(rest, "ten", "十");
         _replace_word(rest, "some", "一些");
         _replace_all(rest, " and ", "和");
+        _replace_all(rest, " 座", "座");
+        _replace_all(rest, " 家", "家");
+        _replace_all(rest, " 扇", "扇");
+        _replace_all(rest, " 道", "道");
+        _replace_all(rest, " 件", "件");
         rest = _translate_line(rest);
         if (_starts_with(rest, "座") || _starts_with(rest, "扇") || _starts_with(rest, "道") || _starts_with(rest, "家"))
             rest = "一" + rest;
@@ -2250,6 +2489,7 @@ string zh_translate_message(const string &msg)
         out = out.substr(2);
     else if (_starts_with(out, "An ") && out.size() > 3 && static_cast<unsigned char>(out[3]) >= 0x80)
         out = out.substr(3);
+    _cleanup_zh_residuals(out);
     zh_audit_check_leak("message", out);
     return out;
 }
@@ -2377,16 +2617,57 @@ struct ZhDictStore
         vector<string> lits;
         if (!split_printf_literals(en_fmt, lits))
             return;
-        // Require at least 4 total literal chars so ultra-generic "%s %s" never false-matches
+        // Require substantive alphabetic literal content so ultra-generic catch-all templates
+        // like "You %s %s.", "The %s %s %s.", "It %s %s.", "You %s %s!" NEVER hijack
+        // arbitrary unmatched sentences and turn them into mixed Chinese+English!
         size_t total_lit = 0;
+        size_t alpha_lit = 0;
+        string all_words_lc;
         for (const auto &l : lits)
+        {
             total_lit += l.size();
-        if (total_lit < 5)
+            for (char c : l)
+            {
+                if ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z'))
+                {
+                    ++alpha_lit;
+                    all_words_lc.push_back((c >= 'A' && c <= 'Z') ? static_cast<char>(c - 'A' + 'a') : c);
+                }
+                else
+                    all_words_lc.push_back(' ');
+            }
+            all_words_lc.push_back(' ');
+        }
+        if (total_lit < 6 || alpha_lit < 5)
             return;
         // Skip ambiguous adjacent placeholders with empty separator
         for (size_t i = 1; i + 1 < lits.size(); ++i)
             if (lits[i].empty())
                 return;
+        // Reject patterns whose literal words consist ONLY of tiny pronouns/articles/prepositions
+        // (e.g. "You %s %s.", "The %s %s %s!", "Your %s %s.", "%s %s in %s.", "%s %s the %s.")
+        bool has_content_word = false;
+        size_t pos = 0;
+        while (pos < all_words_lc.size())
+        {
+            while (pos < all_words_lc.size() && all_words_lc[pos] == ' ') ++pos;
+            size_t end = pos;
+            while (end < all_words_lc.size() && all_words_lc[end] != ' ') ++end;
+            if (end > pos)
+            {
+                string w = all_words_lc.substr(pos, end - pos);
+                if (w != "you" && w != "your" && w != "the" && w != "a" && w != "an"
+                    && w != "it" && w != "its" && w != "in" && w != "on" && w != "at"
+                    && w != "to" && w != "of" && w != "with" && w != "into" && w != "and")
+                {
+                    has_content_word = true;
+                    break;
+                }
+            }
+            pos = end;
+        }
+        if (!has_content_word)
+            return;
 
         ZhPatternEntry pe;
         pe.literals = std::move(lits);
@@ -2655,8 +2936,9 @@ static bool zh_ext_match_pattern(const string &s, string &out)
             if (zh_match_one_pattern(pe, s, caps))
             {
                 for (string &c : caps)
-                    c = zh_translate_entity_phrase(c);
+                    c = zh_translate_vformat_arg(c);
                 out = zh_substitute_numbered(pe.zh_tmpl, caps);
+                _cleanup_zh_residuals(out);
                 return true;
             }
         }
@@ -2698,12 +2980,28 @@ static string zh_ext_replace_entities_in_line(const string &s)
         size_t pos = lc.find(kv.first);
         while (pos != string::npos)
         {
+            const size_t end = pos + kv.first.size();
             bool left_ok = (pos == 0) || !_is_ascii_word_char(out[pos - 1]);
-            bool right_ok = (pos + kv.first.size() >= out.size())
-                            || !_is_ascii_word_char(out[pos + kv.first.size()]);
+            // Also match regular English plural forms ("ball pythons", "orc warriors", "liches")
+            size_t match_len = kv.first.size();
+            bool right_ok = (end >= out.size()) || !_is_ascii_word_char(out[end]);
+            if (!right_ok && end + 1 <= out.size() && (out[end] == 's' || out[end] == 'S')
+                && (end + 1 >= out.size() || !_is_ascii_word_char(out[end + 1])))
+            {
+                right_ok = true;
+                match_len = kv.first.size() + 1;
+            }
+            else if (!right_ok && end + 2 <= out.size()
+                     && (out[end] == 'e' || out[end] == 'E')
+                     && (out[end + 1] == 's' || out[end + 1] == 'S')
+                     && (end + 2 >= out.size() || !_is_ascii_word_char(out[end + 2])))
+            {
+                right_ok = true;
+                match_len = kv.first.size() + 2;
+            }
             if (left_ok && right_ok && !_inside_markup_tag(out, pos))
             {
-                out.replace(pos, kv.first.size(), kv.second);
+                out.replace(pos, match_len, kv.second);
                 lc = ZhDictStore::to_lower_ascii(out);
                 ++replacements;
                 pos = lc.find(kv.first, pos + kv.second.size());
@@ -2725,13 +3023,22 @@ string zh_translate_entity_phrase(const string &phrase)
     ZhDepthGuard guard;
     const auto &ds = zh_dicts();
 
-    // Preserve leading/trailing whitespace & colour tags
+    // Preserve leading/trailing whitespace & terminal sentence punctuation (so "2 ball pythons." matches!)
     size_t l = 0, r = phrase.size();
     while (l < r && phrase[l] == ' ') ++l;
     while (r > l && phrase[r - 1] == ' ') --r;
     string lead = phrase.substr(0, l);
     string trail = phrase.substr(r);
     string core = phrase.substr(l, r - l);
+    if (core.size() > 1 && (core.back() == '.' || core.back() == '!' || core.back() == '?' || core.back() == ','))
+    {
+        char p = core.back();
+        core.pop_back();
+        if (p == '.') trail = string("。") + trail;
+        else if (p == '!') trail = string("！") + trail;
+        else if (p == '?') trail = string("？") + trail;
+        else trail = string("，") + trail;
+    }
     if (core.empty())
         return phrase;
 
@@ -2930,6 +3237,550 @@ string zh_translate_entity_phrase(const string &phrase)
     return phrase;
 }
 
+static void _cleanup_zh_residuals(string &s)
+{
+    if (s.empty() || !_has_translatable_ascii(s))
+        return;
+    _replace_all(s, " but does no damage.", "，但未能造成伤害。");
+    _replace_all(s, " but do no damage.", "，但未能造成伤害。");
+    _replace_all(s, " but does no damage", "，但未能造成伤害");
+    _replace_all(s, " but do no damage", "，但未能造成伤害");
+    _replace_all(s, " and shatters for extra damage", "并碎裂造成额外伤害");
+    _replace_all(s, " and shatters,", "并碎裂，");
+    _replace_all(s, " with an invisible shield", "用无形护盾");
+    _replace_all(s, "... and reflects it back!", "……并将其反弹了回去！");
+    _replace_all(s, "... and reflect it back!", "……并将其反弹了回去！");
+    _replace_all(s, "There is ", "这里有");
+    _replace_all(s, "There are ", "这里有");
+    _replace_all(s, "faded座", "一座褪色的");
+    _replace_all(s, "未知god", "未知神明");
+    _replace_all(s, "Gear:", "装备栏：");
+    _replace_all(s, "gear slots", "个装备格");
+    _replace_all(s, "(Left/Right/Tab to switch category)", "（点击切换分类）");
+    _replace_all(s, "Hand Weapons", "手持武器");
+    _replace_all(s, "Armour", "护甲与盾牌");
+    _replace_all(s, "Potions", "药水");
+    _replace_all(s, "Scrolls", "卷轴");
+    _replace_all(s, "Jewellery", "饰品");
+    _replace_all(s, "Wands", "魔杖");
+    _replace_all(s, "Missiles", "投射物");
+    _replace_all(s, "(weapon)", "（手持中）");
+    _replace_all(s, "(worn)", "（穿戴中）");
+    _replace_all(s, "(go to first with ))", "");
+    _replace_all(s, "(go to first with [)", "");
+    _replace_all(s, "(go to first with !)", "");
+    _replace_all(s, "(go to first with ?)", "");
+    _replace_all(s, "(go to first with =)", "");
+    _replace_all(s, "(go to first with /)", "");
+    _replace_all(s, "[XXX]", "");
+    // Scrub stray standalone English particles ONLY when adjacent to a CJK UTF-8 byte (>= 0x80)
+    // so legitimate English substrings (e.g. player names or unmapped tokens) are never glued together!
+    auto scrub_cjk_article = [&](const char *art) {
+        const size_t n = strlen(art);
+        size_t pos = 0;
+        while ((pos = s.find(art, pos)) != string::npos)
+        {
+            const bool left_cjk = (pos > 0 && static_cast<unsigned char>(s[pos - 1]) >= 0x80);
+            const bool right_cjk = (pos + n < s.size() && static_cast<unsigned char>(s[pos + n]) >= 0x80);
+            if (left_cjk || right_cjk)
+                s.erase(pos, n);
+            else
+                pos += n;
+        }
+    };
+    scrub_cjk_article(" the ");
+    scrub_cjk_article(" a ");
+    scrub_cjk_article(" an ");
+    _replace_all(s, "的。", "。");
+    _replace_all(s, "了了", "了");
+    _replace_all(s, "的的", "的");
+    // Convert ASCII terminal punctuation directly after a UTF-8 Chinese char
+    if (s.size() >= 4)
+    {
+        unsigned char prev = static_cast<unsigned char>(s[s.size() - 2]);
+        if (prev >= 0x80)
+        {
+            if (s.back() == '.') { s.pop_back(); s += "。"; }
+            else if (s.back() == '!') { s.pop_back(); s += "！"; }
+            else if (s.back() == '?') { s.pop_back(); s += "？"; }
+        }
+    }
+}
+
+string zh_translate_vformat_arg(const string &arg)
+{
+    if (!zh_ui_active() || arg.empty() || s_zh_ext_depth > 4)
+        return arg;
+    if (!_has_translatable_ascii(arg))
+    {
+        if (arg == ".") return "。";
+        if (arg == "!") return "！";
+        if (arg == "!!") return "！！";
+        if (arg == "!!!") return "！！！";
+        if (arg == "?") return "？";
+        return arg;
+    }
+
+    ZhDepthGuard guard;
+    size_t l = 0, r = arg.size();
+    while (l < r && arg[l] == ' ') ++l;
+    while (r > l && arg[r - 1] == ' ') --r;
+    string core = arg.substr(l, r - l);
+    if (core.empty())
+        return arg;
+
+    string lc = ZhDictStore::to_lower_ascii(core);
+
+    // 1. English inflection suffixes, copulas, auxiliaries & tiny particles
+    if (lc == "s" || lc == "es" || lc == "is" || lc == "are" || lc == "was"
+        || lc == "were" || lc == "am" || lc == "be" || lc == "been"
+        || lc == "do" || lc == "does" || lc == "did" || lc == "a" || lc == "an"
+        || lc == "the")
+    {
+        return "";
+    }
+    if (lc == "'s" || lc == "s'")
+        return "的";
+    if (lc == "have" || lc == "has" || lc == "had")
+        return "拥有";
+    if (lc == "don't" || lc == "doesn't" || lc == "didn't" || lc == "not")
+        return "未能";
+    if (lc == "isn't" || lc == "aren't")
+        return "并未";
+    if (lc == "can't" || lc == "cannot" || lc == "won't")
+        return "无法";
+
+    // 2. High-frequency DCSS gameplay verbs, adverbs, directions & sub-clauses
+    static const unordered_map<string, string> kArgTokens = {
+        // Common verbs (base / 3sg / past / -ing)
+        {"hit", "击中"}, {"hits", "击中"}, {"hitting", "击中"},
+        {"miss", "未能击中"}, {"misses", "未能击中"},
+        {"slash", "挥斩"}, {"slashes", "挥斩"}, {"slashing", "挥斩"},
+        {"slice", "劈开"}, {"slices", "劈开"},
+        {"stab", "刺中"}, {"stabs", "刺中"}, {"stabbing", "刺击"},
+        {"pierce", "穿透"}, {"pierces", "穿透"}, {"pierce through", "穿透"}, {"pierces through", "穿透"},
+        {"skewer", "串刺"}, {"skewers", "串刺"},
+        {"impale", "贯穿"}, {"impales", "贯穿"},
+        {"puncture", "刺穿"}, {"punctures", "刺穿"},
+        {"strike", "击中"}, {"strikes", "击中"}, {"struck", "击中"},
+        {"smash", "重砸"}, {"smashes", "重砸"},
+        {"crush", "碾压"}, {"crushes", "碾压"},
+        {"cleave", "劈砍"}, {"cleaves", "劈砍"},
+        {"chop", "猛砍"}, {"chops", "猛砍"},
+        {"hack", "劈砍"}, {"hacks", "劈砍"},
+        {"cut", "割伤"}, {"cuts", "割伤"},
+        {"sever", "斩断"}, {"severs", "斩断"},
+        {"decapitate", "斩首"}, {"decapitates", "斩首"},
+        {"behead", "斩首"}, {"beheads", "斩首"},
+        {"bludgeon", "痛击"}, {"bludgeons", "痛击"},
+        {"bash", "重击"}, {"bashes", "重击"},
+        {"batter", "猛击"}, {"batters", "猛击"},
+        {"pummel", "痛殴"}, {"pummels", "痛殴"},
+        {"maul", "撕咬重创"}, {"mauls", "撕咬重创"},
+        {"butcher", "重创"}, {"butchers", "重创"},
+        {"bite", "撕咬"}, {"bites", "撕咬"}, {"biting", "撕咬"},
+        {"claw", "抓伤"}, {"claws", "抓伤"}, {"clawing", "抓挠"},
+        {"scratch", "抓伤"}, {"scratches", "抓伤"},
+        {"whip", "抽打"}, {"whips", "抽打"},
+        {"lash", "鞭打"}, {"lashes", "鞭打"},
+        {"sting", "蜇伤"}, {"stings", "蜇伤"},
+        {"peck", "啄伤"}, {"pecks", "啄伤"},
+        {"kick", "踢击"}, {"kicks", "踢击"},
+        {"punch", "挥拳击中"}, {"punches", "挥拳击中"},
+        {"headbutt", "头槌撞击"}, {"headbutts", "头槌撞击"},
+        {"gore", "顶伤"}, {"gores", "顶伤"},
+        {"trample", "践踏"}, {"tramples", "践踏"},
+        {"burn", "灼烧"}, {"burns", "灼烧"}, {"burning", "燃烧"},
+        {"scorch", "炙烤"}, {"scorches", "炙烤"},
+        {"freeze", "冻结"}, {"freezes", "冻结"}, {"freezing", "冰冻"},
+        {"chill", "寒气侵袭"}, {"chills", "寒气侵袭"},
+        {"shock", "电击"}, {"shocks", "电击"},
+        {"electrocute", "雷击"}, {"electrocutes", "雷击"},
+        {"poison", "使之中毒"}, {"poisons", "使之中毒"},
+        {"corrode", "腐蚀"}, {"corrodes", "腐蚀"},
+        {"drain", "吸取"}, {"drains", "吸取"}, {"draining", "吸取"},
+        {"sap", "削弱"}, {"saps", "削弱"},
+        {"steal", "窃取"}, {"steals", "窃取"},
+        {"break", "挣脱"}, {"breaks", "挣脱"}, {"broke", "挣脱"},
+        {"tighten", "收紧"}, {"tightens", "收紧"},
+        {"loosen", "松开"}, {"loosens", "松开"},
+        {"release", "松开"}, {"releases", "松开"},
+        {"drop", "丢下"}, {"drops", "丢下"}, {"dropping", "丢弃"},
+        {"pick up", "拾取"}, {"picks up", "拾取"},
+        {"wield", "装备"}, {"wields", "装备"}, {"wielding", "装备"},
+        {"unwield", "卸下"}, {"unwields", "卸下"},
+        {"wear", "穿戴"}, {"wears", "穿戴"}, {"wearing", "穿戴"},
+        {"put on", "戴上"}, {"puts on", "戴上"}, {"putting on", "穿戴"},
+        {"take off", "脱下"}, {"takes off", "脱下"}, {"taking off", "脱下"},
+        {"remove", "摘下"}, {"removes", "摘下"}, {"removing", "摘下"},
+        {"equip", "装备"}, {"equips", "装备"}, {"equipping", "装备"},
+        {"open", "打开"}, {"opens", "打开"}, {"opening", "打开"},
+        {"close", "关闭"}, {"closes", "关闭"}, {"closing", "关闭"},
+        {"shut", "关上"}, {"shuts", "关上"},
+        {"climb", "攀爬"}, {"climbs", "攀爬"},
+        {"ascend", "登上"}, {"ascends", "登上"},
+        {"descend", "走下"}, {"descends", "走下"},
+        {"step", "踏入"}, {"steps", "踏入"},
+        {"walk", "行走"}, {"walks", "行走"},
+        {"move", "移动"}, {"moves", "移动"},
+        {"run", "奔跑"}, {"runs", "奔跑"},
+        {"dash", "冲刺"}, {"dashes", "冲刺"},
+        {"rush", "疾冲"}, {"rushes", "疾冲"},
+        {"charge", "冲锋"}, {"charges", "冲锋"},
+        {"leap", "纵跃"}, {"leaps", "纵跃"},
+        {"jump", "跃起"}, {"jumps", "跃起"},
+        {"lunge", "突刺"}, {"lunges", "突刺"},
+        {"dive", "潜入"}, {"dives", "潜入"},
+        {"sink", "沉入"}, {"sinks", "沉入"},
+        {"fall", "跌落"}, {"falls", "跌落"}, {"fell", "跌落"},
+        {"plunge", "坠入"}, {"plunges", "坠入"},
+        {"tumble", "翻滚跌落"}, {"tumbles", "翻滚跌落"},
+        {"fly", "飞翔"}, {"flies", "飞翔"},
+        {"float", "漂浮"}, {"floats", "漂浮"},
+        {"swim", "游过"}, {"swims", "游过"},
+        {"wade", "涉水"}, {"wades", "涉水"},
+        {"crawl", "爬行"}, {"crawls", "爬行"},
+        {"slither", "蜿蜒滑行"}, {"slithers", "蜿蜒滑行"},
+        {"hop", "跳跃"}, {"hops", "跳跃"},
+        {"blink", "闪烁"}, {"blinks", "闪烁"},
+        {"teleport", "传送"}, {"teleports", "传送"},
+        {"vanish", "消失"}, {"vanishes", "消失"},
+        {"disappear", "消失"}, {"disappears", "消失"},
+        {"appear", "出现"}, {"appears", "出现"},
+        {"emerge", "现身"}, {"emerges", "现身"},
+        {"erupt", "喷发"}, {"erupts", "喷发"},
+        {"explode", "爆炸"}, {"explodes", "爆炸"},
+        {"shatter", "碎裂"}, {"shatters", "碎裂"},
+        {"crumble", "崩塌"}, {"crumbles", "崩塌"},
+        {"melt", "融化"}, {"melts", "融化"},
+        {"evaporate", "蒸发"}, {"evaporates", "蒸发"},
+        {"dissolve", "消融"}, {"dissolves", "消融"},
+        {"glow", "发光"}, {"glows", "发光"},
+        {"shine", "闪耀"}, {"shines", "闪耀"},
+        {"flash", "闪现"}, {"flashes", "闪现"},
+        {"flicker", "闪烁"}, {"flickers", "闪烁"},
+        {"flare", "耀燃"}, {"flares", "耀燃"},
+        {"pulse", "脉动"}, {"pulses", "脉动"},
+        {"throb", "搏动"}, {"throbs", "搏动"},
+        {"vibrate", "震动"}, {"vibrates", "震动"},
+        {"tremble", "颤抖"}, {"trembles", "颤抖"},
+        {"shake", "摇晃"}, {"shakes", "摇晃"},
+        {"hum", "嗡鸣"}, {"hums", "嗡鸣"},
+        {"sing", "歌唱"}, {"sings", "歌唱"},
+        {"whisper", "低语"}, {"whispers", "低语"},
+        {"shout", "大喊"}, {"shouts", "大喊"},
+        {"scream", "尖叫"}, {"screams", "尖叫"},
+        {"roar", "咆哮"}, {"roars", "咆哮"},
+        {"bellow", "怒吼"}, {"bellows", "怒吼"},
+        {"growl", "低吼"}, {"growls", "低吼"},
+        {"hiss", "嘶嘶作响"}, {"hisses", "嘶嘶作响"},
+        {"bark", "狂吠"}, {"barks", "狂吠"},
+        {"howl", "嚎叫"}, {"howls", "嚎叫"},
+        {"laugh", "大笑"}, {"laughs", "大笑"},
+        {"cackle", "咯咯怪笑"}, {"cackles", "咯咯怪笑"},
+        {"hear", "听到"}, {"hears", "听到"}, {"heard", "听到"},
+        {"feel", "感到"}, {"feels", "感到"}, {"felt", "感到"},
+        {"see", "看见"}, {"sees", "看见"}, {"saw", "看见"},
+        {"notice", "注意到"}, {"notices", "注意到"},
+        {"sense", "感应到"}, {"senses", "感应到"},
+        {"smell", "闻到"}, {"smells", "闻到"},
+        {"taste", "尝到"}, {"tastes", "尝到"},
+        {"touch", "触碰"}, {"touches", "触碰"},
+        {"learn", "习得"}, {"learns", "习得"}, {"learned", "习得"},
+        {"forget", "遗忘"}, {"forgets", "遗忘"},
+        {"remember", "记起"}, {"remembers", "记起"},
+        {"memorise", "记忆"}, {"memorises", "记忆"}, {"memorising", "记忆"},
+        {"cast", "施放"}, {"casts", "施放"}, {"casting", "施法"},
+        {"chant", "吟诵"}, {"chants", "吟诵"},
+        {"invoke", "祈祷发动"}, {"invokes", "祈祷发动"},
+        {"evoke", "激发"}, {"evokes", "激发"},
+        {"quaff", "饮用"}, {"quaffs", "饮用"},
+        {"drink", "饮用"}, {"drinks", "饮用"},
+        {"read", "阅读"}, {"reads", "阅读"}, {"reading", "阅读"},
+        {"eat", "吞食"}, {"eats", "吞食"},
+        {"devour", "吞噬"}, {"devours", "吞噬"},
+        {"swallow", "吞下"}, {"swallows", "吞下"},
+        {"spit", "吐出"}, {"spits", "吐出"},
+        {"throw", "投掷"}, {"throws", "投掷"},
+        {"fire", "发射"}, {"fires", "发射"},
+        {"shoot", "射击"}, {"shoots", "射击"},
+        {"hurl", "掷出"}, {"hurls", "掷出"},
+        {"block", "格挡"}, {"blocks", "格挡"},
+        {"dodge", "闪避"}, {"dodges", "闪避"},
+        {"evade", "闪避"}, {"evades", "闪避"},
+        {"parry", "招架"}, {"parries", "招架"},
+        {"deflect", "偏折"}, {"deflects", "偏折"},
+        {"reflect", "反弹"}, {"reflects", "反弹"},
+        {"repel", "弹开"}, {"repels", "弹开"},
+        {"resist", "抵抗"}, {"resists", "抵抗"},
+        {"ignore", "无视"}, {"ignores", "无视"},
+        {"absorb", "吸收"}, {"absorbs", "吸收"},
+        {"heal", "治疗"}, {"heals", "治疗"},
+        {"cure", "治愈"}, {"cures", "治愈"},
+        {"recover", "恢复"}, {"recovers", "恢复"},
+        {"die", "倒下"}, {"dies", "倒下"}, {"died", "死亡"},
+        {"perish", "陨落"}, {"perishes", "陨落"},
+        {"collapse", "倒塌"}, {"collapses", "倒塌"},
+        {"wake", "苏醒"}, {"wakes", "苏醒"},
+        {"awaken", "苏醒"}, {"awakens", "苏醒"},
+        {"sleep", "沉睡"}, {"sleeps", "沉睡"},
+        {"pray", "祈祷"}, {"prays", "祈祷"},
+        {"worship", "信仰"}, {"worships", "信仰"},
+        {"sacrifice", "献祭"}, {"sacrifices", "献祭"},
+        {"abandon", "背弃"}, {"abandons", "背弃"},
+        {"desecrate", "亵渎"}, {"desecrates", "亵渎"},
+        {"trigger", "触发"}, {"triggers", "触发"},
+        {"sound", "拉响"}, {"sounds", "拉响"},
+        {"collide", "碰撞"}, {"collides", "碰撞"},
+        {"slam", "猛撞"}, {"slams", "猛撞"},
+        {"crash", "撞击"}, {"crashes", "撞击"},
+        {"push", "推开"}, {"pushes", "推开"},
+        {"pull", "拉拽"}, {"pulls", "拉拽"},
+        {"yank", "猛拽"}, {"yanks", "猛拽"},
+        {"drag", "拖拽"}, {"drags", "拖拽"},
+        {"grab", "抓住"}, {"grabs", "抓住"},
+        {"constrict", "缠绕"}, {"constricts", "缠绕"},
+        {"engulf", "吞没"}, {"engulfs", "吞没"},
+        {"conjure", "唤出"}, {"conjures", "唤出"},
+        {"summon", "召唤"}, {"summons", "召唤"},
+        {"create", "创造"}, {"creates", "创造"},
+        {"forge", "锻造"}, {"forges", "锻造"},
+        {"banish", "放逐"}, {"banishes", "放逐"},
+        {"expel", "驱逐"}, {"expels", "驱逐"},
+        {"dispel", "驱散"}, {"dispels", "驱散"},
+        {"unravel", "解离"}, {"unravels", "解离"},
+        {"curse", "诅咒"}, {"curses", "诅咒"},
+        {"bless", "祝福"}, {"blesses", "祝福"},
+        {"enchant", "附魔"}, {"enchants", "附魔"},
+        {"mutate", "变异"}, {"mutates", "变异"},
+        {"transform", "变形"}, {"transforms", "变形"},
+        {"revert", "恢复原状"}, {"reverts", "恢复原状"},
+        {"meld", "融入"}, {"melds", "融入"},
+        {"unmeld", "解除融合"}, {"unmelds", "解除融合"},
+        {"detect", "侦测"}, {"detects", "侦测"},
+        {"reveal", "显露"}, {"reveals", "显露"},
+        {"protect", "保护"}, {"protects", "保护"},
+        {"kill", "击杀"}, {"kills", "击杀"},
+        {"slay", "斩杀"}, {"slays", "斩杀"},
+        {"destroy", "摧毁"}, {"destroys", "摧毁"},
+        {"increase", "提升"}, {"increases", "提升"}, {"increased", "提升"},
+        {"decrease", "降低"}, {"decreases", "降低"}, {"decreased", "降低"},
+        {"rise", "提升"}, {"rises", "提升"}, {"rose", "提升"},
+        {"gain", "获得"}, {"gains", "获得"}, {"gained", "获得"},
+        {"lose", "失去"}, {"loses", "失去"}, {"lost", "失去"},
+        {"siphon", "吸取"}, {"siphons", "吸取"},
+        {"leech", "汲取"}, {"leeches", "汲取"},
+        {"draw", "汲取"}, {"draws", "汲取"},
+        {"speak", "念出"}, {"speaks", "念出"},
+        {"utter", "念出"}, {"utters", "念出"},
+        {"ignite", "点燃"}, {"ignites", "点燃"},
+        {"burst", "迸发"}, {"bursts", "迸发"},
+        {"leap", "跃出"}, {"leaps", "跃出"},
+        {"spring", "跃出"}, {"springs", "跃出"},
+        {"step", "迈步"}, {"steps", "迈步"},
+        {"crawl", "爬行"}, {"crawls", "爬行"},
+        {"fly", "飞掠"}, {"flies", "飞掠"},
+        {"pass", "穿过"}, {"passes", "穿过"},
+        {"manage", "设法"}, {"manages", "设法"},
+        {"wriggle", "扭动"}, {"wriggles", "扭动"},
+        {"squirm", "蠕动"}, {"squirms", "蠕动"},
+        {"thrash", "挣扎"}, {"thrashes", "挣扎"},
+        {"struggle", "挣扎"}, {"struggles", "挣扎"},
+        {"tremble", "震颤"}, {"trembles", "震颤"},
+        {"crackle", "噼啪作响"}, {"crackles", "噼啪作响"},
+        {"sizzle", "滋滋作响"}, {"sizzles", "滋滋作响"},
+        // Adverbs, directions, durations & qualifiers
+        {"up", "向上"}, {"down", "向下"}, {"upwards", "向上"}, {"downwards", "向下"},
+        {"north", "北方"}, {"south", "南方"}, {"east", "东方"}, {"west", "西方"},
+        {"lightly", "轻微地"}, {"moderately", "中度地"}, {"heavily", "沉重地"},
+        {"severely", "严重地"}, {"completely", "完全"}, {"barely", "差一点"},
+        {"closely", "险些"}, {"narrowly", "险些"}, {"slightly", "微微"},
+        {"partly", "部分"}, {"partially", "部分"}, {"almost", "几乎"},
+        {"nearly", "几乎"}, {"suddenly", "突然"}, {"slowly", "缓缓"},
+        {"quickly", "迅速"}, {"briefly", "短暂"}, {"faintly", "隐约"},
+        {"dimly", "微弱地"}, {"brightly", "耀眼地"}, {"loudly", "大声地"},
+        {"softly", "轻声地"}, {"quietly", "悄然"}, {"violently", "剧烈地"},
+        {"fiercely", "猛烈地"}, {"powerfully", "强力地"}, {"strongly", "强烈地"},
+        {"moment", "片刻"}, {"second", "一瞬"}, {"while", "一会儿"},
+        {"half of", "半个"}, {"a chunk of", "一大块"},
+        {"and shatters,", "并碎裂，"},
+        {"and shatters for extra damage", "并碎裂造成额外伤害"},
+        {"with an invisible shield", "用无形护盾"},
+        {"... and reflects it back!", "……并将其反弹了回去！"},
+        {"... and reflect it back!", "……并将其反弹了回去！"},
+        {"but does no damage", "，但未能造成伤害"},
+        {"but do no damage", "，但未能造成伤害"},
+        {"but does no damage.", "，但未能造成伤害。"},
+        {"but do no damage.", "，但未能造成伤害。"},
+        {"enabled", "开启"}, {"muted", "静音"}, {"disabled", "关闭"},
+    };
+    auto ait = kArgTokens.find(lc);
+    if (ait != kArgTokens.end())
+        return ait->second;
+
+    // 3. Prepositional sub-clauses passed as %s (e.g. " with a +0 war axe", " by the blast")
+    static const pair<const char *, const char *> kPrepClauses[] = {
+        {"with ", "用"}, {"by ", "被"}, {"from ", "从"}, {"into ", "冲入"},
+        {"through ", "穿过"}, {"against ", "撞向"}, {"towards ", "朝向"},
+        {"at ", "向"}, {"in ", "在"}, {"on ", "在"},
+    };
+    for (const auto &pc : kPrepClauses)
+    {
+        const size_t n = strlen(pc.first);
+        if (lc.size() > n && lc.compare(0, n, pc.first) == 0)
+        {
+            string sub = zh_translate_entity_phrase(core.substr(n));
+            if (sub != core.substr(n))
+                return string(pc.second) + sub;
+        }
+    }
+
+    // 4. Delegate full noun/entity phrases (and clean up any partial leftovers)
+    string ent = zh_translate_entity_phrase(arg);
+    if (ent == arg && core.find(' ') != string::npos)
+    {
+        string tr = zh_translate_message(core);
+        if (tr != core)
+            ent = tr;
+    }
+    return ent;
+}
+
+string zh_translate_player_title(const string &title)
+{
+    if (!zh_ui_active() || title.empty())
+        return title;
+
+    string t = title;
+    // Strip leading "the " / "La " / ", " if caller passed player_title(true)
+    if (_starts_with(t, "the ")) t = t.substr(4);
+    else if (_starts_with(t, "The ")) t = t.substr(4);
+    else if (_starts_with(t, "La ")) t = t.substr(3);
+    else if (_starts_with(t, ", ")) t = t.substr(2);
+
+    static const unordered_map<string, string> kTitles = {
+        // Fallback / Adventurer
+        {"Adventurer", "冒险者"},
+        // Fighting
+        {"Trooper", "步兵"}, {"Fighter", "战士"}, {"Warrior", "勇士"}, {"Slayer", "屠戮者"}, {"Conqueror", "征服者"},
+        {"Hell Knight", "地狱骑士"}, {"Death Knight", "死亡骑士"},
+        // Short Blades
+        {"Cutter", "利刃手"}, {"Slicer", "切喉手"}, {"Swashbuckler", "游侠剑客"}, {"Cutthroat", "割喉者"}, {"Politician", "暗刃政客"},
+        {"Blademaster", "剑圣"},
+        // Long Blades
+        {"Slasher", "斩击者"}, {"Carver", "断钢手"}, {"Fencer", "剑士"}, {"Swordmaster", "剑术大师"}, {"Swordfish", "剑鱼武士"},
+        // Axes
+        {"Chopper", "劈斧手"}, {"Cleaver", "裂甲者"}, {"Severer", "断首者"}, {"Executioner", "处刑者"}, {"Axe Maniac", "狂斧魔人"},
+        // Maces & Flails
+        {"Cudgeller", "挥棍手"}, {"Basher", "重击手"}, {"Bludgeoner", "重锤手"}, {"Shatterer", "粉碎者"}, {"Skullcrusher", "碎颅者"},
+        // Polearms
+        {"Poker", "挑枪手"}, {"Spear-Bearer", "持矛者"}, {"Impaler", "穿刺者"}, {"Phalangite", "方阵兵"}, {"Prickly Pangolin", "棘甲穿山甲"},
+        // Staves
+        {"Twirler", "舞棍手"}, {"Cruncher", "震棍手"}, {"Stickfighter", "棍术家"}, {"Pulveriser", "碾骨者"}, {"Chief of Staff", "杖道宗师"},
+        // Slings / Ranged / Crossbows / Throwing
+        {"Vandal", "投石匪"}, {"Slinger", "投石手"}, {"Whirler", "旋石手"}, {"Slingshot", "飞石手"},
+        {"Shooter", "射手"}, {"Skirmisher", "散兵"}, {"Crack Shot", "神枪手"}, {"Master Archer", "神射宗师"},
+        {"Bolt Thrower", "弩箭手"}, {"Quickloader", "速装弩手"}, {"Sharpshooter", "精准射手"}, {"Sniper", "狙击手"},
+        {"Chucker", "掷物手"}, {"Thrower", "投掷手"}, {"Deadly Accurate", "百步穿杨"}, {"Hawkeye", "鹰眼"}, {"Undying Armoury", "不朽军械库"},
+        // Armour & Dodging & Stealth & Shields
+        {"Covered", "披甲者"}, {"Protected", "重甲卫士"}, {"Tortoise", "铁甲龟"}, {"Impregnable", "铜墙铁壁"}, {"Invulnerable", "坚不可摧"},
+        {"Iron Troll", "钢铁巨魔"}, {"Iron Golem", "钢铁魔像"},
+        {"Ducker", "闪身者"}, {"Nimble", "灵巧步者"}, {"Spry", "迅捷游步"}, {"Acrobat", "杂技大师"}, {"Intangible", "虚无幻影"},
+        {"Sneak", "潜行者"}, {"Covert", "隐匿者"}, {"Unseen", "无形之影"}, {"Imperceptible", "销声匿迹"}, {"Ninja", "暗影忍者"},
+        {"Thief of Divinity", "窃神大盗"},
+        {"Miscreant", "恶徒"}, {"Blackguard", "暗袭恶棍"}, {"Backstabber", "背刺者"},
+        {"Shield-Bearer", "持盾者"}, {"Blocker", "格挡卫士"}, {"Peltast", "轻盾战士"}, {"Hoplite", "重装盾兵"},
+        {"Defender", "守护者"}, {"Polterguardian", "幽灵铁卫"},
+        {"Scout", "斥候"}, {"Disarmer", "拆陷手"}, {"Vigilant", "警觉斥候"}, {"Perceptive", "洞察者"}, {"Dungeon Master", "地下城主宰"},
+        // Unarmed / Martial Arts / Felid
+        {"Ruffian", "恶汉"}, {"Grappler", "摔跤手"}, {"Brawler", "格斗家"}, {"Wrestler", "角力王"},
+        {"Insei", "武馆学徒"}, {"Martial Artist", "武术家"}, {"Black Belt", "黑带高手"}, {"Sensei", "武道宗师"}, {"Grand Master", "一代宗师"},
+        {"Scratcher", "利爪挠手"}, {"Gouger", "挖目兽"}, {"Ripper", "撕裂者"}, {"Eviscerator", "开膛手"}, {"Sabretooth", "剑齿猛虎"},
+        {"Pharaoh", "法老王"}, {"Crusher", "粉碎者"}, {"Kraken", "深海克拉肯"}, {"Yokozuna", "横纲"},
+        {"Weightless Champion", "失重拳王"}, {"Herculean", "赫拉克勒斯"},
+        // Magic schools
+        {"Magician", "魔术师"}, {"Thaumaturge", "奇术师"}, {"Eclecticist", "博法学者"}, {"Sorcerer", "大术士"}, {"Archmage", "大法师"},
+        {"Wishgranter", "许愿灵神"}, {"Cogmind", "齿轮智核"}, {"Ascendant", "飞升者"},
+        {"Conjurer", "咒法学徒"}, {"Destroyer", "破坏者"}, {"Devastator", "毁灭者"}, {"Ruinous", "崩毁使者"}, {"Annihilator", "湮灭魔导"},
+        {"Wallbreaker", "破壁者"},
+        {"Vexing", "惑心者"}, {"Jinx", "厄运使"}, {"Bewitcher", "魅惑师"}, {"Maledictor", "诅咒师"}, {"Spellbinder", "缚法大师"},
+        {"Faerie Dragon", "仙灵龙"}, {"Siren", "塞壬魅歌"},
+        {"Charmwright", "附魔匠"}, {"Infuser", "灌能师"}, {"Anointer", "圣膏师"}, {"Gracecrafter", "恩典匠师"}, {"Miracle Worker", "奇迹行者"},
+        {"Caller", "呼唤者"}, {"Summoner", "召唤师"}, {"Convoker", "唤灵使"}, {"Worldbinder", "界域缚者"}, {"Planerender", "裂界宗师"},
+        {"Demonologist", "恶魔学家"}, {"Hellbinder", "地狱契主"},
+        {"Grave Robber", "盗墓贼"}, {"Reanimator", "复生术士"}, {"Necromancer", "死灵法师"}, {"Thanatomancer", "冥死魔导"},
+        {"Necromech", "死灵机甲"}, {"Petite Mort", "微死幻影"}, {"Corpseflower", "尸花妖灵"},
+        {"Grasshopper", "跃迁学徒"}, {"Blinker", "闪现行者"}, {"Portalist", "传送门师"}, {"Teletunneler", "瞬移掘道者"}, {"Spatial Maelstrom", "空间漩涡"},
+        {"Tinkerer", "巧匠"}, {"Fabricator", "构造师"}, {"Mechanist", "机关师"}, {"Siegecrafter", "攻城匠师"}, {"Architect of Ages", "纪元建筑师"},
+        {"Brimstone Smiter", "硫磺重锤"}, {"Titancaster", "泰坦铸师"}, {"Frogwright", "蛙匠"},
+        {"Firebug", "玩火者"}, {"Arsonist", "纵火者"}, {"Scorcher", "炽焰法师"}, {"Pyromancer", "烈焰术士"}, {"Infernalist", "炼狱魔导"},
+        {"Fire Dragon", "炎龙"}, {"Highly Combustible", "易燃木乃伊"}, {"Molten", "熔岩石像"}, {"Smokeless Flame", "无烟真火"}, {"Fire Storm", "烈焰风暴"},
+        {"Chiller", "寒霜学徒"}, {"Frost Mage", "冰霜法师"}, {"Gelid", "极寒使者"}, {"Cryomancer", "寒冰魔导"}, {"Englaciator", "冰河主宰"},
+        {"Ice Dragon", "冰龙"}, {"Marid", "水灵魔神"}, {"Polar Vortex", "极地涡旋"},
+        {"Gusty", "疾风学徒"}, {"Zephyrmancer", "微风术士"}, {"Stormcaller", "唤雷者"}, {"Cloud Mage", "云岚法师"}, {"Meteorologist", "天象主宰"},
+        {"Storm Dragon", "风暴巨龙"}, {"Twister", "龙卷幽灵"},
+        {"Digger", "掘地学徒"}, {"Geomancer", "大地术士"}, {"Earth Mage", "土系法师"}, {"Metallomancer", "金石魔导"}, {"Petrodigitator", "岩塑宗师"},
+        {"Iron Dragon", "铁龙"},
+        {"Apothecary", "药剂师"}, {"Toxicologist", "毒理学家"}, {"Hermetic", "秘术炼金师"}, {"Philosopher", "贤者之石"}, {"Quintessent", "以太炼成师"},
+        {"Swamp Dragon", "沼泽毒龙"},
+        // Invocations / Evocations / Shapeshifting
+        {"Unbeliever", "不信者"}, {"Agnostic", "不可知论者"}, {"Dissident", "异议者"}, {"Heretic", "异端者"}, {"Apostate", "叛教者"},
+        {"God-Hated", "神弃之蛙"},
+        {"Charlatan", "戏法江湖客"}, {"Prestidigitator", "魔具巧手"}, {"Fetichist", "圣物驭使"}, {"Evocator", "激发宗师"}, {"Ex Machina", "机械降神"},
+        {"Changeling", "易形者"}, {"Mimic", "拟态者"}, {"Metamorph", "化形大师"}, {"Skinwalker", "皮行者"},
+        // Special species + god titles
+        {"Royal Mummy", "黄金法老"}, {"Forbidden One", "禁忌牌神"}, {"Blood Saint", "血之圣徒"}, {"Necrodancer", "死灵舞王"},
+        {"Pearl Dragon", "圣珠巨龙"}, {"Rockslime", "岩浆史莱姆"}, {"Black Lotus", "黑莲花"}, {"Nightshade", "暗影龙葵"},
+        {"Rolling Thunder", "滚雷战车"}, {"Holy Roller", "圣光滚轮"}, {"Cobgoblin", "玉米机灵"}, {"Laughing Skull", "狂笑骷髅"},
+        {"Danse Macabre", "骷髅之舞"}, {"Abyssopelagic", "深渊海怪"}, {"Leviathan", "利维坦"},
+        // Conduct titles
+        {"Flawless", "无瑕圣者"}, {"True Ascetic", "真苦行僧"}, {"Incurious", "无畏灵猫"}, {"Ruthless", "冷酷速通者"},
+        {"Miser", "铁公鸡"}, {"Chaos Fanatic", "混沌狂信者"}, {"Keeper of the Flame", "余烬守护者"}, {"Pinnacle of Evolution", "进化巅峰"},
+        {"Who Hides the Stars", "遮星之人"},
+    };
+
+    auto it = kTitles.find(t);
+    if (it != kTitles.end())
+        return it->second;
+
+    // Dynamic compound titles from skill_titles[] templates:
+    if (_ends_with(t, " Blade"))
+        return zh_translate_entity_phrase(t.substr(0, t.size() - 6)) + "之刃";
+    if (_ends_with(t, " Porcupine"))
+        return zh_translate_entity_phrase(t.substr(0, t.size() - 10)) + "棘矛手";
+    if (_ends_with(t, " Catapult"))
+        return zh_translate_entity_phrase(t.substr(0, t.size() - 9)) + "投石机";
+    if (_ends_with(t, " Arbalest"))
+        return zh_translate_entity_phrase(t.substr(0, t.size() - 9)) + "重弩手";
+    if (_ends_with(t, " Ballista"))
+        return zh_translate_entity_phrase(t.substr(0, t.size() - 9)) + "弩炮手";
+    if (_ends_with(t, " Barricade"))
+        return zh_translate_entity_phrase(t.substr(0, t.size() - 10)) + "壁垒";
+    if (_starts_with(t, "Marks"))
+        return "神射手";
+    if (_starts_with(t, "Merry "))
+        return "绿林神射";
+    if (_starts_with(t, "Placeless "))
+        return "无定行者";
+    if (_starts_with(t, "Shapeless "))
+        return "无形化生";
+    if (_ends_with(t, " of Death"))
+        return "死神化身";
+    if (_ends_with(t, "weight Champion"))
+        return "拳击冠军";
+    if (_starts_with(t, "Plane "))
+        return "位面行者";
+
+    // Fallback to entity / ui_exact lookup (covers god titles too)
+    string hit;
+    if (zh_ext_lookup_exact(t, hit))
+        return hit;
+    hit = zh_translate_entity_phrase(t);
+    if (hit != t)
+        return hit;
+    return zh_translate_text(t);
+}
+
 template <typename T>
 static void _zh_fmt_num(vector<string> &vals, const string &subfmt,
                         bool has_dyn_w, int dyn_w, bool has_dyn_p, int dyn_p, T val)
@@ -2945,6 +3796,10 @@ static void _zh_fmt_num(vector<string> &vals, const string &subfmt,
 bool zh_try_vformat_message(const char *format, va_list argp, string &out_zh)
 {
     if (!zh_ui_active() || !format || !*format)
+        return false;
+
+    // Route "Found %s %s." & "There is %s here." through zh_translate_message's rich Chinese measure-word handler.
+    if (strcmp(format, "Found %s %s.") == 0 || strcmp(format, "There is %s here.") == 0)
         return false;
 
     const auto &ds = zh_dicts();
@@ -3005,7 +3860,7 @@ bool zh_try_vformat_message(const char *format, va_list argp, string &out_zh)
         case 's': {
             const char *sv = va_arg(argp, const char *);
             string s = sv ? sv : "";
-            vals.push_back(zh_translate_entity_phrase(s));
+            vals.push_back(zh_translate_vformat_arg(s));
             break;
         }
         case 'c': {
@@ -3049,6 +3904,7 @@ bool zh_try_vformat_message(const char *format, va_list argp, string &out_zh)
     }
 
     out_zh = zh_substitute_numbered(zh_tmpl, vals);
+    _cleanup_zh_residuals(out_zh);
     zh_audit_check_leak("vformat", out_zh);
     return true;
 }
@@ -3103,7 +3959,50 @@ string zh_translate_yesno_prompt(const string &prompt)
     if (it != ds.yesno_map.end())
         return it->second;
     string out;
+    if (zh_ext_lookup_exact(trimmed, out))
+        return out;
     if (zh_ext_match_pattern(trimmed, out))
+    {
+        if (!_has_translatable_ascii(out))
+            return out;
+    }
+
+    // Multi-sentence prompt splitter (e.g. "Are you sure you want to leave the Dungeon? This will make you lose the game!")
+    // Translates each sentence cleanly so trailing warning clauses NEVER remain in English!
+    vector<string> sentences;
+    size_t start = 0;
+    for (size_t i = 0; i + 1 < trimmed.size(); ++i)
+    {
+        if ((trimmed[i] == '.' || trimmed[i] == '?' || trimmed[i] == '!')
+            && trimmed[i + 1] == ' ')
+        {
+            sentences.push_back(trimmed.substr(start, i - start + 1));
+            start = i + 2;
+            while (start < trimmed.size() && trimmed[start] == ' ')
+                ++start;
+            i = start > 0 ? start - 1 : 0;
+        }
+    }
+    if (!sentences.empty())
+    {
+        if (start < trimmed.size())
+            sentences.push_back(trimmed.substr(start));
+        string combined;
+        for (const string &sent : sentences)
+        {
+            string tr;
+            auto yit = ds.yesno_map.find(sent);
+            if (yit != ds.yesno_map.end())
+                tr = yit->second;
+            else if (!zh_ext_lookup_exact(sent, tr) && !zh_ext_match_pattern(sent, tr))
+                tr = zh_translate_message(sent);
+            combined += tr;
+        }
+        _cleanup_zh_residuals(combined);
+        return combined;
+    }
+
+    if (!out.empty())
         return out;
     return zh_translate_message(trimmed);
 }

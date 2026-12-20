@@ -15,7 +15,7 @@
 #include "unicode.h"
 #include "mpr.h"
 
-#ifndef CRAWL_HAVE_STRLCPY
+#if !defined(CRAWL_HAVE_STRLCPY) && !defined(__ANDROID__)
 size_t strlcpy(char *dst, const char *src, size_t n)
 {
     if (!n)

@@ -27,6 +27,7 @@ public:
 
     virtual void render() = 0;
     virtual void clear() = 0;
+    virtual void mark_dirty() {}
 
     virtual int grid_width_to_pixels(int x) const;
     virtual int grid_height_to_pixels(int y) const;
@@ -89,6 +90,7 @@ class TileRegion : public Region
 public:
     TileRegion(const TileRegionInit &init);
     ~TileRegion();
+    void mark_dirty() override { m_dirty = true; }
 
 protected:
     ImageManager *m_image;

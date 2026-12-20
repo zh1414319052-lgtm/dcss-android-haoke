@@ -25,6 +25,13 @@ bool zh_try_vformat_message(const char *format, va_list argp, std::string &out_z
 // cleanly handling English articles (the/a/an/your), enchantments (+N), quantities and possessives.
 std::string zh_translate_entity_phrase(const std::string &phrase);
 
+// Translates an arbitrary printf %s argument (verbs, auxiliaries, inflection suffixes,
+// adverbs, prepositional sub-clauses, or entity phrases) so vformat templates never leak English.
+std::string zh_translate_vformat_arg(const std::string &arg);
+
+// Translates DCSS player skill/conduct/god titles (e.g. "Shield-Bearer" -> "持盾者").
+std::string zh_translate_player_title(const std::string &title);
+
 // Translates simple_monster_message(mons, event) when in Chinese mode.
 std::string zh_format_monster_event(const std::string &mon_name, bool possessive, const char *event);
 

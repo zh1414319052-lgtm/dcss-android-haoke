@@ -28,6 +28,9 @@
 #include "dactions.h"
 #include "directn.h"
 #include "delay.h"
+#ifdef USE_TILE_LOCAL
+#include "dgn-iso25d.h"
+#endif
 #include "dgn-overview.h"
 #include "english.h"
 #include "env.h"
@@ -1246,15 +1249,37 @@ command_type travel()
         }
         else if (you.running.is_explore() && Options.explore_delay > -1)
         {
+#ifdef USE_TILE_LOCAL
+            if (dgn_iso_is_active())
+                haoke_3d_animate_travel_step(true);
+            else
+            {
+                if (tiles.need_redraw(Options.tile_runrest_rate))
+                    tiles.redraw();
+                if (Options.explore_delay > 0)
+                    delay(Options.explore_delay);
+            }
+#else
 #ifdef USE_TILE
             if (tiles.need_redraw(Options.tile_runrest_rate))
                 tiles.redraw();
 #endif
             if (Options.explore_delay > 0)
                 delay(Options.explore_delay);
+#endif
         }
-        else if (Options.travel_delay > 0)
-            delay(Options.travel_delay);
+        else
+        {
+#ifdef USE_TILE_LOCAL
+            if (dgn_iso_is_active())
+                haoke_3d_animate_travel_step(false);
+            else if (Options.travel_delay > 0)
+                delay(Options.travel_delay);
+#else
+            if (Options.travel_delay > 0)
+                delay(Options.travel_delay);
+#endif
+        }
     }
 
     if (!you.running)

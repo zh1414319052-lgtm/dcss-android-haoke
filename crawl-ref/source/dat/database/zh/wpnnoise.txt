@@ -777,7 +777,7 @@ w:1
 
 @The_weapon@说道：“他们非得从你冰冷僵硬的死人手里把我撬走不可。”
 
-@The_weapon@哀嚎道：“以{{ if you.god() == "No God" then return "my blade"
+@The_weapon@哀嚎道：“以{{ if you.god() == "No God" then return "吾之锋刃"
 else return "@player_god@"; end }}的名义，你可真是个[懦夫|卑鄙小人|胆小鬼|软蛋|怂包|窝囊废]。”
 
 @The_weapon@疑惑道：“到底谁更无能啊——是你，还是对面那帮家伙？”

@@ -6,6 +6,7 @@
 #include "AppHdr.h"
 
 #include "newgame.h"
+#include "zh-ui.h"
 
 #include "cio.h"
 #include "command.h"
@@ -37,6 +38,9 @@
 #include "tilereg-crt.h"
 #include "tilepick-p.h"
 #include "tilefont.h"
+#ifdef USE_TILE_LOCAL
+#include "tilesdl.h"
+#endif
 #include "rltiles/tiledef-main.h"
 #include "rltiles/tiledef-feat.h"
 #endif
@@ -533,12 +537,13 @@ static void _choose_char(newgame_def& ng, newgame_def& choice,
 static void _add_menu_sub_item(shared_ptr<OuterMenu>& menu, int x, int y, const string& text, const string& description, char letter, int id)
 {
     auto tmp = make_shared<Text>();
-    tmp->set_text(formatted_string(text, BROWN));
-    tmp->set_margin_for_sdl(4,8);
+    tmp->set_text(formatted_string(text, YELLOW));
+    tmp->set_margin_for_sdl(8, 12);
     tmp->set_margin_for_crt(0, 2, 0, 0);
 
     auto btn = make_shared<MenuButton>();
     btn->set_child(std::move(tmp));
+    btn->card_style = MenuButton::CardStyle::SubtlePill;
     btn->id = id;
     btn->description = description;
     btn->hotkey = letter;
@@ -579,45 +584,100 @@ static void _choose_name(newgame_def& ng, newgame_def& choice)
     bool cancel = false;
 
     string specs = chop_string(species::name(ng.species), 79, false);
+    const string sp_disp = zh_ui_active() ? zh_translate_text(specs) : specs;
+    const string job_disp = zh_ui_active() ? zh_translate_text(get_job_name(ng.job)) : string(get_job_name(ng.job));
 
+    auto vbox = make_shared<Box>(Box::VERT);
+    vbox->set_cross_alignment(Widget::Align::STRETCH);
+
+#ifdef USE_TILE_LOCAL
+    // Step indicator header
+    formatted_string step_hdr;
+    if (zh_ui_active())
+    {
+        step_hdr.textcolour(DARKGREY);
+        step_hdr.cprintf("① 选择种族  ›  ② 选择职业  ›  ");
+        step_hdr.textcolour(YELLOW);
+        step_hdr.cprintf("③ 命名启程");
+    }
+    else
+    {
+        step_hdr.textcolour(DARKGREY);
+        step_hdr.cprintf("1. Species  >  2. Background  >  ");
+        step_hdr.textcolour(YELLOW);
+        step_hdr.cprintf("3. Name & Begin");
+    }
+    auto step_lbl = make_shared<Text>(step_hdr);
+    step_lbl->set_font(tiles.get_title_font());
+    step_lbl->set_margin_for_sdl(0, 0, 12, 4);
+    vbox->add_child(std::move(step_lbl));
+
+    // Hero Showcase Glass Card (large 72x72 Style A portrait + crisp title)
+    auto title_hbox = make_shared<Box>(Widget::HORZ);
+    title_hbox->set_cross_alignment(Widget::Align::CENTER);
+    dolls_data doll;
+    fill_doll_for_newgame(doll, ng);
+    auto tile = make_shared<ui::PlayerDoll>(doll);
+    tile->set_display_size(72);
+    tile->set_margin_for_sdl(0, 16, 0, 4);
+    title_hbox->add_child(std::move(tile));
+
+    auto hero_col = make_shared<Box>(Box::VERT);
+    hero_col->set_cross_alignment(Widget::Align::START);
+    formatted_string hero_kicker;
+    hero_kicker.textcolour(BROWN);
+    hero_kicker.cprintf("%s", zh_ui_active() ? "即将踏入地牢的冒险者" : "Ready to Descend");
+    hero_col->add_child(make_shared<Text>(hero_kicker));
+
+    formatted_string hero_title;
+    hero_title.textcolour(YELLOW);
+    hero_title.cprintf("%s · %s", sp_disp.c_str(), job_disp.c_str());
+    auto hero_title_txt = make_shared<Text>(hero_title);
+    hero_title_txt->set_font(tiles.get_title_font());
+    hero_title_txt->set_margin_for_sdl(6, 0, 0, 0);
+    hero_col->add_child(std::move(hero_title_txt));
+    title_hbox->add_child(std::move(hero_col));
+
+    auto hero_card = make_shared<GlassPanel>(std::move(title_hbox), 16, 14, true, 12.0f);
+    hero_card->set_margin_for_sdl(0, 0, 14, 0);
+    vbox->add_child(std::move(hero_card));
+
+    auto prompt_ui = make_shared<Text>();
+    prompt_ui->set_wrap_text(true);
+    auto prompt_card = make_shared<GlassPanel>(prompt_ui, 14, 12, false, 10.0f);
+    prompt_card->set_margin_for_sdl(0, 0, 16, 0);
+    vbox->add_child(std::move(prompt_card));
+#else
     formatted_string title;
     title.cprintf("You are a%s %s %s.",
             (is_vowel(specs[0])) ? "n" : "", specs.c_str(),
             get_job_name(ng.job));
-
     auto title_hbox = make_shared<Box>(Widget::HORZ);
-#ifdef USE_TILE
-    dolls_data doll;
-    fill_doll_for_newgame(doll, ng);
-#ifdef USE_TILE_LOCAL
-    auto tile = make_shared<ui::PlayerDoll>(doll);
-    tile->set_margin_for_sdl(0, 10, 0, 0);
-    title_hbox->add_child(std::move(tile));
-#endif
-#endif
     title_hbox->add_child(make_shared<Text>(title));
     title_hbox->set_cross_alignment(Widget::CENTER);
-    title_hbox->set_margin_for_sdl(0, 0, 20, 0);
     title_hbox->set_margin_for_crt(0, 0, 1, 0);
-
-    auto vbox = make_shared<Box>(Box::VERT);
     vbox->add_child(std::move(title_hbox));
     auto prompt_ui = make_shared<Text>();
     vbox->add_child(prompt_ui);
+#endif
 
     auto sub_items = make_shared<OuterMenu>(false, 3, 1);
     vbox->add_child(sub_items);
 
     _add_menu_sub_item(sub_items, 0, 0,
-            "Esc - Quit", "", CK_ESCAPE, CK_ESCAPE);
+            zh_ui_active() ? "返回重选" : "Esc - Quit", "", CK_ESCAPE, CK_ESCAPE);
     _add_menu_sub_item(sub_items, 1, 0,
-            "* - Random name", "", '*', '*');
+            zh_ui_active() ? "随机起名" : "* - Random name", "", '*', '*');
 
     auto ok_switcher = make_shared<Switcher>();
     ok_switcher->align_y = Widget::STRETCH;
     {
         auto tmp = make_shared<Text>();
-        tmp->set_text(formatted_string("Enter - Begin!", BROWN));
+        tmp->set_text(formatted_string(
+            zh_ui_active() ? "★ 确认启程" : "Enter - Begin!", WHITE));
+#ifdef USE_TILE_LOCAL
+        tmp->set_font(tiles.get_title_font());
+#endif
 
         auto btn = make_shared<MenuButton>();
         btn->on_activate_event([&](const ActivateEvent&) {
@@ -635,16 +695,17 @@ static void _choose_name(newgame_def& ng, newgame_def& choice)
             }
             return true;
         });
-        tmp->set_margin_for_sdl(4,8);
+        tmp->set_margin_for_sdl(10, 14);
         tmp->set_margin_for_crt(0, 2, 0, 0);
         btn->set_child(std::move(tmp));
+        btn->card_style = MenuButton::CardStyle::PrimaryGold;
         btn->id = CK_ENTER;
         btn->description = "";
         btn->hotkey = CK_ENTER;
         btn->highlight_colour = STARTUP_HIGHLIGHT_CONTROL;
 
         auto err = make_shared<Text>(
-                formatted_string("That's a silly name!", LIGHTRED));
+                formatted_string(zh_ui_active() ? "名称无效，请重新输入" : "That's a silly name!", LIGHTRED));
         err->set_margin_for_sdl(0, 0, 0, 10);
         auto box = make_shared<Box>(Box::HORZ);
         box->set_cross_alignment(Widget::CENTER);
@@ -656,6 +717,7 @@ static void _choose_name(newgame_def& ng, newgame_def& choice)
     }
 
     auto popup = make_shared<ui::Popup>(std::move(vbox));
+    popup->set_expand_width(true);
 
     sub_items->on_activate_event([&](const ActivateEvent& event) {
         const auto button = static_pointer_cast<MenuButton>(event.target());
@@ -703,13 +765,38 @@ static void _choose_name(newgame_def& ng, newgame_def& choice)
     while (!done && !crawl_state.seen_hups)
     {
         formatted_string prompt;
-        prompt.textcolour(CYAN);
-        prompt.cprintf("What is your name today? ");
-        prompt.textcolour(LIGHTGREY);
-        prompt.cprintf("%s\n", buf);
-        prompt.textcolour(LIGHTRED);
-        if (overwrite_prompt)
-            prompt.cprintf("You have an existing game under this name; really overwrite? [Y/n]");
+        if (zh_ui_active())
+        {
+            prompt.textcolour(BROWN);
+            prompt.cprintf("冒险者名称：");
+            if (buf[0])
+            {
+                prompt.textcolour(WHITE);
+                prompt.cprintf("%s", buf);
+            }
+            else
+            {
+                prompt.textcolour(DARKGREY);
+                prompt.cprintf("（留空点击「确认启程」将自动随机起名）");
+            }
+            if (overwrite_prompt)
+            {
+                prompt.textcolour(LIGHTRED);
+                prompt.cprintf("\n该名称已有存档，确认覆盖吗？按 [Y] 覆盖 / 其他键取消");
+            }
+        }
+        else
+        {
+            prompt.textcolour(BROWN);
+            prompt.cprintf("Adventurer Name: ");
+            prompt.textcolour(WHITE);
+            prompt.cprintf("%s", buf[0] ? buf : "(auto-random if blank)");
+            if (overwrite_prompt)
+            {
+                prompt.textcolour(LIGHTRED);
+                prompt.cprintf("\nYou have an existing game under this name; really overwrite? [Y/n]");
+            }
+        }
         prompt_ui->set_text(prompt);
 
         ui::pump_events();
@@ -1173,20 +1260,87 @@ public:
         add_internal_child(m_vbox);
         m_vbox->set_cross_alignment(Widget::Align::STRETCH);
 
+#ifdef USE_TILE_LOCAL
+        // Clean Style A step header banner (zero Chinglish!)
+        auto hdr_box = make_shared<Box>(Box::VERT);
+        hdr_box->set_cross_alignment(Widget::Align::START);
+        if (zh_ui_active())
+        {
+            if (m_choice_type == C_SPECIES)
+            {
+                welcome.textcolour(YELLOW);
+                welcome.cprintf("① 选择种族");
+                welcome.textcolour(DARKGREY);
+                welcome.cprintf("  ›  ② 选择职业  ›  ③ 命名启程");
+            }
+            else
+            {
+                welcome.textcolour(DARKGREY);
+                if (m_ng.species != SP_UNKNOWN)
+                {
+                    const string sp_zh = zh_translate_text(species::name(m_ng.species));
+                    welcome.cprintf("① %s  ›  ", sp_zh.c_str());
+                }
+                else
+                    welcome.cprintf("① 选择种族  ›  ");
+                welcome.textcolour(YELLOW);
+                welcome.cprintf("② 选择职业背景");
+                welcome.textcolour(DARKGREY);
+                welcome.cprintf("  ›  ③ 命名启程");
+            }
+            auto welcome_txt = make_shared<Text>(welcome);
+            welcome_txt->set_font(tiles.get_title_font());
+            hdr_box->add_child(std::move(welcome_txt));
+            formatted_string sub_hint;
+            sub_hint.textcolour(BROWN);
+            sub_hint.cprintf("%s", m_choice_type == C_JOB
+                ? "暗金高亮职业与当前种族高度契合，点击卡片即可选定"
+                : "点击下方种族卡片即可选定，可上下滑动查看全部种族");
+            auto hint_txt = make_shared<Text>(sub_hint);
+            hint_txt->set_margin_for_sdl(4, 0, 0, 0);
+            hdr_box->add_child(std::move(hint_txt));
+        }
+        else
+        {
+            welcome.textcolour(BROWN);
+            welcome.cprintf("%s", _welcome(m_ng).c_str());
+            welcome.textcolour(YELLOW);
+            welcome.cprintf(m_choice_type == C_JOB
+                ? " Choose your background" : " Choose your species");
+            auto welcome_txt = make_shared<Text>(welcome);
+            welcome_txt->set_font(tiles.get_title_font());
+            hdr_box->add_child(std::move(welcome_txt));
+        }
+        auto hdr_card = make_shared<GlassPanel>(std::move(hdr_box), 14, 10, true, 12.0f);
+        hdr_card->set_margin_for_sdl(0, 0, 10, 0);
+        m_vbox->add_child(std::move(hdr_card));
+#else
         welcome.textcolour(BROWN);
         welcome.cprintf("%s", _welcome(m_ng).c_str());
         welcome.textcolour(YELLOW);
         welcome.cprintf(" Please select your ");
         welcome.cprintf(m_choice_type == C_JOB ? "background." : "species.");
         m_vbox->add_child(make_shared<Text>(welcome));
+#endif
 
         descriptions = make_shared<Switcher>();
 
+#ifdef USE_TILE_LOCAL
+# ifdef __ANDROID__
+        m_grid_cols = 2;
+        m_main_items = make_shared<OuterMenu>(true, 2, 28);
+# else
+        m_grid_cols = 3;
+        m_main_items = make_shared<OuterMenu>(true, 3, 22);
+# endif
+#else
+        m_grid_cols = 3;
         m_main_items = make_shared<OuterMenu>(true, 3, 20);
+#endif
         m_main_items->menu_id = m_choice_type == C_JOB ?
             "background-main" : "species-main";
         m_main_items->set_margin_for_crt(1, 0);
-        m_main_items->set_margin_for_sdl(15, 0);
+        m_main_items->set_margin_for_sdl(4, 0, 10, 0);
         m_main_items->descriptions = descriptions;
         m_vbox->add_child(m_main_items);
 
@@ -1196,17 +1350,23 @@ public:
 #endif
 
         descriptions->set_margin_for_crt(1, 0);
-        descriptions->set_margin_for_sdl(0, 0, 15, 0);
         descriptions->current() = -1;
         descriptions->shrink_h = true;
+#ifdef USE_TILE_LOCAL
+        auto desc_card = make_shared<GlassPanel>(descriptions, 12, 9, false, 10.0f);
+        desc_card->set_margin_for_sdl(0, 0, 10, 0);
+        m_vbox->add_child(std::move(desc_card));
+#else
+        descriptions->set_margin_for_sdl(0, 0, 15, 0);
         m_vbox->add_child(descriptions);
+#endif
 
         if (m_choice_type == C_JOB)
             _construct_backgrounds_menu(m_ng, m_defaults, this);
         else
             _construct_species_menu(m_ng, m_defaults, this);
 
-        m_sub_items = make_shared<OuterMenu>(false, 2, 4);
+        m_sub_items = make_shared<OuterMenu>(false, 2, 3);
         m_sub_items->menu_id = m_choice_type == C_JOB ?
             "background-sub" : "species-sub";
         m_sub_items->descriptions = descriptions;
@@ -1284,7 +1444,12 @@ protected:
         hbox->set_main_alignment(Widget::Align::STRETCH);
         auto tile = make_shared<Image>();
         tile->set_tile(item_tile);
-        tile->set_margin_for_sdl(0, 6, 0, 0);
+#ifdef __ANDROID__
+        tile->set_display_size(56);
+#else
+        tile->set_display_size(64);
+#endif
+        tile->set_margin_for_sdl(0, 12, 0, 0);
         tile->flex_grow = 0;
         hbox->add_child(std::move(tile));
         hbox->add_child(label);
@@ -1296,13 +1461,13 @@ protected:
 
         if (item_status == ITEM_STATUS_UNKNOWN)
         {
-            fg = LIGHTGRAY;
+            fg = WHITE;
             hl = STARTUP_HIGHLIGHT_NORMAL;
         }
         else if (item_status == ITEM_STATUS_RESTRICTED)
         {
 #ifdef USE_TILE_LOCAL
-            fg = LIGHTGRAY;
+            fg = DARKGRAY;
 #else
             fg = DARKGRAY;
 #endif
@@ -1310,23 +1475,30 @@ protected:
         }
         else
         {
-            fg = WHITE;
+            fg = YELLOW;
             hl = STARTUP_HIGHLIGHT_GOOD;
         }
 
+#ifdef USE_TILE_LOCAL
+        const string disp_name = zh_ui_active() ? zh_translate_text(item_name) : item_name;
+        label->set_text(formatted_string(disp_name, fg));
+        label->set_ellipsize(true);
+#else
         string text;
         text += letter;
         text += " - ";
         text += item_name;
         label->set_text(formatted_string(text, fg));
+#endif
 
         string desc = unwrap_desc(getGameStartDescription(item_name));
         trim_string(desc);
 
         auto btn = make_shared<MenuButton>();
 #ifdef USE_TILE
-        hbox->set_margin_for_sdl(2, 10, 2, 2);
+        hbox->set_margin_for_sdl(7, 10, 7, 8);
         btn->set_child(std::move(hbox));
+        btn->card_style = MenuButton::CardStyle::Standard;
 #else
         btn->set_child(std::move(label));
 #endif
@@ -1336,17 +1508,52 @@ protected:
         btn->highlight_colour = hl;
         btn->set_margin_for_crt(0, 1, 0, 0);
 
+#ifdef USE_TILE_LOCAL
+        if (m_cur_col >= m_grid_cols)
+        {
+            m_cur_col = 0;
+            ++m_cur_row;
+        }
+        const coord_def placed(m_cur_col, m_cur_row);
+        ++m_cur_col;
+        m_main_items->add_button(btn, placed.x, placed.y);
+        if (is_active_item || !m_first_btn_placed)
+        {
+            m_first_btn_placed = true;
+            m_main_items->set_initial_focus(btn.get());
+        }
+        UNUSED(position);
+#else
         m_main_items->add_button(btn, position.x, position.y);
 
         if (is_active_item || position == coord_def(0, 1))
             m_main_items->set_initial_focus(btn.get());
+#endif
     }
 
     void _add_group_title(const char* name, coord_def position)
     {
+#ifdef USE_TILE_LOCAL
+        if (m_cur_col > 0)
+        {
+            m_cur_col = 0;
+            ++m_cur_row;
+        }
+        const string grp_disp = zh_ui_active()
+            ? ("◆ " + zh_translate_text(name))
+            : (string("◆ ") + name);
+        auto text = make_shared<Text>(formatted_string(grp_disp, YELLOW));
+        text->set_font(tiles.get_title_font());
+        text->set_margin_for_sdl(m_cur_row == 0 ? 2 : 10, 0, 4, 6);
+        m_main_items->add_label(std::move(text), 0, m_cur_row);
+        ++m_cur_row;
+        m_cur_col = 0;
+        UNUSED(position);
+#else
         auto text = make_shared<Text>(formatted_string(name, LIGHTBLUE));
         text->set_margin_for_sdl(7, 0, 7, 32+2+6);
         m_main_items->add_label(std::move(text), position.x, position.y);
+#endif
     }
 
     void _add_choice_menu_option(int x, int y, const string& text, char letter,
@@ -1364,11 +1571,6 @@ protected:
 
         string text, desc;
 
-        if (choice_type == C_SPECIES)
-            text = "+ - Recommended species";
-        else
-            text = "+ - Recommended background";
-
         int id;
         // If the player has species chosen, use VIABLE, otherwise use RANDOM
         if ((choice_type == C_SPECIES && ng.job != JOB_UNKNOWN)
@@ -1378,53 +1580,84 @@ protected:
         }
         else
             id = M_RANDOM;
-        desc = "Picks a random recommended " + other_choice_name + " based on your current " + choice_name + " choice.";
 
-        _add_choice_menu_option(0, 0,
-                text, '+', id, desc);
-
-        _add_choice_menu_option(0, 1,
-                "# - Recommended character", '#', M_VIABLE_CHAR,
-                "Shuffles through random recommended character combinations "
-                "until you accept one.");
-
-        _add_choice_menu_option(0, 2,
-                "% - List aptitudes", '%', M_APTITUDES,
-                "Lists the numerical skill train aptitudes for all races.");
-
-        _add_choice_menu_option(0, 3,
-                "? - Help", '?', M_HELP,
-                "Opens the help screen.");
-
-        _add_choice_menu_option(1, 0,
-                "    * - Random " + choice_name, '*', M_RANDOM,
-                "Picks a random " + choice_name + ".");
-
-        _add_choice_menu_option(1, 1,
-                "    ! - Random character", '!', M_RANDOM_CHAR,
-                "Shuffles through random character combinations "
-                "until you accept one.");
-
-        if ((choice_type == C_JOB && ng.species != SP_UNKNOWN)
-            || (choice_type == C_SPECIES && ng.job != JOB_UNKNOWN))
+        if (zh_ui_active())
         {
-            text = "Space - Change " + other_choice_name;
-            desc = "Lets you change your " + other_choice_name + " choice.";
+            _add_choice_menu_option(0, 0,
+                choice_type == C_SPECIES ? "★ 推荐种族" : "★ 推荐职业",
+                '+', id,
+                choice_type == C_SPECIES ? "随机挑选一个适合新手或当前搭配的种族。" : "随机挑选一个与当前种族契合的推荐职业。");
+
+            _add_choice_menu_option(1, 0,
+                choice_type == C_SPECIES ? "随机种族" : "随机职业",
+                '*', M_RANDOM,
+                choice_type == C_SPECIES ? "从全部可用种族中随机抽取一个。" : "从全部可用职业中随机抽取一个。");
+
+            _add_choice_menu_option(0, 1,
+                "★ 推荐组合开局", '#', M_VIABLE_CHAR,
+                "一键随机生成一组实力均衡的推荐种族+职业组合。");
+
+            const bool has_other = (choice_type == C_JOB && ng.species != SP_UNKNOWN)
+                                || (choice_type == C_SPECIES && ng.job != JOB_UNKNOWN);
+            _add_choice_menu_option(1, 1,
+                has_other
+                    ? (choice_type == C_JOB ? "⇄ 改选种族" : "⇄ 改选职业")
+                    : (choice_type == C_JOB ? "⇄ 先选种族" : "⇄ 先选职业"),
+                ' ', M_ABORT,
+                "切换为先挑选种族或先挑选职业背景。");
+
+            _add_choice_menu_option(0, 2,
+                "查看种族资质", '%', M_APTITUDES,
+                "查看各种族的武器、魔法与防具修炼资质数值表。");
+
+            if (_char_defined(defaults))
+            {
+                string def_zh;
+                if (defaults.species != SP_UNKNOWN && defaults.species < NUM_SPECIES)
+                    def_zh += zh_translate_text(species::name(defaults.species));
+                if (defaults.job != JOB_UNKNOWN && defaults.job < NUM_JOBS)
+                {
+                    if (!def_zh.empty()) def_zh += " ";
+                    def_zh += zh_translate_text(get_job_name(defaults.job));
+                }
+                if (def_zh.empty())
+                    def_zh = zh_translate_text(newgame_char_description(defaults));
+                _add_choice_menu_option(1, 2,
+                    "沿用上次：" + def_zh,
+                    '\t', M_DEFAULT_CHOICE,
+                    "直接沿用上一局使用的种族与职业组合。");
+            }
+            else
+            {
+                _add_choice_menu_option(1, 2,
+                    "随机角色开局", '!', M_RANDOM_CHAR,
+                    "完全随机组合一个种族与职业直接开始冒险。");
+            }
         }
         else
         {
-            text = "Space - Pick " + other_choice_name + " first";
-            desc = "Lets you pick your " + other_choice_name + " first.";
-        }
-        _add_choice_menu_option(1, 2,
-                text, ' ', M_ABORT, desc);
-
-        if (_char_defined(defaults))
-        {
-            _add_choice_menu_option(1, 3,
-                    "  Tab - " + newgame_char_description(defaults), '\t',
-                    M_DEFAULT_CHOICE,
-                    "Play a new game with your previous choice.");
+            text = (choice_type == C_SPECIES) ? "+ - Recommended species" : "+ - Recommended background";
+            desc = "Picks a random recommended " + other_choice_name + " based on your current " + choice_name + " choice.";
+            _add_choice_menu_option(0, 0, text, '+', id, desc);
+            _add_choice_menu_option(1, 0, "* - Random " + choice_name, '*', M_RANDOM,
+                                    "Picks a random " + choice_name + ".");
+            _add_choice_menu_option(0, 1, "# - Recommended character", '#', M_VIABLE_CHAR,
+                                    "Shuffles through random recommended character combinations until you accept one.");
+            if ((choice_type == C_JOB && ng.species != SP_UNKNOWN)
+                || (choice_type == C_SPECIES && ng.job != JOB_UNKNOWN))
+                text = "Space - Change " + other_choice_name;
+            else
+                text = "Space - Pick " + other_choice_name + " first";
+            _add_choice_menu_option(1, 1, text, ' ', M_ABORT,
+                                    "Lets you change your " + other_choice_name + " choice.");
+            _add_choice_menu_option(0, 2, "% - List aptitudes", '%', M_APTITUDES,
+                                    "Lists the numerical skill train aptitudes for all races.");
+            if (_char_defined(defaults))
+                _add_choice_menu_option(1, 2, "Tab - " + newgame_char_description(defaults),
+                                        '\t', M_DEFAULT_CHOICE, "Play a new game with your previous choice.");
+            else
+                _add_choice_menu_option(1, 2, "! - Random character", '!', M_RANDOM_CHAR,
+                                        "Completely random character.");
         }
     }
 
@@ -1434,6 +1667,10 @@ private:
     newgame_def& m_ng;
     newgame_def& m_ng_choice;
     const newgame_def& m_defaults;
+    int m_grid_cols = 3;
+    int m_cur_row = 0;
+    int m_cur_col = 0;
+    bool m_first_btn_placed = false;
 
     shared_ptr<Box> m_vbox;
     shared_ptr<OuterMenu> m_main_items;
@@ -1646,6 +1883,7 @@ static void _prompt_choice(int choice_type, newgame_def& ng, newgame_def& ng_cho
 {
     auto newgame_ui = make_shared<UINewGameMenu>(choice_type, ng, ng_choice, defaults);
     auto popup = make_shared<ui::Popup>(newgame_ui);
+    popup->set_expand_width(true);
 
 #ifdef USE_TILE_WEB
     tiles.json_open_object();
@@ -1739,8 +1977,13 @@ static void _construct_weapon_menu(const newgame_def& ng,
         }
         else
         {
-            tile_stack->add_child(make_shared<Image>(
-                    tile_def(choice.tile)));
+            auto wimg = make_shared<Image>(tile_def(choice.tile));
+#ifdef __ANDROID__
+            wimg->set_display_size(48);
+#else
+            wimg->set_display_size(52);
+#endif
+            tile_stack->add_child(std::move(wimg));
         }
 #endif
 
@@ -1760,12 +2003,19 @@ static void _construct_weapon_menu(const newgame_def& ng,
         const auto bg = wpn_restriction == CC_UNRESTRICTED ?
             STARTUP_HIGHLIGHT_GOOD : STARTUP_HIGHLIGHT_BAD;
 
+#ifdef USE_TILE_LOCAL
+        const string wpn_disp = zh_ui_active() ? zh_translate_text(choice.label) : choice.label;
+        label->set_text(formatted_string(wpn_disp, fg));
+        hbox->set_margin_for_sdl(6, 12, 6, 8);
+#else
         label->set_text(formatted_string(text, fg));
+#endif
 
         hbox->set_main_alignment(Widget::Align::STRETCH);
-        string apt_text = make_stringf("(%+d apt)",
-                species_apt(choice.skill, ng.species));
-        auto suffix = make_shared<Text>(formatted_string(apt_text, fg));
+        string apt_text = zh_ui_active()
+            ? make_stringf("资质 %+d", species_apt(choice.skill, ng.species))
+            : make_stringf("(%+d apt)", species_apt(choice.skill, ng.species));
+        auto suffix = make_shared<Text>(formatted_string(apt_text, YELLOW));
         hbox->add_child(suffix);
 
         auto btn = make_shared<MenuButton>();
@@ -1780,26 +2030,31 @@ static void _construct_weapon_menu(const newgame_def& ng,
         main_items->add_button(std::move(btn), 0, i);
     }
 
-    _add_menu_sub_item(sub_items, 0, 0, "+ - Recommended random choice",
+    _add_menu_sub_item(sub_items, 0, 0,
+            zh_ui_active() ? "★ 推荐武器" : "+ - Recommended random choice",
             "Picks a random recommended weapon", '+', M_VIABLE);
-    _add_menu_sub_item(sub_items, 0, 1, "% - List aptitudes",
+    _add_menu_sub_item(sub_items, 0, 1,
+            zh_ui_active() ? "查看种族资质" : "% - List aptitudes",
             "Lists the numerical skill train aptitudes for all races", '%',
             M_APTITUDES);
-    _add_menu_sub_item(sub_items, 0, 2, "? - Help",
+    _add_menu_sub_item(sub_items, 0, 2,
+            zh_ui_active() ? "帮助说明" : "? - Help",
             "Opens the help screen", '?', M_HELP);
-    _add_menu_sub_item(sub_items, 1, 0, "* - Random weapon",
+    _add_menu_sub_item(sub_items, 1, 0,
+            zh_ui_active() ? "随机武器" : "* - Random weapon",
             "Picks a random weapon", '*', WPN_RANDOM);
-    _add_menu_sub_item(sub_items, 1, 1, "Bksp - Return to character menu",
+    _add_menu_sub_item(sub_items, 1, 1,
+            zh_ui_active() ? "返回重选角色" : "Bksp - Return to character menu",
             "Lets you return back to Character choice menu", CK_BKSP, M_ABORT);
 
     if (defweapon != WPN_UNKNOWN)
     {
-        string text = "Tab - ";
-
-        text += defweapon == WPN_RANDOM  ? "Random" :
-                defweapon == WPN_VIABLE  ? "Recommended" :
-                defweapon == WPN_UNARMED ? "unarmed" :
-                weapon_base_name(defweapon);
+        string text = zh_ui_active() ? "沿用上次：" : "Tab - ";
+        string wname = defweapon == WPN_RANDOM  ? (zh_ui_active() ? "随机" : "Random") :
+                       defweapon == WPN_VIABLE  ? (zh_ui_active() ? "推荐" : "Recommended") :
+                       defweapon == WPN_UNARMED ? (zh_ui_active() ? "徒手" : "unarmed") :
+                       (zh_ui_active() ? zh_translate_text(weapon_base_name(defweapon)) : weapon_base_name(defweapon));
+        text += wname;
 
         _add_menu_sub_item(sub_items, 1, 2, text,
                 "Select your old weapon", '\t', M_DEFAULT_CHOICE);
@@ -1815,31 +2070,49 @@ static bool _prompt_weapon(const newgame_def& ng, newgame_def& ng_choice,
 {
     weapon_type defweapon = _fixup_weapon(defaults.weapon, weapons);
 
+    auto vbox = make_shared<Box>(Box::VERT);
+    vbox->set_cross_alignment(Widget::Align::STRETCH);
+
+#ifdef USE_TILE_LOCAL
     auto title_hbox = make_shared<Box>(Widget::HORZ);
-#ifdef USE_TILE
+    title_hbox->set_cross_alignment(Widget::Align::CENTER);
     dolls_data doll;
     fill_doll_for_newgame(doll, ng);
-#ifdef USE_TILE_LOCAL
     auto tile = make_shared<ui::PlayerDoll>(doll);
-    tile->set_margin_for_sdl(0, 10, 0, 0);
+    tile->set_display_size(56);
+    tile->set_margin_for_sdl(0, 14, 0, 4);
     title_hbox->add_child(std::move(tile));
-#endif
-#endif
+
+    auto hdr_col = make_shared<Box>(Box::VERT);
+    hdr_col->set_cross_alignment(Widget::Align::START);
+    const string sp_zh = zh_ui_active() ? zh_translate_text(species::name(ng.species)) : species::name(ng.species);
+    const string job_zh = zh_ui_active() ? zh_translate_text(get_job_name(ng.job)) : string(get_job_name(ng.job));
+    auto wpn_hdr_txt = make_shared<Text>(formatted_string(
+        zh_ui_active() ? "请选择你的初始武器" : "Choose Your Starting Weapon", YELLOW));
+    wpn_hdr_txt->set_font(tiles.get_title_font());
+    hdr_col->add_child(std::move(wpn_hdr_txt));
+    auto sub_who = make_shared<Text>(formatted_string(sp_zh + " · " + job_zh, BROWN));
+    sub_who->set_margin_for_sdl(4, 0, 0, 0);
+    hdr_col->add_child(std::move(sub_who));
+    title_hbox->add_child(std::move(hdr_col));
+
+    auto hdr_card = make_shared<GlassPanel>(std::move(title_hbox), 14, 12, true, 12.0f);
+    hdr_card->set_margin_for_sdl(0, 0, 12, 0);
+    vbox->add_child(std::move(hdr_card));
+#else
+    auto title_hbox = make_shared<Box>(Widget::HORZ);
     auto title = make_shared<Text>(formatted_string(_welcome(ng), BROWN));
     title_hbox->add_child(title);
     title_hbox->set_cross_alignment(Widget::CENTER);
-    title_hbox->set_margin_for_sdl(0, 0, 20, 0);
     title_hbox->set_margin_for_crt(0, 0, 1, 0);
-
-    auto vbox = make_shared<Box>(Box::VERT);
-    vbox->set_cross_alignment(Widget::Align::STRETCH);
     vbox->add_child(title_hbox);
     auto prompt = make_shared<Text>(formatted_string("You have a choice of weapons.", CYAN));
     vbox->add_child(prompt);
+#endif
 
     auto main_items = make_shared<OuterMenu>(true, 1, weapons.size());
     main_items->menu_id = "weapon-main";
-    main_items->set_margin_for_sdl(15, 0);
+    main_items->set_margin_for_sdl(4, 0, 12, 0);
     main_items->set_margin_for_crt(1, 0);
     vbox->add_child(main_items);
 
@@ -1891,6 +2164,7 @@ static bool _prompt_weapon(const newgame_def& ng, newgame_def& ng_choice,
     });
 
     auto popup = make_shared<ui::Popup>(vbox);
+    popup->set_expand_width(true);
     popup->on_hotkey_event([&](const KeyEvent& ev) {
         const int lastch = ev.key();
         if (ui::key_exits_popup(lastch, false)
@@ -1916,12 +2190,14 @@ static bool _prompt_weapon(const newgame_def& ng, newgame_def& ng_choice,
     });
 
 #ifdef USE_TILE_WEB
+    dolls_data web_doll;
+    fill_doll_for_newgame(web_doll, ng);
     tiles.json_open_object();
     tiles.json_write_string("title", title->get_text().to_colour_string(LIGHTGREY));
     tiles.json_write_string("prompt", prompt->get_text().to_colour_string(LIGHTGREY));
     main_items->serialize("main-items");
     sub_items->serialize("sub-items");
-    tiles.send_doll(doll, false, false);
+    tiles.send_doll(web_doll, false, false);
     tiles.push_ui_layout("newgame-choice", 1);
     popup->on_layout_pop([](){ tiles.pop_ui_layout(); });
 #endif
@@ -2261,6 +2537,7 @@ static void _prompt_gamemode_map(newgame_def& ng, newgame_def& ng_choice,
     });
 
     auto popup = make_shared<ui::Popup>(vbox);
+    popup->set_expand_width(true);
     popup->on_hotkey_event([&](const KeyEvent& ev) {
         const int lastch = ev.key();
         if (key_exits_popup(lastch, false))

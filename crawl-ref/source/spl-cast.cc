@@ -4,6 +4,9 @@
 **/
 
 #include "AppHdr.h"
+#ifdef USE_HAOKE_BRIDGE
+#include "haoke_bridge/relic-fx.h"
+#endif
 
 #include "spl-cast.h"
 
@@ -28,6 +31,9 @@
 #include "exercise.h"
 #include "format.h"
 #include "god-abil.h"
+#ifdef USE_HAOKE_BRIDGE
+extern void haoke_fx_on_spell_cast(int ax, int ay, int elem);
+#endif
 #include "god-conduct.h"
 #include "god-item.h"
 #include "god-passive.h" // passive_t::shadow_spells
@@ -1078,6 +1084,18 @@ spret cast_a_spell(bool check_range, spell_type spell, dist *_target,
             _majin_speak(spell);
         did_god_conduct(DID_SPELL_CASTING, 1 + random2(5));
         count_action(CACT_CAST, spell);
+#ifdef USE_HAOKE_BRIDGE
+        {
+            spschools_type sch = get_spell_disciplines(spell);
+            int hk_el = 0;
+            if (sch & spschool::fire) hk_el = 1;
+            else if (sch & spschool::ice) hk_el = 2;
+            else if (sch & spschool::alchemy) hk_el = 3;
+            else if (sch & spschool::air) hk_el = 4;
+            else if (sch & (spschool::necromancy | spschool::hexes)) hk_el = 5;
+            haoke_fx_on_spell_cast(you.pos().x, you.pos().y, hk_el);
+        }
+#endif
     }
 
     finalize_mp_cost(hp_cost > 0);
@@ -2350,6 +2368,10 @@ spret your_spells(spell_type spell, int powc, bool actual_spell,
     dprf("Spell #%d, power=%d", spell, powc);
 
     const coord_def orig_target_pos = beam.target;
+#ifdef USE_HAOKE_BRIDGE
+    if (auto *fx = relic_fx::active())
+        fx->bind(beam, orig_target_pos);
+#endif
 
     spret cast_result = _do_cast(spell, powc, *target, beam, god,
                                  force_failure || fail, actual_spell);

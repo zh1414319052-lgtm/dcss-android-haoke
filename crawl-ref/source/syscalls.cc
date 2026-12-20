@@ -27,7 +27,7 @@
 #include "random.h"
 #include "unicode.h"
 
-#ifdef __ANDROID__
+#if defined(__ANDROID__) && !defined(USE_HAOKE_BRIDGE)
 #define HAVE_STAT
 #include "player.h"
 #include <errno.h>
@@ -80,6 +80,9 @@ bool jni_keyboard_control(int action)
 
     return shown;
 }
+#elif defined(__ANDROID__) && defined(USE_HAOKE_BRIDGE)
+int jni_ref_display_size() { return 0; }
+bool jni_keyboard_control(int) { return false; }
 #endif
 
 bool lock_file(int fd, bool write, bool wait)
@@ -173,7 +176,7 @@ void alarm(unsigned int seconds)
 }
 # endif
 
-# ifndef CRAWL_HAVE_FDATASYNC
+# if !defined(CRAWL_HAVE_FDATASYNC) && !defined(__ANDROID__)
 // implementation by Richard W.M. Jones
 // He claims this is the equivalent to fsync(), reading the MSDN doesn't seem
 // to show that vital metadata is indeed flushed, others report that at least
@@ -238,7 +241,7 @@ int mkstemp(char *dummy)
 
 #else
 // non-Windows
-# ifndef CRAWL_HAVE_FDATASYNC
+# if !defined(CRAWL_HAVE_FDATASYNC) && !defined(__ANDROID__)
 // At least MacOS X 10.6 has it (as required by Posix) but present only
 // as a symbol in the libraries without a proper header.
 int fdatasync(int fd)
@@ -262,7 +265,7 @@ int fdatasync(int fd)
 
 // The old school way of doing short delays via low level I/O sync.
 // Good for systems like old versions of Solaris that don't have usleep.
-#ifndef CRAWL_HAVE_USLEEP
+#if !defined(CRAWL_HAVE_USLEEP) && !defined(__ANDROID__)
 
 # ifdef TARGET_OS_WINDOWS
 void usleep(unsigned long time)
@@ -289,7 +292,7 @@ void usleep(unsigned long time)
 # endif
 #endif
 
-#ifdef __ANDROID__
+#if defined(__ANDROID__) && !defined(USE_HAOKE_BRIDGE)
 AAssetManager *_android_get_asset_manager()
 {
     JNIEnv *env = Android_JNI_GetEnv();
@@ -324,7 +327,7 @@ bool file_exists(const string &name)
     return lAttr != INVALID_FILE_ATTRIBUTES
            && !(lAttr & FILE_ATTRIBUTE_DIRECTORY);
 #else
-#ifdef __ANDROID__
+#if defined(__ANDROID__) && !defined(USE_HAOKE_BRIDGE)
     if (name.find(ANDROID_ASSETS) == 0)
     {
         if (!_android_asset_manager)
@@ -351,7 +354,7 @@ bool file_exists(const string &name)
 #endif
 }
 
-#ifdef __ANDROID__
+#if defined(__ANDROID__) && !defined(USE_HAOKE_BRIDGE)
 /**
  * Remove an ANDROID_ASSETS prefix and strip any trailing slashes
  * from a directory name.
@@ -374,7 +377,7 @@ bool dir_exists(const string &dir)
     return lAttr != INVALID_FILE_ATTRIBUTES
            && (lAttr & FILE_ATTRIBUTE_DIRECTORY);
 #else
-#ifdef __ANDROID__
+#if defined(__ANDROID__) && !defined(USE_HAOKE_BRIDGE)
     if (dir.find(ANDROID_ASSETS) == 0)
     {
         if (!_android_asset_manager)
@@ -436,7 +439,7 @@ vector<string> get_dir_files(const string &dirname)
         FindClose(hFind);
     }
 #else
-#ifdef __ANDROID__
+#if defined(__ANDROID__) && !defined(USE_HAOKE_BRIDGE)
     if (dirname.find(ANDROID_ASSETS) == 0)
     {
         if (!_android_asset_manager)
@@ -494,7 +497,7 @@ int unlink_u(const char *pathname)
 #endif
 }
 
-#ifdef __ANDROID__
+#if defined(__ANDROID__) && !defined(USE_HAOKE_BRIDGE)
 /**
  * This implementation of handling Android fopens to Android assets
  * appears to originate from here:
@@ -530,7 +533,7 @@ FILE *fopen_u(const char *path, const char *mode)
     // Why it wants the mode string as double-byte is beyond me.
     return _wfopen(OUTW(path), OUTW(mode));
 #else
-#ifdef __ANDROID__
+#if defined(__ANDROID__) && !defined(USE_HAOKE_BRIDGE)
     if (strstr(path, ANDROID_ASSETS) == path)
     {
         if (!mode || mode[0] == 'w')

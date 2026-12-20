@@ -786,15 +786,15 @@ Unleash Destruction ability
 
 朝指定生物引导出一道地狱般的 {{
     if you.get_base_mutation_level("Gehenna destruction") == 1 then
-        return "piercing fire, lava (from Gehenna's influence), lightning, or negative energy"
+        return "穿透火焰、熔岩（受欣嫩谷影响）、闪电或负能量"
     elseif you.get_base_mutation_level("Cocytus destruction") == 1 then
-        return "piercing ice (from Cocytus' influence), cold, lightning, or negative energy"
+        return "穿透寒冰（受哀嚎冰狱影响）、寒冷、闪电或负能量"
     elseif you.get_base_mutation_level("Tartarus destruction") == 1 then
-        return "piercing fire, cold, devastation (from Tartarus' influence), or negative energy"
+        return "穿透火焰、寒冷、寂灭之力（受塔耳塔洛斯影响）或负能量"
     elseif you.get_base_mutation_level("Dis destruction") == 1 then
-        return "piercing fire, cold, lightning, acid, or metal splinters (the last two from Dis' influence)"
+        return "穿透火焰、寒冷、闪电、酸液或金属破片（后两者受狄斯铁城影响）"
     else
-        return "fire, cold, lightning, or negative energy"
+        return "火焰、寒冷、闪电或负能量"
     end
 }} 冲击。伤害与命中率受祈祷神力技能加成。
 %%%%
@@ -818,29 +818,29 @@ Globe of Annihilation ability
 
 发射一颗翻涌着狂暴毁灭之力的魔球，其能量汲取自 {{
     if you.get_base_mutation_level("Gehenna destruction") == 1 then
-        return "endless fires of Gehenna."
+        return "欣嫩谷永不熄灭的炼狱之火。"
     elseif you.get_base_mutation_level("Cocytus destruction") == 1 then
-        return "frigid wastes of Cocytus."
+        return "哀嚎冰狱极寒荒原的冻彻之力。"
     elseif you.get_base_mutation_level("Tartarus destruction") == 1 then
-        return "wailing grief of Tartarus."
+        return "塔耳塔洛斯永夜悲嚎的死寂之力。"
     elseif you.get_base_mutation_level("Dis destruction") == 1 then
-        return "ruthless spite of Dis."
+        return "狄斯铁城冷酷怨毒的钢铁恶意。"
     else
-        return "very Hells themselves."
+        return "地狱本源的毁灭之力。"
     end
 }}
 
 该魔球在飞行途中会不断蓄积威能，并试图追踪指定目标，不过它在行进与转向时带有相当大的惯性。一旦撞上生物或其他障碍物，它便会剧烈引爆为 {{
     if you.get_base_mutation_level("Gehenna destruction") == 1 then
-        return "fire or lava"
+        return "火焰或熔岩"
     elseif you.get_base_mutation_level("Cocytus destruction") == 1 then
-        return "cold or ice"
+        return "寒冷或寒冰"
     elseif you.get_base_mutation_level("Tartarus destruction") == 1 then
-        return "negative energy or devastation"
+        return "负能量或寂灭之力"
     elseif you.get_base_mutation_level("Dis destruction") == 1 then
-        return "acid or metal splinters"
+        return "酸液或金属破片"
     else
-        return "hellish energy"
+        return "地狱能量"
     end
 }} 冲击，爆炸半径取决于其飞行的距离。
 

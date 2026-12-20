@@ -236,7 +236,11 @@ static void _startup_asserts()
 __attribute__((externally_visible))
 # endif
 #endif
+#ifdef USE_HAOKE_BRIDGE
+int haoke_dcss_main(int argc, char *argv[])
+#else
 int main(int argc, char *argv[])
+#endif
 {
 #ifdef DGAMELAUNCH
     // avoid commas instead of dots, etc, on CDO
@@ -244,7 +248,7 @@ int main(int argc, char *argv[])
 #else
     setlocale(LC_ALL, "");
 #endif
-#ifdef USE_TILE_WEB
+#if defined(USE_TILE_WEB) && !defined(USE_HAOKE_BRIDGE)
     if (strcasecmp(nl_langinfo(CODESET), "UTF-8"))
     {
         fprintf(stderr, "Webtiles require an UTF-8 locale.\n");
@@ -310,6 +314,10 @@ int main(int argc, char *argv[])
         msg::force_stderr suppress_log_stderr(false);
 #endif
         read_init_file();
+#ifdef USE_HAOKE_BRIDGE
+        if (Options.language_option.empty())
+            Options.language = lang_t::ZH;
+#endif
     }
 
     // Now parse the args again, looking for everything else.
@@ -2477,7 +2485,7 @@ void process_command(command_type cmd, command_type prev_cmd)
         debug_terp_dlua(clua);
         break;
 
-#ifdef __ANDROID__
+#if defined(__ANDROID__) && !defined(USE_HAOKE_BRIDGE)
     case CMD_TOGGLE_TAB_ICONS:
         tiles.toggle_tab_icons();
         break;

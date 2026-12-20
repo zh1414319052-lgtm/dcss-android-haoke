@@ -1449,7 +1449,7 @@ book of the grave
 一本沉重的死灵学法术典籍。凡是触碰过它的人，往往都会感到一阵真切的不安，仿佛有什么不祥之物正被埋藏在它的字里行间。
 {{
     if you.can_smell() then
-        return "Its vellum smells faintly of dirt and decay."
+        return "它的羊皮纸散发着淡淡的泥土与腐朽气息。"
     end
 }}
 %%%%
@@ -1481,8 +1481,7 @@ eel talisman
 
 一块饰有鲍贝与珍珠的奇异海洋化石。
 {{
-    local hands = you.hand() .. "s"
-    return "Causes the wearer's " .. hands
+    return "令佩戴者的双手"
 }}
 将化作一对扭动不止的电鳗，在挥击敌人时偶尔会穿过相连的目标释放电弧。当佩戴者的生命值降至危险境地时，它们还会迸发出更为狂暴的电压。
 %%%%
@@ -1558,10 +1557,9 @@ riddle talisman
 
 一个构造精巧的谜匣，其中封存着不可名状的珍宝。它能将佩戴者化身为热爱谜语的斯芬克斯。在此形态下，他们 {{
     if you.race() == "Felid" then
-        return "normally capable of wearing a cloak and barding (though your" ..
-               " own diminutive size would prevent this)"
+        return "通常可穿戴披风与马铠（但你娇小的体型无法穿戴）"
     else
-        return "capable of wearing a cloak and barding"
+        return "可穿戴披风与马铠"
     end
 }}，且近战攻击会掀起狂风重创敌人——目标周围每有一格空旷地形，造成的伤害便会随之提升。他们同时也是技艺高超的附魔师，施放妖术学法术更加得心应手，并能无视敌人的一部分意志力。
 

@@ -428,7 +428,7 @@ static vector<string> _get_base_dirs()
 #ifdef TARGET_OS_MACOSX
         SysEnv.crawl_base + "../Resources/",
 #endif
-#ifdef __ANDROID__
+#if defined(__ANDROID__) && !defined(USE_HAOKE_BRIDGE)
         ANDROID_ASSETS
 #endif
 #ifdef __HAIKU__

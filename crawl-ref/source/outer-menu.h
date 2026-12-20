@@ -24,9 +24,18 @@ public:
     virtual void _allocate_region() override;
     virtual bool on_event(const ui::Event& event) override;
 
+    enum class CardStyle
+    {
+        Standard,
+        PrimaryGold,
+        AccentSave,
+        SubtlePill,
+    };
+
     int id = 0;
     int hotkey = 0;
     colour_t highlight_colour = LIGHTGREY;
+    CardStyle card_style = CardStyle::Standard;
 #ifndef USE_TILE_LOCAL
     colour_t fg_highlight = BLACK;
 #endif

@@ -42,6 +42,12 @@ bool dgn_fx_has_active();
 bool dgn_fx_in_dungeon_mode();
 void dgn_fx_update_hud_snapshot();
 
+// Desktop combat/dungeon SFX controls (Windows PlaySound / macOS AudioToolbox)
+void dgn_fx_init_sfx_prefs();
+bool dgn_fx_sfx_enabled();
+void dgn_fx_set_sfx_enabled(bool enabled, bool persist = true);
+bool dgn_fx_toggle_sfx();
+
 // Ground-layer rendering (legacy 2D fallback)
 void dgn_fx_render_ground(int view_w, int view_h, int cx_to_gx, int cy_to_gy);
 

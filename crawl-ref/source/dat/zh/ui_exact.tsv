@@ -1883,3 +1883,80 @@ Your melee attacks may weaken breathing enemies.	你的近战攻击有几率使�
 Your melee attacks cause explosive burstshrooms to grow.	你的近战攻击会催生出爆炸性的爆裂菇。
 Your serpentine skin is tough. (AC +%d)	你的蛇鳞皮肤坚韧无比。（护甲 +{1}）
 Your serpentine skin is tough. (AC +0)	你的蛇鳞皮肤坚韧无比。（护甲 +0）
+Aim	瞄准
+Damage: %s	伤害：{1}
+Disturbance	隐形扰动
+Fire	射击
+Look	检视
+Poison	毒素
+Range: %s	射程：{1}
+Throw	投掷
+Zap	施放
+abjurable	可驱逐
+agile	敏捷
+almost dead	奄奄一息
+animated	活化
+antimagic	反魔
+berserk	狂暴
+blind	致盲
+blinded	致盲
+bound	被束缚
+brilliant	睿智
+burning	燃烧
+caught in a net	困在网中
+caught in a web	困在蛛网中
+chance to hit: %d%%	命中率：{1}%
+charmed	被魅惑
+confused	混乱
+constricting	正在缠绕
+corroded	被腐蚀
+dangerous	危险
+dazed	晕眩
+easy	较弱
+enfeebled	衰弱
+extremely dangerous	极度危险
+fleeing	逃跑中
+friendly	友方
+heavily wounded	重伤
+in a cloud of acid	处于酸雾中
+in a cloud of flame	处于烈焰云中
+in a cloud of foul pestilence	处于瘟疫云中
+in a cloud of freezing vapour	处于寒雾云中
+in a cloud of miasma	处于瘴气云中
+in a cloud of negative energy	处于负能量云中
+in a cloud of poison	处于毒雾云中
+in a cloud of smoke	处于烟雾中
+in a cloud of steam	处于蒸汽中
+in deep water	位于深水中
+in shallow water	位于浅水中
+in water	位于水中
+inner flame	内在烈焰
+lightly wounded	轻伤
+might	大力
+mighty	大力
+moderately wounded	中度受伤
+nasty	危险
+neutral	中立
+over lava	位于岩浆上空
+paralysed	麻痹
+paralyzed	麻痹
+petrified	已石化
+petrifying	石化中
+poisoned	中毒
+resting	休息中
+severely wounded	濒危重伤
+shapeshifter	变形怪
+sleeping	沉睡中
+sticky flame	黏火灼烧
+submerged	潜于水下
+summoned	召唤物
+to hit: %d%%	命中率：{1}%
+tough	棘手
+unaware	未察觉
+uninjured	未受伤
+unremarkable	实力相近
+vexed	狂躁
+vulnerable	易伤
+wandering	游荡中
+weak	虚弱
+weakened	虚弱
