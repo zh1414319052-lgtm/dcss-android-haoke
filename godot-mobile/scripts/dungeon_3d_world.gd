@@ -2189,8 +2189,14 @@ func apply_map_msg(m: Dictionary) -> void:
 		var key := Vector2i(gx, gy)
 		var entry: Dictionary = cells.get(key, {"hf": "unseen", "hv": 0, "hi": null, "hm": null})
 
+		if c.has("f"):entry["f"]=int(c.f)
 		if c.has("hf"):
 			var new_hf := str(c["hf"])
+			# Keep the stair mesh for hatches but distinguish them on the map.
+			# Refine other stair-command features only after real discovery.
+			if int(c.get("hv",0))>0 and new_hf in ["stairs_up","stairs_down"]:
+				var detail:String=chart.Key.feature(c)
+				if detail in ["altar","transporter"]:new_hf=detail
 			var old_hf := str(entry["hf"])
 			# 保留已预下发的整层地形，不被 unseen 抹回空白
 			if new_hf != "unseen" or old_hf == "unseen":

@@ -94,6 +94,7 @@ var kind:String
 var icon:=Icons.new(self)
 var primary:=false
 var lit:=false
+const Roster=preload("res://scripts/ember_roster.gd")
 const EMBER_FACES=preload("res://assets/ember/roster.png")
 var _face:=-1
 var _experience:=-1
@@ -170,7 +171,7 @@ static func face_for(key:String)->String:
 	return "drac" if key.begins_with("drac_") else key
 
 func set_hero(key:String,level:int,experience:=-1,role:=-1)->void:
-	var face:=role if role>=0 and role<6 else -1
+	var face:=role if Roster.valid(role) else -1
 	var tex:Texture2D=EMBER_FACES if face>=0 else HEROES.get(face_for(key))
 	var xp:=clampi(experience,-1,100)
 	if tex!=_hero or _level!=str(level) or _experience!=xp or _face!=face:
@@ -225,12 +226,12 @@ func _portrait(center:Vector2,r:float)->void:
 	if _hero:
 		var pts:=PackedVector2Array()
 		var uv:=PackedVector2Array()
+		var region:=Roster.uv(_face) if _face>=0 else Rect2(0.,0.,1.,1.)
 		for i in 56:
 			var dir:=Vector2.from_angle(i*TAU/56.)
 			pts.append(center+dir*r)
 			var coord:=Vector2(.5,.5)+dir*.494
-			if _face>=0:coord=(Vector2(_face%3,floori(_face/3.))+coord)/Vector2(3,2)
-			uv.append(coord)
+			uv.append(region.position+coord*region.size)
 		draw_polygon(pts,PackedColorArray([Color.WHITE]),uv,_hero)
 	else:
 		_kite(center,23.,34.,SUN)

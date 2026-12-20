@@ -1,10 +1,16 @@
 # 地牢爬行石汤 3D · 余烬远征
 
-**Android 0.34.1-3D.Haoke.1** · versionCode 60 · `org.develz.crawl.haoke.slice3d` · ARM64 / x86_64 · Android 9+
+**Android 0.34.1-3D.Haoke.2** · versionCode 62 · `org.develz.crawl.haoke.slice3d` · ARM64 / x86_64 · Android 9+
 
 本分支提供浩科 3D 版的对应源码。原作是 Linley Henzell、DCSS 开发团队及贡献者的 [Dungeon Crawl Stone Soup](https://github.com/crawl/crawl)，基线为 0.34.1。本版使用原作回合制核心和存档格式，增加 Godot 三维场景、中文触屏操作、装备外观、动作与音效，以及可跳过的第一层指引。此为社区修改版，非官方原版。
 
-[浩科工具站](https://www.haoke.org) · [本版标签](https://github.com/zh1414319052-lgtm/dcss-android-haoke/tree/v0.34.1-3D.Haoke.1) · [上游项目](https://crawl.develz.org/) · [许可与署名](godot-mobile/assets/moonvault/credits.txt)
+[浩科工具站](https://www.haoke.org) · [本版标签](https://github.com/zh1414319052-lgtm/dcss-android-haoke/tree/v0.34.1-3D.Haoke.2) · [上游项目](https://crawl.develz.org/) · [许可与署名](godot-mobile/assets/moonvault/credits.txt)
+
+## 2026 年 12 月 20 日更新
+
+- 点右上角小地图展开本层。双指缩放，放大后拖动画面。绿色双箭头表示下行楼梯，蓝色双箭头表示上行楼梯，橙门是通往地牢外的出口。
+- 点「下行楼梯」切换已发现的目标，点「前往下行楼梯」沿已知道路移动。查看地图不消耗回合，行走正常消耗回合。走到楼梯后点「下层」再换层。楼梯上如果有物品，可以先拾取，也可以从「更多」下楼。
+- 更新荒野游侠立绘，修复角色头像与职业不对应。保留原有存档和回合规则。
 
 ## 给玩家
 

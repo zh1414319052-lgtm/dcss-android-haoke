@@ -4,6 +4,7 @@ extends Control
 const Art:=preload("res://scripts/ember_art.gd")
 const PATH:="user://first_floor.cfg"
 const COUNT:=5
+const MapKey=preload("res://scripts/atlas_key.gd")
 const NONE:=-1
 const MOVEMENT:=0
 const EXPLORE:=1
@@ -201,8 +202,8 @@ func _observe()->void:
 		_change(EXPLORE)
 	elif page==PACK and _bag:
 		_change(STAIRS)
-	elif page==STAIRS and str(w.cells.get(w._dcss_grid,{}).get("hf",""))=="stairs_down":
-		_reminder=true
+	elif page==STAIRS:
+		_reminder=MapKey.feature(w.cells.get(w._dcss_grid,{}))=="stairs_down"
 
 func _combat()->Array:
 	var t:Node=game._turns
@@ -239,7 +240,12 @@ func _lesson()->Array:
 				return ["通往下一层","脚下就是向下的楼梯。","准备好再点「下层」。","down",keys[1]]
 			if _reminder and keys[1].visible and keys[1].text=="拾取":
 				return ["楼梯上有物品","先拾取，或点「更多」里的下楼。","离开第一层后教程会结束。","down",keys[6]]
-			return ["继续深入","找到向下的楼梯，站上去点「下层」。","右上角菜单可以存档退出。","down",game._btn_sys_menu]
+			var panel:Control=game._minimap_panel if game._minimap_visible else game._btn_map_chip
+			if game._minimap_visible and game._world.chart.sites.get("stairs_down",[]).is_empty():
+				return [MapKey.say("找到下行楼梯","Find the stairs"),MapKey.say("点「探索」找楼梯，点小地图定位。","Explore first, then tap the map."),MapKey.say("绿色双箭头向下，橙门是出口。","Green goes down. Orange exits."),"down",panel]
+			var cue:=MapKey.say("点右上角小地图，找绿色下箭头。","Open the map. Look for green chevrons.")
+			if not game._minimap_visible:cue=MapKey.say("先点「地图」，再点小图展开。","Tap Map, then tap the minimap.")
+			return [MapKey.say("找到下行楼梯","Find the stairs"),cue,MapKey.say("前往楼梯，再点「下层」。","Walk there, then tap Down."),"down",panel]
 
 func _placement(refresh:bool)->Vector2:
 	# Stay below the fixed status row even on the first layout pass. A
@@ -294,7 +300,7 @@ func _process(dt:float)->void:
 	_check-=dt
 	var corner:=_placement(_stamp=="" or _check<=0.)
 	if _check<=.0:_check=.161
-	var stamp:=str(corner)+"|"+str(page)+"|"+str(current[0])+"|"+str(size)+"|"+str(target.get_global_rect())
+	var stamp:=str(corner)+"|"+str(page)+"|"+str(current[0])+"|"+str(size)+"|"+str(target.get_global_rect())+"|"+str(current[1])
 	if _stamp!=stamp:
 		_stamp=stamp
 		_pressed=""
@@ -335,7 +341,8 @@ func _draw()->void:
 	var a:=.81 if game._world.reduced_motion else .83+.14*sin(4.6*_pulse)
 	var col:=Color(Art.JADE,a)
 	var o:=r.get_center()
-	if _anchor==game._turns.pad or _anchor in game._turns.actions:
+	# The minimap is a PanelContainer. Only test buttons against Array[Button].
+	if _anchor==game._turns.pad or (_anchor is Button and _anchor in game._turns.actions):
 		var radius:=minf(r.size.x,r.size.y)*.5
 		draw_arc(o,radius+2.,.0,TAU,64,Color(Art.NIGHT,.9),6.,true)
 		draw_arc(o,radius+2.,.0,TAU,64,col,3.,true)

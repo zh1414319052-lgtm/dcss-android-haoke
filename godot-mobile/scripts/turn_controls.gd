@@ -20,6 +20,7 @@ const YESNO := 8
 # The bridge leaves the interrupt key queued for command input. Ctrl-R is
 # DCSS redraw (no turn), so interrupting a walk cannot spend an extra turn.
 const STOP_KEY := 18
+const MapKey=preload("res://scripts/atlas_key.gd")
 const ESC := 27
 const ENTER := 13
 const TAB := 9
@@ -61,9 +62,13 @@ var _list_hint := false
 var _want_cursor := EMPTY
 var _aim_since := 0
 var _skip_ack := false
+var _walk_from:=EMPTY
+var _walk_issued_at:=-1
+var _walk_kind:=""
 var _travelling := false:
 	set(value):
 		_travelling=value
+		if not value:_walk_issued_at=-1
 		if game and game._world:game._world.travel_active=value
 var _stopping := false
 var _trip_elapsed := .0
@@ -246,8 +251,8 @@ func _build_guide() -> void:
 	guide.set_anchors_preset(Control.PRESET_CENTER)
 	guide.offset_left=-407.
 	guide.offset_right=407.
-	guide.offset_top=-273.
-	guide.offset_bottom=273.
+	guide.offset_top=-301.
+	guide.offset_bottom=301.
 	Menus.trim(guide,32.,26.,true)
 	guide.hide()
 	game._play_hud.add_child(guide)
@@ -262,6 +267,7 @@ func _build_guide() -> void:
 		["fire","施法","固定常用法术，遇敌点按。没有法术时可换成随身物品。"],
 		["bow","预备","在「更多」设预备。投网等弹药会显示在瞄准键上。"],
 		["hour","探索","休息与探索会经过多回合。长按场景可查看详情。"],
+		["down",MapKey.say("地图","Map"),MapKey.say("点小地图定位楼梯。前往会消耗回合，到达后自行换层。","Tap the minimap. Travel takes turns. Use stairs on arrival.")],
 		["more","更多","探索时点开可展开战斗键。在「画面·声音·操作」中可设为常显。"]]:
 		var row:=HBoxContainer.new()
 		row.add_theme_constant_override("separation",18)
@@ -388,7 +394,7 @@ func context() -> void:
 	if mode!=COMMAND or forced:return
 	var w:Node=game._world
 	var cell:Dictionary=w.cells.get(w._dcss_grid,{})
-	var feature:=str(cell.get("hf","floor"))
+	var feature:=MapKey.feature(cell)
 	var pair:=["能力","star","a"]
 	if game._is_pickable_item(cell.get("hi")):
 		pair=["拾取","grab","g"]
@@ -401,6 +407,8 @@ func context() -> void:
 			"abyss":pair=["离渊","up","<"] if w.current_branch=="Abyss" else ["深渊","down",">"]
 			"branch_down":pair=["分支","down",">"]
 			"stairs_down":pair=["下层","down",">"]
+			"hatch_down":pair=["单向下","down",">"]
+			"hatch_up":pair=["单向上","up","<"]
 			"branch_up":pair=["主线","up","<"]
 			"stairs_up":pair=["上层","up","<"]
 			"portal_up":pair=["离开","up","<"]
@@ -540,7 +548,7 @@ func _process(_dt:float) -> void:
 		game._append_hud_note("没有收到回合响应，请查看消息。")
 
 func open() -> bool:
-	return game._in_game and not game._is_dead and not game._returning_to_lobby and not adjusting() and not game._scenic.visible and not game._menu_overlay.visible and not (is_instance_valid(game._risk) and game._risk.visible) and not (is_instance_valid(game._rise) and game._rise.visible) and not issued and game._client.is_core_connected()
+	return game._in_game and not game._is_dead and not game._returning_to_lobby and not adjusting() and not game._scenic.visible and not game._menu_overlay.visible and not (is_instance_valid(game._risk) and game._risk.visible) and not (is_instance_valid(game._rise) and game._rise.visible) and not issued and game._client.is_core_connected() and not (is_instance_valid(game._atlas) and game._atlas.visible)
 
 func _peek(d:Vector2i) -> void:
 	if not open() or guide.visible or supplement.visible or game._sys_menu_panel.visible or not game._cam_touches.is_empty():
@@ -938,6 +946,30 @@ func tap(pos:Vector2) -> void:
 		return
 	if w.is_first_person():return
 	if str(w.cells[g].get("hf","unseen"))=="unseen":return
+	_travel_to(g)
+
+# The overlay cannot issue a move, and cannot use stale coordinates from
+# the previous floor. Only a separate, confirmed stair choice gets here.
+func stair_block(g:Vector2i,kind:String)->String:
+	var w:Node=game._world
+	var cell:Dictionary=w.cells.get(g,{})
+	if g==w._dcss_grid or kind not in ["stairs_up","stairs_down"] or not w._explored_cells.has(g) or int(cell.get("hv",0))<1 or MapKey.feature(cell)!=kind:
+		return MapKey.say("请选择本层已发现的楼梯。","Choose known stairs on this floor.")
+	if nearby:
+		return MapKey.say("视野里有敌人，先脱离战斗。","Enemies in sight. Break away first.")
+	if int(cell.hv)>=2 and (cell.get("hm") is Dictionary or (cell.get("hc") is Dictionary and cell.hc.get("dmg",false))):
+		return MapKey.say("楼梯被占用或有危险。","The stairs are blocked or unsafe.")
+	return ""
+
+func travel_stair(g:Vector2i,kind:String)->void:
+	if not open() or mode!=COMMAND or forced or _travelling or game._input_mode!=COMMAND or not stair_block(g,kind).is_empty():return
+	_travel_to(g,kind)
+
+func _travel_to(g:Vector2i,kind:="")->void:
+	var w:Node=game._world
+	_walk_from=w._dcss_grid
+	_walk_issued_at=int(game._p_state.turn)
+	_walk_kind=kind
 	_travelling=true
 	_stopping=false
 	_trip_elapsed=.0
@@ -946,6 +978,16 @@ func tap(pos:Vector2) -> void:
 	w.show_tap_marker(g.x,g.y)
 	game._journal.note_request(-1,int(game._p_state.turn))
 	game._client.send_click_abs(g.x,g.y,1)
+
+# The bridge can echo the synthetic mouse token as MSGCH_EXAMINE_FILTER.
+# Require an acknowledged step in this exact request; never swallow a refusal.
+func walk_message(body:String,channel:int,turn:int)->String:
+	if channel!=24 or turn<0 or _walk_issued_at!=turn or not _travelling or game._world._dcss_grid==_walk_from:return body
+	if body not in ["未知指令。","Unknown command."]:return body
+	_walk_issued_at=-1
+	if _walk_kind=="stairs_down":return MapKey.say("正在前往下行楼梯。","Walking to the stairs down.")
+	if _walk_kind=="stairs_up":return MapKey.say("正在前往上行楼梯。","Walking to the stairs up.")
+	return MapKey.say("正在前往选定的位置。","Walking to the selected tile.")
 
 func _clear_camera() -> void:
 	game._cam_touches.clear()

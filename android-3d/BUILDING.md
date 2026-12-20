@@ -15,7 +15,7 @@ Set `ANDROID_HOME`, `JAVA_HOME` and `GODOT` to your installed SDK, JDK and Godot
 
 ```powershell
 $src = (Get-Location).Path
-$work = Join-Path $env:TEMP 'Ember3D-build-60'
+$work = Join-Path $env:TEMP 'Ember3D-build-62'
 $tpl = Join-Path $env:APPDATA 'Godot/export_templates/4.7.2.stable/android_source.zip'
 python android-3d/compile_core.py $env:ANDROID_HOME "$work/core" --install
 python android-3d/prepare.py $tpl "$work/template"

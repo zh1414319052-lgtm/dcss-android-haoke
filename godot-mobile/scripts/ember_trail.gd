@@ -3,6 +3,7 @@ extends Control
 ## interactive ribbon opens the exact inventory row and cannot equip anything.
 const Art=preload("res://scripts/ember_art.gd")
 const Gear=preload("res://scripts/ember_gear.gd")
+const MapKey=preload("res://scripts/atlas_key.gd")
 const Sigils=preload("res://scripts/ember_sigils.gd")
 const Index=preload("res://scripts/ember_bestiary.gd")
 const Frame=preload("res://scripts/vault_gallery.gd")
@@ -115,6 +116,9 @@ func _valid_enemy()->bool:
 func _open()->void:
 	if _press!=_generation or not button.visible:return
 	_press=-1
+	if _kind=="atlas":
+		if _armed and _allowed():game._atlas.present()
+		return
 	if _profile:
 		if not _armed or not _allowed() or not _valid_enemy():return
 		if game._read_actor(int(_gear.actor)):
@@ -154,17 +158,19 @@ func notice(kind:String,caption:String,body:String,item:Dictionary={})->void:
 	_birth_turn=int(game._p_state.turn)
 	_time=5.7 if kind=="find" else (3.75 if kind in ["arrive","encounter","rematch"] else 2.96)
 	if kind=="fizzle":_time=2.38
+	if kind=="atlas":_time=7.2
 	_age=0.
 	_armed=false
 	_sound_due=true
 	_until=Time.get_ticks_msec()+(3060 if kind=="fizzle" else 11000)
 	# Keep a fading press on the same ribbon. Replacements cannot inherit it.
-	button.mouse_filter=Control.MOUSE_FILTER_STOP if kind=="find" or _profile else Control.MOUSE_FILTER_IGNORE
+	button.mouse_filter=Control.MOUSE_FILTER_STOP if kind in ["find","atlas"] or _profile else Control.MOUSE_FILTER_IGNORE
 	button.hide()
 	_layout()
 	button.queue_redraw()
 
 func _hud_open()->bool:
+	if is_instance_valid(game._atlas) and game._atlas.visible:return false
 	var t:Node=game._turns
 	if not game._in_game or game._returning_to_lobby or game._is_dead or not game._play_hud.visible:return false
 	if (is_instance_valid(game._risk) and game._risk.visible) or (is_instance_valid(game._rise) and game._rise.visible):return false
@@ -176,6 +182,7 @@ func _allowed()->bool:
 	if not _hud_open():return false
 	if _kind in ["arrive","encounter","learn"] and is_instance_valid(game._lessons) and game._lessons.visible:return false
 	var t:Node=game._turns
+	if _kind=="atlas":return not t.nearby and not t.issued and t.open() and not game._target_info_panel.visible
 	if _kind=="fizzle":return not t.issued
 	if _kind=="encounter" and not _gear.get("rematch",false) and game._world._fury.active():return false
 	if t.nearby:return _kind=="encounter" and float(game._p_state.hp)>.55*float(game._p_state.hp_max)
@@ -198,7 +205,7 @@ func _process(dt:float)->void:
 		if button.visible:button.hide()
 		return
 	var advanced:=int(game._p_state.turn)-_birth_turn
-	if Time.get_ticks_msec()>_until or (_kind=="fizzle" and advanced!=0) or (_kind in ["arrive","encounter","learn"] and advanced>1) or (_kind in ["find","rematch"] and advanced>6) or (advanced>2 and _kind in ["level","wear","victory","floor"]):
+	if Time.get_ticks_msec()>_until or (_kind in ["fizzle","atlas"] and advanced!=0) or (_kind in ["arrive","encounter","learn"] and advanced>1) or (_kind in ["find","rematch"] and advanced>6) or (advanced>2 and _kind in ["level","wear","victory","floor"]):
 		_time=0.
 		button.hide()
 		return
@@ -226,9 +233,9 @@ func _process(dt:float)->void:
 	_age+=dt
 	var quiet:bool=game._world.reduced_motion
 	button.modulate.a=1. if quiet else minf(smoothstep(0.,.19,_age),smoothstep(.0,.41,_time))
-	if _kind=="find" or _profile:
+	if _kind in ["find","atlas"] or _profile:
 		_armed=_age>.17 and _time>.27
-		if _profile:return
+		if _profile or _kind=="atlas":return
 		if not quiet and _age<1.28:
 			_redraw+=dt
 			if _redraw>.033:
@@ -247,6 +254,13 @@ func _draw_note()->void:
 	Frame._metal(o,r,12.,Color(c,.94),Color(Art.BRASS,.77))
 	Frame._metal(o,r.grow(-1.7),10.,Color("152840f7"),Color("050d19f8"))
 	Frame._border(o,r.grow(-5.),8.,Color(c,.26))
+	if _kind=="atlas":
+		MapKey.badge(o,Vector2(50,center.y),"stairs_down" if _gear.down else "hero",23.)
+		Art.write(o,_caption,Vector2(95,39),25,c,r.size.x-140.,HORIZONTAL_ALIGNMENT_LEFT,true)
+		Art.write(o,_detail,Vector2(95,72),20,Art.PALE,r.size.x-135.)
+		var p:=Vector2(r.end.x-28.,center.y)
+		o.draw_polyline(PackedVector2Array([p+Vector2(-7,-10),p,p+Vector2(-7,10)]),c,3.,true)
+		return
 	var enemy:=int(_gear.get("enemy",-1))
 	if _kind=="fizzle" and _gear.has("blocked"):
 		Art.gradient(o,r.grow(-6.),Color("b13c204d"),Color("4d0e0600"),true)
@@ -391,7 +405,26 @@ func learned(before:Array,after:Array)->void:
 	if fresh>=0 and names.is_empty():
 		notice("learn","","学会了"+Sigils.ZH[fresh]+"   ·   可在「施法」中固定",{"sigil":fresh})
 
+func atlas_seen()->void:
+	if _kind=="atlas":
+		_generation+=1
+		_press=-1
+		_time=0.
+		_armed=false
+		button.hide()
+
 func read_message(body:String)->void:
+	var done:=body in ["本层已探索完毕。","探索完成。","Done exploring."]
+	var partial:=body in ["部分区域尚无法到达，自动探索暂停。","已部分探索，有区域暂时无法到达。"] or body.begins_with("Partly explored,")
+	if game._in_game and (done or partial):
+		var chart=game._world.chart
+		chart.sync(game._world)
+		var count:int=chart.sites.get("stairs_down",[]).size()
+		var caption:=MapKey.say("本层探索完成","Exploration complete") if done else MapKey.say("仍有区域无法到达","Some areas unreachable")
+		var detail:=MapKey.say("点此查看楼层地图","Tap to open the map")
+		if count>0:detail=MapKey.say("已发现 %d 处下行楼梯，点此定位","Tap to locate stairs down (%d)")%count
+		notice("atlas",caption,detail,{"down":count>0})
+		return
 	if "挡在你和" in body and body.ends_with("之间。"):
 		var what:=body.get_slice("挡在你和",0)
 		if what.length()>6:what="障碍物"

@@ -1,10 +1,11 @@
 地牢爬行石汤  /  安卓 3D 正式版  /  余烬远征
-0.34.1-3D.Haoke.1  ·  浩科优化版，非官方原版
+0.34.1-3D.Haoke.2  ·  浩科优化版，非官方原版
 Dungeon Crawl Stone Soup 0.34.1
 Copyright 1997-2025 Linley Henzell, the DCSS dev team and contributors.
 GPL-2.0-or-later. This program is distributed WITHOUT ANY WARRANTY.
 上游源码   https://github.com/crawl/crawl
-本版源码   https://github.com/zh1414319052-lgtm/dcss-android-haoke/tree/v0.34.1-3D.Haoke.1
+本版源码   https://github.com/zh1414319052-lgtm/dcss-android-haoke/tree/v0.34.1-3D.Haoke.2
+本次更新   2026-12-20 增加可展开楼层地图、已知楼梯导航与首层找路指引，更新荒野游侠立绘并校正角色头像。
 修改内容   Godot 3D 场景、角色与装备、触屏回合操作、音效、中文界面、第一层可跳过教程。
 主要依赖   Godot 4.7.2 (MIT), Noto Serif SC (SIL OFL 1.1),
 AndroidX (Apache-2.0), EdDSA-Java 0.3.0 by str4d (CC0 1.0).

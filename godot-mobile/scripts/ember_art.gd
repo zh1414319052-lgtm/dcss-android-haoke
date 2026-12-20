@@ -7,7 +7,8 @@ const Icons=preload("res://scripts/moon_icons.gd")
 const Bold=preload("res://assets/fonts/NotoSerifSC-Bold.ttf")
 const Semi=preload("res://assets/fonts/NotoSerifSC-SemiBold.ttf")
 const Faces=preload("res://assets/ember/roster.png")
-const PAINTINGS:=["dwarf","bull","elf","archer","drake","tengu","kobold"]
+const Roster=preload("res://scripts/ember_roster.gd")
+const PAINTINGS:=Roster.NAMES
 const CREST:=["shield","axe","fire","bow","trident","crystal","wand"]
 const COLORS:=[Color("ffcd77"),Color("ff885f"),Color("ffc197"),Color("a1e9bc"),Color("92d1ff"),Color("81ecff"),Color("ffb992")]
 const GOLD:=Color("f5cd87")
@@ -87,10 +88,10 @@ static func face(o:CanvasItem,index:int,r:Rect2,mod:=Color.WHITE)->void:
 		Frame._metal(o,r,5.,Color("294360"),NIGHT)
 		Icons.new(o).draw_symbol("compass",r.get_center(),minf(r.size.x,r.size.y)*.65,GOLD)
 		return
-	var cut:=Vector2(float(index%4),floorf(index/4.))*256.
-	var k:=maxf(r.size.x,r.size.y)/254.
+	var tile:=Rect2(Roster.cell(index))
+	var k:=maxf(r.size.x,r.size.y)/(tile.size.x-2.)
 	var src_size:=r.size/k
-	o.draw_texture_rect_region(Faces,r,Rect2(cut+Vector2(128,128)-src_size*.5,src_size),mod)
+	o.draw_texture_rect_region(Faces,r,Rect2(tile.get_center()-src_size*.5,src_size),mod)
 
 # Self-created characters retain their actual in-world portrait.
 static func portrait(o:CanvasItem,role:int,r:Rect2,look:String)->void:

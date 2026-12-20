@@ -1,7 +1,7 @@
 extends Control
 ## A read-only view of the installed release, credits and local save contents.
 const Art=preload("res://scripts/ember_art.gd")
-const REPOSITORY:="https://github.com/zh1414319052-lgtm/dcss-android-haoke/tree/v0.34.1-3D.Haoke.1"
+const REPOSITORY:="https://github.com/zh1414319052-lgtm/dcss-android-haoke/tree/v0.34.1-3D.Haoke.2"
 const CREDITS:="res://assets/moonvault/credits.txt"
 const PAGE_SIZE:=3550
 var lobby:Control
@@ -32,7 +32,7 @@ func mount(host:Control)->void:
 	add_child(view)
 	close=Art.action(self,"返回",back,"",false,24)
 	buttons.append(Art.action(self,"浩科工具站",_link.bind("https://www.haoke.org"),"",false,24))
-	buttons.append(Art.action(self,"本版源码",_link.bind(REPOSITORY),"",false,24))
+	buttons.append(Art.action(self,"本版 3D 源码",_link.bind(REPOSITORY),"",false,24))
 	buttons.append(Art.action(self,"开源许可",_licenses,"",false,24))
 	buttons.append(Art.action(self,"存档校验",_fingerprint,"",false,24))
 	buttons.append(Art.action(self,"检查更新" if lobby.updates else "更新说明",_manual,"",false,24,Art.JADE))
@@ -77,11 +77,11 @@ func _set_text(mode:int,body:String)->void:
 
 func present()->void:
 	show()
-	_set_text(0,"安卓正式版   "+str(ProjectSettings.get_setting("application/config/version"))+"     ·     浩科优化版\n\n"+
+	_set_text(0,"安卓 3D 正式版   "+str(ProjectSettings.get_setting("application/config/version"))+"     ·     浩科优化版\n\n"+
 		"基于 Dungeon Crawl Stone Soup 0.34.1 改编，非官方原版。\n"+
 		"原作 © 1997–2025 Linley Henzell、DCSS 开发团队及贡献者。\n"+
 		"游戏采用 GPL-2.0-or-later 许可，按原样提供，无任何担保。\n"+
-		"本版加入三维场景、触屏回合操作、中文引导与装备外观。\n\n"+
+		"点小地图可展开本层，定位已发现的楼梯。本版同时更新游侠立绘和角色头像。\n\n"+
 		("断网也能游玩。仅在大厅或手动检查时获取签名更新信息。\n" if lobby.updates else "支持离线游玩。本版通过安装包更新，不自动下载或上报游戏数据。\n")+
 		"存档仅保存在本机。更新请直接覆盖安装，卸载或清除数据会丢失存档。")
 

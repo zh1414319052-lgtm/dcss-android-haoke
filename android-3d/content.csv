@@ -38,7 +38,7 @@ godot-mobile/assets/audio/ui_click.wav,50150,89290b137f013eb02f7f192069c7e3819a7
 godot-mobile/assets/dcss_dat.zip,4012629,3cf715b02c12019db58bab27f09c9b1293146a19d8b53af7aba82064432f177e,"DCSS 0.34.1 data / see LICENSE, CREDITS.txt and embedded licensing notices"
 godot-mobile/assets/ember/amulet.glb,65020,b34544627df1ac71c51c972355d9b64105e2f6d10253891491fd98f3590eeee7,Game model / assets/blender/moonvault
 godot-mobile/assets/ember/arcane.png,2471420,a919d41c1577dc1452786ea777f024c125dc78cfbb9d90767abb120c696ea84d,Project art including generated illustrations / see ASSETS.csv
-godot-mobile/assets/ember/archer.png,2909932,8abc7c6d3f75aa50ea5e96fcd1873dd4a3c773f3c338d971d46b9d53b323f56b,Project art including generated illustrations / see ASSETS.csv
+godot-mobile/assets/ember/archer.png,2724562,675bc298a5d293185c28834de36ac8d6bb2b1cbcf559a46356c901fb30fe706b,Project art including generated illustrations / see ASSETS.csv
 godot-mobile/assets/ember/arrival.wav,131884,ada2b660c1e642f12c5ed641cbac7c5c6b8aadb167ef099132629af3338d8ca3,"Project shaders, effects and synthesis / assets/ember"
 godot-mobile/assets/ember/astaff.glb,74296,e94c3da1c3ecd32f5c17d06f02d39aed2776325ee3eee98387c3fe3266c8b074,Game model / assets/blender/moonvault
 godot-mobile/assets/ember/astrolabe.png,1823932,97bfa6c755b5e6282aaa73d66d8a182198ddec98b63e55e32db88b7c163f168a,Project art including generated illustrations / see ASSETS.csv
@@ -233,7 +233,7 @@ godot-mobile/assets/ember/returning.wav,177324,97ed65500218bf7722f20183e1b22fbfd
 godot-mobile/assets/ember/ring.glb,37448,43e159fd3b34a0bd8ea4ae1a44a56198a15b38b552438915c74f5d63049cc011,Game model / assets/blender/moonvault
 godot-mobile/assets/ember/rivals.png,3756468,8c3fd5f4bbf32c4b4c73abb727a4b8026687adf31eabc042fc18d249f405223f,Project art including generated illustrations / see ASSETS.csv
 godot-mobile/assets/ember/robe.glb,24080,87690a10b2c8333fe5267f0b05bcbbee88be89c26a045f5d09852c23f4570649,Game model / assets/blender/moonvault
-godot-mobile/assets/ember/roster.png,1003915,52d476c0e620b7e721132218517ec4ba1cd9b8a18407287a299c3e6bc47327c1,Project art including generated illustrations / see ASSETS.csv
+godot-mobile/assets/ember/roster.png,1003444,21ce9f7cb09ccee7b2149d9484681cb1961897972505f4a5ce0d576923574264,Project art including generated illustrations / see ASSETS.csv
 godot-mobile/assets/ember/satchel.png,2256549,8b1041b8931de23e7cc5a871c9dc761f94109cbdf10603068e32916ef7bb8a4b,Project art including generated illustrations / see ASSETS.csv
 godot-mobile/assets/ember/scale.glb,51396,c59e885882b56dfb4ffa2a7dfb18362313169d7a1b89fb433184dfdd04c406c1,Game model / assets/blender/moonvault
 godot-mobile/assets/ember/shortsword.glb,36700,d2e4c9eca0a89a906dcfb75223f160a51d22023ef743ad55a0a24d39b642894f,Game model / assets/blender/moonvault
@@ -484,7 +484,7 @@ godot-mobile/assets/fonts/NotoSerifSC-Bold.ttf,3007676,d04300af77a3616e13d696fc5
 godot-mobile/assets/fonts/NotoSerifSC-SemiBold.ttf,3007960,0e9aa98ae751e5287e04d39cec07eccfe3c2348323941a3dedd72e256453d247,Noto Serif SC / SIL OFL 1.1 / Google and Adobe
 godot-mobile/assets/moonvault/axe_channels.res,51024,dfa1bf6d058c9b3fa377128a567df50c06112df7e77d9756c28a4cc03560bfe9,Project artwork / see credits.txt and ASSETS.csv
 godot-mobile/assets/moonvault/brass.png,501246,ef7e0d1b48f5e1cf7cf23e958f8edf3dcbbf972881b4a1e88a60d00cd7a841d5,Project artwork / see credits.txt and ASSETS.csv
-godot-mobile/assets/moonvault/credits.txt,183083,4e9db1cacb6ac335c9b9c3810270b613ef2a48fac925608d2a0f44ae318cafcb,License and attribution text / included in About
+godot-mobile/assets/moonvault/credits.txt,183230,139f32ced6c451151e6d22a14d9d4e50c4f30eec08a818cc7400706945072f54,License and attribution text / included in About
 godot-mobile/assets/moonvault/gallery.jpg,811283,630c55b63ee15c9d1992cabb44d840226d1c285c7791f962a89e40efa3ea076a,Project artwork / see credits.txt and ASSETS.csv
 godot-mobile/assets/moonvault/glasslight.png,1015829,0dfdabe9354e5c1fc3d0ac0fff410b66d67c785dd9c8247bef8b1660f4b96796,Project artwork / see credits.txt and ASSETS.csv
 godot-mobile/assets/moonvault/heroes/char_aurelian.png,121036,fb72c36f5c063186504a082dc3ced8e23ceacc6542348236d9daa68c3ae8e4c1,Adapted Polyfork portraits / CC BY 4.0 / see credits.txt

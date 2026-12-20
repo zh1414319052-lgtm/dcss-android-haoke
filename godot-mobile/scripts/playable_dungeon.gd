@@ -155,7 +155,11 @@ var _more_bar: Control
 var _hurt_overlay: ColorRect
 var _hurt_alpha := 0.0
 var _minimap_panel: PanelContainer
-var _minimap_canvas: Control
+const FloorAtlas=preload("res://scripts/atlas_sheet.gd")
+const MapKey=preload("res://scripts/atlas_key.gd")
+var _atlas:FloorAtlas
+var _minimap_canvas:FloorAtlas.Chart
+var _map_footer:Control
 var _minimap_dirty := false
 var _minimap_cd := 0.0
 var _log_quiet:=false
@@ -382,6 +386,7 @@ func _action_crest(button: Button, symbol: String, center: Vector2, diameter: in
 
 
 func _close_hud_popups() -> void:
+	if is_instance_valid(_atlas) and _atlas.visible:_atlas.dismiss()
 	if is_instance_valid(_risk) and _risk.visible:_risk.dismiss()
 	if _more_bar: _more_bar.hide()
 	if _sys_menu_panel: _sys_menu_panel.hide()
@@ -392,6 +397,7 @@ func _set_minimap_visible(vis: bool) -> void:
 	_minimap_visible = vis
 	if _minimap_panel:
 		_minimap_panel.visible = vis
+		if vis:_minimap_dirty=true
 	if _btn_map_chip:
 		_btn_map_chip.visible = not vis
 
@@ -411,16 +417,11 @@ func _on_status_card_input(event: InputEvent) -> void:
 
 
 func _on_minimap_gui_input(event: InputEvent) -> void:
-	if OS.get_name() in ["Android", "iOS"] and event is InputEventMouseButton:
-		return
-	var pressed := false
-	if event is InputEventScreenTouch and (event as InputEventScreenTouch).pressed:
-		pressed = true
-	elif event is InputEventMouseButton and (event as InputEventMouseButton).pressed and (event as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
-		pressed = true
-	if pressed and _in_game and not _is_dead:
-		_world.play_ui_click()
-		_set_minimap_visible(false)
+	var touch:bool=event is InputEventScreenTouch and event.pressed and not event.canceled
+	var click:bool=event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT and event.device!=InputEvent.DEVICE_ID_EMULATION
+	if touch or click:
+		_minimap_panel.accept_event()
+		_atlas.present()
 
 
 func _build_landscape_ui() -> void:
@@ -452,6 +453,9 @@ func _build_landscape_ui() -> void:
 	_build_play_hud()
 	_hud_canvas.add_child(_scenic)
 	_scenic.attach(self)
+	_atlas=FloorAtlas.new()
+	_hud_canvas.add_child(_atlas)
+	_atlas.install(self)
 
 	# 3. 通用暗金全中文弹窗菜单层（背包/技能/法术/检视/全种族选择）
 	_build_menu_overlay()
@@ -603,13 +607,13 @@ func _build_play_hud() -> void:
 	_lbl_hero_meta.visible = false
 	tlv.add_child(_lbl_hero_meta)
 
-	# --- B. 右上角：精简 3 键（视角循环/锁视角/≡菜单）+ 可点击收起的小地图 ---
+	# --- B. 镜头与菜单，轻触小地图展开楼层图 ---
 	var top_right := VBoxContainer.new()
 	top_right.set_anchors_preset(Control.PRESET_TOP_RIGHT)
 	top_right.offset_left = -277
 	top_right.offset_right = -18
 	top_right.offset_top = 16
-	top_right.offset_bottom = 246
+	top_right.offset_bottom = 296
 	top_right.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	top_right.add_theme_constant_override("separation", 8)
 	_play_hud.add_child(top_right)
@@ -648,7 +652,7 @@ func _build_play_hud() -> void:
 	tr_btns.add_child(_btn_sys_menu)
 
 	_minimap_panel = PanelContainer.new()
-	_minimap_panel.custom_minimum_size = Vector2(218, 158)
+	_minimap_panel.custom_minimum_size = Vector2(256, 212)
 	_minimap_panel.size_flags_horizontal = Control.SIZE_SHRINK_END
 	_minimap_panel.mouse_filter = Control.MOUSE_FILTER_STOP
 	_dress(_minimap_panel, "atlas")
@@ -660,29 +664,21 @@ func _build_play_hud() -> void:
 	mm_wrap.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_minimap_panel.add_child(mm_wrap)
 
-	_minimap_canvas = Control.new()
-	_minimap_canvas.texture_filter=CanvasItem.TEXTURE_FILTER_NEAREST
-	_minimap_canvas.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_minimap_canvas.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_minimap_canvas.draw.connect(_draw_minimap)
+	_minimap_canvas=FloorAtlas.Chart.new()
 	mm_wrap.add_child(_minimap_canvas)
-
-	var mm_hint := Label.new()
-	mm_hint.text = "收起"
-	mm_hint.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	mm_hint.offset_left = -36
-	mm_hint.offset_right = -2
-	mm_hint.offset_top = 0
-	mm_hint.offset_bottom = 18
-	mm_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	mm_hint.add_theme_font_override("font", _font_semi)
-	mm_hint.add_theme_font_size_override("font_size", 14)
-	mm_hint.add_theme_color_override("font_color", Color("dfc8a0"))
-	mm_wrap.add_child(mm_hint)
+	_minimap_canvas.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_minimap_canvas.offset_bottom=-35.
+	_minimap_canvas.install(self,false)
+	_map_footer=Control.new()
+	mm_wrap.add_child(_map_footer)
+	_map_footer.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	_map_footer.offset_top=-35.
+	_map_footer.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	_map_footer.draw.connect(_draw_minimap_footer)
 
 	_btn_map_chip = Button.new()
-	_btn_map_chip.text = "地图"
-	_btn_map_chip.custom_minimum_size = Vector2(72, 34)
+	_btn_map_chip.text = MapKey.say("地图","Map")
+	_btn_map_chip.custom_minimum_size = Vector2(100, 54)
 	_btn_map_chip.size_flags_horizontal = Control.SIZE_SHRINK_END
 	_style_hud_chip(_btn_map_chip, false, 15)
 	_btn_map_chip.visible = false
@@ -1390,6 +1386,7 @@ func _on_map_updated(m: Dictionary) -> void:
 		_play_hud.visible = true
 		_turns.mode_changed(_input_mode)
 	if bool(m.get("clear", false)):
+		_atlas.dismiss()
 		_turns.release_all()
 		_warned_danger_ids.clear()
 		if _danger_banner:
@@ -2057,6 +2054,11 @@ func _on_messages_received(lines: Array) -> void:
 			# to request the list. Only translate the copy shown on the phone.
 			var semantic:=_strip_bbcode(bb).strip_edges()
 			var channel:=int(item.get("channel",-1))
+			if channel==24:
+				var walking:=_turns.walk_message(semantic,channel,int(item.get("turn",-1)))
+				if walking!=semantic:
+					bb=bb.replace(semantic,walking)
+					semantic=walking
 			if _turns.root_key==116 and _turns.orders.feed(semantic,channel,int(item.get("turn",-1))):
 				if _turns.orders.ready_list and _turns.mode==_turns.PROMPT:_turns._update_ui()
 				continue
@@ -2075,7 +2077,7 @@ func _on_messages_received(lines: Array) -> void:
 			if plain_chk != "":
 				# 折叠连续重复的楼梯/脚下提示（如反复踩楼梯刷屏“这里有向下的石阶。”）
 				var plain_full := _strip_bbcode(bb).strip_edges()
-				var is_dup_stair := (not _log_lines.is_empty()) and _strip_bbcode(_log_lines[_log_lines.size() - 1]).strip_edges() == plain_full and (plain_full.contains("石阶") or plain_full.contains("楼梯") or plain_full.contains("这里有一座通往"))
+				var is_dup_stair := (not _log_lines.is_empty()) and _strip_bbcode(_log_lines[_log_lines.size() - 1]).strip_edges() == plain_full and (plain_full.contains("石阶") or plain_full.contains("楼梯") or plain_full.contains("这里有一座通往") or plain_full in ["本层已探索完毕。","探索完成。","部分区域尚无法到达，自动探索暂停。"])
 				if not is_dup_stair:
 					_append_log_line(bb)
 	if _in_game and _journal.active() and _journal.has_alerts():_show_journal_alerts()
@@ -2145,6 +2147,7 @@ func _on_vfx_event(fx: Dictionary) -> void:
 
 
 func _on_input_mode_changed(mode: int) -> void:
+	if mode!=1 and is_instance_valid(_atlas):_atlas.dismiss()
 	_input_mode = mode
 	if _in_game and is_instance_valid(_pack):_pack.yield_to_prompt(mode)
 	if mode!=1 and is_instance_valid(_risk):_risk.dismiss()
@@ -3093,61 +3096,38 @@ func _draw_world_overlay() -> void:
 		if not placed:continue
 
 
-func _draw_minimap() -> void:
-	if not _in_game or _world == null:
-		return
-	var sz := _minimap_canvas.size
-	# Zoom out with the discovered perimeter. The old four-pixel scale remains
-	# the lower limit, so late-game exploration retains its map coverage.
-	var hg := _world._hero_grid
-	var cell_px:=_world.chart.pitch(_world,sz,hg)
-	var cx := floorf((sz.x - cell_px) * 0.5)
-	var cy := floorf((sz.y - cell_px) * 0.5)
+func _draw_minimap_footer() -> void:
+	if not _in_game or not _world:return
+	var hud:=_map_footer
+	var sz:=hud.size
+	var known:Dictionary=_world.chart.sites
+	var here:=str(_world.chart.known.get(_world._dcss_grid,""))
+	var down:int=known.get("stairs_down",[]).size()
+	var k:=here if here in MapKey.WAYPOINTS else "stairs_down"
+	const MapArt=MapKey.Art
+	hud.draw_rect(Rect2(Vector2.ZERO,sz),Color("071120f8"))
+	hud.draw_line(Vector2.ZERO,Vector2(sz.x,0),Color("a9966c88"),1.)
+	var c:=Vector2(15,sz.y*.5)
+	MapKey.badge(hud,c,k,10.)
+	var s:=MapKey.say("下楼 %d 处","Down · %d")%down
+	if down==0:s=MapKey.say("未发现","Not found")
+	if here==k:s=MapKey.say("脚下 · ","Here · ")+MapKey.say("下楼","Down")
+	if here=="stairs_up":s=MapKey.say("脚下 · 上楼","Here · Up")
+	if here=="escape_up":s=MapKey.say("地牢出口","Exit")
+	MapArt.write(hud,s,Vector2(32,sz.y*.5+6.),17,MapKey.hue(k) if down>0 or here==k else MapArt.MUTE,124.,HORIZONTAL_ALIGNMENT_LEFT,true)
+	MapArt.write(hud,MapKey.say("展开","Map"),Vector2(sz.x-88,sz.y*.5+6.),18,MapArt.GOLD,55.,HORIZONTAL_ALIGNMENT_RIGHT,true)
+	var p:=Vector2(sz.x-16.,sz.y*.5)
+	for sign0:float in [-1.,1.]:
+		var dir:=Vector2(1,-1)*sign0
+		hud.draw_polyline(PackedVector2Array([p+Vector2(dir.x,-dir.y*7.),p+Vector2(-dir.x*7.,-dir.y*7.),p+Vector2(-dir.x*7.,dir.y)]),MapArt.GOLD,1.65,true)
+	hud.draw_line(p-Vector2(6,6),p+Vector2(6,6),MapArt.GOLD,1.65,true)
 
-	for key:Vector2i in _world.chart.paint(_minimap_canvas,hg,Vector2(cx,cy),cell_px):
-		var c: Dictionary = _world.cells.get(key, {})
-		var vis := int(c.get("hv", 0))
-		if vis <= 0:
-			continue
-		var px := cx + float(key.x - hg.x) * cell_px
-		var py := cy + float(key.y - hg.y) * cell_px
-		if px < 0 or py < 0 or px >= sz.x - cell_px or py >= sz.y - cell_px:
-			continue
-		if vis >= 2 and typeof(c.get("hc", null)) == TYPE_DICTIONARY:
-			var hcd: Dictionary = c["hc"] as Dictionary
-			var cc := Dungeon3DWorld._cloud_theme_color(str(hcd.get("k", "smoke")))
-			_minimap_canvas.draw_rect(Rect2(px, py, cell_px, cell_px), Color(cc.r, cc.g, cc.b, 0.62 if bool(hcd.get("dmg", false)) else 0.30), true)
-
-		if vis >= 2 and typeof(c.get("hm", null)) == TYPE_DICTIONARY:
-			var hmd: Dictionary = c["hm"] as Dictionary
-			if _world.chart.passive(hmd):continue
-			var mc := Color(1.0, 0.24, 0.20)
-			if int(hmd.get("att", 0)) >= 3:
-				mc = Color(0.32, 0.94, 0.52)
-			elif int(hmd.get("att",0))>0:
-				mc=Color("aad7e0")
-			elif bool(hmd.get("uniq", false)):
-				mc = Color(1.0, 0.84, 0.20)
-			if cell_px >= 7.:
-				var center := Vector2(px, py) + Vector2.ONE * (cell_px - 1.) * .5
-				_minimap_canvas.draw_circle(center, cell_px * .46, Color("230e14"), true, -1., true)
-				_minimap_canvas.draw_circle(center, cell_px * .32, mc, true, -1., true)
-			else:
-				_minimap_canvas.draw_rect(Rect2(px, py, cell_px + (1.0 if bool(hmd.get("uniq", false)) else 0.0), cell_px + (1.0 if bool(hmd.get("uniq", false)) else 0.0)), mc, true)
-
-	# 已做白色粉笔标记的墙格（小地图亮白点联动防迷路）
-	for mg in _world.get_marked_wall_grids():
-		var mpx := cx + float(mg.x - hg.x) * cell_px
-		var mpy := cy + float(mg.y - hg.y) * cell_px
-		if mpx >= 0 and mpy >= 0 and mpx <= sz.x - cell_px and mpy <= sz.y - cell_px:
-			_minimap_canvas.draw_rect(Rect2(mpx, mpy, cell_px, cell_px), Color(0.98, 0.98, 0.96), true)
-
-	# 主角金色定位点
-	var pt := Vector2(cx, cy) + Vector2.ONE * cell_px * .5
-	var rad := maxf(4.8, cell_px * .66)
-	_minimap_canvas.draw_circle(pt, rad, Color("33190e"), true, -1., true)
-	_minimap_canvas.draw_arc(pt, rad, 0, TAU, 28, Color("ffdb81"), 1.55, true)
-	_minimap_canvas.draw_colored_polygon(PackedVector2Array([pt + Vector2.UP * rad, pt + Vector2.RIGHT * rad * .62, pt + Vector2.DOWN * rad, pt + Vector2.LEFT * rad * .62]), Color("fff5b2"))
+func _refresh_minimap()->void:
+	if not _in_game or not is_instance_valid(_minimap_canvas):return
+	if _minimap_visible:
+		_minimap_canvas.refresh()
+		_map_footer.queue_redraw()
+	if is_instance_valid(_atlas) and _atlas.visible:_atlas.changed()
 
 
 # ==============================================================================
@@ -3166,7 +3146,7 @@ func _process(delta: float) -> void:
 		view.choosing=_input_mode in [2,3,4]
 		view.target=_turns.frame_grid()
 		var fixed:bool=_input_mode in [2,3,4] and (view.target==_turns.EMPTY or view.manual or _world.reduced_motion or _world.cam_preset!=0)
-		var hud_busy:bool=_menu_overlay.visible or _sys_menu_panel.visible or _turns.adjusting() or _risk.visible or _rise.visible
+		var hud_busy:bool=_menu_overlay.visible or _sys_menu_panel.visible or _turns.adjusting() or _risk.visible or _rise.visible or _atlas.visible
 		view.held=fixed or hud_busy or not _cam_touches.is_empty() or (not OS.has_feature("mobile") and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT))
 	if _scenic.visible and (not _in_game or _is_dead or _input_mode != 1 or _menu_overlay.visible or _prompt_bar.visible or _danger_banner.visible):
 		_scenic.leave()
@@ -3233,7 +3213,7 @@ func _process(delta: float) -> void:
 			if _minimap_cd <= 0.0:
 				_minimap_dirty = false
 				_minimap_cd = 0.14
-				_minimap_canvas.queue_redraw()
+				_refresh_minimap()
 	if _auto_dir != "":
 		_run_auto_playtest(delta)
 
@@ -3292,7 +3272,7 @@ func _on_mark_wall_pressed() -> void:
 			_log_lines.pop_front()
 		_refresh_log_view()
 	if _minimap_canvas:
-		_minimap_canvas.queue_redraw()
+		_refresh_minimap()
 
 
 func _append_hud_note(msg: String) -> void:
@@ -3535,6 +3515,7 @@ func _notification(what:int) -> void:
 	if what in [NOTIFICATION_APPLICATION_RESUMED,NOTIFICATION_APPLICATION_FOCUS_IN]:
 		if is_instance_valid(_world):_world._soundscape.focus(true)
 	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT,NOTIFICATION_APPLICATION_PAUSED]:
+		if is_instance_valid(_atlas):_atlas.dismiss()
 		if is_instance_valid(_world):_world._soundscape.focus(false)
 		_turns.release_all()
 		if is_instance_valid(_death_overlay):_death_overlay.suspend()
@@ -3545,6 +3526,9 @@ func _notification(what:int) -> void:
 		_checkpoint.poll(self, true)
 		if _journal.active():_journal.flush()
 	elif what==NOTIFICATION_WM_GO_BACK_REQUEST:
+		if is_instance_valid(_atlas) and _atlas.visible:
+			_atlas.dismiss()
+			return
 		_grimoire.cancel()
 		if is_instance_valid(_risk) and _risk.visible:
 			_risk.dismiss()
@@ -3565,6 +3549,11 @@ func _notification(what:int) -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if is_instance_valid(_atlas) and _atlas.visible:
+		if event is InputEventKey:
+			if event.pressed and not event.echo and event.keycode==KEY_ESCAPE:_atlas.dismiss()
+			get_viewport().set_input_as_handled()
+		return
 	if is_instance_valid(_turns) and _turns.orders.visible:
 		if event is InputEventKey:
 			if event.pressed and not event.echo:
@@ -3661,6 +3650,7 @@ func _input(event: InputEvent) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if is_instance_valid(_atlas) and _atlas.visible:return
 	if is_instance_valid(_turns) and _turns.orders.visible:return
 	if is_instance_valid(_risk) and _risk.visible:return
 	if is_instance_valid(_rise) and _rise.visible:return
@@ -3809,7 +3799,7 @@ func _run_auto_playtest(delta: float) -> void:
 		var mres := _world.try_mark_facing_wall()
 		print("CHECK_MARK_RESULT=", mres)
 		if _minimap_canvas:
-			_minimap_canvas.queue_redraw()
+			_refresh_minimap()
 		_auto_t = 0.0
 	elif _auto_stage == 5 and _auto_t >= 0.40:
 		_auto_stage = 6

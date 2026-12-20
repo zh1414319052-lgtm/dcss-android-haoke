@@ -118,6 +118,8 @@ const SHOT:={"Arrow":"箭矢","Bolt":"弩箭","Stone":"石弹","Javelin":"标枪
 const SHOT_ENDINGS:=["击中","差一点就击中","险些击中","未能击中","完全未能击中","被偏折弹开","没有击中","未击中","被格挡"]
 
 func public_line(s:String)->String:
+	s=s.replace("你向向下攀爬。","你沿楼梯向下走。").replace("你向向上攀爬。","你沿楼梯向上走。")
+	s=s.replace("这里有向下的石阶在此处。","脚下是下行楼梯。").replace("这里有向上的石阶在此处。","脚下是上行楼梯。")
 	s=s.replace("烈焰之puff","火束").replace("The mass of ice explodes!","冰团炸裂！").replace("The now-empty wand crumbles to dust.","魔杖耗尽魔力，化为尘土。").replace("You conserve a charge of your wand.","这次没有消耗魔杖的次数。")
 	if s.contains("击中") or s.contains("被偏折弹开") or s.contains("被格挡"):
 		for key:String in SHOT:
