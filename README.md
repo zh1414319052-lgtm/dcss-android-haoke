@@ -1,5 +1,15 @@
 # 地牢爬行石汤 · 浩科优化版（Dungeon Crawl Stone Soup · Haoke Edition）
 
+<!-- haoke-3d-latest:begin -->
+## 最新安卓 3D 正式版（Android 3D · `0.34.1-3D.Haoke.4`）
+
+- **软件详情与安装包下载主页**：[浩科工具站 · 地牢爬行石汤](https://www.haoke.org/software/089953175ea3b64a)
+- **当前 3D 正式版**：[`0.34.1-3D.Haoke.4`](https://github.com/zh1414319052-lgtm/dcss-android-haoke/tree/v0.34.1-3D.Haoke.4)（`versionCode = 64`，包名 `org.develz.crawl.haoke.slice3d`，源码位于 [`android-3d`](https://github.com/zh1414319052-lgtm/dcss-android-haoke/tree/android-3d) 分支，提交 `98ff6d12ae69611f46dd63e80f020baf5a4bfb12`，Android 9+，`arm64-v8a` / `x86_64`）
+- **正式安装包指纹**：`地牢爬行石汤_安卓3D正式版_0.34.1-3D.Haoke.4.apk` · `239,433,077` 字节（228.3 MB）· SHA-256 `b360f81d9ee19940f48916427ae62e399b642690f0734cd227e3097c587c7d96` · v3 签名证书 SHA-256 `1adb0f97d5e04f2c34bef6bf8b9d4b0a5407af24269438875e362ab0822b54b5`（含既有 API 28 轮换链，可覆盖升级旧 3D 正式版）
+- **2026-12-26 重大更新**：全 37 分支 / 143+ 层 10 大 3D 实景圣境升级（新增铁砧战窟、寒霜镜狱、活体酸渊、佐特星穹及 ZotNexus 奇观）、8 款 Blender 5.2 专属高模标志怪物 + `MonsterRegalia` PBR 与 `BossHalo`、10 种独立攻击视觉特效、修复全角色右手持武弯曲与自建角色进图卡死、彩色 2D 药水与 1,400+ 词条汉化、手机触控弹窗替代键盘输入。完整构建指南与双语说明见 [`android-3d` 分支 README](https://github.com/zh1414319052-lgtm/dcss-android-haoke/tree/v0.34.1-3D.Haoke.4) 与 [`android-3d/BUILDING.md`](https://github.com/zh1414319052-lgtm/dcss-android-haoke/blob/v0.34.1-3D.Haoke.4/android-3d/BUILDING.md)。
+- **English Summary**: The latest Android 3D formal release is **`0.34.1-3D.Haoke.4`** (`versionCode = 64`, `org.develz.crawl.haoke.slice3d`, branch [`android-3d`](https://github.com/zh1414319052-lgtm/dcss-android-haoke/tree/android-3d), tag [`v0.34.1-3D.Haoke.4`](https://github.com/zh1414319052-lgtm/dcss-android-haoke/tree/v0.34.1-3D.Haoke.4)). Download official packages from [Haoke Tools](https://www.haoke.org/software/089953175ea3b64a). Verified on physical `PKG110` (Android 17, Adreno 750) with seamless `63 -> 64` in-place upgrade preserving saves, `529 ms` cold start, and locked `60.1 FPS`. The legacy 2.5D edition (`0.34.1-Haoke.1`) source remains preserved below on `main`.
+<!-- haoke-3d-latest:end -->
+
 本仓库为开源经典回合制 Roguelike 地牢游戏 **Dungeon Crawl Stone Soup（DCSS）** 的 **Android 浩科优化版** 对应源码，基于上游 [`crawl/crawl`](https://github.com/crawl/crawl) `stone_soup-0.34` 分支（提交 `fd259fc`）开发，遵循 **`GPL-2.0-or-later`** 开源协议。
 
 - **软件详情与安装包下载主页**：[浩科工具站 · 地牢爬行石汤](https://www.haoke.org/software/089953175ea3b64a)
