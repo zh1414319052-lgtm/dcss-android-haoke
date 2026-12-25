@@ -5,6 +5,7 @@ class_name HeroWeaponCatalog
 ## 余烬远征的手工装备清单与生成脚本在 assets/blender/moonvault 下。
 
 const BASE_CHARS := "res://assets/pbr_kit/chars/"
+const BASE_BEYOND_MON := "res://assets/moonvault/monsters/"
 const Armory=preload("res://scripts/ember_armory.gd")
 const BASE_LOOT := "res://assets/pbr_kit/loot/"
 const BASE_ENV := "res://assets/pbr_kit/env/"
@@ -188,6 +189,29 @@ static func is_wild_flora(sym:String,zh:String)->bool:
 static func pick_monster_spec(sym: String, zh: String) -> Dictionary:
 	if zh.begins_with("狐火") or zh.to_lower()=="foxfire":
 		return _mspec("",1.,0.,1.18,.29,0.,0.,"foxfire",Color.WHITE,false,true)
+	var zl := zh.to_lower()
+	# 0. 8 款 Blender 5.2 专属高模标志性怪物（法球/九头蛇/史莱姆/恶魔领主/冰魔/魔眼/巫妖/深渊星魔）
+	if zl.contains("火焰法球") or zl.contains("orb of fire") or zl.contains("orb guardian") or zl.contains("佐特守护") or zl.contains("火焰漩涡") or zl.contains("fire vortex") or (zl.contains("法球") and not zl.contains("眼")):
+		var ft := Color(1.0, 0.88, 0.78) if (zl.contains("火") or zl.contains("fire")) else Color(0.84, 0.74, 1.0)
+		return _mspec(BASE_BEYOND_MON + "mon_orb_of_fire.glb", 0.92, 0.0, 1.92, 0.50, 0.82, 2.0, "orb_spin", ft, false, true)
+	if zl.contains("九头蛇") or zl.contains("多头蛇") or zl.contains("hydra"):
+		return _mspec(BASE_BEYOND_MON + "mon_hydra.glb", 0.96, 0.0, 2.04, 0.58, 0.86, 1.85, "hydra", Color.WHITE)
+	if zl.contains("魔眼") or zl.contains("漂浮之眼") or zl.contains("闪耀之眼") or zl.contains("毁灭之眼") or zl.contains("黄金之眼") or zl.contains("巨眼") or zl.contains("floating eye") or zl.contains("shining eye") or zl.contains("eye of") or zl.contains("orb of eyes"):
+		var et := Color(1.0, 0.90, 0.52) if (zl.contains("金") or zl.contains("gold")) else (Color(1.0, 0.58, 0.56) if (zl.contains("毁灭") or zl.contains("devast")) else Color.WHITE)
+		return _mspec(BASE_BEYOND_MON + "mon_watcher_eye.glb", 0.96, 0.0, 1.78, 0.46, 0.78, 1.90, "orb_spin", et, false, true)
+	if sym == "L" or zl.contains("巫妖") or zl.contains("lich") or zl.contains("诅咒头骨") or zl.contains("curse skull"):
+		var lt := Color(0.96, 0.82, 1.0) if (zl.contains("古") or zl.contains("恐") or zl.contains("ancient") or zl.contains("dread")) else Color.WHITE
+		return _mspec(BASE_BEYOND_MON + "mon_lich_king.glb", 0.94, 0.0, 2.24, 0.48, 0.72, 1.88, "lich_hover", lt, false, true)
+	if zl.contains("冰魔") or zl.contains("寒霜恶魔") or zl.contains("暴雪魔") or zl.contains("冰霜恶魔") or zl.contains("ice fiend") or zl.contains("blizzard demon") or zl.contains("ice devil"):
+		return _mspec(BASE_BEYOND_MON + "mon_ice_fiend.glb", 0.94, 0.0, 2.30, 0.54, 0.76, 1.92, "frost_hover", Color.WHITE, false, true)
+	if sym in ["1", "2", "&"] or zl.contains("大恶魔") or zl.contains("恶魔领主") or zl.contains("炎魔") or zl.contains("巴洛") or zl.contains("硫磺魔") or zl.contains("地狱哨兵") or zl.contains("处刑魔") or zl.contains("混沌领主") or zl.contains("balrug") or zl.contains("brimstone fiend") or zl.contains("demon lord") or zl.contains("hell sentinel"):
+		return _mspec(BASE_BEYOND_MON + "mon_demon_lord.glb", 0.94, 0.0, 2.40, 0.58, 0.78, 2.02, "demon_hover", Color.WHITE)
+	if sym in ["J", "j"] or zl.contains("史莱姆") or zl.contains("软泥") or zl.contains("果冻") or zl.contains("皇家果冻") or zl.contains("酸液怪") or zl.contains("slime") or zl.contains("jelly") or zl.contains("acid blob"):
+		var is_royal := zl.contains("皇") or zl.contains("royal") or zl.contains("巨") or zl.contains("titanic")
+		var sl_t := Color(0.56, 0.88, 1.0) if (zl.contains("蔚蓝") or zl.contains("azure")) else (Color(1.0, 0.86, 0.46) if (zl.contains("闪") or zl.contains("金") or zl.contains("shining")) else Color.WHITE)
+		return _mspec(BASE_BEYOND_MON + "mon_slime_royal.glb", 1.06 if is_royal else 0.78, 0.0, 1.48 if is_royal else 1.08, 0.54 if is_royal else 0.44, 0.64, 1.32, "slime_pulse", sl_t)
+	if sym == "X" or zl.contains("深渊") or zl.contains("星魔") or zl.contains("星咒") or zl.contains("恶星") or zl.contains("触手巨怪") or zl.contains("畸变") or zl.contains("wretched star") or zl.contains("starcursed") or zl.contains("tentacled") or zl.contains("thrashing horror"):
+		return _mspec(BASE_BEYOND_MON + "mon_abyss_star.glb", 0.94, 0.0, 1.92, 0.52, 0.78, 1.92, "orb_spin", Color.WHITE, false, true)
 	# 1. 植物与花妖元素
 	if is_wild_flora(sym,zh):
 		return _mspec(BASE_CHARS + "char_bloom_elemental.glb", 0.86, -0.01, 1.72, 0.46, 0.56, 1.42, "biped")

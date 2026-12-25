@@ -1,7 +1,8 @@
 extends Control
 const Art=preload("res://scripts/vault_gallery.gd")
 const PIGMENT:=[Color("f5d291"),Color("ffe093"),Color("89f2ae"),Color("ffa069"),
-	Color("c2b4ff"),Color("76e3ff"),Color("ffd46e")]
+	Color("c2b4ff"),Color("76e3ff"),Color("ffd46e"),
+	Color("ff8642"),Color("78d8ff"),Color("7df056"),Color("c98cff")]
 var _game:Node
 var _last:=-1
 var _label:=""
@@ -128,9 +129,35 @@ static func medallion(b:Control,c:Vector2,i:int,r:float,tint:Color)->void:
 				var a:=Vector2.from_angle(k*PI*.25)
 				b.draw_line(c+a*r*.61,c+a*r*.935,tint,2.8,true)
 			b.draw_circle(c,r*.192,tint,true,-1.,true)
+		7:
+			# War-Forge anvil & twin crossed forge sparks
+			b.draw_colored_polygon(PackedVector2Array([
+				c+Vector2(-.78,-.18)*r,c+Vector2(.84,-.18)*r,c+Vector2(.54,.22)*r,c+Vector2(-.54,.22)*r]),tint)
+			b.draw_rect(Rect2(c+Vector2(-.36,.22)*r,Vector2(.72,.38)*r),tint)
+			Art._star(b,c+Vector2(0.,-.56)*r,r*.18,r*.42,tint)
+		8:
+			# Glacial Cathedral 6-pointed frost crystal star
+			for k in range(6):
+				var a:=Vector2.from_angle(k*PI/3.)
+				var p:=c+a*r*.90
+				b.draw_line(c,p,tint,2.0,true)
+				var side:=Vector2(-a.y,a.x)
+				b.draw_line(c+a*r*.56,c+a*r*.78+side*r*.22,tint,1.5,true)
+				b.draw_line(c+a*r*.56,c+a*r*.78-side*r*.22,tint,1.5,true)
+		9:
+			# Living Slime bubbling triad orbs
+			b.draw_circle(c+Vector2(0.,.18)*r,r*.46,Color(tint,.34),true,-1.,true)
+			b.draw_arc(c+Vector2(0.,.18)*r,r*.46,.0,TAU,24,tint,2.0,true)
+			b.draw_circle(c+Vector2(-.44,-.34)*r,r*.24,tint,true,-1.,true)
+			b.draw_circle(c+Vector2(.46,-.26)*r,r*.18,tint,true,-1.,true)
+		10:
+			# Zot Sanctum cosmic astrolabe orb & ring
+			b.draw_arc(c,r*.82,.0,TAU,32,tint,1.8,true)
+			b.draw_arc(c,r*.46,.0,TAU,24,Color(tint,.65),1.4,true)
+			Art._star(b,c,r*.24,r*.96,tint)
 
 func _draw()->void:
-	var tint:Color=PIGMENT[_region]
+	var tint:Color=PIGMENT[clampi(_region,0,PIGMENT.size()-1)]
 	var c:=size*.5
 	var bg:=Rect2(Vector2(20,5),size-Vector2(40,10))
 	Art._metal(self,bg,23.,Color("152736d0"),Color("020b19ec"))

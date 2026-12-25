@@ -3857,7 +3857,8 @@ func _upsert_monster(mid: int, grid: Vector2i, hm: Dictionary) -> void:
 		if is_plant:
 			_apply_env_materials(model_nd, null, true)
 		else:
-			_apply_char_materials(model_nd, spec["tint"] as Color)
+			var is_bespoke := str(spec["path"]).begins_with(HeroWeaponCatalog.BASE_BEYOND_MON)
+			_apply_char_materials(model_nd, spec["tint"] as Color, "", sym, zh, is_bespoke)
 
 	var anim := _find_anim_player(model_nd)
 	_configure_char_anims(anim)
@@ -3906,13 +3907,23 @@ func _upsert_monster(mid: int, grid: Vector2i, hm: Dictionary) -> void:
 				crown_ring.extra_cull_margin = 2.0
 				crown_ring.visible = not is_first_person()
 				root.add_child(crown_ring)
-		if is_uniq and _mesh_crown_gem and _mat_crown_gem:
+		if is_uniq and ((_vault and _vault.realms.boss_halo_mesh() != null) or (_mesh_crown_gem and _mat_crown_gem)):
 			boss_gem = MeshInstance3D.new()
 			boss_gem.name = "UniqueBossGem"
-			boss_gem.mesh = _mesh_crown_gem
-			boss_gem.material_override = _mat_crown_gem
-			boss_gem.position = Vector3(0.0, float(spec["height"]) * 1.08 + 0.28, 0.0)
-			boss_gem.rotation_degrees = Vector3(35.0, 45.0, 35.0)
+			var halo_mesh: Mesh = _vault.realms.boss_halo_mesh() if _vault else null
+			var halo_mat: Material = _vault.realms.boss_halo_mat() if _vault else null
+			if halo_mesh != null and halo_mat != null:
+				boss_gem.mesh = halo_mesh
+				boss_gem.material_override = halo_mat
+				boss_gem.position = Vector3(0.0, float(spec["height"]) * 1.06 + 0.24, 0.0)
+				boss_gem.rotation_degrees = Vector3.ZERO
+				var hs := clampf(float(spec["radius"]) * 1.45, 0.72, 1.25)
+				boss_gem.scale = Vector3(hs, hs, hs)
+			else:
+				boss_gem.mesh = _mesh_crown_gem
+				boss_gem.material_override = _mat_crown_gem
+				boss_gem.position = Vector3(0.0, float(spec["height"]) * 1.08 + 0.28, 0.0)
+				boss_gem.rotation_degrees = Vector3(35.0, 45.0, 35.0)
 			boss_gem.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			boss_gem.extra_cull_margin = 2.0
 			root.add_child(boss_gem)
@@ -3926,9 +3937,13 @@ func _upsert_monster(mid: int, grid: Vector2i, hm: Dictionary) -> void:
 				rf_sh = _make_contact_shadow_quad(fsz, fsz * 1.35, 0.72, _vfx_root)
 				body_sh.material_override.albedo_color.a = 0.38
 
+	var spin_a := model_nd.find_child("SpinRingA", true, false) as Node3D if model_nd else null
+	var spin_b := model_nd.find_child("SpinRingB", true, false) as Node3D if model_nd else null
 	_monsters[mid] = {
 		"root": root,
 		"model": model_nd,
+		"spin_a": spin_a,
+		"spin_b": spin_b,
 		"skel": sk,
 		"lf_idx": lf_idx,
 		"rf_idx": rf_idx,
@@ -5280,6 +5295,7 @@ uniform float scales = 0.;
 uniform float russet = 0.;
 uniform float braid = 0.;
 uniform float hostile = 0.0;
+uniform float bespoke = 0.0;
 uniform float steel = 0.0;
 uniform float fabric = 0.0;
 uniform vec3 status_color : source_color = vec3(0.0);
@@ -5339,8 +5355,8 @@ void fragment() {
 	SPECULAR = mix(.21,.47,steel);
 	float hemi = .35+.65*ndv;
 	vec3 edge = mix(vec3(.19,.55,.84),vec3(1.,.69,.32),smoothstep(-.41,.47,NORMAL.x));
-	vec3 em = base * vec3(1.,.81,.7) * (bounce_lift * hemi) * (.46+champion*.69);
-	em += edge * rim * (.055+.288*champion) * (.75+.25*NORMAL.y);
+	vec3 em = base * vec3(1.,.81,.7) * (bounce_lift * (1.0 - bespoke * 0.72) * hemi) * (.46+champion*.69);
+	em += edge * rim * (.04+.288*champion) * (.75+.25*NORMAL.y) * (1.0 - bespoke * 0.45);
 	vec3 reflection = reflect(-VIEW,NORMAL);
 	float sky = smoothstep(-.18,.12,reflection.y);
 	float band = 1.-smoothstep(.0,.105,abs(reflection.y-.19-reflection.x*.11));
@@ -5363,13 +5379,20 @@ void fragment() {
 	em += champion*edge*rim*.19;
 	em += fabric*base*vec3(.34,.22,.40)*(.31+.69*face_light);
 	// A diffuse sky reflection separates dark coats and wings from basalt.
-	// Native enchantment and damage colours still compose on top of it.
-	float coat=(1.-champion)*(1.-smoothstep(.06,.32,hi));
+	// Suppress legacy grey coat lift on calibrated bespoke Blender 5.2 monsters
+	// so dark obsidian/crimson/glacial armor matches physical AgX contrast.
+	float coat=(1.-champion)*(1.-bespoke*.94)*(1.-smoothstep(.06,.32,hi));
 	float up=clamp(NORMAL.y*.64+.55,0.,1.);
 	vec3 mantle=sqrt(max(base,vec3(0.)))*vec3(.243,.28,.322)*(.45+.84*up);
 	mantle+=vec3(.164,.234,.318)*rim*(.56+up);
 	mantle+=(vec3(.031,.036,.044)+vec3(.12,.154,.198)*up*up)*smoothstep(.0007,.016,hi);
 	em += coat*mantle;
+	if(bespoke > 0.5) {
+		float lo = min(base.r, min(base.g, base.b));
+		float chroma = hi - lo;
+		float hot_core = smoothstep(0.45, 0.88, hi) * smoothstep(0.22, 0.58, chroma);
+		em += base * hot_core * 0.34;
+	}
 	// Warm key on one side, cool glancing light along the other. This is
 	// additive on the existing surface, not a through-wall outline pass.
 	float moon=smoothstep(-.48,.37,NORMAL.x);
@@ -5390,7 +5413,7 @@ void fragment() {
 	_char_vc_shader_alpha.code = "shader_type spatial;\nrender_mode cull_disabled, diffuse_burley, specular_schlick_ggx, depth_draw_opaque;\n" + body + "\tALPHA = 0.40;\n}\n"
 
 
-func _apply_char_materials(node: Node, tint: Color, gear: String = "") -> void:
+func _apply_char_materials(node: Node, tint: Color, gear: String = "", mon_sym: String = "", mon_zh: String = "", is_bespoke: bool = false) -> void:
 	if node is MeshInstance3D:
 		var mi := node as MeshInstance3D
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
@@ -5407,7 +5430,7 @@ func _apply_char_materials(node: Node, tint: Color, gear: String = "") -> void:
 				var bm: StandardMaterial3D = (mat.duplicate() as StandardMaterial3D) if (mat is StandardMaterial3D) else StandardMaterial3D.new()
 				var has_vc: bool = (int(mesh.surface_get_format(s)) & Mesh.ARRAY_FORMAT_COLOR) != 0
 				if has_vc and bm.albedo_texture == null:
-					# 全部 Polyfork 角色/怪物为顶点色模型：使用共享着色器将暖底亮与状态光乘在 COLOR_0 上，彻底杜绝纯白发灰
+					# 全部 Polyfork & Blender 角色/怪物为顶点色模型：使用共享着色器将暖底亮与状态光乘在 COLOR_0 上，彻底杜绝纯白发灰
 					_ensure_char_vc_shaders()
 					var shm := ShaderMaterial.new()
 					shm.shader = _char_vc_shader_opaque
@@ -5439,6 +5462,8 @@ func _apply_char_materials(node: Node, tint: Color, gear: String = "") -> void:
 						elif part in ["garment-robe", "garment-sash", "garment-tabard", "garment-cape"]:
 							shm.set_shader_parameter("fabric", 1.0)
 						if gear.is_empty():Regalia.dress(shm,_hero_species_key,part,_human_archer)
+					else:
+						MonsterRegalia.style_monster_shader(shm, part, mon_sym, mon_zh, is_bespoke)
 					shm.set_shader_parameter("status_color", Color.BLACK)
 					shm.set_shader_parameter("status_tint", 0.0)
 					shm.set_shader_parameter("status_rim", 0.0)
@@ -5461,7 +5486,7 @@ func _apply_char_materials(node: Node, tint: Color, gear: String = "") -> void:
 					bm.emission_enabled = false
 				mi.set_surface_override_material(s, bm)
 	for ch in node.get_children():
-		_apply_char_materials(ch, tint, gear)
+		_apply_char_materials(ch, tint, gear, mon_sym, mon_zh, is_bespoke)
 
 
 func _find_anim_player(node: Node) -> AnimationPlayer:
@@ -5943,19 +5968,36 @@ func _step_monsters_physics(delta: float) -> void:
 						var k := smoothstep(0.48, 1.0, u)
 						pos_off.z = ld * 1.05 * (1.0 - k)
 						rot_off.x = 0.32 * (1.0 - k)
-				elif astyle == "slug_spit" or astyle == "spell_bolt": # 蛞蝓喷酸 / 法师施法
+				elif astyle == "slug_spit" or astyle == "acid_splash" or astyle == "spell_bolt": # 史莱姆/蛞蝓喷酸 / 法师施法
 					if u < 0.40:
 						var k := smoothstep(0.0, 0.40, u)
-						scl_mul = Vector3(1.0 + 0.18 * k, 1.0 + 0.26 * k, 1.0 - 0.14 * k) if astyle == "slug_spit" else Vector3.ONE
+						scl_mul = Vector3(1.0 + 0.22 * k, 1.0 + 0.28 * k, 1.0 - 0.16 * k) if (astyle == "slug_spit" or astyle == "acid_splash") else Vector3.ONE
 						rot_off.x = -0.24 * k
 					elif u < 0.56:
 						var k := (u - 0.40) / 0.16
-						pos_off.z = ld * 0.42 * sin(k * PI)
+						pos_off.z = ld * 0.46 * sin(k * PI)
 						rot_off.x = 0.28 * sin(k * PI)
+						if astyle == "acid_splash":
+							scl_mul = Vector3(1.18, 0.80, 1.24)
 						if not bool(md.get("atk_bolt_sent", false)) and bool(md.get("atk_has_bolt", false)):
 							md["atk_bolt_sent"] = true
 							var from_p: Vector3 = cand + Vector3(0.0, float(md["height"]) * 0.65, 0.0)
 							_spawn_spell_bolt(from_p, _hero_world_pos + Vector3(0.0, 0.92, 0.0), md.get("atk_bolt_col", Color(0.4, 0.95, 0.3)) as Color)
+				elif astyle == "breath_cone": # 巨龙/火焰法球：昂首深吸后前冲喷吐锥形冲击波
+					if u < 0.36:
+						var k := smoothstep(0.0, 0.36, u)
+						pos_off = Vector3(0.0, 0.22 * k, -0.20 * k)
+						rot_off.x = -0.36 * k
+						scl_mul = Vector3(1.0 + 0.12 * k, 1.0 + 0.14 * k, 1.0 - 0.08 * k)
+					elif u < 0.56:
+						var k := (u - 0.36) / 0.20
+						pos_off = Vector3(0.0, lerpf(0.22, 0.10, k), lerpf(-0.20, ld * 0.58, k))
+						rot_off.x = lerpf(-0.36, 0.32, k)
+						scl_mul = Vector3(1.06, 0.96, 1.12)
+					else:
+						var k := smoothstep(0.56, 1.0, u)
+						pos_off = Vector3(0.0, 0.10 * (1.0 - k), ld * 0.58 * (1.0 - k))
+						rot_off.x = 0.32 * (1.0 - k)
 				elif astyle == "heavy_slam": # 巨魔/食人魔：高举重砸贴脸
 					if u < 0.40:
 						var k := smoothstep(0.0, 0.40, u)
@@ -6028,11 +6070,42 @@ func _step_monsters_physics(delta: float) -> void:
 					model_nd.scale = Vector3(scl_base, scl_base, scl_base)
 					model_nd.rotation.y = lerpf(model_nd.rotation.y, 0.0, 1.0 - exp(-12.0 * delta))
 					model_nd.rotation.z = lerpf(model_nd.rotation.z, sin(ph) * 0.06 * crawl_fac, 1.0 - exp(-12.0 * delta))
+				elif mode == "orb_spin" or mode == "lich_hover" or mode == "frost_hover" or mode == "demon_hover":
+					var ph := _time_s * (2.6 if mode == "orb_spin" else 2.1) + float(mid % 13)
+					var bob := (0.14 if mode == "orb_spin" else 0.09) * sin(ph)
+					model_nd.position.y = lerpf(model_nd.position.y, y_base + bob, 1.0 - exp(-10.0 * delta))
+					model_nd.scale = Vector3(scl_base, scl_base, scl_base)
+					model_nd.rotation.y = lerpf(model_nd.rotation.y, sin(ph * 0.6) * 0.14, 1.0 - exp(-8.0 * delta))
+					model_nd.rotation.z = lerpf(model_nd.rotation.z, cos(ph * 0.5) * 0.06, 1.0 - exp(-8.0 * delta))
+				elif mode == "slime_pulse":
+					var ph := _time_s * (3.6 + mspd * 2.2) + float(mid % 17)
+					var w := sin(ph) * (0.09 + 0.08 * crawl_fac)
+					model_nd.scale = Vector3(scl_base * (1.0 - w), scl_base * (1.0 + w * 1.45), scl_base * (1.0 - w))
+					model_nd.rotation.y = lerpf(model_nd.rotation.y, sin(ph * 0.5) * 0.10, 1.0 - exp(-10.0 * delta))
+					model_nd.rotation.z = lerpf(model_nd.rotation.z, 0.0, 1.0 - exp(-10.0 * delta))
+				elif mode == "hydra":
+					var ph := _time_s * (3.2 + mspd * 2.4) + float(mid % 11)
+					model_nd.scale = Vector3(scl_base, scl_base, scl_base)
+					model_nd.rotation.y = lerpf(model_nd.rotation.y, sin(ph) * (0.12 + 0.16 * crawl_fac), 1.0 - exp(-10.0 * delta))
+					model_nd.rotation.z = lerpf(model_nd.rotation.z, cos(ph) * 0.05, 1.0 - exp(-10.0 * delta))
 				else:
 					model_nd.scale = Vector3(scl_base, scl_base, scl_base)
 					model_nd.rotation.y = lerpf(model_nd.rotation.y, 0.0, 1.0 - exp(-12.0 * delta))
 					model_nd.rotation.z = lerpf(model_nd.rotation.z, 0.0, 1.0 - exp(-12.0 * delta))
 				model_nd.rotation.x = lerpf(model_nd.rotation.x, clampf(mspd * 0.018, 0.0, 0.09) + hit_lean, 1.0 - exp(-14.0 * delta))
+			# Animate bespoke local-pivot spinning rings (Orb of Fire / Watcher Eye / Lich / Abyss Star)
+			if not reduced_motion:
+				var ring_mul := 3.2 if atk_rem > 0.0 else 1.0
+				var sa = md.get("spin_a", null)
+				if sa and is_instance_valid(sa):
+					var sa_nd := sa as Node3D
+					sa_nd.rotation.y += delta * 1.45 * ring_mul
+					sa_nd.rotation.x += delta * 0.62 * ring_mul
+				var sb = md.get("spin_b", null)
+				if sb and is_instance_valid(sb):
+					var sb_nd := sb as Node3D
+					sb_nd.rotation.y -= delta * 2.15 * ring_mul
+					sb_nd.rotation.z += delta * 0.88 * ring_mul
 
 		var sk: Skeleton3D = md["skel"]
 		if tr_m and is_instance_valid(tr_m) and model_nd:
@@ -6173,6 +6246,25 @@ func _step_pending_impacts(delta: float) -> void:
 		_execute_impact(ev)
 
 
+func _hero_attack_style() -> String:
+	var k := _hero_wpn_key
+	if k in ["axe", "greataxe", "hand_axe", "halberd", "glaive", "falchion", "sword", "greatsword", "katana"]:
+		return "axe_cleave"
+	if k in ["rapier", "dagger", "jdagger", "spear", "trident", "barbed", "shortsword"]:
+		return "pierce_thrust"
+	if k in ["maul", "warhammer", "mace", "flail", "star", "great_mace", "heavy_flail", "spiked", "giant_club", "warpick"]:
+		return "heavy_quake"
+	if k in ["astaff", "dstaff", "wand"]:
+		return "arcane_vortex"
+	if k == "unarmed":
+		if _hero_species_key in ["deep_dweller", "ghoul_hero", "dark_knight_vp", "dark_knight_ds"] or _hero_species_key.begins_with("drac_"):
+			return "claw_rend"
+		return "palm_impact"
+	if k == "qstaff":
+		return "palm_impact"
+	return "axe_cleave"
+
+
 func _execute_impact(ev: Dictionary) -> void:
 	var kind := str(ev.get("kind", ""))
 	if kind == "swing_sfx":
@@ -6255,8 +6347,8 @@ func _execute_impact(ev: Dictionary) -> void:
 		if _hero_atk_active and (_hero_atk_target_grid==dg or _has_cleave_contact(dg)):
 			_hero_hitstop_t=maxf(_hero_hitstop_t,stop)
 			if _hero_anim!=null:_hero_anim.speed_scale=.094
-		_clash.impact(hit_pt,push_dir,blade_col,heavy)
-		_spawn_impact_sparks(hit_pt,push_dir,25 if heavy else 13,blade_col)
+		_clash.attack_vfx(_hero_attack_style(),hit_pt,push_dir,blade_col,heavy,_hero_world_pos)
+		_spawn_impact_sparks(hit_pt,push_dir,20 if heavy else 10,blade_col)
 		_spawn_impact_flare(hit_pt,blade_col,.713 if heavy else .521)
 		_trigger_impact_flash(hit_pt,blade_col,3.47 if heavy else 2.53)
 		var clip:=_aud_hit_heavy if heavy else (_aud_hit_chop if hard else _aud_hit_sword)
@@ -6288,11 +6380,9 @@ func _execute_impact(ev: Dictionary) -> void:
 		var contact_y := clampf(mon_h * 0.62, 0.48, 1.06)
 		# 命中特效直接贴在主角迎向怪物的前胸/躯干表面，高度随怪物真实体型匹配！
 		var hit_pt: Vector3 = _hero_world_pos - push_dir * 0.36 + Vector3(0.0, contact_y, 0.0)
-		if atk_style in ["axe_cleave", "claw_rend", "heavy_slam", "spear_stab", "ghost_chill"]:
-			var stilt := -58.0 if atk_style == "heavy_slam" else (-18.0 if atk_style == "spear_stab" else -34.0)
-			var sscl := 0.86 if atk_style == "heavy_slam" else 0.64
-			_spawn_crescent_slash(hit_pt, yaw, Color(1.0, 0.88, 0.80), atk_tint, sscl, stilt)
-		_clash.impact(hit_pt,push_dir,atk_tint,dmg>=8 or atk_style=="heavy_slam")
+		if atk_style == "axe_cleave":
+			_spawn_crescent_slash(hit_pt, yaw, Color(1.0, 0.88, 0.80), atk_tint, 0.72, -34.0)
+		_clash.attack_vfx(atk_style, hit_pt, push_dir, atk_tint, dmg >= 8 or atk_style in ["heavy_slam", "breath_cone"], ap)
 		_spawn_impact_sparks(hit_pt, push_dir, 14 if atk_style == "heavy_slam" else 9, atk_tint)
 		_spawn_impact_flare(hit_pt, atk_tint, .749)
 		_trigger_impact_flash(hit_pt, atk_tint, 3.2)

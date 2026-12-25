@@ -430,7 +430,7 @@ func context() -> void:
 func _update_ui() -> void:
 	if not game._in_game or game._returning_to_lobby or game._is_dead: return
 	orders.sync()
-	if orders.visible:
+	if orders.visible or (is_instance_valid(game._prompt_modal) and game._prompt_modal.visible):
 		left.hide()
 		right.hide()
 		pad.hide()
@@ -474,7 +474,7 @@ func _update_ui() -> void:
 			_arc(0,"确认","strike","OK")
 			_arc(1,"取消","down","CANCEL")
 			_arc(2,"列表","scroll","?")
-			_arc(4,"按键","more","KEYS")
+			_arc(4,"输入法","quill","KEYS")
 			_arc(5,"空格","hour","SPACE")
 		elif mode>0:
 			_arc(0,"返回","reticle","CANCEL")
@@ -548,7 +548,7 @@ func _process(_dt:float) -> void:
 		game._append_hud_note("没有收到回合响应，请查看消息。")
 
 func open() -> bool:
-	return game._in_game and not game._is_dead and not game._returning_to_lobby and not adjusting() and not game._scenic.visible and not game._menu_overlay.visible and not (is_instance_valid(game._risk) and game._risk.visible) and not (is_instance_valid(game._rise) and game._rise.visible) and not issued and game._client.is_core_connected() and not (is_instance_valid(game._atlas) and game._atlas.visible)
+	return game._in_game and not game._is_dead and not game._returning_to_lobby and not adjusting() and not game._scenic.visible and not game._menu_overlay.visible and not (is_instance_valid(game._prompt_modal) and game._prompt_modal.visible) and not (is_instance_valid(game._risk) and game._risk.visible) and not (is_instance_valid(game._rise) and game._rise.visible) and not issued and game._client.is_core_connected() and not (is_instance_valid(game._atlas) and game._atlas.visible)
 
 func _peek(d:Vector2i) -> void:
 	if not open() or guide.visible or supplement.visible or game._sys_menu_panel.visible or not game._cam_touches.is_empty():
@@ -726,6 +726,7 @@ func mode_changed(next:int) -> void:
 		game._prompt_bar.hide()
 		return
 	if mode!=COMMAND:game._close_hud_popups()
+	if is_instance_valid(game._prompt_modal):game._prompt_modal.on_mode_changed(mode)
 	if mode!=0:_update_ui()
 
 func _open_spell_list()->void:
@@ -736,7 +737,7 @@ func _open_spell_list()->void:
 	game._client.send_key(63)
 
 func refresh_prompt_visibility() -> void:
-	game._prompt_bar.visible=mode in [PROMPT,MORE,YESNO] and not game._menu_overlay.visible and not orders.visible
+	game._prompt_bar.visible=mode in [PROMPT,MORE,YESNO] and not game._menu_overlay.visible and not orders.visible and not (is_instance_valid(game._prompt_modal) and game._prompt_modal.visible)
 
 func is_spell_list_hint(body:String, channel:int) -> bool:
 	if channel!=2 or not "?" in body:return false
@@ -748,8 +749,10 @@ func on_text(body:String, channel:int) -> void:
 	if mode in [0,YESNO,PROMPT] and (channel in [2,6,24] or body.contains("?") or body.contains("？")):
 		if "y/n" in body.to_lower() or "是否" in body or "y or n" in body.to_lower():
 			_answer_mode=true
-		_prompt_raw="选择「列表」查看法术，或确认上一次的选择。" if is_spell_list_hint(body,channel) else body.left(104)
+		_prompt_raw="选择「列表」查看法术，或确认上一次的选择。" if is_spell_list_hint(body,channel) else body.left(180)
 		if mode!=0:_update_ui()
+	if is_instance_valid(game._prompt_modal):
+		game._prompt_modal.on_message(body,channel)
 	if pending_list and channel==2 and ("?" in body or "？" in body) and ("法术" in body or "spell" in body.to_lower()):
 		_list_hint=true
 		_spell_request=is_spell_list_hint(body,channel)
@@ -1012,6 +1015,7 @@ func close_aux() -> void:
 
 func reset() -> void:
 	orders.clear()
+	if is_instance_valid(game._prompt_modal):game._prompt_modal.reset()
 	if plate:plate.reset()
 	nearby=false
 	mode=0
@@ -1039,6 +1043,9 @@ func reset() -> void:
 
 func back_out() -> void:
 	game._grimoire.cancel()
+	if is_instance_valid(game._prompt_modal) and game._prompt_modal.visible:
+		game._prompt_modal.cancel()
+		return
 	if adjusting():
 		settings.dismiss()
 	elif supplement.visible or guide.visible or game._sys_menu_panel.visible or (_keyboard and _keyboard.visible):
@@ -1057,43 +1064,10 @@ func back_out() -> void:
 		game._sys_menu_panel.show()
 
 func _toggle_keyboard() -> void:
-	if not _keyboard:
-		_keyboard=PanelContainer.new()
-		_keyboard.set_anchors_preset(Control.PRESET_CENTER)
-		_keyboard.offset_left=-342.
-		_keyboard.offset_right=342.
-		_keyboard.offset_top=-158.
-		_keyboard.offset_bottom=158.
-		Menus.trim(_keyboard)
-		var rows:=VBoxContainer.new()
-		rows.add_theme_constant_override("separation",8)
-		_keyboard.add_child(rows)
-		for row in ["1234567890","qwertyuiop","asdfghjkl","zxcvbnm-.*","⇧ ⌫✓"]:
-			var hb:=HBoxContainer.new()
-			hb.alignment=BoxContainer.ALIGNMENT_CENTER
-			hb.add_theme_constant_override("separation",6)
-			rows.add_child(hb)
-			for letter in row:
-				var k:=Button.new()
-				k.custom_minimum_size=Vector2(60,51)
-				k.text={"⇧":"大小写"," ":"空格","⌫":"退格","✓":"完成"}.get(letter,letter)
-				if row=="⇧ ⌫✓":k.custom_minimum_size.x=142.
-				Art.keyface(k,Menus.Dawn)
-				hb.add_child(k)
-				k.pressed.connect(func():
-					match letter:
-						"⇧":
-							_shift=not _shift
-							for b in rows.find_children("*","Button",true,false):
-								if b.text.length()==1:b.text=b.text.to_upper() if _shift else b.text.to_lower()
-						"⌫":answer(8)
-						"✓":answer(ENTER)
-						" ":answer(32)
-						_:answer(k.text.unicode_at(0))
-				)
-		game._play_hud.add_child(_keyboard)
-		_keyboard.hide()
-	_keyboard.visible=not _keyboard.visible
+	if is_instance_valid(game._prompt_modal):
+		game._prompt_modal.open_soft_keyboard_fallback(_prompt_raw)
+		return
+	if _keyboard:_keyboard.visible=not _keyboard.visible
 
 
 func marked_grid()->Vector2i:

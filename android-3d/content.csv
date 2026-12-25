@@ -1,5 +1,4 @@
 path,bytes,sha256,provenance
-godot-mobile/icon.png,1055837,10bcc562551d5e67ba8d5d43b1b775ac4f4c4d583b6006e94e40dbe5d545c5d6,App icon / Moonvault
 godot-mobile/assets/audio/block_chain.wav,155298,44d4d6b0cda8138c9d5545ba4f434f53b7817ba32d98ddfdf5bff6ae7acdefdf,"Audio assets and adaptations, see THIRD_PARTY.md and credits.txt"
 godot-mobile/assets/audio/block_metal.wav,149740,55b1ba32e57070ef150c3fe88e1e04f0a4dc382f47e0bfc77249d1ac62dba517,"Audio assets and adaptations, see THIRD_PARTY.md and credits.txt"
 godot-mobile/assets/audio/door_open_1.ogg,22848,4ab93bab96522d8eb109ff96dc57cb6765deb02448fe14c10472084be5bb2a0b,"Audio assets and adaptations, see THIRD_PARTY.md and credits.txt"
@@ -484,7 +483,7 @@ godot-mobile/assets/fonts/NotoSerifSC-Bold.ttf,3007676,d04300af77a3616e13d696fc5
 godot-mobile/assets/fonts/NotoSerifSC-SemiBold.ttf,3007960,0e9aa98ae751e5287e04d39cec07eccfe3c2348323941a3dedd72e256453d247,Noto Serif SC / SIL OFL 1.1 / Google and Adobe
 godot-mobile/assets/moonvault/axe_channels.res,51024,dfa1bf6d058c9b3fa377128a567df50c06112df7e77d9756c28a4cc03560bfe9,Project artwork / see credits.txt and ASSETS.csv
 godot-mobile/assets/moonvault/brass.png,501246,ef7e0d1b48f5e1cf7cf23e958f8edf3dcbbf972881b4a1e88a60d00cd7a841d5,Project artwork / see credits.txt and ASSETS.csv
-godot-mobile/assets/moonvault/credits.txt,183248,a9924ed0f78beeafd7a0bb34016e9e63eff959204241ca9981f70bf95444c969,License and attribution text / included in About
+godot-mobile/assets/moonvault/credits.txt,184057,074b5f6f64369b08e4bf569e9f169f28202b012b19f65b80606e8508fd3b2e87,License and attribution text / included in About
 godot-mobile/assets/moonvault/gallery.jpg,811283,630c55b63ee15c9d1992cabb44d840226d1c285c7791f962a89e40efa3ea076a,Project artwork / see credits.txt and ASSETS.csv
 godot-mobile/assets/moonvault/glasslight.png,1015829,0dfdabe9354e5c1fc3d0ac0fff410b66d67c785dd9c8247bef8b1660f4b96796,Project artwork / see credits.txt and ASSETS.csv
 godot-mobile/assets/moonvault/heroes/char_aurelian.png,121036,fb72c36f5c063186504a082dc3ced8e23ceacc6542348236d9daa68c3ae8e4c1,Adapted Polyfork portraits / CC BY 4.0 / see credits.txt
@@ -508,8 +507,18 @@ godot-mobile/assets/moonvault/heroes/mon_orc_warrior.png,119970,c702f3f28b58e915
 godot-mobile/assets/moonvault/heroes/mon_skeleton.png,117612,5711de442a748ce76c5c6743279f453afcccd8a0fee2708fa95a3dd1abbf7a5a,Adapted Polyfork portraits / CC BY 4.0 / see credits.txt
 godot-mobile/assets/moonvault/heroes/mon_zombie_fiend.png,136181,c532721551f4178573937a0580c0de1648b0f7cd18d662f16515aa9719855296,Adapted Polyfork portraits / CC BY 4.0 / see credits.txt
 godot-mobile/assets/moonvault/marginalia.glb,129920,dd83eb0f69412e4dfdb82d8e1fd91e92d52c0f18a401bf392dd8063b0bbafe03,Project artwork / see credits.txt and ASSETS.csv
+godot-mobile/assets/moonvault/marginalia_beyond.glb,30932,a445182df39e9f428f19a073076a548d0d5bd318ea38a3dfb797749b77ca7983,Original Blender 5.2 procedural sculptures / assets/blender/beyond/build_beyond_assets.py
+godot-mobile/assets/moonvault/monsters/mon_abyss_star.glb,48244,569596297544881c98c6cf52de527908a1bee0647e888feeb914a20a5895c6b5,Original Blender 5.2 procedural monster / assets/blender/beyond/build_beyond_assets.py
+godot-mobile/assets/moonvault/monsters/mon_demon_lord.glb,102924,ccfe7d5c1de921b8dc725321cf32c8f93cd4b8238b8d6fd505fc1d9f6c443881,Original Blender 5.2 procedural monster / assets/blender/beyond/build_beyond_assets.py
+godot-mobile/assets/moonvault/monsters/mon_hydra.glb,148188,561164926b800c696695fdabe86eca805e2da364ffe8aad378e2ae6846f6c8dd,Original Blender 5.2 procedural monster / assets/blender/beyond/build_beyond_assets.py
+godot-mobile/assets/moonvault/monsters/mon_ice_fiend.glb,51200,993b12b02183ef38120557d0a0a484501b2d7ddd6463ef12f19967bbf359d205,Original Blender 5.2 procedural monster / assets/blender/beyond/build_beyond_assets.py
+godot-mobile/assets/moonvault/monsters/mon_lich_king.glb,97532,5eca8bcc270ccacd8afa81c7bf35c4bd9bf8838afe771f98bee9c95740782fbb,Original Blender 5.2 procedural monster / assets/blender/beyond/build_beyond_assets.py
+godot-mobile/assets/moonvault/monsters/mon_orb_of_fire.glb,124100,d3f712077b5040b43fe3dc425870f1abebac23151105a081480dfb72afa68715,Original Blender 5.2 procedural monster / assets/blender/beyond/build_beyond_assets.py
+godot-mobile/assets/moonvault/monsters/mon_slime_royal.glb,172204,133022d7408bf32aa0e014c15f6781d0c5c564dfbb296a8c8f0e26a9398b6e85,Original Blender 5.2 procedural monster / assets/blender/beyond/build_beyond_assets.py
+godot-mobile/assets/moonvault/monsters/mon_watcher_eye.glb,98976,91afa8c47cf0ae13d4f4296bae2e372518e27f32eb7ead366f11598a6b46dfbc,Original Blender 5.2 procedural monster / assets/blender/beyond/build_beyond_assets.py
 godot-mobile/assets/moonvault/moonvault.glb,4356012,0f35486fe81d98f409140457f3f19fbcacfb2bff821b783bd614cc596c77716f,Project artwork / see credits.txt and ASSETS.csv
 godot-mobile/assets/moonvault/realms.glb,2711128,20cba85690f96e8e24c81b49d704b94b3ce4bf77618fe6d844499449e26889d8,Project artwork / see credits.txt and ASSETS.csv
+godot-mobile/assets/moonvault/realms_beyond.glb,941560,c047da8a06d0dc5ed2f1acc13e07dffd22f473e31c20c4f140de506cfe879ccd,Original Blender 5.2 procedural architecture / assets/blender/beyond/build_beyond_assets.py
 godot-mobile/assets/moonvault/soles/bronze0.ogg,14962,47b4fdd18700f46ee5830716500bad7f3695b61071dab1721d62c54f4de8f887,Project footsteps with CC0 sources / credits.txt
 godot-mobile/assets/moonvault/soles/bronze1.ogg,15490,19df70c815a8367ec26035fd2f033d119e812f42fd13286c1c10880d8c911d49,Project footsteps with CC0 sources / credits.txt
 godot-mobile/assets/moonvault/soles/cinder0.ogg,17005,7b01575d4561281fc857ac4779a5c800c5be246fc6c63fe0b14e702019ad2b54,Project footsteps with CC0 sources / credits.txt
@@ -737,3 +746,4 @@ godot-mobile/assets/vfx/rpicster/spotlight_5.png,18706,b592404ca95d27cfe7e12b017
 godot-mobile/assets/vfx/rpicster/spotlight_6.png,17547,e15c3b13cdb2fb43686e8188f43de7f683eb41ee48b1ba7c763c96d2336eaa01,"CC0 / RPicster, see credits.txt"
 godot-mobile/assets/vfx/rpicster/spotlight_7.png,16836,2593ba65e16f7c076b9d48e1e166900130ab3d105527d0d736d7a9d3d5d6962b,"CC0 / RPicster, see credits.txt"
 godot-mobile/assets/vfx/rpicster/spotlight_8.png,8881,0db278626d53dbc9678298ff654208efc8cd5fbff97e50f28ca0f449ce5724e5,"CC0 / RPicster, see credits.txt"
+godot-mobile/icon.png,1055837,10bcc562551d5e67ba8d5d43b1b775ac4f4c4d583b6006e94e40dbe5d545c5d6,App icon / Moonvault

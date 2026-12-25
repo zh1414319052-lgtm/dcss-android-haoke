@@ -27,7 +27,7 @@ void vertex() {
 	wp=(MODEL_MATRIX * vec4(VERTEX,1.0)).xyz;
 	wn=normalize(MODEL_NORMAL_MATRIX*NORMAL);
 	vec2 pin=(MODEL_MATRIX[3].xz/1.8+.5)/vec2(textureSize(region_map,0));
-	district=int(floor(textureLod(region_map,pin,0.).a*6.));
+	district=clamp(int(floor(textureLod(region_map,pin,0.).a*10.)),0,9);
 	// PlaneMesh may have a random 90 degree orientation in the pooled terrain.
 	if (!vertical) {
 		TANGENT=normalize(transpose(mat3(MODEL_MATRIX))*vec3(1.,0.,0.));
@@ -148,7 +148,7 @@ void fragment() {
 		float strength=clear*blink*region.g*(.28+.72*edge)*occlusion*(vertical?.38:1.);
 		strength*=mix(.13,1.,smoothstep(2.17,3.52,length(wp.xz-seal)));
 		strength*=glass_energy*(1.-boot*.63);
-		if(district!=0) strength*=district==5?.57:.303;
+		if(district!=0) strength*=district==5?.57:(district==9?.18:(district==7?.22:(district==8?.20:.303)));
 		// Keep the lead work readable even on damp, brightly polished slabs.
 		float luster=dot(glass,vec3(.252,.64,.108));
 		vec3 pane=mix(glass,vec3(luster),.126);
@@ -232,6 +232,45 @@ void fragment() {
 			base=mix(base,vec3(.531,.348,.137)*occlusion,line*.51);
 			EMISSION+=vec3(.143,.082,.012)*bounce*line*.58;
 		}
+	} else if(district==6){
+		// War-Forge ironstone with subtle warm hearth cracks strictly in mortar seams.
+		base*=vec3(.88,.84,.82);
+		float seam=vertical?(1.-smoothstep(.08,1.35,wp.y)):contact;
+		float crack=(1.-smoothstep(.16,.38,orm.r))*seam;
+		float pulse6=.72+.28*sin(TIME*2.3+wp.x*1.4-wp.z*1.1);
+		EMISSION+=vec3(.24,.078,.014)*bounce*(seam*.20+crack*.82)*pulse6;
+		wet*=.36;
+	} else if(district==7){
+		// Glacial Cathedral deep blue-slate ice paving with restrained frost mortar veins.
+		float rime=smoothstep(.30,.80,noise*.55+fleck*.45+(vertical?.10:contact*.22));
+		base=mix(base*vec3(.74,.86,.96),vec3(.24,.40,.56)*(.50+fleck*.45)*occlusion,rime*.42);
+		float vein=(1.-smoothstep(.14,.34,orm.r))*(.45+.55*smoothstep(.3,.8,sin(wp.x*3.2+wp.z*2.7+noise*3.)));
+		EMISSION+=vec3(.042,.11,.18)*bounce*(vein*.42+contact*.12);
+		wet=max(wet,.54+.24*noise);
+	} else if(district==8){
+		// Living Slime dark wet emerald-chitin floor with subtle caustic crevices.
+		float slick=smoothstep(.24,.78,noise*.50+fleck*.50);
+		base=mix(base*vec3(.72,.84,.72),vec3(.11,.24,.14)*(.46+pores*.65+fleck*.45)*occlusion,slick*.56);
+		vec2 sa=wp.xz*1.95+vec2(TIME*.38,-TIME*.29);
+		float acid_vein=(1.-smoothstep(.16,.38,orm.r))*(.55+.45*sin(sa.x+sin(sa.y*1.4+TIME*.8)));
+		float base_ooze=vertical?(1.-smoothstep(.08,1.10,wp.y)):contact;
+		EMISSION+=vec3(.058,.17,.032)*bounce*(acid_vein*.46+base_ooze*.18);
+		wet=max(wet,.64+.18*noise);
+	} else if(district==9){
+		// Zot Sanctum dark polished obsidian flagstones with crisp electrum-amethyst inlays.
+		base*=vec3(.82,.81,.90);
+		float edge_glow=vertical?(1.-smoothstep(.10,1.20,wp.y))*.14:contact*.20;
+		EMISSION+=vec3(.058,.044,.095)*bounce*edge_glow*(.82+.18*sin(TIME*1.4+wp.x*.9+wp.z*.9));
+		if(!vertical){
+			vec2 zg=abs(fract(wp.xz/3.6+.25)-.5)*3.6;
+			float oct_line=1.-smoothstep(.014,.038,abs(zg.x+zg.y-1.78));
+			float sq_line=1.-smoothstep(.012,.034,min(abs(zg.x-1.76),abs(zg.y-1.76)));
+			float star_grid=max(oct_line,sq_line*.70);
+			float shimmer=.80+.20*sin(TIME*1.85+wp.x*1.1-wp.z*1.3);
+			base=mix(base,vec3(.48,.38,.20)*occlusion,oct_line*.46);
+			EMISSION+=mix(vec3(.09,.065,.022),vec3(.08,.055,.13),sq_line)*bounce*star_grid*.24*shimmer;
+		}
+		wet=max(wet,.26+.18*noise);
 	}
 	// At low oblique zoom, damp paving fills most of the frame. Keep it
 	// below the travelling light and the actor's highlights. FP has its

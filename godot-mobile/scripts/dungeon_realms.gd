@@ -2,25 +2,41 @@ extends RefCounted
 ## The decorative geography only consumes coordinates already in the survey.
 ## Style is a client setting. Nothing in this object calls a Crawl command.
 const MODULES:=preload("res://assets/moonvault/realms.glb")
+const BEYOND:=preload("res://assets/moonvault/realms_beyond.glb")
 const RELIEF:=preload("res://shaders/realm_relief.gdshader")
 const TILE:=1.8
 const VOID:=Vector2i(-120,-120)
-const NAMES:=["随地牢变化","残辉圣堂","萤火深林","熔火遗迹","幽影墓庭","镜泉水城","鎏金秘库"]
+const NAMES:=["随地牢变化","残辉圣堂","萤火深林","熔火遗迹","幽影墓庭","镜泉水城","鎏金秘库","铁砧战窟","寒霜镜狱","活体酸渊","佐特星穹"]
 const BRANCHES:={"Temple":0,"Lair":1,"Swamp":1,"Snake":1,"Spider":1,
 		"Hell":2,"Geh":2,"Volcano":2,"Dis":2,"Depths":2,"Crypt":3,"Tomb":3,"Ossuary":3,
-		"Tar":3,"Shoals":4,"Sewer":4,"Vaults":5,"Trove":5,"Elf":5,"Bazaar":5}
-const INLAYS:=["Quill","RootGarden","ForgeLink","Everlast","RiverInlay","MeridianPlate"]
-const LIMIT:=81
+		"Tar":3,"Shoals":4,"Sewer":4,"Vaults":5,"Trove":5,"Elf":5,"Bazaar":5,
+		"Orc":6,"Bailey":6,"Gauntlet":6,"Arena":6,
+		"Coc":7,"IceCv":7,"Desolation":7,
+		"Slime":8,"Crucible":8,
+		"Zot":9,"Abyss":9,"Pan":9,"WizLab":9,"Zig":9,"Necropolis":9}
+const INLAYS:=["Quill","RootGarden","ForgeLink","Everlast","RiverInlay","MeridianPlate",
+		"IronTrack","FrostSigil","MyceliumPad","AstralInlay"]
+const LIMIT:=96
 const STYLES:={"Seraph":1,"ShatteredRib":0,"Elder":2,"IvyVeil":3,"Orchid":4,"Undergrowth":4,
 	"Kiln":5,"Fault":5,"Cinders":6,"Reliquary":7,"Bier":7,"Revenant":8,
 	"Fountain":9,"Aqueduct":9,"Jet":10,"Curtain":10,"Lotus":4,"Spindrift":15,
-	"GreatWheel":11,"MinuteWheel":12,"Treasury":13,"Coffer":13,"GiltEdge":13,"Finch":14,"Quill":16,"RootGarden":4,"ForgeLink":16,"Everlast":16,"RiverInlay":16,"MeridianPlate":16}
-const SKY:=[Color("a2ceff"),Color("92dfd1"),Color("e3cdd1"),Color("a6a1ed"),Color("91e0fc"),Color("e1d5c1")]
-const BOUNCE:=[Color("ffd7a0"),Color("f1efbf"),Color("ffdfbd"),Color("d9c2f4"),Color("d8eeff"),Color("ffe1b2")]
-const HUE:=[Color("ffb66c"),Color("54ffc4"),Color("ff5720"),Color("67d1ff"),Color("4cdfff"),Color("ffbf46")]
+	"GreatWheel":11,"MinuteWheel":12,"Treasury":13,"Coffer":13,"GiltEdge":13,"Finch":14,
+	"Quill":16,"RootGarden":4,"ForgeLink":16,"Everlast":16,"RiverInlay":16,"MeridianPlate":16,
+	"WarArch":17,"ForgeBrazier":17,"WarBanner":18,"AnvilStand":17,"IronTrack":16,
+	"FrostSpire":19,"IcicleVeil":19,"FrostCasket":19,"RimeCluster":19,"FrostSigil":16,
+	"AcidArch":20,"SlimeVeil":20,"CausticVat":20,"SlimePods":20,"MyceliumPad":16,
+	"ZotObelisk":21,"AstralArch":21,"ZotSpinnerA":22,"ZotSpinnerB":25,"VoidCrystals":21,
+	"AstralInlay":16,"ZotNexusBase":26,"ZotNexusRings":23,"ZotNexusOrb":23,"BossHalo":24}
+const SKY:=[Color("a2ceff"),Color("92dfd1"),Color("e3cdd1"),Color("a6a1ed"),Color("91e0fc"),Color("e1d5c1"),
+	Color("e4c2aa"),Color("8eb8d6"),Color("88c49a"),Color("c4bee8")]
+const BOUNCE:=[Color("ffd7a0"),Color("f1efbf"),Color("ffdfbd"),Color("d9c2f4"),Color("d8eeff"),Color("ffe1b2"),
+	Color("ffcca4"),Color("b4d2e4"),Color("b8d8a8"),Color("f0d6b8")]
+const HUE:=[Color("ffb66c"),Color("54ffc4"),Color("ff5720"),Color("67d1ff"),Color("4cdfff"),Color("ffbf46"),
+	Color("ff7e2c"),Color("54c2e8"),Color("68d43c"),Color("b486e8")]
 # Diffuse pigment multipliers, encoded at half scale for the linear border sampler.
 const STONE:=[Vector3(1.02,.99,1.01),Vector3(.718,1.137,.94),Vector3(1.048,.864,.851),
-	Vector3(.786,.761,1.069),Vector3(.704,1.125,1.205),Vector3(1.078,.92,.884)]
+	Vector3(.786,.761,1.069),Vector3(.704,1.125,1.205),Vector3(1.078,.92,.884),
+	Vector3(1.02,.86,.80),Vector3(.66,.84,.98),Vector3(.64,.84,.68),Vector3(.82,.79,.96)]
 var echoes:=preload("res://scripts/realm_echoes.gd").new()
 var v:Node3D
 var choice:=0
@@ -44,11 +60,11 @@ var _target:=Vector3.ZERO
 var _energy:=0.
 var _well:=1.
 # Keep the crystal well from overwhelming wet foliage or polished brass.
-const WELL_GAIN:=[1.,.348,.893,1.,.924,.237]
+const WELL_GAIN:=[1.,.348,.893,1.,.924,.237,.78,.88,.72,.95]
 var _rim:=Color.WHITE
 var _focus:=VOID
-const SOUNDS:=["plume","glade","furnace","vaulted","spring","ratchet"]
-const VOLUME:=[-20.,-29.,-20.,-23.,-22.,-24.]
+const SOUNDS:=["plume","glade","furnace","vaulted","spring","ratchet","furnace","vaulted","spring","ratchet"]
+const VOLUME:=[-20.,-29.,-20.,-23.,-22.,-24.,-21.,-23.,-23.,-22.]
 var _sound:AudioStreamPlayer
 var _moments:Array[AudioStream]=[]
 var _last_call:=-50.
@@ -61,8 +77,32 @@ var _breath:=ShaderMaterial.new()
 var _centers:Dictionary={}
 var _step:=Vector4(-400.,-400.,2.,0.)
 
-static func supports(branch:String)->bool:
-	return branch=="D" or BRANCHES.has(branch)
+static func supports(_branch:String)->bool:
+	return true
+
+func boss_halo_mesh()->Mesh:
+	return v._meshes.get("BossHalo",null) if v else null
+
+func boss_halo_mat()->ShaderMaterial:
+	return _mats.get(24,null)
+
+func _register_pack(pack:PackedScene)->void:
+	var kit:Node=pack.instantiate()
+	for obj in kit.find_children("*","MeshInstance3D",true,false):
+		var part:=obj as MeshInstance3D
+		var id:=str(part.name)
+		if not STYLES.has(id):continue
+		var kind:int=STYLES[id]
+		if not _mats.has(kind):
+			var mat:=ShaderMaterial.new()
+			mat.shader=RELIEF
+			mat.set_shader_parameter("kind",kind)
+			mat.set_shader_parameter("survey",v._tex)
+			mat.set_shader_parameter("weather",preload("res://assets/pbr_kit/textures/floor_pbr_albedo.png"))
+			_mats[kind]=mat
+			if kind==4:_leaves.append(mat)
+		v.register(part,_mats[kind])
+	kit.free()
 
 func setup(moon:Node3D)->void:
 	v=moon
@@ -75,22 +115,8 @@ func setup(moon:Node3D)->void:
 	_texture=ImageTexture.create_from_image(_atlas)
 	for mat:ShaderMaterial in v._stones:
 		mat.set_shader_parameter("region_map",_texture)
-	var kit:Node=MODULES.instantiate()
-	for obj in kit.find_children("*","MeshInstance3D",true,false):
-		var part:=obj as MeshInstance3D
-		var id:=str(part.name)
-		assert(STYLES.has(id))
-		var kind:int=STYLES[id]
-		if not _mats.has(kind):
-			var mat:=ShaderMaterial.new()
-			mat.shader=RELIEF
-			mat.set_shader_parameter("kind",kind)
-			mat.set_shader_parameter("survey",v._tex)
-			mat.set_shader_parameter("weather",preload("res://assets/pbr_kit/textures/floor_pbr_albedo.png"))
-			_mats[kind]=mat
-			if kind==4:_leaves.append(mat)
-		v.register(part,_mats[kind])
-	kit.free()
+	_register_pack(MODULES)
+	_register_pack(BEYOND)
 	_radiant=OmniLight3D.new()
 	_radiant.name="ReflectedLight"
 	_radiant.omni_range=4.61
@@ -141,7 +167,7 @@ func reset()->void:
 	v._batches.Finch.hide()
 
 func set_style(index:int)->void:
-	var style:=clampi(index,0,6)
+	var style:=clampi(index,0,10)
 	if choice==style:return
 	choice=style
 	reset()
@@ -181,10 +207,12 @@ func begin(center:Vector2i)->void:
 	_layout=key
 	_table.resize(96*96)
 	var colors:Array[Color]=[]
-	for j in 6:
+	for j in 10:
 		var a:Vector3=STONE[j]*.5
-		colors.append(Color(a.x,a.y,a.z,(.5+float(j))/6.))
+		colors.append(Color(a.x,a.y,a.z,(.5+float(j))/10.))
 	var fixed:int=choice-1 if choice>0 else int(BRANCHES.get(branch,-1))
+	if branch=="Zig":
+		fixed=posmod(depth+5,10)
 	if fixed>=0:
 		_atlas.fill(colors[fixed])
 		_table.fill(fixed)
@@ -201,19 +229,19 @@ func _pattern(x:int,y:int,depth:int,seal:Vector2i)->int:
 		var delta:=Vector2(x-seal.x,y-seal.y)
 		var r:=delta.length()
 		if r<3.93+.28*sin(x*1.04-y*.48):return 0
-		# Five galleries spiral out from the hall. An east-facing doorway
-		# leads to the grove, a different staircase may exit into the crypt.
+		# Galleries spiral out from the arrival hall on D:1.
 		var sector:=floori((delta.angle()+.67+.04*(r-6.))*5./TAU)
 		return 1+posmod(sector+2*floori((r+1.)/15.),5)
+	var span:=10 if depth>=4 else 8
 	var q:=.507*depth
 	var u:=floori((x+sin(float(y)*.24+q)*1.54+depth*4.37)/11.9)
 	var j:=floori((y+sin(float(x)*.226+q)*1.93+depth*5.)/10.75)
-	return posmod(u+2*j+3*depth+floori((u+j)*.228),6)
+	return posmod(u+2*j+3*depth+floori((u+j)*.228),span)
 
 func _pool(g:Vector2i,at:Vector3,z:int,strength:float)->void:
 	if int(v.world.cells.get(g,{}).get("hv",0))!=2:return
 	v._lantern(g,at,HUE[z],strength)
-	if z in [1,2,3,4,5]:_centers[g]=[at-Vector3.UP*.074,z]
+	if z>=1:_centers[g]=[at-Vector3.UP*.074,z]
 	if _center.distance_squared_to(g)<28:
 		_nearest.append({"g":g,"p":at,"z":z,"power":strength})
 
@@ -241,11 +269,19 @@ func corners(g:Vector2i,at:Vector3,face:Basis)->void:
 		5:
 			v._add("Marigolds",xf)
 			v._add("Votive",xf)
+		6:
+			v._add("AnvilStand",xf)
+		7:
+			v._add("RimeCluster",xf)
+		8:
+			v._add("SlimePods",xf)
+		9:
+			v._add("VoidCrystals",xf)
 		_:
 			v._add("Hearthrose",xf)
 			v._add("Hellebore",xf)
 	v._lantern(g,at+Vector3.UP*.36,HUE[z],.71)
-	if full and z in [0,1,4,5]:v._blooms.append(at)
+	if full and z in [0,1,4,5,7,9]:v._blooms.append(at)
 	if full:_centers[g]=[at+Vector3.UP*.25,z]
 
 func decorate(g:Vector2i,d:Vector2i,wall:Transform3D,basis:Basis,side:int,lit:bool,f:String)->bool:
@@ -347,6 +383,53 @@ func decorate(g:Vector2i,d:Vector2i,wall:Transform3D,basis:Basis,side:int,lit:bo
 				_pool(g,ledge+Vector3.UP*.47,z,.618)
 			elif full:v._add("Pennant",wall,g)
 			if floor0:v._add("GiltEdge",Transform3D(basis.rotated(Vector3.UP,PI),pos+basis.z*TILE))
+		6:
+			if main or (full and side%7==0):
+				v._add("WarArch",wall,g)
+				_pool(g,ledge+Vector3.UP*.72,z,.95)
+			elif sub:
+				v._add("ForgeBrazier",wall,g)
+				_pool(g,ledge+Vector3.UP*1.12,z,.88)
+			elif full:
+				v._add("WarBanner",wall,g)
+			if floor0 and side%3==0:
+				v._add("AnvilStand",Transform3D(basis,ledge+offset*.62))
+		7:
+			if main or (full and side%7==0):
+				v._add("FrostSpire",wall,g)
+				_pool(g,ledge+Vector3.UP*1.14,z,.76)
+			elif sub:
+				v._add("FrostCasket",wall,g)
+				_pool(g,ledge+Vector3.UP*.98,z,.68)
+			elif full:
+				v._add("IcicleVeil",wall,g)
+			if floor0 and side%3!=1:
+				v._add("RimeCluster",Transform3D(basis,ledge-offset*.68))
+		8:
+			if main or (full and side%7==0):
+				v._add("AcidArch",wall,g)
+				_pool(g,ledge+Vector3.UP*.96,z,.84)
+			elif sub:
+				v._add("CausticVat",wall,g)
+				_pool(g,ledge+Vector3.UP*.68,z,.78)
+			elif full:
+				v._add("SlimeVeil",wall,g)
+			if floor0 and side%3!=2:
+				v._add("SlimePods",Transform3D(basis,ledge+offset*.60))
+		9:
+			if main or (full and side%7==0):
+				v._add("ZotObelisk",wall,g)
+				if not reduced:
+					v._add("ZotSpinnerA",wall.translated_local(Vector3(0.,1.02,1.15)),g)
+					v._add("ZotSpinnerB",wall.translated_local(Vector3(0.,1.02,1.18)),g)
+				_pool(g,ledge+Vector3.UP*1.18,z,.46)
+			elif sub or (full and side%2==0):
+				v._add("AstralArch",wall,g)
+				_pool(g,ledge+Vector3.UP*1.04,z,.36)
+			elif full:
+				v._add("ZotObelisk",wall,g)
+			if floor0 and side%3!=1:
+				v._add("VoidCrystals",Transform3D(basis,ledge-offset*.65))
 	return true
 
 func end()->void:
@@ -363,7 +446,7 @@ func end()->void:
 		_target=row.p
 		_rim=HUE[row.z]
 		_focus=g
-		_energy=float(row.power)*[.61,.84,1.34,.93,.83,.92][row.z]
+		_energy=float(row.power)*[.61,.84,1.34,.93,.83,.92,1.08,.62,.64,.72][row.z]
 	if nearest>90.:
 		_focus=VOID
 		_energy=0.
@@ -372,7 +455,7 @@ func end()->void:
 func _shade(dt:float)->void:
 	var amp:=_energy if not v._lowered.has(_focus) and not v.world.is_top_down() else 0.
 	var changing:=_radiant.position.distance_squared_to(_target)>.09
-	var flicker:=.931+.042*sin(_pulse*4.)+.027*sin(_pulse*7.23) if current==2 and not reduced else 1.
+	var flicker:=.931+.042*sin(_pulse*4.)+.027*sin(_pulse*7.23) if (current==2 or current==6) and not reduced else 1.
 	if changing and _radiant.light_energy<.056:
 		_radiant.position=_target
 		changing=false
@@ -478,7 +561,7 @@ func footfall(foot:Vector2)->void:
 func grout(g:Vector2i,pos:Vector3,h:int)->void:
 	if v.world.is_top_down():return
 	var z:=zone(g)
-	var density:int=[13,4,8,7,6,8][z]
+	var density:int=[13,4,8,7,6,8,6,5,5,5][z]
 	if (h>>6)%density!=0:return
 	var spot:=pos+Vector3(TILE*.5,0.,TILE*.5)
 	if v._seal!=VOID and (Vector2(spot.x,spot.z)-Vector2(v._seal)*TILE).length_squared()<27.:return
@@ -513,10 +596,10 @@ func _fill_air()->void:
 		var pos:Vector3=row[0]
 		var z:int=row[1]
 		var hue:Color=HUE[z]
-		for i in [3,7,9,4,4,6][z]:
+		for i in [3,7,9,4,4,6,8,7,6,9][z]:
 			var h:=absi(g.x*1375739 ^ g.y*1176857 ^ i*256297)
 			points.set_instance_transform(n,Transform3D(Basis.IDENTITY,pos))
-			points.set_instance_custom_data(n,Color((h%321)/321.,((h>>7)%579)/579.,0.,(float(z)+.5)/6.))
+			points.set_instance_custom_data(n,Color((h%321)/321.,((h>>7)%579)/579.,0.,(float(z)+.5)/10.))
 			points.set_instance_color(n,hue)
 			n+=1
 			if n>=LIMIT:break

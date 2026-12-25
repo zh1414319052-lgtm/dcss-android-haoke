@@ -31,12 +31,14 @@ var _original := {}
 var _sun: DirectionalLight3D
 var _aura: OmniLight3D
 var _altar_light: OmniLight3D
+var _nexus_light: OmniLight3D
 var _altar: Node3D
 var _dust: CPUParticles3D
 var _lowered := {}
 var _resume_cut:Dictionary={}
 var _active := false
 var _seal := INVALID
+var _nexus := INVALID
 var _origin := INVALID
 var _veil: MeshInstance3D
 var _veil_mat: ShaderMaterial
@@ -213,6 +215,7 @@ func reset() -> void:
 	_arrival_zoom=0.
 	_awaken=.0
 	_seal=INVALID
+	_nexus=INVALID
 	_breeze.reset()
 	realms.reset()
 	_runners.clear()
@@ -285,6 +288,16 @@ func _lighting() -> void:
 	_altar_light.omni_attenuation=1.13
 	_altar_light.light_specular=.48
 	_altar.add_child(_altar_light)
+	_nexus_light=OmniLight3D.new()
+	_nexus_light.name="ZotNexusLight"
+	_nexus_light.light_color=Color("eae5f5")
+	_nexus_light.light_energy=1.55
+	_nexus_light.omni_range=7.2
+	_nexus_light.omni_attenuation=1.18
+	_nexus_light.light_specular=.08
+	_nexus_light.shadow_enabled=false
+	_nexus_light.visible=false
+	add_child(_nexus_light)
 	_light_rays=Node3D.new()
 	_altar.add_child(_light_rays)
 	_radiance(_light_rays,Vector3(1.15,2.82,-1.),Vector2(3.55,7.0),Color("84efff"),.167,true)
@@ -433,6 +446,7 @@ func rebuild() -> void:
 	if not _active: return
 	_map.fill(Color.BLACK)
 	_seal=INVALID
+	_nexus=INVALID
 	for k in world.cells:
 		_record(k)
 	_tex.update(_map)
@@ -456,6 +470,8 @@ func _record(k:Vector2i) -> void:
 		_seal=k
 	elif k==_seal:
 		_seal=INVALID
+	if _nexus==INVALID and seen>=1 and world.current_branch in ["Zot","Abyss","Pan","Zig","WizLab","Necropolis"] and feat in ["stairs_up","portal_up","stairs_down","altar"]:
+		_nexus=k
 
 func sync_visibility(keys:Array)->void:
 	if not _active:return
@@ -664,6 +680,14 @@ func _fill(center:Vector2i) -> void:
 						_add("Fern",Transform3D(Basis(Vector3.UP,t).scaled(Vector3(sc,sc,sc)),pos+Vector3(cos(t),0.,sin(t))*.47))
 			elif feat=="escape_up" and world.current_branch=="D":
 				_engrave(g,pos)
+			if _nexus!=INVALID and g==_nexus and _meshes.has("ZotNexusBase"):
+				_add("ZotNexusBase",Transform3D(Basis.IDENTITY,pos))
+				if not world.is_top_down():
+					# Clear stairs cleanly when mounted over stairs_up/down, hover at 1.72m on flat floor.
+					var lift:=1.72 if feat=="floor" else 2.34
+					var rsc:=1.0 if feat=="floor" else 0.88
+					_add("ZotNexusRings",Transform3D(Basis.IDENTITY.scaled(Vector3.ONE*rsc),pos+Vector3.UP*lift))
+					_add("ZotNexusOrb",Transform3D(Basis.IDENTITY.scaled(Vector3.ONE*rsc),pos+Vector3.UP*lift))
 	for id in _batches:
 		var mmi:MultiMeshInstance3D=_batches[id]
 		var batch:Array=_pools[id]
@@ -677,6 +701,11 @@ func _fill(center:Vector2i) -> void:
 	for m in _stones:m.set_shader_parameter("seal",seal2)
 	_altar.position=Vector3(seal2.x,0.,seal2.y)
 	_altar.visible=_seal!=INVALID and _seal.distance_squared_to(center)<=area*area
+	if _nexus_light:
+		var show_nex:=_nexus!=INVALID and _nexus.distance_squared_to(center)<=area*area
+		_nexus_light.visible=show_nex
+		if show_nex:
+			_nexus_light.position=Vector3(_nexus.x*TILE,2.15,_nexus.y*TILE)
 	_light_rays.visible=not world.is_first_person() and not world.is_top_down()
 	_veil.visible=not world.is_first_person()
 	_veil_mat.set_shader_parameter("height",.49 if world.is_top_down() else 1.03)
@@ -899,9 +928,10 @@ func tick(delta:float) -> void:
 	# the camera descends to keep the metal and silk highlights legible.
 	var near_lamp:=1.-smoothstep(4.43,5.88,world._cam.global_position.y)
 	_aura.omni_range=4.47+_tight*.53-near_lamp*.43
-	_aura.light_energy=1.87+_tight*.13-near_lamp*.24
+	var zot_trim:=0.78 if realms.current==9 else 1.0
+	_aura.light_energy=(1.87+_tight*.13-near_lamp*.24)*zot_trim
 	var near_view:=near_lamp*smoothstep(2.33,3.45,world._cam.global_position.y)
-	_sun.light_energy=1.11+_tight*.53-near_lamp*.116-near_view*.144
+	_sun.light_energy=(1.11+_tight*.53-near_lamp*.116-near_view*.144)*zot_trim
 	_altar_light.light_energy=3.05-.46*near_lamp
 	_aura.position=hero+world._cam.global_basis.x*1.18+Vector3.UP*1.43+world._cam.global_basis.z*1.46
 	_hero_pool.visible=not world.is_first_person() and not world.hero_dead and _hero_pool.is_inside_tree()

@@ -74,7 +74,9 @@ var _p_state: Dictionary = INITIAL_PLAYER.duplicate(true)
 # View preferences are per live character, never part of a DCSS save.
 var _view_by_hero: Dictionary = {}
 var _in_game := false
-var _in_startup_menu := true
+var _in_startup_menu := false
+var _in_chargen := false
+var _chargen_wait_t := 0.0
 var _is_dead := false
 var _returning_to_lobby := false
 var _saw_exit_reason := false
@@ -173,11 +175,15 @@ var _prompt_lbl: Label
 var _menu_overlay: Control
 var _menu_title_lbl: Label
 var _menu_more_lbl: Label
+var _menu_alert_lbl: Label
+var _menu_action_bar: HBoxContainer
 var _menu_vbox: VBoxContainer
 var _menu_shell: PanelContainer
 var _menu_backdrop:TextureRect
 var _chosen_ancestry:=""
 var _inventory_card: Control
+const PromptModal = preload("res://scripts/ember_prompt_modal.gd")
+var _prompt_modal: PromptModal
 const Grimoire=preload("res://scripts/ember_grimoire.gd")
 var _grimoire:=Grimoire.new(self)
 const Training=preload("res://scripts/ember_training.gd")
@@ -295,6 +301,10 @@ func _ready() -> void:
 	_client.menu_closed.connect(_on_menu_closed)
 	_client.input_mode_changed.connect(_on_input_mode_changed)
 	_client.prompt_text_received.connect(_on_prompt_text)
+	_client.line_input_started.connect(func(msg: Dictionary):
+		if is_instance_valid(_prompt_modal): _prompt_modal.on_line_input_started(msg))
+	_client.line_input_closed.connect(func():
+		if is_instance_valid(_prompt_modal): _prompt_modal.on_line_input_closed())
 	_client.crt_lines_updated.connect(_on_crt_lines_updated)
 	_client.core_error.connect(_on_core_error)
 
@@ -862,6 +872,8 @@ func _build_menu_overlay() -> void:
 	_menu_overlay.visible = false
 	_hud_canvas.add_child(_menu_overlay)
 	_menu_overlay.visibility_changed.connect(func():
+		if is_instance_valid(_prompt_modal):
+			_prompt_modal.on_menu_visibility_changed(_menu_overlay.visible)
 		if _turns != null and _in_game and not _is_dead and not _returning_to_lobby:
 			_turns.refresh_prompt_visibility())
 	_menu_backdrop=TextureRect.new()
@@ -936,6 +948,21 @@ func _build_menu_overlay() -> void:
 	_menu_vbox.add_theme_constant_override("separation", 8)
 	scroll.add_child(_menu_vbox)
 
+	_menu_alert_lbl = Label.new()
+	_menu_alert_lbl.visible = false
+	_menu_alert_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_menu_alert_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_menu_alert_lbl.add_theme_font_override("font", _font_bold)
+	_menu_alert_lbl.add_theme_font_size_override("font_size", 21)
+	_menu_alert_lbl.add_theme_color_override("font_color", Color("ff9e85"))
+	vb.add_child(_menu_alert_lbl)
+
+	_menu_action_bar = HBoxContainer.new()
+	_menu_action_bar.visible = false
+	_menu_action_bar.alignment = BoxContainer.ALIGNMENT_CENTER
+	_menu_action_bar.add_theme_constant_override("separation", 20)
+	vb.add_child(_menu_action_bar)
+
 	_menu_more_lbl = Label.new()
 	_menu_more_lbl.text = "点击任意项立即执行或查看详情"
 	_menu_more_lbl.add_theme_font_override("font", _font_semi)
@@ -947,6 +974,10 @@ func _build_menu_overlay() -> void:
 	_pack=Pack.new()
 	_menu_overlay.add_child(_pack)
 	_pack.install(self)
+
+	_prompt_modal = PromptModal.new()
+	_hud_canvas.add_child(_prompt_modal)
+	_prompt_modal.install(self)
 
 
 func _build_death_overlay() -> void:
@@ -983,7 +1014,13 @@ func _on_core_ready(_port: int) -> void:
 
 func _on_connected_to_core() -> void:
 	_refresh_saves_from_disk()
-	_title_overlay.ready_to_play()
+	if _in_startup_menu:
+		_title_overlay.ready_to_play()
+	elif _title_overlay.preparing:
+		_title_overlay.stage(MapKey.say("正在准备角色大厅", "Preparing lobby"))
+	else:
+		_title_overlay.loading(1, 1)
+		_title_status_lbl.text = MapKey.say("正在准备角色大厅…", "Preparing lobby…")
 
 
 func _on_core_error(reason: String) -> void:
@@ -1004,6 +1041,8 @@ func _start_quick_role(role:Dictionary,challenge:Dictionary={}) -> void:
 		_on_core_error("无法确认存档目录，已停止创建角色。")
 		return
 	_in_startup_menu=false
+	_in_chargen=true
+	_chargen_wait_t=0.0
 	_last_quick_role=role.duplicate(true)
 	_quick_role=role
 	_quick_stage="wait_species"
@@ -1023,6 +1062,8 @@ func _start_quick_role(role:Dictionary,challenge:Dictionary={}) -> void:
 
 func _route_failed()->void:
 	_route.reset()
+	_in_chargen=false
+	_chargen_wait_t=0.0
 	_quick_role={}
 	_quick_stage=""
 	_last_quick_role={}
@@ -1059,6 +1100,8 @@ func _on_custom_newgame_pressed() -> void:
 		_on_core_error("无法确认存档目录，已停止创建角色。")
 		return
 	_in_startup_menu=false
+	_in_chargen=true
+	_chargen_wait_t=0.0
 	_last_quick_role={}
 	_quick_stage=""
 	_title_overlay.loading(1,1)
@@ -1123,6 +1166,10 @@ func _on_ui_pushed(m: Dictionary) -> void:
 		if _route.active() or (_challenge_code!="" and _route.confirmed!=_challenge_code):
 			_route_failed()
 			return
+		_in_startup_menu = false
+		_in_chargen = true
+		_chargen_wait_t = 0.0
+		_new_expedition = true
 		var main_items = m.get("main-items", {})
 		var btns: Array = main_items.get("buttons", []) if typeof(main_items) == TYPE_DICTIONARY else []
 
@@ -1139,6 +1186,15 @@ func _on_ui_pushed(m: Dictionary) -> void:
 			_quick_stage=""
 		_title_overlay.hide()
 		_show_outer_menu_modal(m)
+		return
+
+	if utype == "newgame-random-combo":
+		_in_startup_menu = false
+		_in_chargen = true
+		_chargen_wait_t = 0.0
+		_new_expedition = true
+		_title_overlay.hide()
+		_show_random_combo_modal(m)
 		return
 
 	if _returning_to_lobby:
@@ -1163,8 +1219,14 @@ func _on_ui_state_changed(m: Dictionary) -> void:
 		if str(m.get("msg", "")) == "ui-state-sync" and bool(m.get("has_focus", false)):
 			_on_startup_menu_ready([])
 		return
-	if _in_game and not _is_dead and _menu_overlay.visible and str(m.get("msg", "")) == "ui-state" and m.has("text"):
-		_show_describe_modal(m)
+	if _in_game and not _is_dead and _menu_overlay.visible and str(m.get("msg", "")) == "ui-state":
+		if not _active_ui_stack.is_empty() and str(_active_ui_stack.back().get("type", "")) == "describe-god":
+			var g_prompt := str(m.get("prompt", "")).strip_edges()
+			if not g_prompt.is_empty():
+				_show_god_abandon_bar(g_prompt)
+				return
+		if m.has("text"):
+			_show_describe_modal(m)
 
 
 func _refresh_saves_from_disk() -> void:
@@ -1227,6 +1289,8 @@ func _on_startup_menu_ready(btns: Array) -> void:
 	_refresh_log_view()
 	_in_game = false
 	_in_startup_menu = true
+	_in_chargen = false
+	_chargen_wait_t = 0.0
 	_is_dead = false
 	_quick_stage=""
 	_quick_role={}
@@ -1306,6 +1370,8 @@ func _on_startup_menu_ready(btns: Array) -> void:
 		return
 	if _pending_restart_custom:
 		_pending_restart_custom = false
+		_refresh_saves_from_disk()
+		_title_overlay.visible = true
 		call_deferred("_on_custom_newgame_pressed")
 		return
 
@@ -1370,13 +1436,18 @@ func _extract_btn_text(b: Dictionary) -> String:
 
 
 func _on_map_updated(m: Dictionary) -> void:
-	if _is_dead or _returning_to_lobby or _in_startup_menu:
+	if _is_dead or _returning_to_lobby:
+		return
+	if _in_startup_menu and not _in_chargen:
 		return
 	var raw_cells = m.get("cells", [])
 	if not _in_game:
 		if typeof(raw_cells) != TYPE_ARRAY or (raw_cells as Array).is_empty():
 			return
 		_in_game = true
+		_in_startup_menu = false
+		_in_chargen = false
+		_chargen_wait_t = 0.0
 		_world.show()
 		_quick_stage = ""
 		_title_overlay.visible = false
@@ -1409,7 +1480,7 @@ func _show_journal_alerts()->void:
 
 
 func _on_player_updated(m: Dictionary) -> void:
-	if _in_startup_menu or _returning_to_lobby:return
+	if _returning_to_lobby or (_in_startup_menu and not _in_chargen):return
 	if _is_dead:
 		# DCSS can send its final hp AFTER game_over and disclose all items
 		# in this packet. Keep hp/turn only, never show posthumous discoveries.
@@ -1645,19 +1716,109 @@ func _refresh_context_button() -> void:
 var _loc_segments:Dictionary={}
 var _loc_rules_compiled: Array = []
 var _loc_cjk_space_re: RegEx = null
+var _loc_article_re: RegEx = null
 
 
 func _ensure_loc_rules() -> void:
 	if not _loc_rules_compiled.is_empty():
 		return
 	_loc_cjk_space_re = RegEx.new()
-	_loc_cjk_space_re.compile("([\\x{4e00}-\\x{9fff}])\\s+([\\x{4e00}-\\x{9fff}])")
-	# 完整覆盖 DCSS 0.34.1 item-name.cc 全部药水/魔杖/戒指/护符/法杖随机外观词、尸体词与常见残留英文（严格词边界匹配，不破坏任何标签）
+	_loc_cjk_space_re.compile("([\\x{4e00}-\\x{9fff}]) ([\\x{4e00}-\\x{9fff}])")
+	_loc_article_re = RegEx.new()
+	_loc_article_re.compile("(?i)(?<![A-Za-z])(?:an?|the)\\s+(?=[\\x{4e00}-\\x{9fff}]|\\+[0-9])")
+	# 完整覆盖 DCSS 0.34.1 item-name.cc 全部药水/卷轴/魔杖/戒指/护符/法杖随机外观词、尸体词与常见残留英文（严格词边界匹配，不破坏任何标签）
 	const PHRASE_MAP := [
+		["berserk rage之药水", "狂暴药水"], ["heal wounds之药水", "疗伤药水"],
+		["enlightenment之药水", "启迪药水"], ["lignification之药水", "树化药水"],
+		["cancellation之药水", "净化药水"], ["invisibility之药水", "隐身药水"],
+		["resistance之药水", "抗性药水"], ["brilliance之药水", "睿智药水"],
+		["attraction之药水", "吸引药水"], ["experience之药水", "经验药水"],
+		["moonshine之药水", "月光酒"], ["ambrosia之药水", "琼浆药水"],
+		["mutation之药水", "突变药水"], ["curing之药水", "治愈药水"],
+		["haste之药水", "加速药水"], ["might之药水", "力量药水"],
+		["magic之药水", "魔力药水"],
+		["berserk rage", "狂暴"], ["heal wounds", "疗伤"],
+		["enchant weapon之卷轴", "武器附魔卷轴"], ["enchant armour之卷轴", "护甲附魔卷轴"],
+		["teleportation之卷轴", "传送卷轴"], ["vulnerability之卷轴", "脆弱卷轴"],
+		["brand weapon之卷轴", "武器烙印卷轴"], ["acquirement之卷轴", "祈愿卷轴"],
+		["butterflies之卷轴", "幻蝶卷轴"], ["immolation之卷轴", "献祭卷轴"],
+		["revelation之卷轴", "洞察卷轴"], ["summoning之卷轴", "召唤卷轴"],
+		["identify之卷轴", "鉴定卷轴"], ["blinking之卷轴", "瞬移卷轴"],
+		["silence之卷轴", "沉默卷轴"], ["torment之卷轴", "折磨卷轴"],
+		["amnesia之卷轴", "遗忘卷轴"], ["poison之卷轴", "剧毒卷轴"],
+		["noise之卷轴", "噪音卷轴"], ["fear之卷轴", "恐惧卷轴"], ["fog之卷轴", "迷雾卷轴"],
+		["kneel at了", "跪拜于"], ["kneel at", "跪拜于"],
+		["potions of heal wounds", "疗伤药水"], ["potion of heal wounds", "疗伤药水"],
+		["potions of berserk rage", "狂暴药水"], ["potion of berserk rage", "狂暴药水"],
+		["potions of enlightenment", "启迪药水"], ["potion of enlightenment", "启迪药水"],
+		["potions of lignification", "树化药水"], ["potion of lignification", "树化药水"],
+		["potions of cancellation", "净化药水"], ["potion of cancellation", "净化药水"],
+		["potions of invisibility", "隐身药水"], ["potion of invisibility", "隐身药水"],
+		["potions of resistance", "抗性药水"], ["potion of resistance", "抗性药水"],
+		["potions of brilliance", "睿智药水"], ["potion of brilliance", "睿智药水"],
+		["potions of attraction", "吸引药水"], ["potion of attraction", "吸引药水"],
+		["potions of experience", "经验药水"], ["potion of experience", "经验药水"],
+		["potions of moonshine", "月光酒"], ["potion of moonshine", "月光酒"],
+		["potions of ambrosia", "琼浆药水"], ["potion of ambrosia", "琼浆药水"],
+		["potions of mutation", "突变药水"], ["potion of mutation", "突变药水"],
+		["potions of curing", "治愈药水"], ["potion of curing", "治愈药水"],
+		["potions of haste", "加速药水"], ["potion of haste", "加速药水"],
+		["potions of might", "力量药水"], ["potion of might", "力量药水"],
+		["potions of magic", "魔力药水"], ["potion of magic", "魔力药水"],
+		["药水 of moonshine", "月光酒"], ["药水 of experience", "经验药水"],
+		["药水 of berserk rage", "狂暴药水"], ["药水 of heal wounds", "疗伤药水"],
+		["药水 of enlightenment", "启迪药水"], ["药水 of lignification", "树化药水"],
+		["药水 of cancellation", "净化药水"], ["药水 of invisibility", "隐身药水"],
+		["药水 of resistance", "抗性药水"], ["药水 of brilliance", "睿智药水"],
+		["药水 of attraction", "吸引药水"], ["药水 of ambrosia", "琼浆药水"],
+		["药水 of mutation", "突变药水"], ["药水 of curing", "治愈药水"],
+		["药水 of haste", "加速药水"], ["药水 of might", "力量药水"],
+		["药水 of magic", "魔力药水"],
+		["scrolls of enchant weapon", "武器附魔卷轴"], ["scroll of enchant weapon", "武器附魔卷轴"],
+		["scrolls of enchant armour", "护甲附魔卷轴"], ["scroll of enchant armour", "护甲附魔卷轴"],
+		["scrolls of teleportation", "传送卷轴"], ["scroll of teleportation", "传送卷轴"],
+		["scrolls of vulnerability", "脆弱卷轴"], ["scroll of vulnerability", "脆弱卷轴"],
+		["scrolls of brand weapon", "武器烙印卷轴"], ["scroll of brand weapon", "武器烙印卷轴"],
+		["scrolls of acquirement", "祈愿卷轴"], ["scroll of acquirement", "祈愿卷轴"],
+		["scrolls of butterflies", "幻蝶卷轴"], ["scroll of butterflies", "幻蝶卷轴"],
+		["scrolls of immolation", "献祭卷轴"], ["scroll of immolation", "献祭卷轴"],
+		["scrolls of revelation", "洞察卷轴"], ["scroll of revelation", "洞察卷轴"],
+		["scrolls of summoning", "召唤卷轴"], ["scroll of summoning", "召唤卷轴"],
+		["scrolls of identify", "鉴定卷轴"], ["scroll of identify", "鉴定卷轴"],
+		["scrolls of blinking", "瞬移卷轴"], ["scroll of blinking", "瞬移卷轴"],
+		["scrolls of silence", "沉默卷轴"], ["scroll of silence", "沉默卷轴"],
+		["scrolls of torment", "折磨卷轴"], ["scroll of torment", "折磨卷轴"],
+		["scrolls of amnesia", "遗忘卷轴"], ["scroll of amnesia", "遗忘卷轴"],
+		["scrolls of poison", "剧毒卷轴"], ["scroll of poison", "剧毒卷轴"],
+		["scrolls of noise", "噪音卷轴"], ["scroll of noise", "噪音卷轴"],
+		["scrolls of fear", "恐惧卷轴"], ["scroll of fear", "恐惧卷轴"],
+		["scrolls of fog", "迷雾卷轴"], ["scroll of fog", "迷雾卷轴"],
 		["amulet of the acrobat", "杂技护身符"],
+		["amulet of magic regeneration", "魔力再生护身符"],
+		["amulet of wildshape", "野性变身护身符"],
+		["amulet of chemistry", "炼金护身符"],
+		["amulet of dissipation", "消散护身符"],
+		["granted powers:", "神赐权能："],
+		["(cost)", "（消耗）"],
+		["embroidered", "绣纹"], ["dyed", "染色"],
+		["moonshine", "月光酒"], ["experience", "经验"],
+		["lignification", "树化"], ["enlightenment", "启迪"],
+		["cancellation", "净化"], ["invisibility", "隐身"],
+		["brilliance", "睿智"], ["attraction", "吸引"],
+		["ambrosia", "琼浆"], ["mutation", "突变"],
+		["resistance", "抗性"], ["wildshape", "野性变身"],
+		["chemistry", "炼金"], ["dissipation", "消散"], ["amnesia", "遗忘"],
 		["you aren't carrying any items that you can evoke.", "你身上没有可激发的魔杖或奇物。"],
 		["you aren't carrying anything.", "你身上没有携带任何物品。"],
 		["you don't have any abilities.", "你目前没有任何可用能力。"],
+		["search for what [? for help]?", "要搜索什么物品或地点？（输入 ? 查看帮助）"],
+		["search for what?", "要搜索什么物品或地点？"],
+		["search for what", "要搜索什么"],
+		["inscribe with what?", "要为该物品写上什么铭文？"],
+		["enter note:", "请输入笔记内容："],
+		["how many?", "请输入数量："],
+		["enter quantity", "请输入数量"],
+		["choose a new name", "请输入新名称"],
 		["you are not religious.", "你目前尚未信仰任何神明。"],
 		["you don't know any spells.", "你目前尚未学会任何法术。"],
 		["done exploring.", "探索完成。"],
@@ -1726,7 +1887,7 @@ func _ensure_loc_rules() -> void:
 		["elyvilon", "艾莉薇隆"],
 		["sif muna", "希芙穆娜"],
 		["wu jian", "无间议会"],
-		["okawaru", "冈瓦鲁"],
+		["okawaru", "奥卡瓦鲁"],
 		["vehumet", "维胡梅特"],
 		["makhleb", "马克勒布"],
 		["uskayaw", "乌斯卡尧"],
@@ -1937,12 +2098,13 @@ func _localize_plain_segment(seg: String) -> String:
 		if (c >= 65 and c <= 90) or (c >= 97 and c <= 122):
 			has_ascii = true
 			break
-	if not has_ascii:
-		return out
-	for rule in _loc_rules_compiled:
-		var re: RegEx = rule[0]
-		out = re.sub(out, rule[1], true)
-	# 消除替换英语形容词/名词后中文字之间残余的孤立空格（如“短尾矮袋鼠 尸体” -> “短尾矮袋鼠尸体”）
+	if has_ascii:
+		for rule in _loc_rules_compiled:
+			var re: RegEx = rule[0]
+			out = re.sub(out, rule[1], true)
+		if _loc_article_re != null:
+			out = _loc_article_re.sub(out, "", true)
+	# 消除残余在两个中文字之间的孤立单空格（如“暗浊 粉色 药水” -> “暗浊粉色药水”），不破坏多空格排版列
 	if _loc_cjk_space_re != null:
 		out = _loc_cjk_space_re.sub(out, "$1$2", true)
 		out = _loc_cjk_space_re.sub(out, "$1$2", true)
@@ -1956,6 +2118,8 @@ func _localize_hero_ids(s: String) -> String:
 	if s.is_empty():
 		return s
 	_ensure_loc_rules()
+	if "[? for help]" in s:
+		s = s.replace("[? for help]?", "？（输入 ? 查看帮助）").replace("[? for help]", "（输入 ? 查看帮助）")
 	# 严格跳过 [...] BBCode 标签与 <...> 原始颜色标签，绝不破坏 [color=#...] 或 <lightred>！
 	var res := ""
 	var i := 0
@@ -2205,8 +2369,36 @@ func _on_exit_reason_received(reason: String, message: String) -> void:
 	if _returning_to_lobby:
 		_saw_exit_reason = true
 		return
+	if not _in_game and not _is_dead and reason in ["cancel", "abort", "error"]:
+		_return_to_lobby_after_chargen_abort()
+		return
 	if (_in_game or _is_dead) and reason in ["won","bailed out","dead","quit"]:
 		_enter_game_over(reason=="won", DcssClient._strip_dcss_tags(message), _last_death_score, _last_death_body, reason,true)
+
+
+func _return_to_lobby_after_chargen_abort(status_text: String = "") -> void:
+	_returning_to_lobby = true
+	_awaiting_startup_after_exit = true
+	_saw_exit_reason = true
+	_in_chargen = false
+	_chargen_wait_t = 0.0
+	_in_startup_menu = false
+	_in_game = false
+	_quick_stage = ""
+	_quick_role = {}
+	_last_quick_role = {}
+	_new_expedition = false
+	_active_menu.clear()
+	_active_menu_items.clear()
+	_active_ui_stack.clear()
+	_in_crt_menu = false
+	_crt_menu_rt = null
+	_menu_overlay.visible = false
+	_play_hud.visible = false
+	_close_hud_popups()
+	_title_overlay.loading(1, 1)
+	_title_status_lbl.text = status_text if not status_text.is_empty() else MapKey.say("正在返回角色大厅…", "Returning to lobby…")
+	_title_overlay.visible = true
 
 
 func _on_core_disconnected() -> void:
@@ -2217,6 +2409,11 @@ func _on_core_disconnected() -> void:
 		_route_issue=true
 		_returning_to_lobby=true
 	if _returning_to_lobby:
+		_client.stop_core()
+		_client.start_core()
+		return
+	if not _in_game and not _is_dead:
+		_return_to_lobby_after_chargen_abort()
 		_client.stop_core()
 		_client.start_core()
 		return
@@ -2412,6 +2609,14 @@ func _clear_menu_list() -> void:
 	if _pack.visible:_pack.dismiss()
 	_menu_backdrop.hide()
 	_inventory_card.visible=false
+	if is_instance_valid(_menu_alert_lbl):
+		_menu_alert_lbl.visible=false
+		_menu_alert_lbl.text=""
+	if is_instance_valid(_menu_action_bar):
+		_menu_action_bar.visible=false
+		for ch in _menu_action_bar.get_children():
+			ch.hide()
+			ch.queue_free()
 	_menu_shell.custom_minimum_size=Vector2(1120.,740.)
 	for ch in _menu_vbox.get_children():
 		if ch is Control:ch.hide()
@@ -2426,6 +2631,9 @@ func _on_menu_opened(m: Dictionary) -> void:
 		# 绝不能向其发送 Esc (27)，否则会触发 UIStartupMenu 取消并退出整个核心！
 		if _returning_to_lobby or _awaiting_startup_after_exit:
 			_on_startup_menu_ready([])
+			return
+		if _in_chargen:
+			# 自由创建/快捷建角期间核心延迟发出的开局 CRT 帧，严禁覆盖 _in_startup_menu 导致进图丢包卡死
 			return
 		if not _in_game and not _is_dead:
 			if not _in_startup_menu:
@@ -2617,6 +2825,51 @@ func _show_outer_menu_modal(m: Dictionary) -> void:
 	MenuArt.origin_choice(self,m,btns,_menu_title_lbl.text)
 
 
+func _show_random_combo_modal(m: Dictionary) -> void:
+	_close_hud_popups()
+	_in_crt_menu = false
+	_crt_menu_rt = null
+	_clear_menu_list()
+	_menu_shell.custom_minimum_size = Vector2(900.0, 340.0)
+	_menu_title_lbl.text = MapKey.say("随机角色组合", "Random Character")
+	_menu_more_lbl.text = MapKey.say("轻触下方按钮确认出发、重新随机或返回大厅", "Tap below to start, reroll, or return")
+	var prompt_txt := _localize_hero_ids(DcssClient._strip_dcss_tags(str(m.get("prompt", "")))).strip_edges()
+	var note := Label.new()
+	note.text = prompt_txt if not prompt_txt.is_empty() else MapKey.say("是否使用这组角色搭配开始冒险？", "Play this character combination?")
+	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	note.add_theme_font_override("font", _font_bold)
+	note.add_theme_font_size_override("font_size", 24)
+	note.add_theme_color_override("font_color", COL_TEXT)
+	_menu_vbox.add_child(note)
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 18)
+	_menu_vbox.add_child(row)
+	var entries := [
+		[MapKey.say("返回大厅", "Lobby"), 113, false, Color("92dfc1"), "close"],
+		[MapKey.say("换一组", "Reroll"), 110, false, MenuArt.Steel, "compass"],
+		[MapKey.say("确认出发", "Start"), 121, true, MenuArt.Dawn, "sword"],
+	]
+	for entry in entries:
+		var b := Button.new()
+		b.text = str(entry[0])
+		b.custom_minimum_size = Vector2(210, 62)
+		Gallery.keyface(b, entry[3], bool(entry[2]), str(entry[4]))
+		var kc: int = int(entry[1])
+		b.pressed.connect(func():
+			for ch in row.get_children():
+				if ch is BaseButton:
+					ch.disabled = true
+			_world.play_ui_click()
+			if kc == 113:
+				_return_to_lobby_after_chargen_abort()
+			_client.send_key(kc)
+		)
+		row.add_child(b)
+	_menu_overlay.visible = true
+
+
 const Scout=preload("res://scripts/ember_scout.gd")
 var _opponent:=preload("res://scripts/ember_opponent.gd").new()
 
@@ -2737,6 +2990,91 @@ func _show_describe_modal(m: Dictionary) -> void:
 		body_raw = "\n".join(lines.slice(first_idx))
 
 	_show_text_modal(loc_title, body_raw, false)
+	if utype == "describe-god" and bool(m.get("is_altar", false)):
+		_show_god_altar_bar(loc_title, str(m.get("service_fee", "")).strip_edges())
+
+
+func _show_god_altar_bar(god_title: String, fee_txt: String) -> void:
+	if not is_instance_valid(_menu_action_bar):
+		return
+	for ch in _menu_action_bar.get_children():
+		ch.hide()
+		ch.queue_free()
+	if not fee_txt.is_empty():
+		_menu_alert_lbl.text = _localize_hero_ids(fee_txt)
+		_menu_alert_lbl.add_theme_color_override("font_color", COL_GOLD)
+		_menu_alert_lbl.visible = true
+	else:
+		_menu_alert_lbl.visible = false
+	var decline := Button.new()
+	decline.text = MapKey.say("暂不信奉", "Decline")
+	decline.custom_minimum_size = Vector2(230, 58)
+	Gallery.keyface(decline, Color("92dfc1"), false, "close")
+	decline.pressed.connect(func():
+		if _active_ui_stack.is_empty() or str(_active_ui_stack.back().get("type", "")) != "describe-god":
+			return
+		_world.play_ui_click()
+		_client.send_key(27)
+	)
+	_menu_action_bar.add_child(decline)
+
+	var short_god := god_title.get_slice("，", 0).get_slice(",", 0).strip_edges()
+	if short_god.length() > 10:
+		short_god = short_god.left(10)
+	var join := Button.new()
+	join.text = (MapKey.say("信奉 %s", "Join %s") % short_god) if not short_god.is_empty() else MapKey.say("信奉该神明", "Join Religion")
+	join.custom_minimum_size = Vector2(310, 58)
+	Gallery.keyface(join, Gallery.GOLD, true, "crystal")
+	join.pressed.connect(func():
+		if _active_ui_stack.is_empty() or str(_active_ui_stack.back().get("type", "")) != "describe-god":
+			return
+		_world.play_ui_click()
+		_client.send_key(74) # 'J' — native join religion key in describe_god_with_join
+	)
+	_menu_action_bar.add_child(join)
+	_menu_action_bar.visible = true
+	_menu_more_lbl.text = MapKey.say("上下滑动阅读神赐与教义，轻点下方按钮即可信奉或放弃", "Scroll to read, then tap below to join or decline")
+
+
+func _show_god_abandon_bar(prompt_raw: String) -> void:
+	if not is_instance_valid(_menu_action_bar):
+		return
+	for ch in _menu_action_bar.get_children():
+		ch.hide()
+		ch.queue_free()
+	var clean_p := _localize_hero_ids(DcssClient._strip_dcss_tags(prompt_raw)).replace("[Y]es or [n]o only, please.", "").strip_edges()
+	if clean_p.begins_with("Are you sure you want to abandon "):
+		var old_g := _localize_hero_ids(clean_p.trim_prefix("Are you sure you want to abandon ").trim_suffix("?").strip_edges())
+		clean_p = MapKey.say("确定要背弃「%s」并改信当前神明吗？可能会招致神罚！", "Are you sure you want to abandon %s?") % old_g
+	_menu_alert_lbl.text = clean_p
+	_menu_alert_lbl.add_theme_color_override("font_color", Color("ff9283"))
+	_menu_alert_lbl.visible = true
+
+	var keep := Button.new()
+	keep.text = MapKey.say("保留原信仰", "Keep Current God")
+	keep.custom_minimum_size = Vector2(260, 58)
+	Gallery.keyface(keep, Color("92dfc1"), false, "shield")
+	keep.pressed.connect(func():
+		if _active_ui_stack.is_empty() or str(_active_ui_stack.back().get("type", "")) != "describe-god":
+			return
+		_world.play_ui_click()
+		_client.send_key(78) # 'N'
+	)
+	_menu_action_bar.add_child(keep)
+
+	var abandon := Button.new()
+	abandon.text = MapKey.say("确认改信", "Confirm Abandon")
+	abandon.custom_minimum_size = Vector2(260, 58)
+	Gallery.keyface(abandon, Color("f78365"), false, "check")
+	abandon.pressed.connect(func():
+		if _active_ui_stack.is_empty() or str(_active_ui_stack.back().get("type", "")) != "describe-god":
+			return
+		_world.play_ui_click()
+		_client.send_key(89) # 'Y' — exact uppercase required by describe_god_with_join
+	)
+	_menu_action_bar.add_child(abandon)
+	_menu_action_bar.visible = true
+	_menu_more_lbl.text = MapKey.say("改信可能招致旧神惩戒，请确认选择", "Abandoning a god may invoke divine wrath")
 
 
 func _show_text_modal(title: String, body: String, show_continue: bool) -> void:
@@ -3139,6 +3477,21 @@ var _overlay_was_nonempty := false
 
 func _process(delta: float) -> void:
 	if _route.expired(delta):_route_failed()
+	if _in_chargen and not _in_game and not _is_dead and not _returning_to_lobby:
+		if not _menu_overlay.visible and not _title_overlay.visible:
+			_chargen_wait_t += delta
+			if _chargen_wait_t >= 0.16:
+				_title_overlay.loading(1, 1)
+				_title_status_lbl.text = MapKey.say("正在生成地牢，请稍候…", "Generating dungeon, please wait…")
+				_title_overlay.visible = true
+		else:
+			_chargen_wait_t = 0.0
+	if _returning_to_lobby and not _is_dead and not _client.is_core_connected() and not _client._connecting:
+		_return_pulse_cd -= delta
+		if _return_pulse_cd <= 0.0:
+			_return_pulse_cd = 1.2
+			_client.stop_core()
+			_client.start_core()
 	if _in_game: _checkpoint.poll(self)
 	if _in_game and is_instance_valid(_world):
 		if not _is_dead and not _returning_to_lobby and _journal.active() and _journal.has_alerts():_show_journal_alerts()
@@ -3504,6 +3857,27 @@ func _cancel_dialog() -> void:
 	if _grimoire.sent():return
 	if _training.back():return
 	if _pack.close_or_cancel():return
+	if not _in_game and _in_chargen and _menu_overlay.visible:
+		var top: Dictionary = _active_ui_stack.back() if not _active_ui_stack.is_empty() else {}
+		var top_type := str(top.get("type", ""))
+		if top_type == "newgame-choice":
+			var raw_title := DcssClient._strip_dcss_tags(str(top.get("title", ""))).to_lower()
+			var raw_prompt := DcssClient._strip_dcss_tags(str(top.get("prompt", ""))).to_lower()
+			var is_equip := "初始武器" in raw_prompt or "weapon" in raw_prompt
+			var is_career := (not is_equip) and ("职业" in raw_title or "background" in raw_title or "职业" in _menu_title_lbl.text)
+			if is_career or is_equip:
+				for ch in _menu_vbox.find_children("*", "BaseButton", true, false):
+					ch.disabled = true
+				_world.play_ui_click()
+				_menu_more_lbl.text = MapKey.say("正在返回种族选择…", "Returning to species selection…") if is_career else MapKey.say("正在返回重新选择…", "Returning to character setup…")
+				# On C_JOB, Space (32 -> M_ABORT) cleanly returns to species selection without aborting core;
+				# on weapon selection, Esc (27) cleanly steps back into _choose_char without exiting core.
+				_client.send_key(32 if is_career else 27)
+				return
+		_world.play_ui_click()
+		_return_to_lobby_after_chargen_abort()
+		_client.send_key(113 if top_type == "newgame-random-combo" else 27)
+		return
 	_in_crt_menu = false
 	_crt_menu_rt = null
 	_client.send_key(27)
@@ -3526,6 +3900,9 @@ func _notification(what:int) -> void:
 		_checkpoint.poll(self, true)
 		if _journal.active():_journal.flush()
 	elif what==NOTIFICATION_WM_GO_BACK_REQUEST:
+		if is_instance_valid(_prompt_modal) and _prompt_modal.visible:
+			_prompt_modal.cancel()
+			return
 		if is_instance_valid(_atlas) and _atlas.visible:
 			_atlas.dismiss()
 			return
@@ -3549,6 +3926,14 @@ func _notification(what:int) -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if is_instance_valid(_prompt_modal) and _prompt_modal.visible:
+		if event is InputEventKey:
+			if event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
+				_prompt_modal.cancel()
+				get_viewport().set_input_as_handled()
+			elif not _prompt_modal.is_editing_text():
+				get_viewport().set_input_as_handled()
+		return
 	if is_instance_valid(_atlas) and _atlas.visible:
 		if event is InputEventKey:
 			if event.pressed and not event.echo and event.keycode==KEY_ESCAPE:_atlas.dismiss()
@@ -3650,6 +4035,7 @@ func _input(event: InputEvent) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if is_instance_valid(_prompt_modal) and _prompt_modal.visible:return
 	if is_instance_valid(_atlas) and _atlas.visible:return
 	if is_instance_valid(_turns) and _turns.orders.visible:return
 	if is_instance_valid(_risk) and _risk.visible:return

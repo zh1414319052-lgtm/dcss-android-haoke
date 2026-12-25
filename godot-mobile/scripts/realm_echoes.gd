@@ -2,12 +2,15 @@ extends RefCounted
 # Brief local responses to crossing a patch of visible open paving. They are
 # neither monsters nor items and are never part of a hit test or a save.
 const Sculptures=preload("res://assets/moonvault/marginalia.glb")
+const SculpturesBeyond=preload("res://assets/moonvault/marginalia_beyond.glb")
 const Bodies=preload("res://shaders/kinetic_relief.gdshader")
 const Light=preload("res://shaders/paving_wake.gdshader")
-const Names:=["Remex","Bellflower","Clinker","Selene","Kohaku","Escapement"]
-const Count:=[5,6,13,4,2,3]
-const Spans:=[1.961,2.384,1.325,2.412,2.846,1.927]
-const Hue:=[Color("ffca86"),Color("37ffb1"),Color("ff5b18"),Color("84a2ff"),Color("48cef0"),Color("f4b956")]
+const Names:=["Remex","Bellflower","Clinker","Selene","Kohaku","Escapement",
+	"AnvilSpark","FrostBloom","AcidPearl","VoidPrism"]
+const Count:=[5,6,13,4,2,3,9,5,7,5]
+const Spans:=[1.961,2.384,1.325,2.412,2.846,1.927,1.45,2.35,1.85,2.20]
+const Hue:=[Color("ffca86"),Color("37ffb1"),Color("ff5b18"),Color("84a2ff"),Color("48cef0"),Color("f4b956"),
+	Color("ff8630"),Color("74e2ff"),Color("82ff48"),Color("c484ff")]
 var w:Node
 var _mesh:Array[MultiMeshInstance3D]=[]
 var _wake:MultiMeshInstance3D
@@ -49,10 +52,12 @@ func _add(parent:Node,model:Mesh,title:String,capacity:int,i:int)->MultiMeshInst
 func setup(v:Node)->void:
 	w=v.world
 	var root:Node=Sculptures.instantiate()
-	for i in 6:
-		var source:MeshInstance3D=root.find_child(Names[i],true,false)
+	var beyond:Node=SculpturesBeyond.instantiate()
+	for i in 10:
+		var source:MeshInstance3D=(root if i<6 else beyond).find_child(Names[i],true,false)
 		_mesh.append(_add(v,source.mesh,Names[i],Count[i],i))
 	root.free()
+	beyond.free()
 	_wake=_add(v,_footprint(),"FloorReflections",13,-1)
 
 # Local x/z coordinates supply the mask. Limit even the underlying geometry
@@ -162,7 +167,7 @@ func tick(dt:float,reduced:bool)->void:
 	var num:=0
 	for i in Count[_play]:
 		var seed:=float(posmod(i*113+_salt,311))/311.
-		var offset:float=[i*.041,i*.044,i*.012,i*.047,i*.071,i*.042][_play]
+		var offset:float=[i*.041,i*.044,i*.012,i*.047,i*.071,i*.042,i*.018,i*.048,i*.028,i*.046][_play]
 		var t:=(_progress-offset)/(1.-offset)
 		if t<=0. or t>=1.:continue
 		var u:=1.-(1.-t)*(1.-t)
@@ -227,8 +232,42 @@ func tick(dt:float,reduced:bool)->void:
 				span=1.475*size
 				shine=.815
 				alpha*=.784
+			6:
+				# War-Forge bouncing incandescent anvil sparks
+				var p6:=t*1.45
+				var h6:=4.*p6*(1.-p6) if p6<1. else .16*absf(sin((p6-1.)*7.5))
+				local=Vector3(side*(.32+.88*u)+.24*cos(seed*TAU),.06+h6*(.38+.58*seed),.14+(seed-.5)*1.7*u)
+				a=t*9.2
+				bank=t*8.4*side
+				size=.46+.44*seed
+				span=.58
+				shine=.92*(1.-t*.72)
+			7:
+				# Glacial Cathedral frost blooms crystallizing along trail
+				local=Vector3(side*(.58+.52*seed),.032,((i>>1)-1)*.48+.24*seed)
+				a=seed*TAU+t*.65*side
+				size=(.72+.40*seed)*sqrt(alpha)
+				span=1.18
+				shine=.88
+			8:
+				# Living Slime bouncing translucent acid pearls
+				var hop:=absf(sin(t*PI*2.2+seed*3.14))
+				local=Vector3(side*(.38+.74*u)+.20*sin(phase),.05+hop*(.32+.28*seed),(seed-.5)*1.5+.34*u)
+				a=phase
+				size=(.62+.42*seed)*(1.-.18*t)
+				span=.78
+				shine=.84
+			9:
+				# Zot Sanctum levitating spinning void prisms
+				var th9:=t*3.8+seed*TAU
+				local=Vector3(side*(.52+.56*u)+.24*cos(th9),.18+.72*sin(t*PI)+.22*seed,.48*sin(th9)+.30*u)
+				a=t*5.4*side+seed*TAU
+				pitch=.35*sin(phase)
+				size=.76+.38*seed
+				span=1.08
+				shine=.94
 		var pos:=_center+_across*local.x+_ahead*local.z+Vector3.UP*local.y
-		var reach:float=[.362,.36,.106,.257,.584,.453][_play]
+		var reach:float=[.362,.36,.106,.257,.584,.453,.14,.38,.22,.34][_play]
 		var clear0:=_clearance(pos,maxf(reach*size,span*.382))
 		if clear0<=.041:continue
 		var scale0:=sqrt(clear0)

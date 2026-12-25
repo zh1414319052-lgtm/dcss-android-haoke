@@ -1,5 +1,6 @@
 extends Control
 const Wands=preload("res://scripts/ember_wands.gd")
+const Potions=preload("res://scripts/ember_potions.gd")
 ## A touch front-end to the two original DCSS menu layers. No action is
 ## allowed unless its actual, current popup advertised that key.
 const Art=preload("res://scripts/ember_art.gd")
@@ -407,8 +408,11 @@ func _paint_row(b:Button,row:Dictionary)->void:
 	var y:=r.get_center().y
 	if row.key>0:Art.middle(b,String.chr(row.key),Rect2(6.,0.,43.,b.size.y),22,c)
 	var tile:=Rect2(53.,y-32.,64.,64.)
-	if not Wands.paint_icon(b,str(row.name),tile):Gear.icon(b,row.icon,tile,c)
-	var msg:=game._localize_hero_ids(str(row.name)) as String
+	var row_name:=str(row.name)
+	var msg:=game._localize_hero_ids(row_name) as String
+	if not Wands.paint_icon(b,row_name,tile):
+		if not Potions.paint_icon(b,msg,tile,c,int(row.get("col",-1)),int(row.icon)==30):
+			Gear.icon(b,row.icon,tile,c)
 	Art.write(b,msg,Vector2(137.,y+8.),25,Art.MUTE if b.disabled else Art.PALE,r.size.x-310.,HORIZONTAL_ALIGNMENT_LEFT,true)
 	var state:="查看"
 	if row.key<=0:state="不可选"
@@ -584,13 +588,15 @@ func _paint_item(o:Control)->void:
 	if bright:
 		color=Gear.GLEAM
 		Art.Brush.glow(o,Vector2(213.,285.),171.,Color(color,.28))
+	var title0:=str(game._localize_hero_ids(str(_focus.name)))
 	var poster:=Rect2(96.,168.,234.,234.)
-	if not Wands.paint_icon(o,str(_focus.name),poster):Gear.icon(o,_focus.icon,poster,color)
+	if not Wands.paint_icon(o,str(_focus.name),poster):
+		if not Potions.paint_icon(o,title0,poster,color,int(_focus.get("col",-1)),int(_focus.icon)==30):
+			Gear.icon(o,_focus.icon,poster,color)
 	if bright:
 		for vertex:Vector2 in [Vector2(96.,168.),Vector2(330.,402.)]:
 			Art.Brush.glow(o,vertex,41.,Color(color,.36))
 			Frame._star(o,vertex,8.,17.,color)
-	var title0:=str(game._localize_hero_ids(str(_focus.name)))
 	var px:=30
 	while Art.Bold.get_string_size(title0,HORIZONTAL_ALIGNMENT_LEFT,-1,px).x>354. and px>20:px-=1
 	Art.middle(o,title0,Rect2(33.,419.,363.,60.),px,Art.PALE)

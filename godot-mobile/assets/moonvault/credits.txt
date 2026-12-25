@@ -1,11 +1,11 @@
 地牢爬行石汤  /  安卓 3D 正式版  /  余烬远征
-0.34.1-3D.Haoke.3  ·  浩科优化版，非官方原版
+0.34.1-3D.Haoke.4  ·  浩科优化版，非官方原版
 Dungeon Crawl Stone Soup 0.34.1
 Copyright 1997-2025 Linley Henzell, the DCSS dev team and contributors.
 GPL-2.0-or-later. This program is distributed WITHOUT ANY WARRANTY.
 上游源码   https://github.com/crawl/crawl
-本版源码   https://github.com/zh1414319052-lgtm/dcss-android-haoke/tree/v0.34.1-3D.Haoke.3
-本次更新   2026-12-20 恢复原版双剑汤锅桌面图标，增加楼层地图、楼梯导航与首层指引，更新荒野游侠立绘并校正角色头像。
+本版源码   https://github.com/zh1414319052-lgtm/dcss-android-haoke/tree/v0.34.1-3D.Haoke.4
+本次更新   2026-12-26 全 37 分支 10 大 3D 圣境实景升级（铁砧战窟/寒霜镜狱/活体酸渊/佐特星穹与 ZotNexus 奇观）、8 款专属高模怪物与全怪物 PBR/BossHalo、10 种独立攻击特效、修复全角色右手持握与自建角色进图卡死、彩色 2D 药水与全量汉化、手机触控祈祷与输入弹窗。
 修改内容   Godot 3D 场景、角色与装备、触屏回合操作、音效、中文界面、第一层可跳过教程。
 主要依赖   Godot 4.7.2 (MIT), Noto Serif SC (SIL OFL 1.1),
 AndroidX (Apache-2.0), EdDSA-Java 0.3.0 by str4d (CC0 1.0).
@@ -51,6 +51,16 @@ and synthesis. Weave, plume, glade, furnace, vaulted, spring and ratchet
 are synthesized here. See assets/blender/moonvault/realm_sounds.py.
 Additional Chinese lettering uses the existing Noto Serif SC Bold and
 SemiBold fonts under the SIL Open Font License 1.1.
+
+十境万象与标志怪物  /  Ten Realms, Bespoke Monsters & Combat Archetypes
+Additional original 3D realm architecture (War-Forge, Glacial Cathedral,
+Living Slime, Zot Sanctum + ZotNexus centerpiece + BossHalo), four floor
+marginalia sculptures, eight bespoke hero-tier monsters (Orb of Fire,
+Hydra, Royal Jelly, Demon Lord, Ice Fiend, Watcher Eye, Lich King,
+Abyss Star), MonsterRegalia PBR shading, and ten distinct geometric
+combat impact VFX archetypes built procedurally in Blender 5.2 and Godot
+for this project, 2026-12-25. Editable generation script included in
+assets/blender/beyond/build_beyond_assets.py.
 
 美术与模型  /  Models and adaptations
 The following models and props by Polyfork are used or adapted by this project under CC BY 4.0.

@@ -43,6 +43,26 @@ void vertex(){
 		p.y+=sin(clock*2.5-z*5.1)*z*.03;
 		if(seed>.4)dye=mix(dye.bgr,vec3(.224,.815,1.),.27);
 		glitter=.436*smoothstep(.45,.98,sin(clock*1.48-p.z*7.3))+.086;
+	} else if(region==6){
+		// AnvilSpark: white-hot cooling to deep forge orange.
+		dye=mix(vec3(1.,.86,.42),vec3(.88,.26,.06),smoothstep(.12,.88,age));
+		glitter=1.-smoothstep(.08,.74,age);
+	} else if(region==7){
+		// FrostBloom: crystalline ice petals unfold & shimmer.
+		float open7=smoothstep(.05,.40,age)*(1.-smoothstep(.68,.98,age));
+		p.xz*=0.35+0.75*open7;
+		p.y*=0.55+0.60*open7;
+		glitter=.65*open7;
+	} else if(region==8){
+		// AcidPearl: elastic gelatinous squash & bounce.
+		float sq=sin(clock*3.2+seed*9.)*.16;
+		p.y*=1.+sq;
+		p.xz*=1.-sq*.5;
+		glitter=.52+.32*sin(clock*4.+seed*7.);
+	} else if(region==9){
+		// VoidPrism: crisp celestial rotation glint.
+		float pulse9=smoothstep(.58,.98,sin(clock*2.4+p.y*9.+seed*11.));
+		glitter=.86*pulse9+.18;
 	} else {
 		float line=sin(2.*clock+dot(p.xz,vec2(6.,5.)));
 		glitter=.79*smoothstep(.75,.965,line);
@@ -55,8 +75,10 @@ void fragment(){
 	vec3 key=mix(vec3(.654,.79,.882),vec3(1.,.947,.84),.58+.42*NORMAL.y);
 	key*=.784+.253*ndv;
 	vec3 lit=dye*(key+glitter*.41)+dye*rim*.193;
-	if(region==2)lit+=glitter*vec3(.39,.081,.009);
-	if(region==4)lit+=vec3(.022,.029,.033);
+	if(region==2 || region==6)lit+=glitter*vec3(.39,.095,.012);
+	if(region==4 || region==7)lit+=glitter*vec3(.08,.18,.26);
+	if(region==8)lit+=glitter*vec3(.12,.30,.05);
+	if(region==9)lit+=glitter*vec3(.24,.12,.36);
 	ALBEDO=lit;
 	ALPHA=visibility;
 }

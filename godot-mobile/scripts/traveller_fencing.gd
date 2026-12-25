@@ -520,8 +520,8 @@ func _natural()->void:
 		left=center+Vector3(width+.096*k,-.092*k,.286*k)
 		left_axis=_point(FRONT,-.158)
 	fit.hands("fist" if empty else "hold","hold" if shield or w.hero_has_torch else "fist")
-	_arm(0,right,right_axis,Vector3(-1.,-.67,-1.))
-	_arm(1,left,left_axis,Vector3(1.,-.63,-1.))
+	_arm(0,right,right_axis,_pole(0))
+	_arm(1,left,left_axis,_pole(1))
 
 func _process_modification_with_delta(dt:float)->void:
 	if not is_instance_valid(w) or not w._hero_initialized or w._hero_skel!=sk or not fit.fitted or not sk.is_inside_tree():return
@@ -559,19 +559,34 @@ func advance_swing(p:float)->void:
 	w._hero_model.position.z=amount
 
 func _pole(index:int)->Vector3:
-	return Vector3(-1. if index==0 else 1.,-.781,-.417)
+	# Anatomical elbow pole: primarily backward and downward, only slightly outward
+	# so the upper arm hangs naturally instead of chicken-winging out sideways.
+	return Vector3(-0.46 if index==0 else 0.46,-0.56,-1.0)
 
-# Project the bent forearm, including its elbow, into the plane normal to
-# the shaft. Rolling the grip around that axis preserves the cutting edge.
+
+func _elbow_hint(index:int,goal:Vector3,pole:Vector3)->Vector3:
+	var arm:Dictionary=arms[index]
+	var a:=_pos(arm.u)
+	var to:=goal-a
+	var dir:=to.normalized() if to.length_squared()>.00001 else Vector3.DOWN
+	var l:float=arm.upper
+	var r:float=arm.fore
+	var dist:=clampf(to.length(),absf(l-r)+.028*k,(l+r)*.994)
+	var middle:=(dist*dist+l*l-r*r)/(2.*dist)
+	var altitude:=sqrt(maxf(.0,l*l-middle*middle))
+	var v:=pole-dir*pole.dot(dir)
+	if v.length_squared()<.0001:
+		v=dir.cross(UP if absf(dir.y)<.92 else FRONT)
+	return a+dir*middle+v.normalized()*altitude
+
+
+# Align the palm-to-wrist axis with the anatomical forearm (elbow -> palm) projected
+# normal to the weapon shaft, keeping the wrist straight and preserving the edge.
 func _grasp(index:int,goal:Vector3,blade:Basis)->Basis:
 	var axis:=blade.y
 	var pole:=_pole(index)
-	var arm:Dictionary=arms[index]
-	var shoulder:=_pos(arm.u)
-	var toward:=shoulder-goal
-	# Keep the elbow and the wrist on the same side of the haft even where
-	# an extended arm nearly lines up with the point.
-	var back:=toward+pole*.082*k
+	var elbow_est:=_elbow_hint(index,goal,pole)
+	var back:=elbow_est-goal
 	back-=axis*axis.dot(back)
 	if back.length_squared()<.00007:
 		back=pole-axis*pole.dot(axis)
@@ -616,9 +631,17 @@ func _paired(goal:Vector3,axes:Basis,gap:float,twist:float)->void:
 	_arm(1,pos+offset,guide,_grip_elbow(1,guide))
 
 func _grip_elbow(index:int,palm:Basis)->Vector3:
+	var nat:=_pole(index).normalized()
 	var axis:=palm.y
 	var palm_back:=palm*(arms[index].wrist as Vector3)
-	return (palm_back-axis*axis.dot(palm_back)).normalized()+_pole(index)*.135
+	var proj:=palm_back-axis*axis.dot(palm_back)
+	if proj.length_squared()>.00001:
+		var pdir:=proj.normalized()
+		pdir.y=minf(pdir.y,0.06)
+		pdir.z=minf(pdir.z,-0.18)
+		if pdir.length_squared()>.0001:
+			return (nat*0.78+pdir.normalized()*0.22).normalized()
+	return nat
 
 func _fight()->void:
 	var style:=Forms.style(tool,fit.career,shield,stroke,bool(w._hero_atk_sweep),bool(w._hero_atk_is_crit))
@@ -725,7 +748,7 @@ func _fight()->void:
 	if not unarmed:
 		var to_arm:=_pos(ids.RightArm)
 		var shift:Vector3=wrist_basis*(arms[0].wrist as Vector3)*fit.hand_scale
-		goal=to_arm+(goal+shift-to_arm).limit_length(length*.928)-shift
-	var elbow_pole:=Vector3(-1.,-.633,-1.) if unarmed else _grip_elbow(0,wrist_basis)
+		goal=to_arm+(goal+shift-to_arm).limit_length(length*.968)-shift
+	var elbow_pole:=_pole(0) if unarmed else _grip_elbow(0,wrist_basis)
 	_arm(0,goal,wrist_basis,elbow_pole)
-	_arm(1,left,left_axis,Vector3(1.,-.614,-1.))
+	_arm(1,left,left_axis,_pole(1))

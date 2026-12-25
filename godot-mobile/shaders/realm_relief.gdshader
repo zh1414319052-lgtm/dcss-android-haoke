@@ -53,6 +53,35 @@ void vertex(){
 		float a=sin(TIME*22.73+phase*.05);
 		VERTEX.y+=abs(VERTEX.x)*(.08+.90*a);
 		VERTEX.x*=1.-.24*a*a;
+	} else if(kind==18){
+		// Hanging forged-iron war banner cloth ripple (anchored at top bar y~1.68).
+		float drape=smoothstep(1.66,.32,lp.y);
+		float sway=sin(t*2.15+phase+lp.y*3.2)*.038+sin(t*3.7+lp.x*4.1)*.014;
+		VERTEX.z+=sway*drape;
+		VERTEX.x+=cos(t*1.8+phase+lp.y*2.4)*.016*drape;
+	} else if(kind==20){
+		// Living slime bio-sacs breathe gently along surface normal.
+		float sac=smoothstep(.08,.34,COLOR.g-COLOR.r*.65);
+		float breath=sin(t*2.4+phase+lp.y*3.5)*.024*sac;
+		VERTEX+=NORMAL*breath;
+	} else if(kind==22 || kind==25){
+		// Zot wall astrolabe rings counter-rotate in local XY around local origin (0,0,0).
+		mat2 spin=turn(kind==22?t*.42:-t*.68+.4);
+		VERTEX.xy=spin*VERTEX.xy;
+		NORMAL.xy=spin*NORMAL.xy;
+	} else if(kind==23){
+		// Grand ZotNexus celestial gimbal rings precess smoothly around local (0,0,0).
+		mat2 ry=turn(t*.36);
+		mat2 rx=turn(sin(t*.48)*.22);
+		VERTEX.xz=ry*VERTEX.xz;
+		NORMAL.xz=ry*NORMAL.xz;
+		VERTEX.yz=rx*VERTEX.yz;
+		NORMAL.yz=rx*NORMAL.yz;
+	} else if(kind==24){
+		// Sculpted BossHalo slowly orbits around local Y.
+		mat2 halo=turn(t*.85);
+		VERTEX.xz=halo*VERTEX.xz;
+		NORMAL.xz=halo*NORMAL.xz;
 	}
 	wp=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;
 }
@@ -60,9 +89,9 @@ void fragment(){
 	if(!FRONT_FACING){ NORMAL=-NORMAL; }
 	vec2 uv=(wp.xz+vec2(.77,1.17)*wp.y)*.461;
 	vec3 grain=texture(weather,uv).rgb;
-	vec3 dye=mix(tint,sqrt(max(vec3(.0),tint)),.32);
+	vec3 dye=(kind>=17 && kind<=26)?mix(tint,sqrt(max(vec3(.0),tint)),.14):mix(tint,sqrt(max(vec3(.0),tint)),.32);
 	float age=clamp(dot(grain,vec3(.68,1.41,.79)),.11,1.);
-	vec3 base=dye*mix(.51,1.07,age);
+	vec3 base=dye*mix((kind>=17 && kind<=26)?.78:.51,(kind>=17 && kind<=26)?1.06:1.07,age);
 	float seen=smoothstep(.308,.788,texture(survey,(wp.xz/1.8+.5)/vec2(textureSize(survey,0))).g);
 	float blue=smoothstep(.106,.307,dye.b-dye.r);
 	float gold=smoothstep(.065,.278,dye.r-dye.b)*smoothstep(.23,.616,dye.g);
@@ -138,9 +167,58 @@ void fragment(){
 		radiance=dye*.24;
 		gloss=.05;
 		seen=1.;
+	} else if(kind==17){
+		// War-Forge iron, burnished brass & flickering furnace embers (strictly on hot orange-gold).
+		float hot=smoothstep(.65,.94,dye.r)*smoothstep(.24,.56,dye.r-dye.b);
+		float flick=.76+.24*sin(time*4.6+lp.x*9.+wp.z*2.1);
+		gloss=.26+.54*gold;
+		radiance=mix(vec3(.88,.22,.02),vec3(1.,.72,.18),smoothstep(.45,.88,dye.g))*hot*.92*flick;
+		base*=vec3(.92,.88,.86);
+	} else if(kind==18){
+		// Crimson war banner wool + burnished brass trim.
+		gloss=.08+.56*gold;
+		radiance=dye*gold*.10;
+		base*=.96;
+	} else if(kind==19){
+		// Glacial Cathedral faceted ice crystals + cold slate stone (calibrated anti-overexposure).
+		float ice=smoothstep(.10,.32,dye.b-dye.r)*smoothstep(.40,.88,dye.b);
+		float glint=.86+.14*sin(time*1.9+wp.x*2.1+lp.y*4.5);
+		gloss=.22+.58*ice;
+		float fres=pow(1.-abs(dot(NORMAL,VIEW)),2.6);
+		radiance=dye*ice*(.16+fres*.24)*glint;
+		base*=mix(vec3(.80,.84,.90),vec3(.88,.94,1.0),ice);
+	} else if(kind==20){
+		// Living Slime wet chitin + pulsing bioluminescent acid sacs.
+		float acid=smoothstep(.12,.38,dye.g-dye.r*.68)*smoothstep(.36,.85,dye.g);
+		float throb=.74+.26*sin(time*2.6+wp.x*1.7+lp.y*3.2);
+		gloss=.44+.38*acid;
+		radiance=dye*acid*.46*throb;
+		base*=.86;
+	} else if(kind==21 || kind==22 || kind==25 || kind==23 || kind==26){
+		// Zot Sanctum obsidian, electrum gold & astral violet/cyan crystals (calibrated to AgX ref).
+		float violet=smoothstep(.12,.36,dye.b-dye.g)*smoothstep(.36,.86,dye.r);
+		float cyan=smoothstep(.14,.38,dye.b-dye.r)*smoothstep(.54,.92,dye.g);
+		float gleam=.90+.10*sin(time*2.3+lp.y*3.6+wp.x*1.4);
+		float raised=smoothstep(.10,.26,lp.y);
+		gloss=.12+.24*gold+.10*max(violet,cyan);
+		float core_gain=(kind==23)?.16:((kind==22 || kind==25)?.16:.12);
+		radiance=dye*(gold*.022*gleam+(violet*.10+cyan*.18)*core_gain*gleam)*raised;
+		float hi_c=max(base.r,max(base.g,base.b));
+		base=base/(1.0+hi_c*(kind==26?1.18:.52));
+		float lm=dot(base,vec3(.299,.587,.114));
+		float desat=(kind==23 || kind==26)?.40:.30;
+		base=mix(base,vec3(lm),desat)*((kind==23)?1.08:(kind==26?.98:.90));
+		// Keep dark obsidian base slabs & nexus orb velvety readable like Cycles GI bounce.
+		vec3 floor_min=(kind==23 || kind==26)?vec3(.140,.124,.172):vec3(.048,.044,.062);
+		base=max(base,floor_min*mix(.78,1.0,age));
+	} else if(kind==24){
+		// BossHalo gilded crown radiance.
+		gloss=.78;
+		radiance=dye*(.38+.14*sin(time*3.2+lp.x*5.));
+		seen=1.;
 	}
 	float rim=pow(1.-abs(dot(NORMAL,VIEW)),2.);
-	radiance+=vec3(.29,.37,.45)*rim*.176;
+	radiance+=vec3(.29,.37,.45)*rim*((kind>=17 && kind<=26)?.045:.176);
 	ALBEDO=base*mix(vec3(.313,.408,.501),vec3(1.),seen);
 	EMISSION=radiance*seen;
 	METALLIC=gloss*.537;

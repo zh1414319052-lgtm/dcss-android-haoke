@@ -6,8 +6,8 @@ const DUST:=preload("res://shaders/strike_motes.gdshader")
 const ROCK:=Color("d2c39c")
 const STEEL:=Color("78d9ff")
 const EDGE:=Color("ffad44")
-const MAX_DUST:=112
-const MAX_ARCS:=18
+const MAX_DUST:=160
+const MAX_ARCS:=28
 var w:Node3D
 var _arcs:Array[Dictionary]=[]
 var _flecks:Array[Dictionary]=[]
@@ -82,6 +82,103 @@ func impact(at:Vector3,dir:Vector3,col:Color,heavy:bool,plant:=false)->void:
 	_arc(at,1 if heavy else 0,col,1.78 if heavy else 1.24,.307 if heavy else .237,false,.947)
 	if heavy and not w.reduced_motion:
 		_arc(Vector3(at.x,.051,at.z),4,col,2.07,.4,true,.65)
+
+func _cam_dir_angle(dir:Vector3)->float:
+	if not is_instance_valid(w._cam):return 0.0
+	var b:Basis=w._cam.global_basis
+	var sx:=dir.dot(b.x)
+	var sy:=dir.dot(b.y)
+	if sx*sx+sy*sy<.0004:return 0.0
+	return atan2(sy,sx)
+
+func attack_vfx(style:String,at:Vector3,dir:Vector3,col:Color,heavy:bool,from_pos:Vector3=Vector3.ZERO)->void:
+	# 10 unmistakable visual combat signatures routed through the single batched
+	# strike_rings MultiMesh (slots 20..29) + tailored particle bursts.
+	var dflat:=Vector3(dir.x,0.,dir.z)
+	if dflat.length_squared()<.001:dflat=Vector3.FORWARD
+	else:dflat=dflat.normalized()
+	var sc:=1.24 if heavy else 1.0
+	var ground_p:=Vector3(at.x,.056,at.z)
+	var yaw_g:=-atan2(dflat.z,dflat.x)
+	match style:
+		"claw_rend":
+			var tilt:=-.48 if (_rng.randi()&1)==0 else .48
+			_arc(at,20,col,1.58*sc,.31,false,.98,tilt)
+			if heavy:_arc(at+Vector3.UP*.06,20,col.lightened(.25),1.38*sc,.27,false,.88,-tilt)
+			sparks(at,dflat,14 if heavy else 8,col)
+		"fang_bite","pounce_bite","cobra_strike","swoop_bite","spider_lunge":
+			_arc(at,21,col,1.46*sc,.34,false,.98,_rng.randf_range(-.14,.14))
+			if not w.reduced_motion:
+				for i in (12 if heavy else 7):
+					var a:=_rng.randf()*TAU
+					var vel:=Vector3(cos(a)*1.4,_rng.randf_range(.7,2.4),sin(a)*1.4)+dflat*1.1
+					_add(at,vel,col.lerp(Color("c9ff66"),.35),.36,.038,7.2,.86,true)
+		"pierce_thrust","spear_stab":
+			var ang:=_cam_dir_angle(dflat)
+			_arc(at,22,col,1.86*sc,.26,false,1.0,ang)
+			if not w.reduced_motion:
+				for i in (14 if heavy else 9):
+					var spread:=Vector3(_rng.randf_range(-.55,.55),_rng.randf_range(-.35,.65),_rng.randf_range(-.55,.55))
+					var vel:=dflat*_rng.randf_range(3.2,6.4)+spread
+					_add(at-dflat*.18,vel,col.lerp(Color.WHITE,.38),.28,.026,4.2,.94)
+		"heavy_slam","heavy_quake":
+			_arc(ground_p,23,col,2.68*sc,.48,true,.96,_rng.randf()*TAU)
+			_arc(at,1,col,1.72*sc,.30,false,.90)
+			if not w.reduced_motion:
+				for i in (18 if heavy else 12):
+					var a:=TAU*float(i)/16.+_rng.randf()*.25
+					var vel:=Vector3(cos(a)*2.2,_rng.randf_range(2.0,4.6),sin(a)*2.2)
+					_add(ground_p+Vector3(cos(a),0.,sin(a))*.25,vel,ROCK.lerp(col,.48),.54,.052,11.5,.92,true)
+		"axe_cleave":
+			var ang:=_cam_dir_angle(dflat)+(-.42 if heavy else -.26)
+			_arc(at,24,col,1.98*sc,.31,false,1.0,ang)
+			if heavy and not w.reduced_motion:
+				_arc(ground_p,4,col,2.10,.36,true,.62)
+			sparks(at,dflat,20 if heavy else 12,col)
+		"acid_splash","slug_spit":
+			_arc(at,25,col,1.62*sc,.38,false,.96,_rng.randf()*TAU)
+			_arc(ground_p,25,col,1.88*sc,.46,true,.74,_rng.randf()*TAU)
+			if not w.reduced_motion:
+				for i in (16 if heavy else 10):
+					var a:=_rng.randf()*TAU
+					var vel:=Vector3(cos(a)*1.9,_rng.randf_range(1.2,3.4),sin(a)*1.9)
+					_add(at,vel,col.lerp(Color("d6ff70"),_rng.randf()*.55),.48,.048,6.8,.88,true)
+		"ghost_chill":
+			_arc(at,26,col,1.72*sc,.40,false,.98,_rng.randf()*TAU)
+			_arc(ground_p,26,col,1.95*sc,.44,true,.58,_rng.randf()*TAU)
+			if not w.reduced_motion:
+				for i in (14 if heavy else 9):
+					var a:=TAU*float(i)/12.
+					var vel:=Vector3(cos(a)*1.5,_rng.randf_range(1.0,2.9),sin(a)*1.5)
+					_add(at,vel,col.lerp(Color("e8fbff"),.55),.52,.042,2.2,.86,true)
+		"arcane_vortex","spell_bolt":
+			_arc(at,27,col,1.78*sc,.42,false,1.0,_rng.randf()*TAU)
+			_arc(ground_p,27,col,2.15*sc,.48,true,.66,_rng.randf()*TAU)
+			if not w.reduced_motion:
+				for i in (16 if heavy else 10):
+					var a:=TAU*float(i)/14.
+					var n:=Vector3(cos(a),0.,sin(a))
+					var vel:=n.cross(Vector3.UP)*2.1+Vector3.UP*_rng.randf_range(1.2,3.1)+n*.6
+					_add(at+n*.22,vel,col.lerp(Color("fff0ff"),.42),.48,.038,1.8,.90,true)
+		"palm_impact","unarmed":
+			_arc(at,28,col,1.52*sc,.30,false,.98,_rng.randf()*TAU)
+			if not w.reduced_motion:
+				for i in (10 if heavy else 6):
+					var a:=TAU*float(i)/8.
+					var vel:=Vector3(cos(a)*2.4,_rng.randf_range(.3,1.4),sin(a)*2.4)+dflat*1.6
+					_add(at,vel,col.lerp(Color.WHITE,.62),.26,.032,3.4,.82,true)
+		"breath_cone":
+			var origin:=from_pos if from_pos.length_squared()>.01 else (at-dflat*1.35)
+			var mid:=origin.lerp(at,.56)
+			_arc(Vector3(mid.x,maxf(.52,at.y*.72),mid.z),29,col,2.58*sc,.44,true,.96,yaw_g)
+			_arc(at,29,col.lightened(.18),1.92*sc,.34,false,.92,_cam_dir_angle(dflat))
+			if not w.reduced_motion:
+				for i in (22 if heavy else 14):
+					var spread:=Vector3(_rng.randf_range(-1.2,1.2),_rng.randf_range(.2,1.8),_rng.randf_range(-1.2,1.2))
+					var vel:=dflat*_rng.randf_range(2.8,5.8)+spread
+					_add(origin+Vector3.UP*.85,vel,col.lerp(Color("fff3cc"),_rng.randf()*.45),.42,.054,1.6,.90,true)
+		_:
+			impact(at,dflat,col,heavy)
 
 func parry(at:Vector3,hero:bool)->void:
 	if hero and is_instance_valid(w._hero_shield_node) and w._hero_shield_node.is_visible_in_tree() and not w.is_first_person():

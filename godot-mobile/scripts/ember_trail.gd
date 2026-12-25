@@ -3,6 +3,7 @@ extends Control
 ## interactive ribbon opens the exact inventory row and cannot equip anything.
 const Art=preload("res://scripts/ember_art.gd")
 const Gear=preload("res://scripts/ember_gear.gd")
+const Potions=preload("res://scripts/ember_potions.gd")
 const MapKey=preload("res://scripts/atlas_key.gd")
 const Sigils=preload("res://scripts/ember_sigils.gd")
 const Index=preload("res://scripts/ember_bestiary.gd")
@@ -470,6 +471,7 @@ var _find_cell:=Vector2i.ZERO
 var _find_name:=""
 var _find_title:=""
 var _find_icon:=-1
+var _find_col:=-1
 var _find_bright:=false
 var _find_turn:=0
 
@@ -502,6 +504,7 @@ func draw_find(o:Control,reserved:Array[Rect2],candidate:Variant)->void:
 		_find_title=game._localize_hero_ids(Gear.name_only(raw))
 		if int(desc.get("c",-1))==1 and (_find_title=="石化" or _find_title.ends_with(" 石化")):_find_title=_find_title.trim_suffix("石化")+"石子"
 		_find_icon=Gear.by_text(_find_title)
+		_find_col=int(desc.get("col",-1))
 		if _find_title.length()>10:_find_title=_find_title.left(9)+"…"
 	_find_bright=bool(desc.get("id",false)) and Gear.sheen(int(desc.get("c",-1)),raw)>0.
 	_find_turn=int(game._p_state.turn)
@@ -539,5 +542,6 @@ func draw_find(o:Control,reserved:Array[Rect2],candidate:Variant)->void:
 	Frame._metal(o,tag,10.,Color("19283def"),Color("070e1afa"))
 	Frame._border(o,tag,10.,Color(rim,.86),1.55)
 	var pos:=tag.position
-	Gear.icon(o,_find_icon,Rect2(pos+Vector2(7.,6.),Vector2(40.,40.)),rim)
+	if not Potions.paint_icon(o,_find_title,Rect2(pos+Vector2(7.,6.),Vector2(40.,40.)),rim,_find_col,_find_icon==30):
+		Gear.icon(o,_find_icon,Rect2(pos+Vector2(7.,6.),Vector2(40.,40.)),rim)
 	Art.write(o,_find_title,pos+Vector2(55.,34.),21,Art.PALE,width-64.)

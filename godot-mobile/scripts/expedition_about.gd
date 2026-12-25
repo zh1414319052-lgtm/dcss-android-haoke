@@ -1,7 +1,7 @@
 extends Control
 ## A read-only view of the installed release, credits and local save contents.
 const Art=preload("res://scripts/ember_art.gd")
-const REPOSITORY:="https://github.com/zh1414319052-lgtm/dcss-android-haoke/tree/v0.34.1-3D.Haoke.3"
+const REPOSITORY:="https://github.com/zh1414319052-lgtm/dcss-android-haoke/tree/v0.34.1-3D.Haoke.4"
 const CREDITS:="res://assets/moonvault/credits.txt"
 const PAGE_SIZE:=3550
 var lobby:Control
@@ -46,7 +46,7 @@ func _layout()->void:
 	var box:=Vector2(1236.,712.)
 	var pos:=((size-box)*.5).round()
 	_bounds=Rect2(pos,box)
-	Art.pos(view,pos.x+59.,pos.y+146.,box.x-117.,408.)
+	Art.pos(view,pos.x+59.,pos.y+138.,box.x-117.,422.)
 	Art.pos(close,_bounds.end.x-214.,pos.y+38.,157.,72.)
 	for i in buttons.size():Art.pos(buttons[i],pos.x+56.+i*228.,_bounds.end.y-120.,211.,74.)
 	Art.pos(back_page,pos.x+56.,_bounds.end.y-120.,211.,74.)
@@ -81,7 +81,7 @@ func present()->void:
 		"基于 Dungeon Crawl Stone Soup 0.34.1 改编，非官方原版。\n"+
 		"原作 © 1997–2025 Linley Henzell、DCSS 开发团队及贡献者。\n"+
 		"游戏采用 GPL-2.0-or-later 许可，按原样提供，无任何担保。\n"+
-		"点小地图可展开本层，定位已发现的楼梯。本版同时更新游侠立绘和角色头像。\n\n"+
+		"升级 10 大 3D 圣境、8 款高模怪物、10 种攻击特效，修复姿态与建角进图。\n\n"+
 		("断网也能游玩。仅在大厅或手动检查时获取签名更新信息。\n" if lobby.updates else "支持离线游玩。本版通过安装包更新，不自动下载或上报游戏数据。\n")+
 		"存档仅保存在本机。更新请直接覆盖安装，卸载或清除数据会丢失存档。")
 

@@ -59,38 +59,38 @@ static func between(a:Array,b:Array,u:float)->Array:
 ## One pose while moving, another while squaring up to a visible enemy.
 static func guard(tool:String,shield:bool,job:String,guard0:float,run:float,swing:float,breath:float,check:float)->Array:
 	var busy:=guard0*(1.-run*.48)
-	var hand:=Vector3(-.302,-.414,.202)
-	var blade:=Vector3(.231,-.274,.107)
+	var hand:=Vector3(-.248,-.462,.152)
+	var blade:=Vector3(.26,-.18,.08)
 	var body:=Vector3(.0,.0,.0)
 	if tool in TWIN and not shield:
-		hand=Vector3(-.224,-.306,.284)
+		hand=Vector3(-.224,-.326,.274)
 		blade=Vector3(.301,.974,.243)
 		body.y=-.127
 	elif tool in TWO and not shield:
-		hand=Vector3(-.18,-.251,.359)
+		hand=Vector3(-.18,-.271,.349)
 		blade=Vector3(.873,.702,-.22)
 		body.y=.064
 	elif tool in STAFF:
-		hand=Vector3(-.327,-.31,.238)
-		blade=Vector3(1.238,-.364,.025)
+		hand=Vector3(-.268,-.418,.185)
+		blade=Vector3(1.18,-.22,.025)
 	elif tool in LIGHT:
-		hand=Vector3(-.294,-.329,.237)
-		blade=Vector3(.036,-.225,.361)
+		hand=Vector3(-.245,-.432,.172)
+		blade=Vector3(.12,-.16,.24)
 	elif tool in NONE:
-		hand=Vector3(-.289,-.459,.111)
-		blade=Vector3(.365,-.284,.123)
+		hand=Vector3(-.248,-.472,.108)
+		blade=Vector3(.365,-.24,.10)
 	elif tool in EDGE:
-		hand=Vector3(-.342,-.357,.214)
-		blade=Vector3(.163,-.538,-.083)
+		hand=Vector3(-.268,-.446,.158)
+		blade=Vector3(.22,-.24,-.04)
 		if job=="Berserker":
-			hand=Vector3(-.386,-.424,.151)
-			blade=Vector3(-.229,-.538,.337)
+			hand=Vector3(-.295,-.456,.145)
+			blade=Vector3(-.12,-.28,.22)
 	elif tool in WEIGHT:
-		hand=Vector3(-.339,-.404,.183)
-		blade=Vector3(-.317,-.51,.112)
+		hand=Vector3(-.268,-.458,.150)
+		blade=Vector3(-.18,-.24,.08)
 	if shield:
 		body.y-=.062*busy
-		hand.x-=.027
+		hand.x-=.018
 	if job in CASTER:blade.z-=.121
 	var support:=two_hand(tool,shield)
 	var sway:=.22 if support else 1.

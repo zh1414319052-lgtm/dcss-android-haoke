@@ -24,6 +24,9 @@ signal menu_closed()
 signal input_mode_changed(mode: int)
 signal target_cursor_changed(grid: Vector2i)
 signal prompt_text_received(text: String)
+signal line_input_started(msg: Dictionary)
+signal line_input_closed()
+signal text_cursor_changed(enabled: bool)
 signal crt_lines_updated(lines: PackedStringArray)
 signal core_error(reason: String)
 
@@ -155,6 +158,8 @@ func stop_core() -> void:
 	_connecting = false
 	if _android_server and is_instance_valid(_android_server):
 		_android_server.call("stop_server")
+		_android_server.queue_free()
+		_android_server = null
 	if _desktop_pid > 0:
 		OS.kill(_desktop_pid)
 		_desktop_pid = -1
@@ -333,6 +338,12 @@ func _dispatch_msg(m: Dictionary) -> void:
 					target_cursor_changed.emit(Vector2i(-9999, -9999))
 		"input_mode":
 			input_mode_changed.emit(int(m.get("mode", 0)))
+		"init_input":
+			line_input_started.emit(m)
+		"close_input":
+			line_input_closed.emit()
+		"text_cursor":
+			text_cursor_changed.emit(bool(m.get("enabled", false)))
 		"txt":
 			_handle_txt_screen(m)
 		"exit_reason":

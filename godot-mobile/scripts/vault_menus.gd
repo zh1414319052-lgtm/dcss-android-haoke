@@ -3,8 +3,10 @@ extends RefCounted
 ## by the dungeon client and remain owned by playable_dungeon.gd.
 const Art=preload("res://scripts/vault_gallery.gd")
 const Icons=preload("res://scripts/moon_icons.gd")
+const Potions=preload("res://scripts/ember_potions.gd")
 const Portraits=preload("res://scripts/vault_hud.gd")
 const Catalog=preload("res://scripts/hero_weapon_catalog.gd")
+const MapKey=preload("res://scripts/atlas_key.gd")
 const Dawn=Color("ffdd9a")
 const Steel=Color("93d3f3")
 const Ink=Color("070f1a")
@@ -52,12 +54,12 @@ static func _emblem(owner:Control,icon:String,col:Color)->void:
 	owner.draw_arc(pos,radius-3.9,0.,TAU,40,Color(col,.29),1.,true)
 	Icons.new(owner).draw_symbol(icon,pos,radius*1.16,col)
 
-static func decorate_row(button:Button,glyph:String,mark:Color,side:String="",key:String="")->void:
+static func decorate_row(button:Button,glyph:String,mark:Color,side:String="",key:String="",liquid:Color=Color("d7505a"))->void:
 	var art:=Control.new()
 	art.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	art.show_behind_parent=true
 	art.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	art.draw.connect(_row.bind(art,button,glyph,mark,side,key))
+	art.draw.connect(_row.bind(art,button,glyph,mark,side,key,liquid))
 	button.add_child(art)
 	for sig in [button.mouse_entered,button.mouse_exited,button.button_down,button.button_up]:
 		sig.connect(art.queue_redraw)
@@ -79,7 +81,7 @@ static func decorate_row(button:Button,glyph:String,mark:Color,side:String="",ke
 		button.add_theme_color_override(state,Color("fff1d6") if mark!=Color("f58465") else Color("ffd5be"))
 	button.custom_minimum_size.y=maxf(button.custom_minimum_size.y,45. if small else 70.)
 
-static func _row(o:Control,b:Button,icon:String,col:Color,side:String,key:String)->void:
+static func _row(o:Control,b:Button,icon:String,col:Color,side:String,key:String,liquid:Color=Color("d7505a"))->void:
 	var s:=o.size
 	if s.x<24. or s.y<21.:return
 	var small:=key.is_empty()
@@ -102,7 +104,7 @@ static func _row(o:Control,b:Button,icon:String,col:Color,side:String,key:String
 				o.draw_texture_rect(face,Rect2(44.,c.y-33.,66.,66.),false)
 				Art._metal(o,Rect2(44.,c.y+15.,66.,18.),1.,Color(Ink,0.),Color(Ink,.91))
 		else:
-			Icons.new(o).draw_symbol(icon,Vector2(25. if small else 76.,c.y),24. if small else 34.,col)
+			Icons.new(o).draw_symbol(icon,Vector2(25. if small else 76.,c.y),24. if small else 34.,col,liquid)
 	if side!="":
 		var pill:=Rect2(s.x-114,c.y-16.,96.,32.)
 		Art._metal(o,pill,7.,Color("1c453e"),Color("103337"))
@@ -135,11 +137,15 @@ static func item(button:Button,group:String,hotkey:int)->void:
 			break
 	var icon:=classify(group,label)
 	var tint:=Dawn
+	var liquid:=Color("d7505a")
 	if icon in ["armor","shield"]:tint=Steel
 	elif icon=="crystal":tint=Verdigris
-	elif icon=="vial":tint=Color("ffd0b4")
+	elif icon=="vial":
+		var pspec:=Potions.color_for(label)
+		tint=pspec.get("accent",Color("ffd0b4"))
+		liquid=pspec.get("col",Color("d7505a"))
 	button.text=label
-	decorate_row(button,icon,tint,state,key)
+	decorate_row(button,icon,tint,state,key,liquid)
 
 static func portrait(card:Control,game:Node)->void:
 	var s:=card.size
@@ -267,6 +273,7 @@ static func origin_choice(game:Node,menu:Dictionary,buttons:Array,title:String)-
 	grid.add_theme_constant_override("h_separation",10)
 	grid.add_theme_constant_override("v_separation",9)
 	grid.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	grid.set_meta("picked",false)
 	game._menu_vbox.add_child(grid)
 	var items:=buttons.duplicate()
 	if species or career:
@@ -275,6 +282,7 @@ static func origin_choice(game:Node,menu:Dictionary,buttons:Array,title:String)-
 			var y:=int(b.get("hotkey",0))
 			return x+(64 if x<97 else 0)<y+(64 if y<97 else 0))
 	for b:Dictionary in items:
+		if bool(b.get("disabled",false)):continue
 		var code:=int(b.get("hotkey",0))
 		if code<=0:continue
 		var text:String=game._extract_btn_text(b)
@@ -306,7 +314,20 @@ static func origin_choice(game:Node,menu:Dictionary,buttons:Array,title:String)-
 		if career and accent==Dawn:
 			btn.add_theme_color_override("font_color",Color("ffcd6f"))
 		btn.pressed.connect(func():
+			if bool(grid.get_meta("picked",false)):return
+			grid.set_meta("picked",true)
+			for ch in grid.get_children():
+				if ch is BaseButton:ch.disabled=true
 			if species:game._chosen_ancestry=btn.text
+			game._world.play_ui_click()
+			if species:
+				game._menu_more_lbl.text=MapKey.say("已选种族，正在展开职业列表…","Loading backgrounds…")
+			elif career:
+				game._menu_more_lbl.text=MapKey.say("已选职业，正在准备开局…","Preparing starting gear…")
+			elif equip:
+				game._menu_more_lbl.text=MapKey.say("正在生成地牢，请稍候…","Generating dungeon, please wait…")
+			else:
+				game._menu_more_lbl.text=MapKey.say("正在进入下一项…","Continuing…")
 			game._client.send_key(code))
 		grid.add_child(btn)
 	game._menu_overlay.show()

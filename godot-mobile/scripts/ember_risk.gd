@@ -5,6 +5,7 @@ const Art=preload("res://scripts/ember_art.gd")
 const Frame=preload("res://scripts/vault_gallery.gd")
 const Pack=preload("res://scripts/ember_pack.gd")
 const Gear=preload("res://scripts/ember_gear.gd")
+const Potions=preload("res://scripts/ember_potions.gd")
 const Index=preload("res://scripts/ember_bestiary.gd")
 const ICONS:=[30,31,39]
 const TONES:=[Color("ffa999"),Color("ffdb87"),Color("92e7f7")]
@@ -136,12 +137,15 @@ func _paint(b:Button,i:int)->void:
 	var shade:=Color("435568") if empty else c
 	Frame._metal(b,r,11.,Color("304964") if b.button_pressed else Color("192a40"),Art.NIGHT)
 	Frame._border(b,r,11.,Color(shade,.92),1.8)
-	Gear.icon(b,ICONS[i],Rect2(15.,17.,69.,69.),shade)
-	if empty:b.draw_rect(Rect2(13.,15.,73.,73.),Color(Art.INK,.61))
-	Art.write(b,TITLES[i],Vector2(102.,45.),25,Color("8999ab") if empty else Art.PALE,125.,HORIZONTAL_ALIGNMENT_LEFT,true)
 	var desc:="未携带" if empty else "查看 %d 组" % int(_counts[i+1])
 	var fs:=20
-	var name0:=str(_names[i+1])
+	var name0:=str(game._localize_hero_ids(str(_names[i+1]))) if not _names[i+1].is_empty() else ""
+	if i==0 and not empty and name0!="":
+		Potions.paint_icon(b,name0,Rect2(15.,17.,69.,69.),shade,-1,true)
+	else:
+		Gear.icon(b,ICONS[i],Rect2(15.,17.,69.,69.),shade)
+	if empty:b.draw_rect(Rect2(13.,15.,73.,73.),Color(Art.INK,.61))
+	Art.write(b,TITLES[i],Vector2(102.,45.),25,Color("8999ab") if empty else Art.PALE,125.,HORIZONTAL_ALIGNMENT_LEFT,true)
 	if not empty and name0!="":
 		var span:=Art.Semi.get_string_size(name0,HORIZONTAL_ALIGNMENT_LEFT,-1,20).x
 		if span<=148.:

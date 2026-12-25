@@ -311,9 +311,27 @@ static func get_combat_and_corpse_profile(sym: String, zh: String) -> Dictionary
 	if sym in ["D", "d"] or zh.contains("巨龙") or zh.contains("火龙") or zh.contains("冰龙") or zh.contains("金龙") or zh.contains("暗影龙") or zh.contains("龙裔"):
 		var bcol := Color(0.55, 0.92, 1.0) if (zh.contains("冰") or zh.contains("白")) else (Color(0.76, 0.48, 1.0) if (zh.contains("暗") or zh.contains("紫")) else Color(1.0, 0.48, 0.16))
 		return {
-			"atk_style": "heavy_slam", "atk_dur": 1.02, "atk_hit_t": 0.44, "atk_reach": 0.88,
+			"atk_style": "breath_cone", "atk_dur": 1.02, "atk_hit_t": 0.44, "atk_reach": 0.88,
 			"atk_sfx": "ogre", "atk_tint": bcol, "has_bolt": true, "bolt_col": bcol,
 			"corpse_style": "back_fall", "corpse_y": 0.28, "corpse_blood": Color(0.38, 0.04, 0.03, 0.86), "corpse_blood_sz": 1.45,
+		}
+	if zh.contains("九头蛇") or zh.to_lower().contains("hydra"):
+		return {
+			"atk_style": "cobra_strike", "atk_dur": 0.82, "atk_hit_t": 0.32, "atk_reach": 0.86,
+			"atk_sfx": "bite", "atk_tint": Color(0.46, 0.98, 0.34), "has_bolt": false,
+			"corpse_style": "snake_collapse", "corpse_y": 0.18, "corpse_blood": Color(0.22, 0.48, 0.16, 0.86), "corpse_blood_sz": 1.38,
+		}
+	if zh.contains("冰魔") or zh.contains("寒霜恶魔") or zh.contains("暴雪魔") or zh.contains("霜巨") or zh.to_lower().contains("ice fiend") or zh.to_lower().contains("blizzard"):
+		return {
+			"atk_style": "ghost_chill", "atk_dur": 0.90, "atk_hit_t": 0.38, "atk_reach": 0.86,
+			"atk_sfx": "spell", "atk_tint": Color(0.48, 0.90, 1.0), "has_bolt": true, "bolt_col": Color(0.52, 0.92, 1.0),
+			"corpse_style": "ghost_wisp", "corpse_y": 0.14, "corpse_blood": Color(0.42, 0.78, 0.96, 0.58), "corpse_blood_sz": 1.24,
+		}
+	if zh.contains("火焰法球") or zh.to_lower().contains("orb of fire"):
+		return {
+			"atk_style": "breath_cone", "atk_dur": 0.84, "atk_hit_t": 0.36, "atk_reach": 0.82,
+			"atk_sfx": "spell", "atk_tint": Color(1.0, 0.44, 0.10), "has_bolt": true, "bolt_col": Color(1.0, 0.48, 0.14),
+			"corpse_style": "ghost_wisp", "corpse_y": 0.12, "corpse_blood": Color(1.0, 0.42, 0.12, 0.56), "corpse_blood_sz": 1.20,
 		}
 	if sym == "A" or zh.contains("天使") or zh.contains("炽天使") or zh.contains("提婆") or zh.contains("圣光"):
 		return {
@@ -420,10 +438,10 @@ static func get_combat_and_corpse_profile(sym: String, zh: String) -> Dictionary
 			"atk_sfx": "bite", "atk_tint": Color(0.72, 0.95, 0.38), "has_bolt": false,
 			"corpse_style": "spider_flip", "corpse_y": 0.32, "corpse_blood": Color(0.20, 0.38, 0.14, 0.78), "corpse_blood_sz": 0.92,
 		}
-	if sym in ["m", "w", "J"] or zh.contains("蛞蝓") or zh.contains("蠕虫") or zh.contains("软泥") or zh.contains("史莱姆") or zh.contains("内质"):
+	if sym in ["m", "w", "J", "j"] or zh.contains("蛞蝓") or zh.contains("蠕虫") or zh.contains("软泥") or zh.contains("史莱姆") or zh.contains("果冻") or zh.contains("内质"):
 		return {
-			"atk_style": "slug_spit", "atk_dur": 0.88, "atk_hit_t": 0.38, "atk_reach": 0.76,
-			"atk_sfx": "slime", "atk_tint": Color(0.38, 0.92, 0.28), "has_bolt": true, "bolt_col": Color(0.40, 0.96, 0.28),
+			"atk_style": "acid_splash", "atk_dur": 0.88, "atk_hit_t": 0.38, "atk_reach": 0.76,
+			"atk_sfx": "slime", "atk_tint": Color(0.42, 0.96, 0.28), "has_bolt": true, "bolt_col": Color(0.44, 0.98, 0.28),
 			"corpse_style": "slug_flatten", "corpse_y": 0.0, "corpse_blood": Color(0.20, 0.56, 0.18, 0.82), "corpse_blood_sz": 1.15,
 		}
 	if sym in ["O", "T", "C"] or zh.contains("食人魔") or zh.contains("巨魔") or zh.contains("巨人"):

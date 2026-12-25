@@ -7,7 +7,7 @@ const Plate=preload("res://scripts/realm_plate.gd")
 const Realms=preload("res://scripts/dungeon_realms.gd")
 const PATH:="user://realms.cfg"
 const DEFAULTS:={"style":0,"scale":100,"gap":0,"adaptive":true,"reduced":false,"effects":80,"space":60}
-const LIMITS:={"style":[0,6],"scale":[90,125],"gap":[0,20],"effects":[0,100],"space":[0,100]}
+const LIMITS:={"style":[0,10],"scale":[90,125],"gap":[0,20],"effects":[0,100],"space":[0,100]}
 var cfg:=DEFAULTS.duplicate()
 var game:Node
 var panel:PanelContainer
@@ -26,11 +26,11 @@ func attach(g:Node)->void:
 	name="PictureAndControls"
 	panel=PanelContainer.new()
 	add_child(panel)
-	panel.position=Vector2(18,15)
-	panel.size=Vector2(610,414)
-	Menu.trim(panel,22.,15.,true)
+	panel.position=Vector2(18,12)
+	panel.size=Vector2(680,468)
+	Menu.trim(panel,20.,14.,true)
 	var body:=VBoxContainer.new()
-	body.add_theme_constant_override("separation",9)
+	body.add_theme_constant_override("separation",8)
 	panel.add_child(body)
 	var header:=_row(body)
 	header.add_child(Menu.badge("compass",40.,Art.GOLD))
@@ -38,9 +38,9 @@ func attach(g:Node)->void:
 	title.size_flags_horizontal=SIZE_EXPAND_FILL
 	header.add_child(title)
 	_choose(header,0,223)
-	for j in 2:
-		var group:=_row(body)
-		for x in 3:_choose(group,1+j*3+x,178)
+	for row_ids in [[1,2,3,4],[5,6,7],[8,9,10]]:
+		var group:=_row(body,8)
+		for rid in row_ids:_choose(group,rid,152)
 	var tools:=_row(body)
 	for param:String in ["scale","gap"]:
 		var set0:=_row(tools,5)
@@ -111,6 +111,7 @@ func _key(parent:Control,id:String,width:float)->Button:
 
 func _choose(host:Control,i:int,width:int)->void:
 	var b:=_key(host,"region"+str(i),width)
+	b.custom_minimum_size.y=46. if i>0 else 50.
 	b.size_flags_horizontal=SIZE_EXPAND_FILL if i else SIZE_SHRINK_END
 	b.draw.connect(_crest.bind(b,i))
 	b.pressed.connect(_change.bind("style",i))
@@ -122,7 +123,7 @@ func _bump(host:Control,param:String,delta:int)->void:
 	b.pressed.connect(func():_change(param,int(cfg[param])+delta))
 
 func _crest(b:Button,i:int)->void:
-	var a:Color=Plate.PIGMENT[i]
+	var a:Color=Plate.PIGMENT[clampi(i,0,Plate.PIGMENT.size()-1)]
 	var pick:bool=cfg.style==i
 	var hot:=pick or b.button_pressed
 	var h:=b.size.y*.5
@@ -130,12 +131,12 @@ func _crest(b:Button,i:int)->void:
 	var active:=.32 if hot else .079
 	Art._metal(b,r,8.,Color("182535").lerp(a,active),Color("081321").lerp(a,active*.383))
 	Art._border(b,r,8.,a if hot else Color(a,.42),2. if hot else 1.)
-	var mark:=Vector2(31.,h)
-	Plate.medallion(b,mark,i,14.,a)
-	var fs:=21 if hot else 20
+	var mark:=Vector2(26.,h)
+	Plate.medallion(b,mark,i,12.5,a)
+	var fs:=19 if hot else 18
 	var base:=h+(Art.Bold.get_ascent(fs)-Art.Bold.get_descent(fs))*.5
-	b.draw_string(Art.Bold,Vector2(50.,base),Realms.NAMES[i],HORIZONTAL_ALIGNMENT_CENTER,b.size.x-76.,fs,Art.RICE if hot else Color("d7e2ed"))
-	if pick:Art._star(b,Vector2(b.size.x-14.,h),5.,9.,a)
+	b.draw_string(Art.Bold,Vector2(44.,base),Realms.NAMES[i],HORIZONTAL_ALIGNMENT_CENTER,b.size.x-62.,fs,Art.RICE if hot else Color("d7e2ed"))
+	if pick:Art._star(b,Vector2(b.size.x-13.,h),4.5,8.,a)
 
 func _percent(b:Button,k:String)->void:
 	var muted:=int(cfg[k])<=0

@@ -6,7 +6,7 @@ varying float brightness;
 void vertex(){
 	float n=INSTANCE_CUSTOM.x;
 	float time=TIME;
-	int z=int(INSTANCE_CUSTOM.w*6.);
+	int z=clamp(int(INSTANCE_CUSTOM.w*10.),0,9);
 	vec3 at=MODEL_MATRIX[3].xyz;
 	float awaken=1.-smoothstep(.44,3.12,length(hero-at.xz));
 	vec2 dir=vec2(sin(n*97.4),cos(n*97.4));
@@ -41,6 +41,36 @@ void vertex(){
 		at.y+=.021+.132*age;
 		size*=vec2(1.81,.62);
 		brightness*=.82;
+	}else if(z==6){
+		// War-Forge rising incandescent anvil sparks.
+		float rise6=fract(time*(.56+.38*seed)+n);
+		at.xz+=dir*(.26+.34*seed)+vec2(sin(rise6*8.+n*14.),cos(rise6*6.+seed*9.))*.14;
+		at.y+=.12+rise6*(1.55+seed*.9);
+		size*=vec2(.48,1.38);
+		brightness=sin(rise6*3.14159)*.92;
+	}else if(z==7){
+		// Glacial Cathedral drifting diamond snow-glints.
+		float drift7=fract(n-time*(.14+.11*seed));
+		at.xz+=dir*(.34+.42*seed)+vec2(cos(time*.7+n*17.),sin(time*.8+seed*13.))*.22;
+		at.y+=.18+drift7*1.75;
+		size*=vec2(.92,.92);
+		brightness=sin(drift7*3.14159)*(.68+.32*sin(time*5.2+n*31.));
+	}else if(z==8){
+		// Living Slime rising wobbling caustic bubbles.
+		float bub=fract(time*(.28+.20*seed)+n);
+		at.xz+=dir*(.22+.36*seed)+vec2(sin(bub*7.+seed*11.),cos(bub*5.+n*13.))*.11;
+		at.y+=.08+bub*(1.12+seed*.62);
+		size*=vec2(1.24,1.24)*(0.7+0.4*sin(bub*3.14159));
+		brightness=sin(bub*3.14159)*.78;
+	}else if(z==9){
+		// Zot Sanctum orbiting cosmic violet-gold star-motes.
+		float orbit9=time*(.55+.35*seed)+n*18.8;
+		float rad9=.24+.48*seed+.18*awaken;
+		at.xz+=vec2(cos(orbit9),sin(orbit9))*rad9;
+		at.y+=.22+phase*(1.68+seed*.74);
+		size*=mix(1.05,1.55,awaken);
+		brightness=(.62+.34*awaken)*age*(.74+.26*sin(time*4.8+n*27.));
+		color=mix(color,vec3(.98,.82,.42),step(.55,seed)*.72);
 	}else{
 		at.xz+=dir*(.112+.611*seed)+.19*vec2(cos(phase*3.1+seed*7.),sin(phase*5.2+n*7.4));
 		at.y+=phase*(1.02+seed*.76);

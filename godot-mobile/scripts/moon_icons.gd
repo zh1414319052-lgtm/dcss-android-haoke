@@ -51,7 +51,7 @@ func weapon()->void:
 	gem(-12,12,3.,3.,light)
 	star(6,-5,3.8,5.,Color("fffde5"))
 
-func draw_symbol(key:String,center:Vector2,diameter:float,tint:Color=Color("ffe2a7"))->void:
+func draw_symbol(key:String,center:Vector2,diameter:float,tint:Color=Color("ffe2a7"),liquid:Color=Color("d7505a"))->void:
 	c.draw_set_transform(center,0.,Vector2.ONE*(diameter/32.))
 	light=tint
 	edge=Color("db9a44")
@@ -122,7 +122,7 @@ func draw_symbol(key:String,center:Vector2,diameter:float,tint:Color=Color("ffe2
 			gem(0,-1,3.,5.,light)
 		"vial":
 			face([-5,-14,-5,-6,-12,2,-11,10,-6,14,6,14,11,10,12,2,5,-6,5,-14],light)
-			face([-9,3,-2,2,8,1,9,9,5,12,-4,12,-9,9],Color("d7505a"))
+			face([-9,3,-2,2,8,1,9,9,5,12,-4,12,-9,9],liquid)
 			ink([-6,-11,6,-11],edge,3.)
 			dot(-6,5,1.6,Color.WHITE)
 		"scroll":
@@ -235,6 +235,14 @@ func draw_symbol(key:String,center:Vector2,diameter:float,tint:Color=Color("ffe2
 			gem(0,0,9.5,13.,light)
 			face([0,-10,0,9,6,0],accent)
 			face([0,-10,0,0,-6,0],Color.WHITE)
+		"check":
+			ink([-10,1,-3,9,11,-8],shade,5.2)
+			ink([-10,1,-3,9,11,-8],light,2.8)
+		"close":
+			ink([-8,-8,8,8],shade,4.8)
+			ink([8,-8,-8,8],shade,4.8)
+			ink([-8,-8,8,8],light,2.5)
+			ink([8,-8,-8,8],light,2.5)
 		_:
 			star(0,0,13.,15.,light)
 			gem(0,0,3.,5.,accent)

@@ -3,6 +3,7 @@ extends RefCounted
 ## No new key is derived from item order, ability name or inventory letters.
 const Art=preload("res://scripts/ember_art.gd")
 const Wands=preload("res://scripts/ember_wands.gd")
+const Potions=preload("res://scripts/ember_potions.gd")
 const Gear=preload("res://scripts/ember_gear.gd")
 const Frame=Art.Frame
 const NAMES:={
@@ -87,7 +88,7 @@ static func choices(items:Array,mode:String)->Array:
 		if text.length()<5 or text.substr(1,3) not in [" - "," + "," # "] or text.unicode_at(0)!=key:return []
 		used[key]=true
 		var label:=text.substr(4).strip_edges()
-		var row:={"key":key,"slot":slot,"label":label,"group":group,"hint":"","cost":"","fail":"","icon":-1,"vow":false,"unavailable":false,"mode":mode}
+		var row:={"key":key,"slot":slot,"label":label,"group":group,"hint":"","cost":"","fail":"","icon":-1,"col":int(raw.get("colour",-1)),"vow":false,"unavailable":false,"mode":mode}
 		if ability:
 			var data:=re.search(label)
 			if data==null:return []
@@ -239,7 +240,7 @@ static func note_key(game:Node,key:int)->void:
 		if row.key!=key or row.vow:continue
 		if mode=="wield" and key==45:return
 		if mode=="evoke":game._turns.wand_hint=str(row.get("wand",""))
-		game._journal.note_choice(verb,str(row.label),int(game._p_state.turn))
+		game._journal.note_choice(verb,str(game._localize_hero_ids(str(row.label))),int(game._p_state.turn))
 		return
 
 static func paint(b:Button,row:Dictionary)->void:
@@ -253,6 +254,7 @@ static func paint(b:Button,row:Dictionary)->void:
 	elif row.mode=="explain":accent=Art.JADE
 	elif rage:accent=Color("ffc192")
 	elif row.get("wand","")!="":accent=Wands.color(row.wand)
+	elif row.mode=="drink" or int(row.icon)==30:accent=Potions.accent_for(str(row.label),accent,int(row.get("col",-1)))
 	var a:=.78 if b.button_pressed else (.54 if b.is_hovered() else .33)
 	Frame._metal(b,r,10.,Color(accent,a),Color(accent,a*.61))
 	var base:=Color("28191f") if row.vow else (Color("352027") if rage else Color("142c43"))
@@ -269,7 +271,9 @@ static func paint(b:Button,row:Dictionary)->void:
 	elif ability:
 		Art.Icons.new(b).draw_symbol("shield" if row.label=="特罗格之手" else "star",icon.get_center(),48.,accent)
 	else:
-		if not Wands.paint_icon(b,str(row.label),icon):Gear.icon(b,int(row.icon),icon,accent)
+		if not Wands.paint_icon(b,str(row.label),icon):
+			if not Potions.paint_icon(b,str(row.label),icon,accent,int(row.get("col",-1)),row.mode=="drink" or int(row.icon)==30):
+				Gear.icon(b,int(row.icon),icon,accent)
 	var left:=142.
 	if row.vow:
 		Art.write(b,row.label,Vector2(left,y+9.),24,accent,214.,HORIZONTAL_ALIGNMENT_LEFT,true)

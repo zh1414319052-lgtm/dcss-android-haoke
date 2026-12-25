@@ -112,7 +112,7 @@ static func by_text(label:String)->int:
 static func profile(item:Dictionary,label:="")->Dictionary:
 	var base:=int(item.get("base_type",-1))
 	var name0:=str(item.get("name","")) if label=="" else label
-	var data:={"name":name0,"base":base,"icon":-1,"slot":"","stats":[],"skill":"","two":false,"en":""}
+	var data:={"name":name0,"base":base,"icon":-1,"slot":"","stats":[],"skill":"","two":false,"en":"","col":int(item.get("col",-1))}
 	match base:
 		0,9:
 			var w:Array=Values.WEAPONS.get(Values.STAFF if base==9 else int(item.get("sub_type",-1)),[])
@@ -221,6 +221,7 @@ static func menu_rows(items:Array,inv:Dictionary,floor_items:bool)->Array:
 		var k:=int(choices[0]) if not choices.is_empty() else 0
 		var item:Dictionary={} if floor_items else _item_for_row(raw,inv)
 		var prof:=profile(item,name_only(text).replace(" corpse","的尸体"))
+		if int(prof.get("col",-1))<0 and raw.has("colour"):prof["col"]=int(raw.get("colour",-1))
 		prof["key"]=k
 		prof["group"]=group
 		prof["worn"]=not floor_items and worn(text)
